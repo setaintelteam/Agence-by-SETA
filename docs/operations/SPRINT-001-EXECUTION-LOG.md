@@ -22,6 +22,8 @@
 - `specs/trine/TRINE-001-language-baseline.md` — preserved TRINE baseline.
 - `specs/trika/TRIKA-001-language-baseline.md` — preserved TRIKA baseline.
 - `trine/` — first Haskell reference arithmetic package, including balanced-ternary conversion/arithmetic, TAM 27-trit bounds, and a Cabal test suite.
+- `seta-vh/` — SETA-VH-001 Haskell package with typed virtual resource ledger, allocation state machine, TRINE arithmetic bridge, TRIKA policy checks, and acceptance tests.
+- `specs/sreek-os/SETA-VH-001.md` — SETA-VH-001 architecture and accounting invariants.
 - `specs/sf-001/SF-001-LEDGER-AND-PERSISTENCE-CONTRACT.md` — SF-001 ledger and storage qualification requirements.
 - `examples/task-envelope/test-only-example.json` — test-only envelope fixture.
 - `tests/task-envelope/VALIDATION-CASES.md` — positive, negative, and runtime test plan.
@@ -41,6 +43,7 @@
 - Added a GitHub Actions workflow for manual dispatch and pull-request validation. The workflow has not yet been run on GitHub.
 - A full JSON Schema Draft 2020-12 conformance run has not yet been performed.
 - The Haskell TRINE package has not been compiled because GHC and Cabal are not installed in the current environment; its test suite is committed but unexecuted.
+- The SETA-VH-001 package and acceptance tests are also uncompiled/unexecuted because GHC and Cabal are not installed. The package is simulation-only and its ledger is in-memory, not durable SF-001 storage.
 - An independent JavaScript check of the same balanced-ternary conversion algorithm passed 200,001 integer round trips (−100,000 through +100,000) and both 27-trit TAM bounds. This checks the arithmetic algorithm, not Haskell syntax or compilation.
 - The TRINE package license remains unassigned; no open-source license was selected on the user's behalf.
 - No production service has been deployed.
