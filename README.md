@@ -145,3 +145,7 @@ Sprint 009 resilience build: [Wave 003 plan](docs/operations/SPRINT-009-MULTI-AG
 ## Sprint 011
 
 Integrated dry-run runtime composition is under active qualification. See [the Sprint 011 operations plan](docs/operations/SPRINT-011-INTEGRATED-DRY-RUN-RUNTIME.md) and [dry-run execution contract](specs/agence/AGENCE-DRY-RUN-EXECUTION-CONTRACT-001.md). Tests are authored but have not yet been executed.
+
+## Sprint 012
+
+SF-001 local restart and recovery qualification is in progress. See [Sprint 012 operations](docs/operations/SPRINT-012-SF001-RECOVERY-QUALIFICATION.md), [SF-001 qualification specification](specs/sf001/SF-001-RESTART-AND-RECOVERY-QUALIFICATION-001.md), and run `npm run test:sf001` plus `npm run qualify:sf001` in a local Node.js 20+ checkout. These tests and commands have been authored but not executed in this sprint session.
