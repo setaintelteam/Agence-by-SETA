@@ -77,12 +77,7 @@ expect(validateDecision, "decision record requires audit correlation", Object.fr
 expect(validateDecision, "decision record rejects duplicate grant IDs", { ...decisionFixture, grant_ids: ["GRANT-TEST-001", "GRANT-TEST-001"] }, false);
 
 
-if (failures > 0) {
-  console.error(`${failures} schema validation case(s) failed.`);
-  process.exitCode = 1;
-} else {
-  console.log("All operation registry, capability grant, and authorization decision-record schema cases passed.");
-}
+
 
 expect(validateRegistry, "whitespace-only operation description", { ...registryFixture, description: "   " }, false);
 expect(validateRegistry, "whitespace-only resource scope", { ...registryFixture, resource_scope: ["   "] }, false);
@@ -100,3 +95,10 @@ expect(validateAudit, "audit event rejects execution authorization", { ...auditF
 expect(validateAudit, "audit event rejects live allow", { ...auditFixture, mode: "live", decision: "allow", reason_code: "approved_scope_match", decision_status: "proposed" }, false);
 expect(validateAudit, "audit event requires request digest", Object.fromEntries(Object.entries(auditFixture).filter(([key]) => key !== "request_digest")), false);
 expect(validateAudit, "audit event rejects duplicate grant IDs", { ...auditFixture, grant_ids: ["GRANT-1", "GRANT-1"] }, false);
+
+if (failures > 0) {
+  console.error(`${failures} schema validation case(s) failed.`);
+  process.exitCode = 1;
+} else {
+  console.log("All operation registry, capability grant, decision-record, and audit-event schema cases passed.");
+}
