@@ -3,12 +3,16 @@ name: Task Envelope Tests
 
 on:
   push:
-    branches: [main, console-seta-foundation-001]
+    branches: [main, console-seta-foundation-001, sprint-003/persistent-coordination-wave-2]
   workflow_dispatch:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - "src/task-envelope/**"
+      - "src/agence/**"
+      - "src/ledger/**"
+      - "src/policy/**"
+      - "src/adapters/**"
       - "src/console/**"
       - "console/**"
       - "schemas/task-envelope/**"
@@ -16,7 +20,11 @@ on:
       - "examples/task-envelope/**"
       - "examples/operation-registry/**"
       - "tests/task-envelope/**"
+      - "tests/agence/**"
+      - "tests/ledger/**"
+      - "tests/adapters/**"
       - "schemas/provider-adapter/**"
+      - "schemas/adapter-contract/**"
       - "examples/provider-adapter/**"
       - "tests/provider-adapter/**"
       - "docs/architecture/PROVIDER-ADAPTER-CONTRACT-001.md"
