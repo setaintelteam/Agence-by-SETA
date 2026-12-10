@@ -138,7 +138,18 @@ export function createSf001Ledger({ store, clock = () => new Date() }) {
           payload: safePayload
         };
         const entry = { ...body, hash: calculateEntryHash(body) };
-        await store.appendEntry(structuredClone(entry));
+        const appendResult = await store.appendEntry(structuredClone(entry));
+        if (appendResult?.disposition === "duplicate") {
+          const refreshed = await loadAndVerify();
+          const committed = refreshed.find(item => item.event_id === event_id);
+          if (!committed || canonicalJson(committed.payload) !== canonicalJson(safePayload)) {
+            throw new Error("store reported a duplicate without the matching committed ledger entry");
+          }
+          return { disposition: "duplicate", entry: structuredClone(committed) };
+        }
+        if (appendResult?.disposition && appendResult.disposition !== "accepted") {
+          throw new Error("store returned an unsupported append disposition");
+        }
         return { disposition: "accepted", entry: structuredClone(entry) };
       });
     },
