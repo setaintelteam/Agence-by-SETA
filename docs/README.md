@@ -26,8 +26,9 @@ This directory contains the operating documentation for Agence by SETA.
 - [Task Envelope 001](../specs/agence/SETA-TASK-ENVELOPE-001.md)
 - [Task Lifecycle 001](../specs/agence/SETA-TASK-LIFECYCLE-001.md)
 - [SF-001 persistence qualification plan](../specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md)
+- [SF-001 backup, restore, and integrity audit](../specs/sf-001/SF-001-BACKUP-RESTORE-AND-INTEGRITY-001.md)
 - [SETA-VH-001 virtual allocation engine](../specs/sreek-os/SETA-VH-001.md)
-- TRINE and TRIKA language baselines are maintained under `specs/`.
+- TRINE and TRIKA language baselines are maintained under specs/.
 
 ## Haskell packages
 - [TRINE arithmetic package](../trine/README.md) — balanced-ternary reference arithmetic and 27-trit TAM word.
@@ -38,5 +39,4 @@ This directory contains the operating documentation for Agence by SETA.
 Use L0–L6 maturity levels from the repository README and attach evidence to every implementation, test, integration, or release claim. A document existing does not mean the described capability is implemented.
 
 - [Agence Threat Model 001](governance/THREAT-MODEL-001.md) — trust boundaries, threat register, security invariants, and verification backlog.
-
 - [Provider Adapter Schema 1.0.0](../schemas/provider-adapter/1.0.0.schema.json) — versioned descriptor, invocation, and result contract.
