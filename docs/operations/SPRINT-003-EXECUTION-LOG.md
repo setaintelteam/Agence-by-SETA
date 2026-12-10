@@ -63,3 +63,8 @@ The Actions workflow was updated on this branch to include adapter/SF-001 test p
 - Blocked:
 - Evidence links:
 - Follow-on sprint recommendation:
+
+
+## Pull request and hosted validation gate
+
+A draft pull request was attempted for `sprint-003-next-wave` targeting `main`, but GitHub rejected PR creation with HTTP 403 because the connected GitHub account requires at least one verified email address. No pull request was created and no PR-triggered hosted workflow ran. The branch remains unmerged. After the account email is verified, retry draft PR creation and inspect the workflow run against the exact head SHA before claiming full-suite validation.
