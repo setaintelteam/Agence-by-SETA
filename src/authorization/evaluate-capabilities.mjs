@@ -1,7 +1,7 @@
 const EFFECTS = new Set(["allow", "deny"]);
 const GRANT_STATES = new Set(["active", "revoked"]);
 const EXECUTION_MODES = new Set(["simulation", "test", "live"]);
-const RFC3339 = /^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2}):(\\d{2})(?:\\.\\d+)?(Z|([+-])(\\d{2}):(\\d{2}))$/;
+const RFC3339 = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d+)?(Z|([+-])(\d{2}):(\d{2}))$/;
 
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
