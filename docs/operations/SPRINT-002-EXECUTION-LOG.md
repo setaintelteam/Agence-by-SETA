@@ -91,3 +91,6 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - Updated the documentation checklist and index to reflect the proposal-only maturity.
 - Corrected the Sprint 002 plan to a single formal execution window of Dec 16–23, 2026; Dec 9 is preparation only.
 - No Make scenarios were modified or activated.
+
+- Added Draft 2020-12 operation-registry entry schema at `schemas/operation-registry/1.0.0.schema.json` and a proposed non-enabled fixture at `examples/operation-registry/proposed-docs-task-validate.json`.
+- A lightweight structural check passed JSON parsing, required-field presence, top-level field allowlisting, identifier patterns, and allowed-mode checks. This is not Ajv/JSON Schema conformance; full validator coverage remains open.
