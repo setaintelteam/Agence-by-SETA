@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sreekforces.example/schemas/task-envelope/1.0.0.schema.json",
+  "title": "SETA Task Envelope 1.0.0",
+  "description": "Portable task request contract for Agence by SETA. Draft schema; replace the reserved example identifier before publication.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "envelope_version",
+    "task_id",
+    "task_type",
+    "created_at",
+    "actor",
+    "mode",
+    "authorization",
+    "idempotency_key",
+    "payload"
+  ],
+  "properties": {
+    "envelope_version": { "const": "1.0.0" },
+    "task_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "task_type": { "type": "string", "minLength": 3, "maxLength": 200, "pattern": "^[a-z0-9][a-z0-9._:-]*$" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["principal_id", "principal_type"],
+      "properties": {
+        "principal_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "principal_type": { "type": "string", "enum": ["human", "service", "agent", "system"] }
+      }
+    },
+    "mode": { "type": "string", "enum": ["simulation", "test", "live"] },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "scope"],
+      "properties": {
+        "decision": { "type": "string", "enum": ["DENY", "TEST_ONLY", "APPROVED"] },
+        "scope": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "uniqueItems": true
+        },
+        "approver": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "approved_at": { "type": "string", "format": "date-time" },
+        "expires_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "idempotency_key": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "payload": { "type": "object" },
+    "deadline_at": { "type": "string", "format": "date-time" },
+    "correlation_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "parent_task_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "policy_version": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "evidence_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 2000 },
+      "uniqueItems": true
+    },
+    "requested_capabilities": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 200 },
+      "uniqueItems": true
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "authorization": { "properties": { "decision": { "const": "DENY" } } } } },
+      "then": { "properties": { "mode": { "enum": ["simulation", "test"] } } }
+    },
+    {
+      "if": { "properties": { "authorization": { "properties": { "decision": { "const": "TEST_ONLY" } } } } },
+      "then": { "properties": { "mode": { "enum": ["simulation", "test"] } } }
+    }
+  ]
+}
