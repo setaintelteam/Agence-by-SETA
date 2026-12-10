@@ -27,6 +27,11 @@ test('canonical JSON rejects cycles and non-JSON values', () => {
   assert.throws(() => canonicalJson(sparse), /array hole/);
   const symbolKey = {}; symbolKey[Symbol('hidden')] = true;
   assert.throws(() => canonicalJson(symbolKey), /symbol key/);
+  let getterCalled = false;
+  const accessor = {};
+  Object.defineProperty(accessor, 'unsafe', { enumerable: true, get() { getterCalled = true; return 1; } });
+  assert.throws(() => canonicalJson(accessor), /plain data property/);
+  assert.equal(getterCalled, false);
 });
 test('balanced ternary checkpoint sequence vectors are correct', () => {
   assert.equal(encodeBalancedTernary(0n), '0');
@@ -42,6 +47,11 @@ test('manifest creation sorts artifacts and verifies its checksum', () => {
     { path: 'a/data.bin', sizeBytes: payload.length, sha256: sha256(payload) }
   ] }));
   assert.deepEqual(manifest.artifacts.map((a) => a.path), ['a/data.bin', 'z/data.bin']);
+  const caseOrder = createBackupManifest(input({ artifacts: [
+    { path: 'a.bin', sizeBytes: 0, sha256: sha256(Buffer.alloc(0)) },
+    { path: 'Z.bin', sizeBytes: 0, sha256: sha256(Buffer.alloc(0)) }
+  ] }));
+  assert.deepEqual(caseOrder.artifacts.map((a) => a.path), ['Z.bin', 'a.bin']);
   assert.equal(verifyBackupManifest(manifest).valid, true);
 });
 test('manifest checksum detects changed metadata and artifact inventory', () => {
