@@ -18,9 +18,9 @@ See [Sprint 005 plan](SPRINT-005-PLAN.md) and [Agent and Swarm contract](../../s
 | `schemas/agent-definition/1.0.0.schema.json` | Versioned role/agent definition structure | Authored; schema validation pending |
 | `schemas/agent-swarm/1.0.0.schema.json` | Bounded swarm plan structure; dispatch must remain false | Authored; schema validation pending |
 | `examples/agent-swarm/agent-role-catalogue-0.1.0.json` | Twelve proposed specialist role definitions | Authored; catalogue validation pending |
-| `examples/agent-swarm/test-only-swarm-plan.json` | Three-node simulation-only example | Authored |
+| `examples/agent-swarm/test-only-swarm-plan.json` | Three-node simulation-only example | Authored |\n| `examples/agent-swarm/research-agent-definition.json` | Proposed bounded research-role fixture | Authored |\n| `scripts/validate-agent-swarm-schemas.mjs` | Draft 2020-12 schema and fixture validation; role catalogue uniqueness check | Authored; execution pending |
 | `src/agents/validate-swarm-plan.mjs` | Deterministic structural, DAG, depth, fan-out, and budget checks | Source authored; execution pending |
-| `tests/agents/validate-swarm-plan.test.mjs` | Negative and positive planner tests | Test source authored; execution pending |
+| `tests/agents/validate-swarm-plan.test.mjs` | Negative and positive planner tests | Test source authored; execution pending |\n| `package.json` | Adds `validate:agent-swarm` to `validate:all` | Updated |
 
 ## Implemented planning rules
 
@@ -37,7 +37,7 @@ The initial validator is a structural planning guard. It does not authenticate a
 
 ## Validation record
 
-- [ ] Execute focused Node tests in a clean checkout.
+- [ ] Execute `npm run validate:agent-swarm` and focused Node tests in a clean checkout.
 - [ ] Run schema validation against both new schemas and the example catalogue/plan.
 - [ ] Run the full repository test suite.
 - [ ] Verify exact-commit hosted CI after branch reconciliation.
