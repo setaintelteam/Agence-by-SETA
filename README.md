@@ -141,3 +141,7 @@ Sprint 010 adds deny-by-default capability evaluation, bounded resource accounti
 
 
 Sprint 009 resilience build: [Wave 003 plan](docs/operations/SPRINT-009-MULTI-AGENT-RUNTIME-PLAN.md) and [SF-001 file-ledger qualification contract](specs/sf001/SF-001-FILE-LEDGER-QUALIFICATION-001.md).
+
+## Sprint 011
+
+Integrated dry-run runtime composition is under active qualification. See [the Sprint 011 operations plan](docs/operations/SPRINT-011-INTEGRATED-DRY-RUN-RUNTIME.md) and [dry-run execution contract](specs/agence/AGENCE-DRY-RUN-EXECUTION-CONTRACT-001.md). Tests are authored but have not yet been executed.
