@@ -190,3 +190,15 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - Follow-up hardening: the ledger now reconciles a store-level duplicate append by re-reading and verifying the committed entry before returning `duplicate`; it does not misreport a duplicate as a new accepted append.
 - Added a concurrent identical-event replay test. Expected behavior is one `accepted`, one `duplicate`, and one persisted record. This test is committed but unexecuted.
 - GitHub Actions returned no workflow run associated with the latest test commit `b374d40473cb7918f90b75fc573e30c95db38841`. Hosted validation remains unavailable/unverified; do not treat the absence of a run as a pass.
+
+
+## SF-001 atomic batch import and checkpoint hardening — 2026-12-10
+
+- Hardened src/persistence/sf001-checkpoint.mjs with exact-field validation, ledger-format validation, sequence/count consistency, SHA-256 head syntax checks, and serialized checkpoint recording within one helper instance.
+- Added malformed-checkpoint rejection coverage. The checkpoint store remains injected and must be separately administered; the helper cannot prove operational independence or prevent rollback of the checkpoint store itself.
+- Added appendLogEntries() to the filesystem namespace. It validates every record's event identity, sequence, and previous-hash linkage before writing the full batch in one atomic snapshot update within that namespace instance.
+- Exposed the atomic batch operation through createFilesystemSf001LedgerStore() and updated ledger bundle import to use it when supported. Generic stores with only appendEntry() retain a validated sequential fallback, which is not all-or-nothing if a later write fails.
+- Added tests for filesystem-backed bundle export/import and rejection of a malformed batch without partial insertion.
+- Updated the architecture specification to describe the atomic-import capability and its single-instance scope.
+- Tests are committed but not executed. The latest observed push run for documentation commit 0928093abd9afce81fa467ec95cd48b88cc9ee0b ended in startup_failure under workflow ID 447797433, with zero jobs returned. This is not test evidence; no green hosted CI or local repository test run is claimed.
+- All work remains on sprint-004/active-execution; main and production integrations remain untouched.
