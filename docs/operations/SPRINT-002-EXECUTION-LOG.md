@@ -160,3 +160,14 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - Narrowed concurrency metadata to `single-namespace-instance-serialized-writes`; multiple adapter instances and multiple processes remain unsupported/unqualified.
 - Updated Sprint Validation to use `npm install` because no package lock is committed. Dependencies are version-pinned in package.json, but lockfile reproducibility remains an open task.
 - The latest push commit has no associated GitHub Actions run in the observed response. Hosted CI remains unverified; no test execution is claimed for this increment.
+
+
+## SF-001 append-only ledger core — 2026-12-10
+
+- Added `src/persistence/sf001-ledger.mjs`: storage-agnostic append-only event ledger with canonical JSON hashing, SHA-256 previous-record chain, contiguous sequence validation, duplicate event-ID handling, chain verification, and checksummed export/import.
+- Added `tests/persistence/sf001-ledger.test.mjs` with eleven cases covering hash-chain creation, canonical idempotency, conflicting event IDs, concurrent calls within one instance, JSON payload validation, tamper detection, export/import, checksum rejection, empty-target import, strict entry fields, and duplicate event detection.
+- Hardened entry validation to reject unknown/missing fields and export import to reject duplicate event IDs before writes.
+- Added `docs/architecture/SF-001-APPEND-ONLY-LEDGER-001.md` and indexed it in `docs/README.md`.
+- Implementation is storage-agnostic and depends on an injected store with an atomic `appendEntry` contract. No durable store is selected or implemented by this ledger module.
+- No local or hosted test execution is claimed. The observed GitHub Actions push run for commit `ceac710c9d6bc539e1e65d9a90df59240d5b72dc` ended in `startup_failure` under legacy workflow ID `447797433`, with no valid test evidence. Later test-only commits are also unverified.
+- Security boundary: unkeyed SHA-256 chaining detects partial/accidental edits when a trusted head is retained, but does not authenticate writers or prevent privileged full-ledger rewrite. No signatures, trusted timestamps, access controls, consensus, or production durability claims.
