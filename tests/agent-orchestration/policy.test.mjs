@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { evaluateDelegation, reconcileSwarmResults, validateAgentTask } from "../../src/agent-orchestration/policy.mjs";
+import { authorizeToolRequest, evaluateDelegation, evaluateFanout, reconcileSwarmResults, validateAgentTask } from "../../src/agent-orchestration/policy.mjs";
 
 const root = () => ({
   contract_version: "1.0.0", task_id: "root-1", correlation_id: "corr-1",
@@ -47,4 +47,28 @@ test("preserves partial and failed results for review", () => {
 test("blocks on refused or blocked results", () => {
   const result = reconcileSwarmResults([{task_id:"t1",status:"refused"}], "reviewer");
   assert.equal(result.status, "blocked");
+});
+
+test("enforces maximum three-child fanout", () => {
+  const parent = root();
+  const children = [child(), child({task_id:"child-2"}), child({task_id:"child-3"}), child({task_id:"child-4"})];
+  assert.equal(evaluateFanout(parent, children).reason, "fanout_limit_exceeded");
+});
+test("accepts a bounded fanout of three unique child tasks", () => {
+  const parent = root();
+  const children = [child(), child({task_id:"child-2"}), child({task_id:"child-3"})];
+  assert.equal(evaluateFanout(parent, children).allowed, true);
+});
+test("rejects cross-correlation delegation", () => {
+  assert.equal(evaluateDelegation(root(), child({correlation_id:"other"})).reason, "correlation_mismatch");
+});
+test("allows scoped read and proposal requests", () => {
+  assert.equal(authorizeToolRequest(root(), "read", "read").allowed, true);
+  assert.equal(authorizeToolRequest(root(), "propose", "propose").allowed, true);
+});
+test("denies branch writes and all external side effects in Sprint 008", () => {
+  const task = root();
+  task.requested_capabilities = ["read", "propose", "write_branch"];
+  assert.equal(authorizeToolRequest(task, "write_branch", "write_branch").reason, "side_effect_disabled_in_sprint_008");
+  assert.equal(authorizeToolRequest(task, "read", "production_dispatch").allowed, false);
 });
