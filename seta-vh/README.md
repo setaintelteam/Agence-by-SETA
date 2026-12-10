@@ -8,7 +8,7 @@ This is a simulation-only Haskell package. It models SETA-managed virtual resour
 - SETA.Engine — request intake, approval, capacity reservation, allocation, suspend/resume, exactly-once release, and destroy.
 - SETA.StateMachine — explicit allowed state transitions.
 - TRINE.Arithmetic — resource-vector arithmetic routed through the TRINE balanced-ternary reference arithmetic.
-- TRIKA.Policy — non-negative resource checks, namespace isolation, and approval-before-reservation.
+- TRIKA.Policy — totality through typed results, pure policy functions, namespace isolation, non-negative resource checks, and approval-before-reservation. TRIKA visibility annotations and a full TRIKA type checker are not implemented.
 
 ## Accounting invariants
 
