@@ -171,3 +171,5 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - Implementation is storage-agnostic and depends on an injected store with an atomic `appendEntry` contract. No durable store is selected or implemented by this ledger module.
 - No local or hosted test execution is claimed. The observed GitHub Actions push run for commit `ceac710c9d6bc539e1e65d9a90df59240d5b72dc` ended in `startup_failure` under legacy workflow ID `447797433`, with no valid test evidence. Later test-only commits are also unverified.
 - Security boundary: unkeyed SHA-256 chaining detects partial/accidental edits when a trusted head is retained, but does not authenticate writers or prevent privileged full-ledger rewrite. No signatures, trusted timestamps, access controls, consensus, or production durability claims.
+
+- Follow-up test-fixture correction (`f6a0aef610794db143939cd6f493d12142d37548`) aligns the handcrafted duplicate-chain hash with the ledger's code-point canonical key ordering. This correction is committed but still unexecuted.
