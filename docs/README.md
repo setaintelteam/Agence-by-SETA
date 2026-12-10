@@ -8,6 +8,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 001 execution log](operations/SPRINT-001-EXECUTION-LOG.md)
 - [Sprint 002 plan](operations/SPRINT-002-PLAN.md)
 - [Sprint 002 execution log](operations/SPRINT-002-EXECUTION-LOG.md)
+- [Sprint 003 persistent coordination — Wave 2](operations/SPRINT-003-PERSISTENT-COORDINATION-WAVE-2.md)
 
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
@@ -40,3 +41,4 @@ Use L0–L6 maturity levels from the repository README and attach evidence to ev
 - [Agence Threat Model 001](governance/THREAT-MODEL-001.md) — trust boundaries, threat register, security invariants, and verification backlog.
 
 - [Provider Adapter Schema 1.0.0](../schemas/provider-adapter/1.0.0.schema.json) — versioned descriptor, invocation, and result contract.
+- [Agence Adapter Contract Schema 1.0.0](../schemas/adapter-contract/1.0.0.schema.json) — exact adapter and contract version metadata.
