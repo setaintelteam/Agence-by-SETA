@@ -6,17 +6,22 @@ This directory contains the operating documentation for Agence by SETA.
 - [Documentation completion checklist](operations/DOCUMENTATION-CHECKLIST.md)
 - [Sprint 001 plan](operations/SPRINT-001-PLAN.md)
 - [Sprint 001 execution log](operations/SPRINT-001-EXECUTION-LOG.md)
+- [Sprint 002 plan](operations/SPRINT-002-PLAN.md)
 
 ## Architecture
+- [Architecture decision register](architecture/DECISION-REGISTER-001.md)
+- [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [Agence reference architecture 001](architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md)
 - [Make task-envelope adapter mapping](architecture/MAKE-TASK-ENVELOPE-ADAPTER-MAPPING.md)
 
 ## Governance
+- [Identity and authorization trust model](governance/IDENTITY-AUTHORIZATION-TRUST-MODEL-001.md)
 - [Safe execution and maturity gates](governance/SAFE-EXECUTION-AND-MATURITY.md)
 
 ## Specifications
 - [Task Envelope 001](../specs/agence/SETA-TASK-ENVELOPE-001.md)
 - [Task Lifecycle 001](../specs/agence/SETA-TASK-LIFECYCLE-001.md)
+- [SF-001 persistence qualification plan](../specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md)
 - TRINE and TRIKA language baselines are maintained under `specs/`.
 
 ## Status convention
