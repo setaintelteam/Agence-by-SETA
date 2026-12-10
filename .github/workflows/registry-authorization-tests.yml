@@ -8,6 +8,10 @@ on:
     paths:
       - "src/authorization/**"
       - "tests/authorization/**"
+      - "src/adapters/**"
+      - "tests/adapters/**"
+      - "src/sf-001/**"
+      - "tests/sf-001/**"
       - "schemas/operation-registry/**"
       - "examples/operation-registry/**"
       - "scripts/validate-operation-registry-schema.mjs"
@@ -30,7 +34,5 @@ jobs:
           node-version: "22"
       - name: Install pinned JSON Schema validator
         run: npm install --no-save --no-package-lock ajv@8.17.1 ajv-formats@3.0.1
-      - name: Validate operation registry JSON Schema Draft 2020-12
-        run: npm run validate:registry
-      - name: Run unit and policy tests
-        run: npm test
+      - name: Run aggregate schema and unit validation
+        run: npm run validate:all
