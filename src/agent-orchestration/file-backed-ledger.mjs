@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdir, open, readFile, rm } from "node:fs/promises";
+import { mkdir, open, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 
 const GENESIS = "0".repeat(64);
@@ -74,6 +74,10 @@ export function createFileBackedSharedLedger({
     while (!acquired) {
       try {
         await mkdir(lockPath);
+        await writeFile(join(lockPath, "owner.json"), JSON.stringify({
+          pid: process.pid,
+          created_at: new Date().toISOString()
+        }), { flag: "wx" });
         acquired = true;
       } catch (error) {
         if (error.code !== "EEXIST") throw error;
