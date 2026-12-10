@@ -18,6 +18,9 @@ Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” T
 - [Sprint 006 — 12-workstream authorization hardening](docs/operations/SPRINT-006-12-HOUR-PLAN.md)
 - [Sprint 006 release qualification](docs/operations/SPRINT-006-HOUR-12-RELEASE-QUALIFICATION.md)
 - [Sprint 007 mainline reconciliation](docs/operations/SPRINT-007-MAINLINE-RECONCILIATION.md)
+- [Sprint 008 — OpenAI agent expansion and swarm orchestration](docs/operations/SPRINT-008-AGENT-SWARMS-PLAN.md)
+- [Agent, sub-agent, and swarm architecture 001](specs/agence/SETA-AGENT-SUBAGENT-SWARM-001.md)
+- [Agent registry 1.0.0](specs/agence/agent-registry-1.0.0.json)
 - [console.seta foundation](console/README.md)
 
 ## Current engineering posture
