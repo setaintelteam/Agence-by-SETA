@@ -70,7 +70,11 @@ Delegation is valid only when:
 5. the delegation is not expired or revoked;
 6. the requested execution class is permitted by the authorization boundary.
 
-The current repository does not yet provide a production identity issuer or trusted capability authority. Until those exist, delegation validation is structural and simulation-only; it must not be described as authenticated authorization.
+The repository now includes a versioned delegation envelope and a structural attenuation validator. It checks parent/child references, capability subset, role allow-list, explicit denials, operation/resource scope subset, unchanged execution class, bounded depth, remaining budget and timeout, and expiry. Initial delegation is simulation-only and remains proposed with dispatch disabled. The current repository still does not provide a production identity issuer or trusted capability authority. The parent context passed to this validator must come from a future authenticated runtime; caller-supplied identity strings are not proof of identity. A structurally valid result is not authenticated authorization and must not trigger execution.
+
+### 5.1 Structural delegation validator boundary
+
+The implementation in `src/agents/validate-delegation.mjs` is a consistency check only. It returns `authorization_established: false` on every result, including valid proposals. It cannot authenticate the parent, establish grant provenance, check a revocation authority, or verify signatures. The initial schema fixes the execution class to `simulation`. Unknown, virtual, and physical delegations are not accepted by the initial agent runtime contract.
 
 ## 6. Swarm planning contract
 
