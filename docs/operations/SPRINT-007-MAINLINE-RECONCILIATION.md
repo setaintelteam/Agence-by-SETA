@@ -50,3 +50,41 @@ No deployment, Make activation, live task dispatch, paid infrastructure, or phys
 - Branch head before this documentation-only correction: `1c16abcae69e01edd3119eda9ddab695d6f9a499`.
 - Compare against main: 34 commits ahead, 1 behind. The one incoming mainline commit is the Sprint 004 workflow registration noted above; its file content is copied, but commit ancestry is intentionally not merged.
 - The latest push run remains a startup failure with no jobs. No Node or schema tests have been executed by that run.
+
+
+## Sprint 007 — latest CI routing investigation (2026-12-09)
+
+The latest push run was re-queried directly:
+
+- Commit: `b908dab80e8eea7949f39d5d2d41a1f6cb4301ed`
+- Run: `48469769175`
+- Workflow ID: `447797433`
+- Run path: `BuildFailed`
+- Workflow state: `deleted`
+- Conclusion: `startup_failure`
+- Jobs endpoint: `total_count: 0`; the workflow-run jobs endpoint also returned an empty array.
+
+The workflow object itself reports `state: deleted` and path `BuildFailed`. The run object independently reports the same workflow ID and path. This confirms the push did not reach a job in the committed YAML workflow.
+
+The branch currently contains four workflow files:
+- `.github/workflows/sprint-006-validation.yml` — the only push workflow configured for `sprint-007/**`.
+- `.github/workflows/sprint-004-ci.yml` — push is restricted to the Sprint 004 branch.
+- `.github/workflows/registry-authorization-tests.yml` — push is restricted to `main`; pull-request trigger only runs for a PR.
+- `.github/workflows/task-envelope-tests.yml` — push is restricted to `main` and `console-seta-foundation-001`; pull-request trigger only runs for a PR.
+
+Thus the Sprint 007 validation YAML is present and its branch filter matches the branch, but GitHub reports the event against a deleted workflow registration instead. This is not evidence of a syntax error, a failing test, or a failing action step. No job logs exist because no job was created.
+
+The available GitHub connection exposes workflow and run reads but no workflow-dispatch action. No repository administration or workflow registration setting was changed. An authorized repository administrator must inspect/repair the repository's Actions workflow registration/routing; then a new push or manual dispatch must prove that the Sprint 007 workflow creates a job.
+
+### Validation and dependency note
+
+The branch `package.json` matches `main` and declares Ajv `8.17.1`. The Sprint 007 aggregate workflow uses `npm install --ignore-scripts --no-audit --no-fund` because the repository does not currently contain a package lockfile. This installs manifest-declared versions but is not a lockfile-reproducible dependency installation. Do not describe it as locked or fully reproducible until a lockfile and corresponding install strategy are committed.
+
+### Current release gate
+
+- Hosted test status: **NOT RUN** (startup failure before job creation).
+- Node/schema pass status: **NOT VERIFIED**.
+- Branch changes: retained on this branch only.
+- Main: untouched.
+- PR/merge: none.
+- Deployment, Make activation, live dispatch, paid infrastructure, and physical GPU provisioning: none.
