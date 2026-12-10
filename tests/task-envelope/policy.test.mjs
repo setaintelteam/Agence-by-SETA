@@ -139,3 +139,36 @@ test("allows a current matching trusted live approval", () => {
   }, new Date("2026-12-09T11:00:00Z"));
   assert.deepEqual(result, { allowed: true, code: "LIVE_APPROVAL_VERIFIED", mode: "live" });
 });
+
+test("denies empty or missing actor identifiers even when both sides match", () => {
+  for (const principal_id of ["", "   ", undefined]) {
+    const envelope = { ...fixture, actor: { ...fixture.actor, principal_id } };
+    const authenticatedActor = { principal_id };
+    const result = evaluateTaskPolicy(envelope, { ...context, authenticatedActor });
+    assert.equal(result.code, "INVALID_ENVELOPE");
+  }
+});
+
+test("denies empty task identifiers and task types", () => {
+  for (const [field, value] of [["task_id", ""], ["task_id", "   "], ["task_type", ""], ["task_type", "   "]]) {
+    const result = evaluateTaskPolicy({ ...fixture, [field]: value }, context);
+    assert.equal(result.code, "INVALID_ENVELOPE");
+  }
+});
+
+test("denies an empty trusted authenticated principal", () => {
+  const result = evaluateTaskPolicy(fixture, {
+    ...context,
+    authenticatedActor: { principal_id: "   " }
+  });
+  assert.equal(result.code, "ACTOR_NOT_AUTHENTICATED_OR_MISMATCHED");
+});
+
+test("denies blank approver identifiers in live approval records", () => {
+  const result = evaluateTaskPolicy(liveEnvelope, {
+    ...context,
+    grantedCapabilities: ["seta.records.read"],
+    approvalRecord: { ...validApproval, approver_id: "   " }
+  }, new Date("2026-12-09T11:00:00Z"));
+  assert.equal(result.code, "APPROVER_ID_REQUIRED");
+});
