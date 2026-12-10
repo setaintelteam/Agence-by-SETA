@@ -1,14 +1,15 @@
 name: Task Envelope Tests
-# Sprint 002: standards-based Task Envelope schema validation and test suite
 
 on:
   push:
-    branches: [main, console-seta-foundation-001]
+    branches:
+      - "**"
   workflow_dispatch:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - "src/task-envelope/**"
+      - "src/authorization/**"
       - "src/console/**"
       - "console/**"
       - "schemas/task-envelope/**"
@@ -16,26 +17,34 @@ on:
       - "examples/task-envelope/**"
       - "examples/operation-registry/**"
       - "tests/task-envelope/**"
+      - "tests/authorization/**"
       - "scripts/**"
       - "tests/console/**"
       - "package.json"
+      - "package-lock.json"
       - ".github/workflows/task-envelope-tests.yml"
+
+permissions:
+  contents: read
 
 jobs:
   node-tests:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
-      - name: Install pinned JSON Schema validator
-        run: npm install --no-save --no-package-lock ajv@8.17.1 ajv-formats@3.0.1
+          cache: "npm"
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit
+      - name: Enforce dependency security audit
+        run: npm audit --audit-level=moderate
       - name: Validate Task Envelope JSON Schema Draft 2020-12
         run: npm run validate:schema
       - name: Validate operation registry JSON Schema Draft 2020-12
         run: npm run validate:registry
-      - name: Run task-envelope and lifecycle tests
+      - name: Run task-envelope and authorization tests
         run: npm test
