@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { createSf001Ledger } from "../../src/persistence/sf001-ledger.mjs";
 
 function createStore(seed = []) {
@@ -124,9 +125,18 @@ test("rejects duplicate event IDs already present in imported storage", async ()
   const store = createStore();
   const ledger = createSf001Ledger({ store, clock: fixedClock() });
   await ledger.append({ event_id: "unique-entry", payload: { value: 1 } });
-  const duplicate = structuredClone(store.entries[0]);
-  duplicate.sequence = 2;
-  duplicate.previous_hash = store.entries[0].hash;
+  const first = store.entries[0];
+  const body = {
+    format: first.format,
+    version: first.version,
+    sequence: 2,
+    event_id: first.event_id,
+    recorded_at: first.recorded_at,
+    previous_hash: first.hash,
+    payload: first.payload
+  };
+  const canonical = JSON.stringify(Object.fromEntries(Object.entries(body).sort(([a], [b]) => a.localeCompare(b))));
+  const duplicate = { ...body, hash: createHash("sha256").update(canonical, "utf8").digest("hex") };
   store.entries.push(duplicate);
-  await assert.rejects(ledger.verify(), /invalid ledger entry|duplicate event_id/);
+  await assert.rejects(ledger.verify(), /duplicate event_id/);
 });
