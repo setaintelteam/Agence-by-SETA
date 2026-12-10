@@ -1,0 +1,21 @@
+{
+  "envelope_version": "1.0.0",
+  "task_id": "SETA-TASK-EXAMPLE-0001",
+  "task_type": "se ta.docs.validate",
+  "created_at": "2026-12-09T20:00:00-05:00",
+  "actor": {
+    "principal_id": "TEST-MEMBER-001",
+    "principal_type": "human"
+  },
+  "mode": "test",
+  "authorization": {
+    "decision": "TEST_ONLY",
+    "scope": ["docs.validate"]
+  },
+  "idempotency_key": "SETA-TASK-EXAMPLE-0001",
+  "payload": {
+    "target": "repository-documentation",
+    "operation": "validate-schema-and-links"
+  },
+  "correlation_id": "SETA-SPRINT-001"
+}
