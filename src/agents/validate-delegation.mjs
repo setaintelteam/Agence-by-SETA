@@ -38,6 +38,7 @@ export function validateDelegation(delegation, parentAuthority, childRole, polic
   if (delegation.parent_agent_instance_id !== parentAuthority.agent_instance_id) errors.push("parent_identity_reference_mismatch");
   if (delegation.child_agent_instance_id === delegation.parent_agent_instance_id) errors.push("self_delegation_forbidden");
   if (delegation.parent_task_id !== parentAuthority.task_id) errors.push("parent_task_scope_mismatch");
+  if (delegation.child_task_id === delegation.parent_task_id) errors.push("self_task_delegation_forbidden");
   if (typeof delegation.depth !== "number" || !Number.isInteger(delegation.depth) || delegation.depth < 1 || delegation.depth > limits.maxDepth) errors.push("delegation_depth_out_of_policy");
   if (typeof parentAuthority.depth !== "number" || delegation.depth !== parentAuthority.depth + 1) errors.push("delegation_depth_not_parent_plus_one");
 
@@ -57,7 +58,7 @@ export function validateDelegation(delegation, parentAuthority, childRole, polic
     errors.push("scope_objects_required");
   } else {
     for (const field of ["operation_ids", "resource_ids"]) {
-      if (!uniqueStrings(delegation.scope[field]) || !uniqueStrings(parentAuthority.scope[field])) {
+      if (!uniqueStrings(delegation.scope[field]) || delegation.scope[field].length === 0 || !uniqueStrings(parentAuthority.scope[field]) || parentAuthority.scope[field].length === 0) {
         errors.push("invalid_scope_" + field);
       } else if (!subset(delegation.scope[field], parentAuthority.scope[field])) {
         errors.push("scope_exceeds_parent_" + field);
