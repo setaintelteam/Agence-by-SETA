@@ -66,6 +66,8 @@ export function reconcileSwarmResults(results, checkerRole) {
 }
 
 export function evaluateFanout(parent, children) {
+  const parentCheck = validateAgentTask(parent);
+  if (!parentCheck.valid) return { allowed: false, reason: "parent_task_invalid", errors: parentCheck.errors };
   if (!Array.isArray(children)) return { allowed: false, reason: "children_not_array" };
   if (children.length > parent.delegation_limit || children.length > 3) {
     return { allowed: false, reason: "fanout_limit_exceeded" };
