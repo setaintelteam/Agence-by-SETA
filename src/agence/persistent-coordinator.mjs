@@ -13,7 +13,11 @@ function fingerprint(value) {
 }
 
 function response(status, fields = {}) {
-  return { status, execution: "NOT_EXECUTED", ...fields };
+  return {
+    status,
+    execution: status === "INDETERMINATE" ? "UNKNOWN" : "NOT_EXECUTED",
+    ...fields
+  };
 }
 
 /**
@@ -52,8 +56,11 @@ export function createPersistentTaskCoordinator({ auditStore, dispatcher, adapte
       if (!dispatcherAdapter || dispatcherAdapter.version !== contract.version) {
         return response("REJECTED", { error: "dispatcher_adapter_version_mismatch" });
       }
-      const sameSet = (left = [], right = []) =>
-        left.length === right.length && [...left].sort().every((item, index) => item === [...right].sort()[index]);
+      const sameSet = (left = [], right = []) => {
+        if (left.length !== right.length) return false;
+        const sortedRight = [...right].sort();
+        return [...left].sort().every((item, index) => item === sortedRight[index]);
+      };
       if (!sameSet(dispatcherAdapter.required_capabilities, contract.requiredCapabilities) ||
           !sameSet(dispatcherAdapter.supported_modes, contract.supportedModes)) {
         return response("REJECTED", { error: "adapter_contract_metadata_mismatch" });
