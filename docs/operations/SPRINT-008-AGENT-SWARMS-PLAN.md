@@ -164,3 +164,13 @@ The push associated with the latest documentation/package update produced run `4
 - Added `tests/agent-orchestration/swarm-state.test.mjs` covering normal progression, independent-check/evidence requirements, collection gates, blocker/cancellation/failure records, partial outcomes, terminal-state behavior, and invalid transitions.
 - Total Sprint 008 orchestration test cases authored: 28 (19 delegation/reconciliation cases + 9 lifecycle cases). These remain **authored, not executed** until a working runner is available.
 - Latest source commit at this checkpoint: `f51a5dc9fd9b14fbeba72efc6b1a9418bbd40b87`.
+
+
+## Day 1 closeout — latest repository checkpoint
+
+- Branch head: `4f85e89f589ead7364cdc1a1a24a8767d0ea2f98`.
+- Comparison against `main`: 53 commits ahead, 1 behind. The one incoming mainline commit remains unreconciled; do not merge or rebase automatically. `main` is untouched.
+- Latest push run: `48472032834`; workflow ID `447797433`; conclusion `startup_failure`; no test job executed. The stale/deleted Actions workflow registration remains the CI blocker.
+- The registry and schema JSON were parsed successfully and the roster counts were checked. This is structural inspection, not a substitute for the Node test suite.
+- Current authored Sprint 008 test count: 28. Execution status: **NOT RUN / NOT VERIFIED**.
+- The sprint remains in progress. Next priority: restore an executable validation path, then implement explicit swarm fan-out/join/cancellation tests and the fake OpenAI provider adapter.
