@@ -24,8 +24,8 @@ The workflow file was fetched from main and copied into this branch in commit \`
 
 ## CI status
 
-The latest observed push run on this branch:
-- Run ID: 48469656154
+The latest observed push run on this branch at the time of closeout:
+- Run ID: 48469733047
 - Workflow ID: 447797433 (deleted workflow path BuildFailed)
 - Conclusion: startup_failure
 - Jobs created: 0
@@ -43,3 +43,10 @@ The new branch workflow file is present and is configured for sprint-006 and spr
 ## Safety
 
 No deployment, Make activation, live task dispatch, paid infrastructure, or physical GPU provisioning occurred.
+
+
+## Latest branch snapshot
+
+- Branch head before this documentation-only correction: `1c16abcae69e01edd3119eda9ddab695d6f9a499`.
+- Compare against main: 34 commits ahead, 1 behind. The one incoming mainline commit is the Sprint 004 workflow registration noted above; its file content is copied, but commit ancestry is intentionally not merged.
+- The latest push run remains a startup failure with no jobs. No Node or schema tests have been executed by that run.
