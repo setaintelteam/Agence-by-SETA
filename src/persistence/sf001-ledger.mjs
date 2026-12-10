@@ -58,7 +58,10 @@ function calculateEntryHash(entry) {
 }
 
 function validateEntry(entry, expectedSequence, expectedPreviousHash) {
-  if (!isPlainRecord(entry) || entry.format !== FORMAT || entry.version !== VERSION ||
+  const allowedFields = ["format", "version", "sequence", "event_id", "recorded_at", "previous_hash", "payload", "hash"];
+  if (!isPlainRecord(entry) || Object.keys(entry).some(key => !allowedFields.includes(key)) ||
+      allowedFields.some(key => !Object.hasOwn(entry, key)) ||
+      entry.format !== FORMAT || entry.version !== VERSION ||
       !Number.isSafeInteger(entry.sequence) || entry.sequence !== expectedSequence ||
       typeof entry.event_id !== "string" || entry.event_id.length === 0 ||
       typeof entry.recorded_at !== "string" || Number.isNaN(Date.parse(entry.recorded_at)) ||
@@ -182,8 +185,11 @@ export function createSf001Ledger({ store, clock = () => new Date() }) {
       if (sha256(canonicalJson(body)) !== bundle.bundle_hash) throw new Error("export bundle checksum mismatch");
       let previousHash = "0".repeat(64);
       const verified = [];
+      const eventIds = new Set();
       for (let index = 0; index < bundle.entries.length; index += 1) {
         const entry = validateEntry(bundle.entries[index], index + 1, previousHash);
+        if (eventIds.has(entry.event_id)) throw new Error("duplicate event_id in export bundle: " + entry.event_id);
+        eventIds.add(entry.event_id);
         verified.push(entry);
         previousHash = entry.hash;
       }
