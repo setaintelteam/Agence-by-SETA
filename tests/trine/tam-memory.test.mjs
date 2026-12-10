@@ -11,7 +11,7 @@ test("TAM memory is fixed-capacity, zero-initialized, and word-addressed", () =>
 
 test("TAM memory stores canonical balanced-ternary words", () => {
   const memory = createTAMMemory({ wordCount: 2 });
-  assert.equal(memory.write(1, 14n), "+--");
+  assert.equal(memory.write(1, 14n), "+---");
   assert.equal(memory.readInteger(1), 14n);
   assert.equal(memory.write(0, "-+0"), "-+0");
 });
