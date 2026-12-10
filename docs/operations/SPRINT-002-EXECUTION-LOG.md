@@ -141,3 +141,15 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - Indexed the schema in `docs/README.md` (commit `d23beb9df0bcd07ba6cca3cfdc2a14216ae9efd8`).
 - These are contract and fixture tests, not a live provider integration. No credentials were added; no write adapter was selected or activated.
 - Hosted CI result for the final provider-adapter commits is not yet verified. Acceptance remains open until a green run is observed.
+
+
+## Capability evaluator and registry validation follow-up
+
+- Added `scripts/validate-operation-registry-schema.mjs` with strict Ajv 2020-12 validation and 12 positive/negative schema cases.
+- Added `npm run validate:registry` and wired it into the active Task Envelope Tests workflow, including pull-request path filters for registry schemas and fixtures.
+- Added pure policy evaluator `src/authorization/evaluate-capabilities.mjs` and 12 Node test cases covering exact-scope allow, deny-overrides-allow, missing capability, resource/mode mismatch, expiry, revocation, untrusted issuer, unverified principal evidence, disabled operation, malformed request, and multiple required capabilities.
+- Added `docs/governance/CAPABILITY-EVALUATION-REFERENCE-001.md` documenting the trust boundary and limitations.
+- A temporary local Node 22.16.0 harness reconstructed from the committed evaluator and tests passed 12/12 cases. This is not a clean repository checkout or hosted CI result.
+- Ajv and ajv-formats are not installed in the local container, so the full registry schema validator has not been run locally.
+- A GitHub Actions run observed on the latest commit returned `startup_failure` and referenced workflow ID 447797433, whose name/path is `BuildFailed` and whose state is deleted. That run had zero jobs and did not execute the active `Task Envelope Tests` workflow (ID 447782438). Therefore it provides no validation result for these changes; a successful hosted run remains unverified.
+- No Make scenario was changed or activated. No production authorization, identity verification, durable audit, or live execution is claimed.
