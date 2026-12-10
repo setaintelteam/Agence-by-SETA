@@ -48,6 +48,20 @@ Native contract: `src/adapters/sreek-os/desktop-session-webhook.mjs`.
 
 The new function is a pure request-to-response contract only. It is not an HTTP server, does not register a network listener, and does not publish a webhook URL. It composes with the native desktop-session simulator and preserves the response shape for future API integration.
 
+### 7160706 — SF-MOD-001 SREEK Command Gateway v1
+
+Live scenario and module-configuration inspection confirmed:
+- inactive instant webhook trigger, hook ID `3102372`;
+- writes a command record to a Make Data Store with overwrite disabled;
+- stored fields include command ID, actor ID, source, division, action, command text, organization, approval-required flag, pending-approval status and receive timestamp;
+- returns HTTP 202 with contract version `1.0.0`, `RECEIVED_PENDING_APPROVAL`, `approval_required: true`, and `execution: NOT_EXECUTED`;
+- explicitly states that no operation was executed;
+- no external connections were declared.
+
+Native implementation: `src/agence/command-intake.mjs`.
+
+The native function requires an injected append-only audit store and fails closed with HTTP-shaped 503 when it is absent. It returns 202 only after the store's append call succeeds. The repository does not yet supply a durable SF-001 storage implementation; the adapter interface is the boundary for that next milestone. Duplicate command IDs are surfaced as 409 when the storage adapter reports a duplicate. This module only records intake and never executes the command.
+
 ## Test coverage
 
 `tests/adapters/native-migration-adapters.test.mjs` covers desktop session resource admission, identity status, state transition predicates including close behavior, idempotency-key requirement, and conversation request normalization.
