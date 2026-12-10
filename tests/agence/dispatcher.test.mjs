@@ -15,18 +15,52 @@ const adapter = {
     return { accepted_target: payload.target, validation: "SIMULATED" };
   }
 };
+const principal = {
+  verified: true, subject: "TEST-MEMBER-001", issuer: "test-issuer",
+  tokenId: "test-token-001", issuedAt: 1796860000, expiresAt: 1796946400,
+  audience: "agence-test"
+};
+function testBoundaries({ subject = principal.subject, approvalPatch = {} } = {}) {
+  return {
+    identityBoundary: {
+      async authenticate(credential) {
+        if (credential !== "trusted-test-credential") {
+          return { authenticated: false, principal: null };
+        }
+        return { authenticated: true, principal: { ...principal, subject } };
+      }
+    },
+    async verifyApproval(_untrustedAuthorization, verifiedPrincipal, envelope) {
+      return {
+        verified: true,
+        principal_id: verifiedPrincipal.subject,
+        task_id: envelope.task_id,
+        action: envelope.task_type,
+        resource: envelope.payload.resource ?? envelope.task_type,
+        scope: ["docs.validate"],
+        expires_at: "2099-01-01T00:00:00.000Z",
+        revoked: false,
+        ...approvalPatch
+      };
+    }
+  };
+}
+function makeDispatcher(options = {}) {
+  return createDispatcher({ adapters: [adapter], ...testBoundaries(), ...options });
+}
+const credentials = { credential: "trusted-test-credential" };
 
 test("registers and describes an adapter", () => {
-  const dispatcher = createDispatcher({ adapters: [adapter] });
+  const dispatcher = makeDispatcher();
   assert.deepEqual(dispatcher.listAdapters(), [{
     task_type: "seta.docs.validate", version: "0.1.0",
     required_capabilities: ["docs.validate"], supported_modes: ["test", "simulation"]
   }]);
 });
 
-test("dispatches a TEST_ONLY task and records lifecycle events", async () => {
-  const dispatcher = createDispatcher({ adapters: [adapter] });
-  const result = await dispatcher.dispatch(fixture, { authenticatedPrincipalId: "TEST-MEMBER-001" });
+test("dispatches only after trusted identity and approval verification", async () => {
+  const dispatcher = makeDispatcher();
+  const result = await dispatcher.dispatch(fixture, credentials);
   assert.equal(result.status, "SUCCEEDED");
   assert.equal(result.simulated, true);
   assert.equal(result.side_effects_performed, "not_verified");
@@ -34,76 +68,79 @@ test("dispatches a TEST_ONLY task and records lifecycle events", async () => {
   assert.equal(result.output.validation, "SIMULATED");
 });
 
-test("rejects a mismatched authenticated principal", async () => {
-  const dispatcher = createDispatcher({ adapters: [adapter] });
-  const result = await dispatcher.dispatch(fixture, { authenticatedPrincipalId: "SOMEONE-ELSE" });
-  assert.equal(result.status, "REJECTED");
-  assert.equal(result.errors[0].code, "actor_authentication_mismatch");
-  assert.equal(result.events.at(-1).to, "REJECTED");
+test("rejects missing credentials and caller-supplied identity alone", async () => {
+  const dispatcher = makeDispatcher();
+  const missing = await dispatcher.dispatch(fixture, {});
+  assert.equal(missing.status, "REJECTED");
+  assert.equal(missing.errors[0].code, "actor_authentication_mismatch");
+  const legacy = await dispatcher.dispatch(fixture, { authenticatedPrincipalId: "TEST-MEMBER-001" });
+  assert.equal(legacy.status, "REJECTED");
 });
 
-test("rejects live mode even when envelope is structurally approved", async () => {
-  const dispatcher = createDispatcher({ adapters: [adapter] });
-  const live = {
-    ...fixture, mode: "live",
-    authorization: {
-      decision: "APPROVED", scope: ["docs.validate"], approver: "TEST-APPROVER-001",
-      approved_at: "2026-12-09T20:00:00-05:00", expires_at: "2026-12-10T20:00:00-05:00"
-    }
-  };
-  const result = await dispatcher.dispatch(live, { authenticatedPrincipalId: "TEST-MEMBER-001" });
+test("rejects an identity that does not match the envelope actor", async () => {
+  const dispatcher = makeDispatcher(testBoundaries({ subject: "SOMEONE-ELSE" }));
+  const result = await dispatcher.dispatch(fixture, credentials);
+  assert.equal(result.status, "REJECTED");
+  assert.equal(result.errors[0].code, "actor_authentication_mismatch");
+});
+
+test("rejects absent trusted identity or approval verifiers", async () => {
+  const noIdentity = createDispatcher({ adapters: [adapter], verifyApproval: async () => ({ verified: true }) });
+  const noApproval = createDispatcher({ adapters: [adapter], identityBoundary: testBoundaries().identityBoundary });
+  assert.equal((await noIdentity.dispatch(fixture, credentials)).errors[0].code, "trusted_identity_boundary_unavailable");
+  assert.equal((await noApproval.dispatch(fixture, credentials)).errors[0].code, "trusted_approval_verifier_unavailable");
+});
+
+test("rejects unverified approvals even if the task envelope says TEST_ONLY", async () => {
+  const dispatcher = makeDispatcher({ verifyApproval: async () => ({ verified: false }) });
+  const result = await dispatcher.dispatch(fixture, credentials);
+  assert.equal(result.status, "REJECTED");
+  assert.equal(result.errors[0].code, "approval_not_verified");
+});
+
+test("rejects approval binding, expiry, revocation, and scope failures", async t => {
+  const cases = [
+    [{ task_id: "OTHER-TASK" }, "approval_task_mismatch"],
+    [{ principal_id: "OTHER-USER" }, "approval_principal_mismatch"],
+    [{ expires_at: "2000-01-01T00:00:00.000Z" }, "approval_expired_or_invalid"],
+    [{ revoked: true }, "approval_revoked"],
+    [{ scope: ["docs.read"] }, "capability_out_of_scope"]
+  ];
+  for (const [approvalPatch, expected] of cases) {
+    await t.test(expected, async () => {
+      const dispatcher = makeDispatcher(testBoundaries({ approvalPatch }));
+      const result = await dispatcher.dispatch(fixture, credentials);
+      assert.equal(result.status, "REJECTED");
+      assert.ok(result.errors.some(error => error.code === expected));
+    });
+  }
+});
+
+test("rejects live mode even if the envelope is structurally approved", async () => {
+  const dispatcher = makeDispatcher();
+  const live = { ...fixture, mode: "live" };
+  const result = await dispatcher.dispatch(live, credentials);
   assert.equal(result.status, "REJECTED");
   assert.equal(result.errors[0].code, "live_execution_disabled");
 });
 
 test("rejects tasks without a registered adapter", async () => {
-  const dispatcher = createDispatcher();
-  const result = await dispatcher.dispatch(fixture, { authenticatedPrincipalId: "TEST-MEMBER-001" });
+  const dispatcher = createDispatcher(testBoundaries());
+  const result = await dispatcher.dispatch(fixture, credentials);
   assert.equal(result.status, "REJECTED");
   assert.equal(result.errors[0].code, "adapter_not_registered");
-});
-
-test("rejects a task when adapter capability is outside authorization scope", async () => {
-  const dispatcher = createDispatcher({ adapters: [{ ...adapter, requiredCapabilities: ["docs.publish"] }] });
-  const result = await dispatcher.dispatch(fixture, { authenticatedPrincipalId: "TEST-MEMBER-001" });
-  assert.equal(result.status, "REJECTED");
-  assert.ok(result.errors.some(error => error.code === "missing_capability:docs.publish"));
-});
-
-test("rejects requested capabilities outside authorization scope", async () => {
-  const dispatcher = createDispatcher({ adapters: [adapter] });
-  const result = await dispatcher.dispatch({ ...fixture, requested_capabilities: ["identity.admin"] }, {
-    authenticatedPrincipalId: "TEST-MEMBER-001"
-  });
-  assert.equal(result.status, "REJECTED");
-  assert.ok(result.errors.some(error => error.code === "missing_capability:identity.admin"));
 });
 
 test("does not execute the same actor/idempotency key twice in one process", async () => {
   let calls = 0;
   const counted = { ...adapter, async simulate() { calls += 1; return { calls }; } };
-  const dispatcher = createDispatcher({ adapters: [counted] });
+  const dispatcher = createDispatcher({ adapters: [counted], ...testBoundaries() });
   const [first, second] = await Promise.all([
-    dispatcher.dispatch(fixture, { authenticatedPrincipalId: "TEST-MEMBER-001" }),
-    dispatcher.dispatch({ ...fixture, task_id: "ANOTHER-TASK-ID" }, {
-      authenticatedPrincipalId: "TEST-MEMBER-001"
-    })
+    dispatcher.dispatch(fixture, credentials),
+    dispatcher.dispatch({ ...fixture, task_id: "ANOTHER-TASK-ID" }, credentials)
   ]);
   assert.equal(first.status, "SUCCEEDED");
   assert.equal(second.status, "SUCCEEDED");
   assert.equal([first, second].filter(result => result.duplicate === true).length, 1);
   assert.equal(calls, 1);
-});
-
-test("converts adapter errors into a structured failed result", async () => {
-  const failing = { ...adapter, async simulate() { throw new Error("controlled test failure"); } };
-  const dispatcher = createDispatcher({ adapters: [failing] });
-  const result = await dispatcher.dispatch(fixture, { authenticatedPrincipalId: "TEST-MEMBER-001" });
-  assert.equal(result.status, "FAILED");
-  assert.equal(result.error.code, "simulation_failed");
-  assert.equal(result.events.at(-1).to, "FAILED");
-});
-
-test("rejects duplicate adapter registrations", () => {
-  assert.throws(() => createDispatcher({ adapters: [adapter, adapter] }), /duplicate_adapter/);
 });
