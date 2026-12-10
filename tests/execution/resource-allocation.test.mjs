@@ -47,8 +47,7 @@ test("rejects simulation-to-physical substitution", () => {
     observed_execution_classification: { ...classification("physical"), evidence_refs: ["evidence://unverified-pointer"] }
   });
   assert.equal(result.valid, false);
-  assert.ok(result.errors.includes("requested_physical_class_requires_evidence_reference") ||
-    result.errors.includes("observed_physical_class_requires_evidence_reference"));
+  assert.ok(result.errors.includes("execution_class_mismatch"));
 });
 
 test("does not infer physical from labels, FPS, or resource quantities", () => {
