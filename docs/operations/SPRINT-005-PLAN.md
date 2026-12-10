@@ -21,9 +21,9 @@ Ten workstreams, three delivery waves, and a shared verification gate:
 
 ## Workstreams
 
-1. **S5-A — Agent registry and role catalogue (P0):** versioned agent definitions; role, owner, model/provider abstraction, allowed tools, input/output contracts, budget ceilings, status, and maturity.
-2. **S5-B — Agent identity and capability isolation (P0):** per-agent identity; least-privilege capability grants; parent delegation cannot exceed parent authority; deny-by-default for missing or unknown grants.
-3. **S5-C — Hierarchical sub-agent delegation (P0):** root orchestrator, swarm coordinators, specialist agents, worker agents, and verifier agents; bounded depth, fan-out, recursion, and task budgets.
+1. **S5-A — Agent registry and role catalogue (P0):** versioned agent definitions; role, owner, model/provider abstraction, allowed tools, input/output contracts, budget ceilings, status, and maturity. Initial role schema and twelve-role catalogue are authored; runtime registry is not implemented.
+2. **S5-B — Agent identity and capability isolation (P0):** per-agent identity; least-privilege capability grants; parent delegation cannot exceed parent authority; deny-by-default for missing or unknown grants. Structural role and capability attenuation checks are authored; trusted identity/grant issuance remains open.
+3. **S5-C — Hierarchical sub-agent delegation (P0):** root orchestrator, swarm coordinators, specialist agents, worker agents, and verifier agents; bounded depth, fan-out, recursion, and task budgets. A simulation-only proposed delegation envelope and structural validator are authored; no sub-agent spawning runtime exists.
 4. **S5-D — Swarm planning and dependency DAG (P0):** deterministic decomposition into bounded tasks; dependency validation; cycle detection; deterministic ordering; no implicit dispatch.
 5. **S5-E — Scheduler and resource budgeting (P1):** queue states, concurrency ceilings, deadlines, cancellation, retry policy, token/cost/time budgets, and fair-share rules. Simulation only until approved runtime exists.
 6. **S5-F — Shared context and memory boundaries (P1):** task-scoped context packets, provenance, source references, retention rules, redaction, and isolation between members/projects.
@@ -78,6 +78,14 @@ Four initial swarm profiles are defined in `examples/agent-swarm/swarm-profile-c
 | Wall-clock budget per task | 15 minutes | Simulated scheduler policy |
 | Root plan budget | 100 task units | Abstract units until provider costing is integrated |
 | Spawn policy | Explicit allow-list | No autonomous recursive spawning |
+
+## Current implementation snapshot
+
+- S5-A: role schema, twelve-role catalogue, and research-agent fixture authored; validation pending.
+- S5-B: structural agent-definition and capability attenuation checks authored. They do not authenticate identity or grant authority.
+- S5-C: simulation-only delegation schema, structural validator, fixture, and negative tests authored. The validator always reports `authorization_established: false`.
+- S5-D: bounded swarm-plan schema and structural DAG validator authored.
+- No production identity issuer, trusted grant authority, scheduler, provider integration, or dispatch runtime exists.
 
 ## Acceptance gates
 
