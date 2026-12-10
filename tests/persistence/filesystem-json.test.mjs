@@ -78,3 +78,18 @@ test("ignores abandoned temporary writes and preserves the last committed snapsh
   const reopened = await adapter.openQualificationNamespace("interrupted-test-01");
   assert.equal(await reopened.read("committed"), "yes");
 }));
+
+
+test("runs the integrated qualification suite against the filesystem adapter", async () => withRoot(async rootDir => {
+  const { runPersistenceQualification } = await import("../../src/persistence/qualification-harness.mjs");
+  const adapter = createFilesystemJsonAdapter({ rootDir });
+  const report = await runPersistenceQualification(adapter, { runId: "integrated-sf001-01" });
+  assert.equal(report.status, "incomplete");
+  assert.equal(report.summary.passed, 8);
+  assert.equal(report.summary.failed, 0);
+  assert.equal(report.summary.skipped, 4);
+  assert.equal(report.checks.find(check => check.id === "SFQ-002").status, "passed");
+  assert.equal(report.checks.find(check => check.id === "SFQ-004").status, "passed");
+  assert.equal(report.checks.find(check => check.id === "SFQ-006").status, "passed");
+  assert.equal(report.checks.find(check => check.id === "SFQ-007").status, "passed");
+}));
