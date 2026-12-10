@@ -12,7 +12,7 @@ const PRINCIPAL_TYPES = new Set(["human", "service", "agent", "system"]);
 const MODES = new Set(["simulation", "test", "live"]);
 const DECISIONS = new Set(["DENY", "TEST_ONLY", "APPROVED"]);
 const TASK_TYPE = /^[a-z0-9][a-z0-9._:-]*$/;
-const RFC3339 = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
+const RFC3339 = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d+)?(Z|([+-])(\d{2}):(\d{2}))$/;
 
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -34,7 +34,29 @@ function requireString(value, path, errors, { min = 1, max = 200, pattern } = {}
 
 function requireTimestamp(value, path, errors, optional = false) {
   if (optional && value === undefined) return;
-  if (typeof value !== "string" || !RFC3339.test(value) || Number.isNaN(Date.parse(value))) {
+  const match = typeof value === "string" ? RFC3339.exec(value) : null;
+  if (!match) {
+    errors.push({ path, code: "invalid_datetime" });
+    return;
+  }
+
+  const [, yearText, monthText, dayText, hourText, minuteText, secondText, , , offsetHourText, offsetMinuteText] = match;
+  const year = Number(yearText);
+  const month = Number(monthText);
+  const day = Number(dayText);
+  const hour = Number(hourText);
+  const minute = Number(minuteText);
+  const second = Number(secondText);
+  const offsetHour = offsetHourText === undefined ? 0 : Number(offsetHourText);
+  const offsetMinute = offsetMinuteText === undefined ? 0 : Number(offsetMinuteText);
+  const leapYear = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  const monthDays = [31, leapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+  if (
+    month < 1 || month > 12 || day < 1 || day > monthDays[month - 1] ||
+    hour > 23 || minute > 59 || second > 59 ||
+    offsetHour > 23 || offsetMinute > 59 || Number.isNaN(Date.parse(value))
+  ) {
     errors.push({ path, code: "invalid_datetime" });
   }
 }
@@ -93,9 +115,7 @@ export function validateTaskEnvelope(input) {
     hasOnlyKeys(auth, AUTHORIZATION_KEYS, "$.authorization", errors);
     if (!DECISIONS.has(auth.decision)) errors.push({ path: "$.authorization.decision", code: "invalid_enum" });
     requireStringArray(auth.scope, "$.authorization.scope", errors, 200);
-    for (const key of ["approver"]) {
-      if (auth[key] !== undefined) requireString(auth[key], `$.authorization.${key}`, errors, { max: 200 });
-    }
+    if (auth.approver !== undefined) requireString(auth.approver, "$.authorization.approver", errors, { max: 200 });
     requireTimestamp(auth.approved_at, "$.authorization.approved_at", errors, true);
     requireTimestamp(auth.expires_at, "$.authorization.expires_at", errors, true);
     if ((auth.decision === "DENY" || auth.decision === "TEST_ONLY") && input.mode === "live") {
@@ -105,9 +125,12 @@ export function validateTaskEnvelope(input) {
 
   if (!isRecord(input.payload)) errors.push({ path: "$.payload", code: "object_required" });
 
-  for (const key of ["deadline_at"]) requireTimestamp(input[key], `$.${key}`, errors, true);
-  for (const key of ["correlation_id", "parent_task_id", "policy_version"]) {
+  requireTimestamp(input.deadline_at, "$.deadline_at", errors, true);
+  for (const key of ["correlation_id", "parent_task_id"]) {
     if (input[key] !== undefined) requireString(input[key], `$.${key}`, errors, { max: 200 });
+  }
+  if (input.policy_version !== undefined) {
+    requireString(input.policy_version, "$.policy_version", errors, { max: 100 });
   }
   for (const key of ["evidence_refs", "requested_capabilities"]) {
     if (input[key] !== undefined) requireStringArray(input[key], `$.${key}`, errors, key === "evidence_refs" ? 2000 : 200);
