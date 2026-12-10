@@ -42,7 +42,7 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 2000,
-      "pattern": "^\\\\S(?:.*\\\\S)?$"
+      "pattern": "^\\S(?:.*\\S)?$"
     },
     "input_schema": {
       "type": "string",
@@ -68,7 +68,7 @@
       "items": {
         "type": "string",
         "minLength": 1,
-        "pattern": "^\\\\S(?:.*\\\\S)?$"
+        "pattern": "^\\S(?:.*\\S)?$"
       }
     },
     "allowed_modes": {
@@ -228,7 +228,7 @@
           "approved_by": {
             "type": "string",
             "minLength": 1,
-            "pattern": "^\\\\S(?:.*\\\\S)?$"
+            "pattern": "^\\S(?:.*\\S)?$"
           },
           "approved_at": {
             "type": "string",
