@@ -13,7 +13,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 003 next-wave implementation record](operations/SPRINT-003-NEXT-WAVE-RECORD.md)
 
 ## Architecture
-- [Architecture decision register](architecture/DECISION-REGISTER-001.md)
+- [Architecture decision register](architecture/DECISION-REGISTER-001.md) — includes ADR-008 execution boundary and open ADR-009–011.
 - [Agence architecture traceability crosswalk](architecture/SETA-ARCHITECTURE-TRACEABILITY-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [Agence reference architecture 001](architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md)
