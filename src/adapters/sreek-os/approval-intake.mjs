@@ -31,6 +31,7 @@ export async function receiveApprovalTestEvent(payload, { auditStore, clock = ()
     command_id: payload.command_id,
     actor_id: payload.approver_id,
     action: "TEST_ONLY",
+    command: "APPROVAL_TEST_EVENT",
     source: "APPROVAL_GATEWAY",
     division: "00",
     status: "TEST_ONLY — NOT AUTHORIZED",
