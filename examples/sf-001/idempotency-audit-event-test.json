@@ -1,0 +1,15 @@
+{
+  "event_version": "1.0.0",
+  "event_id": "IDEMP-AUDIT-TEST-001",
+  "event_type": "idempotency_lifecycle_transition_recorded",
+  "namespace_id": "TEST-TENANT-001",
+  "idempotency_key_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "request_fingerprint": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "transition": "claim_created",
+  "prior_state": "unseen",
+  "state": "in_progress",
+  "audit_correlation_id": "CORRELATION-TEST-001",
+  "occurred_at": "2026-12-09T22:00:00Z",
+  "evidence_refs": ["https://example.invalid/evidence/idempotency-claim"],
+  "execution_authorized": false
+}
