@@ -83,3 +83,10 @@ if (failures > 0) {
 } else {
   console.log("All operation registry, capability grant, and authorization decision-record schema cases passed.");
 }
+
+expect(validateRegistry, "whitespace-only operation description", { ...registryFixture, description: "   " }, false);
+expect(validateRegistry, "whitespace-only resource scope", { ...registryFixture, resource_scope: ["   "] }, false);
+expect(validateRegistry, "whitespace-only evidence requirement", { ...registryFixture, evidence_requirements: ["   "] }, false);
+expect(validateRegistry, "invalid adapter identifier", { ...registryFixture, adapter_constraints: [{ adapter_id: " ", minimum_version: "1.0.0" }] }, false);
+expect(validateRegistry, "negative legacy mapping value", { ...registryFixture, legacy_mappings: [{ ...reviewedLegacyMapping, value: -1 }] }, false);
+expect(validateRegistry, "whitespace-only mapping approver", { ...registryFixture, legacy_mappings: [{ ...reviewedLegacyMapping, approved_by: "   " }] }, false);
