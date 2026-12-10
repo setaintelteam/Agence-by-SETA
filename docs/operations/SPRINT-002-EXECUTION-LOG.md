@@ -185,3 +185,8 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - Independence is a deployment requirement, not something the code can prove: the checkpoint store must be administered and retained separately from the ledger store. Neither the local filesystem adapter nor the checkpoint helper provides tamper-proof immutability, multi-process locking, writer authentication, or production durability.
 - Updated `docs/architecture/SF-001-APPEND-ONLY-LEDGER-001.md` with the integration contract and evidence boundaries.
 - All changes remain on `sprint-004/active-execution`. `main` was not changed; no Make scenario was activated and no external service was configured.
+
+
+- Follow-up hardening: the ledger now reconciles a store-level duplicate append by re-reading and verifying the committed entry before returning `duplicate`; it does not misreport a duplicate as a new accepted append.
+- Added a concurrent identical-event replay test. Expected behavior is one `accepted`, one `duplicate`, and one persisted record. This test is committed but unexecuted.
+- GitHub Actions returned no workflow run associated with the latest test commit `b374d40473cb7918f90b75fc573e30c95db38841`. Hosted validation remains unavailable/unverified; do not treat the absence of a run as a pass.
