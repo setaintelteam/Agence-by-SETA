@@ -48,6 +48,7 @@ A state transition must be recorded with timestamp, actor/system, and reason. A 
 - `approver`: required when the policy requires human approval.
 - `approved_at` and `expires_at`: required for time-bounded approvals.
 - `TEST_ONLY` must not be interpreted as permission for live side effects.
+- `APPROVED` requires a non-empty scope, an approver identifier, an approval timestamp, and an expiry timestamp.
 - `APPROVED` does not bypass resource, policy, or capability checks.
 
 ## Result contract
