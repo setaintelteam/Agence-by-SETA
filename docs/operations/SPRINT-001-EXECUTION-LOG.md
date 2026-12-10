@@ -84,3 +84,20 @@
 3. Verify the Universal Task Safety Gate selector before any scenario patch.
 4. Exercise existing on-demand gates only in a controlled test environment after confirming inputs and run semantics.
 5. Keep all scenarios inactive until their test evidence is reviewed.
+
+
+## Documentation checklist and sprint planning update
+
+Additional artifacts committed:
+- `docs/README.md` — documentation navigation.
+- `docs/operations/DOCUMENTATION-CHECKLIST.md` — cross-domain completion checklist with current baseline and acceptance criteria.
+- `docs/operations/SPRINT-001-PLAN.md` — dated sprint goal, work packages, cadence, guardrails, acceptance criteria, risks, and review template.
+- `README.md` — links to the documentation index, checklist, sprint plan, and execution log.
+
+GitHub tracking issues created:
+- #4 — Task Envelope schema conformance and hosted CI.
+- #5 — Agence architecture decision register.
+- #6 — Identity, authorization, approval, and threat model.
+- #7 — Provider adapter and SF-001 persistence qualification contracts.
+
+These issues remain open. The new documents are committed; the underlying open engineering work is not represented as complete.
