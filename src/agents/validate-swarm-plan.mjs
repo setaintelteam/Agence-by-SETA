@@ -33,8 +33,8 @@ export function validateSwarmPlan(plan, policy = {}) {
   if (!configured || typeof configured !== "object") {
     issue(errors, "invalid_limits", "$.limits", "Explicit finite limits are required.");
   } else {
-    for (const [key, maximum] of [["max_depth", limits.maxDepth], ["max_children_per_node", limits.maxChildrenPerNode], ["max_nodes", limits.maxNodes], ["max_retries", limits.maxRetries]]) {
-      if (!Number.isInteger(configured[key]) || configured[key] < 0 || configured[key] > maximum) {
+    for (const [key, minimum, maximum] of [["max_depth", 1, limits.maxDepth], ["max_children_per_node", 1, limits.maxChildrenPerNode], ["max_nodes", 1, limits.maxNodes], ["max_retries", 0, limits.maxRetries]]) {
+      if (!Number.isInteger(configured[key]) || configured[key] < minimum || configured[key] > maximum) {
         issue(errors, "limit_out_of_policy", `$.limits.${key}`, `Limit must be an integer within policy maximum ${maximum}.`);
       }
     }
