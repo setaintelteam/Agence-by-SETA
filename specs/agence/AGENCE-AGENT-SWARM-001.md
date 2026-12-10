@@ -174,3 +174,12 @@ Provider/model adapters are optional pluggable implementations. The core contrac
 ## 16. Acceptance status
 
 This document is a proposed L2 contract. No runtime implementation, production authorization, external provider call, autonomous operation, or physical execution is established by its existence.
+
+
+## 5.2 Signed capability-grant verification (S5-B2)
+
+The first trust-verification component is implemented in `src/agents/verify-capability-grant.mjs`. It verifies Ed25519 signatures over canonical JSON payloads against an issuer/key registry injected out-of-band by a trusted runtime. The registry must identify a trusted issuer, provide the public key for the declared key ID, and include a fresh revocation snapshot. Unknown issuers, unknown keys, malformed signatures, stale revocation data, revoked grant IDs, invalid time windows, wildcard capabilities, and non-simulation grants fail closed.
+
+The verifier deliberately returns `authorization_established: false`. Cryptographic verification establishes that a trusted issuer signed the payload; it does not establish that the task should execute, that a child delegation is attenuated, or that a human approved a side effect. The issuer registry and revocation snapshot are trust inputs and must never be accepted from the grant itself or from an agent-controlled context packet. The initial schema and verifier are simulation-only. Key lifecycle, issuer enrollment, secure revocation distribution, parent-chain verification, and dispatch authorization remain separate work.
+
+The implementation does not create keys, provision issuers, persist trust roots, contact a revocation service, or invoke providers. Test keys are generated ephemerally inside unit tests only.
