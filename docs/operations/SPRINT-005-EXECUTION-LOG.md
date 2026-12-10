@@ -1,0 +1,56 @@
+# Sprint 005 — Execution Log
+
+**Opened:** 2026-12-10 (America/New_York)  
+**Status:** Wave A foundation artifacts authored; validation pending.  
+**Branch:** `sprint-003-next-wave`  
+**Release:** Not released; no agent runtime or production dispatch is active.
+
+## Scope
+
+See [Sprint 005 plan](SPRINT-005-PLAN.md) and [Agent and Swarm contract](../../specs/agence/AGENCE-AGENT-SWARM-001.md). Sprint 005 expands Agence into a provider-neutral, governed agent registry and swarm planning architecture. The sprint has ten workstreams across four weeks.
+
+## Initial build record
+
+| Artifact | Purpose | Status |
+|---|---|---|
+| `docs/operations/SPRINT-005-PLAN.md` | Ten-workstream, four-week delivery plan | Authored |
+| `specs/agence/AGENCE-AGENT-SWARM-001.md` | Agent, delegation, swarm, context, evaluation, and trust contract | Authored |
+| `schemas/agent-definition/1.0.0.schema.json` | Versioned role/agent definition structure | Authored; schema validation pending |
+| `schemas/agent-swarm/1.0.0.schema.json` | Bounded swarm plan structure; dispatch must remain false | Authored; schema validation pending |
+| `examples/agent-swarm/agent-role-catalogue-0.1.0.json` | Twelve proposed specialist role definitions | Authored; catalogue validation pending |
+| `examples/agent-swarm/test-only-swarm-plan.json` | Three-node simulation-only example | Authored |
+| `src/agents/validate-swarm-plan.mjs` | Deterministic structural, DAG, depth, fan-out, and budget checks | Source authored; execution pending |
+| `tests/agents/validate-swarm-plan.test.mjs` | Negative and positive planner tests | Test source authored; execution pending |
+
+## Implemented planning rules
+
+- Exactly one root task; unique task IDs; existing parent and dependency references.
+- Dependency cycle rejection and bounded hierarchy depth.
+- Bounded fan-out, node count, retry count, and aggregate budget.
+- Explicit role version, capabilities, and acceptance criteria on every node.
+- Simulation-only plans; no implicit conversion to virtual or physical.
+- `dispatch_authorized` must be `false`; the planner creates a plan only.
+
+## Important boundary
+
+The initial validator is a structural planning guard. It does not authenticate agent identities, verify capability grants, enforce a trusted issuer, dispatch tasks, invoke model providers, or establish durable audit. S5-B remains responsible for a separately reviewed capability attenuation boundary. The role catalogue is proposed data, not provisioned model instances.
+
+## Validation record
+
+- [ ] Execute focused Node tests in a clean checkout.
+- [ ] Run schema validation against both new schemas and the example catalogue/plan.
+- [ ] Run the full repository test suite.
+- [ ] Verify exact-commit hosted CI after branch reconciliation.
+- [ ] Security review of capability inheritance and untrusted agent/tool output.
+- [ ] Confirm no provider API calls or external side effects occurred.
+
+No test pass or production readiness is claimed in this log.
+
+## Follow-on build sequence
+
+1. Add an agent definition validator and catalogue consistency checks.
+2. Add capability attenuation and delegation validation.
+3. Add hierarchy and DAG planner tests, including malformed and adversarial inputs.
+4. Add context packet provenance and sensitivity contract.
+5. Add simulated scheduler state machine and independent evaluation records.
+6. Add provider adapter contract and observability trace envelope.
