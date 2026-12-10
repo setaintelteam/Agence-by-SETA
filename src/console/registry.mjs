@@ -11,10 +11,11 @@ export const SERVICE_CATALOG = Object.freeze([
   {
     service_id: "console-seta",
     name: "console.seta",
-    maturity: "L2",
-    implementation_state: "local-development-api",
+    maturity: "L4",
+    production_maturity: "L1-L2",
+    implementation_state: "local-development-api-tested",
     availability: "local-only",
-    evidence: "Local HTTP API, static service catalogue, test-only task intake, and HTTP tests are included in this branch.",
+    evidence: "Local HTTP API and 10 HTTP tests; all 32 repository Node.js tests passed in GitHub Actions.",
     limitations: "No hosted UI, identity provider, production authorization, durable storage, or external dispatch."
   },
   {
