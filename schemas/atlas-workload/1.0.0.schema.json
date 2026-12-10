@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.invalid/schemas/atlas-workload/1.0.0.schema.json",
+  "title": "ATLAS Virtual Workload 1.0.0",
+  "type": "object",
+  "required": ["workload_id","device_class","target_fps","quality_profile","execution_mode","physical_gpu_claim"],
+  "properties": {
+    "workload_id": {"type":"string","minLength":1,"maxLength":160},
+    "device_class": {"enum":["ios","desktop","simulated_node"]},
+    "target_fps": {"type":"integer","minimum":1,"maximum":120},
+    "quality_profile": {"enum":["ADQ_001","balanced","preview"]},
+    "execution_mode": {"const":"simulation"},
+    "physical_gpu_claim": {"const":false}
+  },
+  "additionalProperties": false
+}
