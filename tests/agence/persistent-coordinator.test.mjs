@@ -189,3 +189,21 @@ test("contract registry resolves exact contract version only", async () => {
     assert.equal(registry.resolve({ taskType: "seta.docs.validate", version: "1.2.0", contractVersion: "2.0.0" }), null);
   });
 });
+
+test("terminal event without an accepted claim is never replayed", async () => {
+  await harness(async ({ store, coordinator }) => {
+    await store.append({
+      event_type: "agence.task.terminal",
+      task_id: fixture.task_id,
+      actor_id: "MEMBER-WAVE2-001",
+      request_fingerprint: "orphaned",
+      result: { status: "SUCCEEDED" }
+    }, { idempotencyKey: "task:MEMBER-WAVE2-001:wave2-key-001:terminal" });
+    const result = await coordinator.submit(fixture, {
+      authenticatedPrincipalId: "MEMBER-WAVE2-001", adapterVersion: "1.2.0"
+    });
+    assert.equal(result.status, "INDETERMINATE");
+    assert.equal(result.error, "terminal_event_without_matching_accepted_event");
+    assert.equal(result.execution, "UNKNOWN");
+  });
+});
