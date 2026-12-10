@@ -211,3 +211,12 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - Added two tests: refusal to checkpoint a corrupted ledger and detection of corruption elsewhere in the ledger while the previously anchored head remains present.
 - Updated the architecture specification to make this verification order explicit.
 - Changes are committed on sprint-004/active-execution. Tests remain unexecuted; no CI pass or local test result is claimed.
+
+
+## SF-001 Ed25519 signed checkpoint contract — 2026-12-10
+
+- Added src/persistence/sf001-signed-checkpoint.mjs with a versioned signed-envelope format using Ed25519. The signed body binds the checkpoint format, algorithm, key ID, sequence, entry count, and head hash through deterministic canonical JSON.
+- Private keys are supplied at runtime; this module does not persist key material. Verification resolves public keys by key ID through an injected resolver and distinguishes malformed envelopes, unknown keys, invalid signatures, and verification errors.
+- Added tests for successful signing/verification, post-signing tampering, unknown-key handling, malformed checkpoint/envelope rejection, canonical Base64, and invalid key inputs.
+- Updated the SF-001 architecture specification and documentation index. Production key custody, public-key distribution, rotation, revocation, trusted time, and independent checkpoint-service qualification remain open.
+- Tests are committed but have not been executed. No local test pass or hosted CI pass is claimed. All work remains on sprint-004/active-execution; main and production services are untouched.
