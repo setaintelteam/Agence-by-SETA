@@ -13,4 +13,12 @@ export {
   subtract
 } from "./balanced-ternary.mjs";
 
-export { addTritWords, fullAdderTable, fullAdderTrit } from "./alu.mjs";
+export {
+  addTritWords,
+  fullAdderTable,
+  fullAdderTrit,
+  negateTritWord,
+  subtractTritWords
+} from "./alu.mjs";
+
+export { executeThreeTritUnit, THREE_TRIT_WIDTH } from "./three-trit-unit.mjs";
