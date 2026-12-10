@@ -181,3 +181,16 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Implement semantic time-window checks, canonical request hashing, cryptographic evidence verification, authoritative grant/approval resolution, revocation, and durable tamper-evident audit before integration.
 
 **Acceptance:** a decision record is accepted only when its digest matches the canonical request, evidence is independently verified, the decision is unexpired and correctly scoped, and the audit record is durably appended. Schema validity alone is insufficient.
+
+
+## Sprint 003 — larger sprint preparation
+
+- [x] Three-week Sprint 003 plan opened with five parallel workstreams and explicit acceptance gates.
+- [x] Sprint 003 execution log opened; preparation is separated from the formal execution window.
+- [x] Decision-record semantic validator implemented for canonical JSON SHA-256 digest binding, exact operation/resource/mode scope, timestamp ordering, expiry, and live-mode deny-only checks.
+- [x] Fourteen semantic validator tests authored; execution from a clean checkout and hosted CI evidence remain open.
+- [x] Aggregate command `npm run validate:all` added for schema validation and the Node test suite.
+- [ ] Generate and commit a reproducible package lock; verify clean install.
+- [ ] Obtain successful hosted CI evidence for the aggregate suite.
+
+**Boundary:** semantic validation does not authenticate identities, verify signatures, establish grant/approval authority, check authoritative revocation, or provide durable audit. It is not a production authorization boundary.
