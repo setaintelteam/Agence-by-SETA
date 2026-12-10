@@ -36,6 +36,7 @@ function makeResult(envelope, status, events, extra = {}) {
 export function createDispatcher({ adapters = [], clock = () => new Date() } = {}) {
   const registry = new Map();
   const idempotency = new Map();
+  const inFlight = new Map();
 
   for (const adapter of adapters) {
     if (!adapter || typeof adapter.taskType !== "string" || !adapter.taskType) {
@@ -116,41 +117,51 @@ export function createDispatcher({ adapters = [], clock = () => new Date() } = {
       if (idempotency.has(idempotencyKey)) {
         return { ...idempotency.get(idempotencyKey), duplicate: true };
       }
-
-      advance("QUEUED", "simulation_accepted");
-      advance("RUNNING", "simulation_started");
-      const startedAt = clock().toISOString();
-      let result;
-      try {
-        const output = await adapter.simulate(freezeCopy(envelope.payload), Object.freeze({
-          taskId: envelope.task_id,
-          taskType: envelope.task_type,
-          mode: envelope.mode,
-          actorId: envelope.actor.principal_id,
-          startedAt
-        }));
-        advance("SUCCEEDED", "simulation_completed");
-        result = makeResult(envelope, "SUCCEEDED", task.events, {
-          started_at: startedAt,
-          completed_at: clock().toISOString(),
-          output: output === undefined ? null : output,
-          adapter: { id: adapter.taskType, version: adapter.version ?? "0.1.0" }
-        });
-      } catch (error) {
-        advance("FAILED", "simulation_failed");
-        result = makeResult(envelope, "FAILED", task.events, {
-          started_at: startedAt,
-          completed_at: clock().toISOString(),
-          error: {
-            code: "simulation_failed",
-            message: error instanceof Error ? error.message : "Unknown simulation error"
-          },
-          adapter: { id: adapter.taskType, version: adapter.version ?? "0.1.0" }
-        });
+      if (inFlight.has(idempotencyKey)) {
+        return { ...(await inFlight.get(idempotencyKey)), duplicate: true };
       }
 
-      idempotency.set(idempotencyKey, result);
-      return result;
+      const execution = (async () => {
+        advance("QUEUED", "simulation_accepted");
+        advance("RUNNING", "simulation_started");
+        const startedAt = clock().toISOString();
+        try {
+          const output = await adapter.simulate(freezeCopy(envelope.payload), Object.freeze({
+            taskId: envelope.task_id,
+            taskType: envelope.task_type,
+            mode: envelope.mode,
+            actorId: envelope.actor.principal_id,
+            startedAt
+          }));
+          advance("SUCCEEDED", "simulation_completed");
+          return makeResult(envelope, "SUCCEEDED", task.events, {
+            started_at: startedAt,
+            completed_at: clock().toISOString(),
+            output: output === undefined ? null : output,
+            adapter: { id: adapter.taskType, version: adapter.version ?? "0.1.0" }
+          });
+        } catch (error) {
+          advance("FAILED", "simulation_failed");
+          return makeResult(envelope, "FAILED", task.events, {
+            started_at: startedAt,
+            completed_at: clock().toISOString(),
+            error: {
+              code: "simulation_failed",
+              message: error instanceof Error ? error.message : "Unknown simulation error"
+            },
+            adapter: { id: adapter.taskType, version: adapter.version ?? "0.1.0" }
+          });
+        }
+      })();
+
+      inFlight.set(idempotencyKey, execution);
+      try {
+        const result = await execution;
+        idempotency.set(idempotencyKey, result);
+        return result;
+      } finally {
+        inFlight.delete(idempotencyKey);
+      }
     }
   });
 }
