@@ -1,0 +1,16 @@
+{
+  "grant_version": "1.0.0",
+  "grant_id": "grant-fixture-001",
+  "principal_id": "member-fixture-001",
+  "capability_id": "repo.file.read",
+  "resource_type": "repository",
+  "resource_id": "repo-fixture-001",
+  "mode": "test",
+  "effect": "allow",
+  "status": "active",
+  "issuer": "identity.example.test",
+  "issued_at": "2026-12-09T20:00:00Z",
+  "valid_from": "2026-12-09T20:00:00Z",
+  "expires_at": "2027-01-01T00:00:00Z",
+  "evidence_ref": "https://example.invalid/evidence/grant-fixture-001"
+}
