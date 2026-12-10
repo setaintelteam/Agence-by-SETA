@@ -163,7 +163,8 @@
               "decision": {
                 "const": "DENY"
               }
-            }
+            },
+            "type": "object"
           }
         }
       },
@@ -186,7 +187,8 @@
               "decision": {
                 "const": "TEST_ONLY"
               }
-            }
+            },
+            "type": "object"
           }
         }
       },
@@ -215,7 +217,8 @@
               "decision": {
                 "const": "APPROVED"
               }
-            }
+            },
+            "type": "object"
           }
         }
       },
