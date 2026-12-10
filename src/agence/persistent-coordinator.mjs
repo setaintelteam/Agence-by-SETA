@@ -77,15 +77,39 @@ export function createPersistentTaskCoordinator({ auditStore, dispatcher, adapte
       const existingAccepted = await read(acceptedKey);
       const existingTerminal = await read(terminalKey);
 
-      if (existingAccepted && existingAccepted.record.request_fingerprint !== requestFingerprint) {
-        return response("CONFLICT", { error: "idempotency_key_payload_conflict", task_id: envelope.task_id });
+      const acceptedRecordMatches = existingAccepted &&
+        existingAccepted.record.event_type === "agence.task.accepted" &&
+        existingAccepted.record.task_id === envelope.task_id &&
+        existingAccepted.record.actor_id === actor &&
+        existingAccepted.record.adapter_version === adapterVersion &&
+        existingAccepted.record.contract_version === contractVersion &&
+        existingAccepted.record.request_fingerprint === requestFingerprint;
+      if (existingAccepted && !acceptedRecordMatches) {
+        return response("CONFLICT", { error: "idempotency_event_metadata_mismatch", task_id: envelope.task_id });
+      }
+      if (existingTerminal && !acceptedRecordMatches) {
+        return response("INDETERMINATE", {
+          task_id: envelope.task_id,
+          error: "terminal_event_without_matching_accepted_event",
+          recovery: "MANUAL_LEDGER_REVIEW_REQUIRED"
+        });
       }
       if (existingTerminal) {
-        if (existingTerminal.record.request_fingerprint !== requestFingerprint) {
-          return response("CONFLICT", { error: "idempotency_key_payload_conflict", task_id: envelope.task_id });
+        const terminal = existingTerminal.record;
+        if (terminal.event_type !== "agence.task.terminal" ||
+            terminal.task_id !== envelope.task_id ||
+            terminal.actor_id !== actor ||
+            terminal.request_fingerprint !== requestFingerprint ||
+            !terminal.result || typeof terminal.result !== "object" ||
+            typeof terminal.result.status !== "string") {
+          return response("INDETERMINATE", {
+            task_id: envelope.task_id,
+            error: "terminal_event_metadata_invalid",
+            recovery: "MANUAL_LEDGER_REVIEW_REQUIRED"
+          });
         }
         return {
-          ...existingTerminal.record.result,
+          ...terminal.result,
           replayed: true,
           persistence: "TERMINAL_EVENT_CONFIRMED"
         };
