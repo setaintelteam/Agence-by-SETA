@@ -61,6 +61,22 @@ expect(validateGrant, "revoked grant requires revocation evidence", { ...grantFi
 expect(validateGrant, "revoked grant with evidence is valid", { ...grantFixture, status: "revoked", revocation_ref: "https://example.invalid/evidence/revocation-001" }, true);
 expect(validateGrant, "grant rejects malformed issue timestamp", { ...grantFixture, issued_at: "not-a-date" }, false);
 
+const decisionSchema = JSON.parse(readFileSync(new URL("../schemas/authorization/decision-record/1.0.0.schema.json", import.meta.url), "utf8"));
+const decisionFixture = JSON.parse(readFileSync(new URL("../examples/authorization/decision-record-test.json", import.meta.url), "utf8"));
+const validateDecision = ajv.compile(decisionSchema);
+
+expect(validateDecision, "non-authoritative decision record fixture", decisionFixture, true);
+expect(validateDecision, "decision record rejects unknown properties", { ...decisionFixture, bypass: true }, false);
+expect(validateDecision, "decision record requires request digest", Object.fromEntries(Object.entries(decisionFixture).filter(([key]) => key !== "request_digest")), false);
+expect(validateDecision, "decision record requires exact resource ID", { ...decisionFixture, resource_id: "*" }, false);
+expect(validateDecision, "decision record requires execution authorization false", { ...decisionFixture, execution_authorized: true }, false);
+expect(validateDecision, "decision record rejects production status", { ...decisionFixture, decision_status: "active" }, false);
+expect(validateDecision, "live mode is denied", { ...decisionFixture, mode: "live", decision: "deny", reason_code: "live_mode_blocked", decision_status: "proposed" }, true);
+expect(validateDecision, "live mode cannot allow", { ...decisionFixture, mode: "live", decision: "allow", reason_code: "approved_scope_match", decision_status: "proposed" }, false);
+expect(validateDecision, "decision record requires audit correlation", Object.fromEntries(Object.entries(decisionFixture).filter(([key]) => key !== "audit_correlation_id")), false);
+expect(validateDecision, "decision record rejects duplicate grant IDs", { ...decisionFixture, grant_ids: ["GRANT-TEST-001", "GRANT-TEST-001"] }, false);
+
+
 if (failures > 0) {
   console.error(`${failures} schema validation case(s) failed.`);
   process.exitCode = 1;
