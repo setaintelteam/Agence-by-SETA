@@ -2,7 +2,7 @@
 
 **Status:** Initial implementation committed for review.  
 **Maturity target:** L3 source implementation; L4 only after CI evidence.  
-**Execution posture:** Simulation-only. No external side effects.
+**Execution posture:** Simulation/test modes only; live mode is rejected.
 
 ## Objective
 
@@ -13,15 +13,15 @@ Establish the first repository-native Agence runtime path without depending on M
 - `src/agence/dispatcher.mjs`: in-memory adapter registry and task dispatcher.
 - `src/policy/evaluate.mjs`: fail-closed capability and mode policy evaluation.
 - `src/agence/index.mjs`: public module exports.
-- `tests/agence/dispatcher.test.mjs`: adapter registration, valid simulation, identity mismatch, live-mode rejection, missing adapter, missing capability, idempotency, handler failure, and duplicate registration tests.
+- `tests/agence/dispatcher.test.mjs`: adapter registration, valid simulation, identity mismatch, live-mode rejection, missing adapter, missing and over-requested capability, idempotency, handler failure, and duplicate registration tests.
 
 ## Security and scope boundaries
 
 - The caller must supply an authenticated principal from a trusted identity boundary. Comparing the supplied principal ID to the envelope actor is a consistency check, not authentication.
 - Live execution is rejected regardless of envelope approval.
 - Only explicitly registered adapters can receive tasks.
-- Adapter capabilities must be present in the envelope authorization scope.
-- The only adapter hook is named `simulate`; it receives a frozen payload copy.
+- Adapter-required and task-requested capabilities must be present in the envelope authorization scope.
+- The adapter hook is named `simulate` and receives a frozen payload copy. **This runtime does not sandbox JavaScript callbacks.** Adapter implementations are trusted code and must be reviewed to ensure they do not perform external side effects. The result marks side effects as `not_verified`; the runtime does not claim to have independently prevented them.
 - The idempotency registry is process-local memory. It is not durable and does not protect against duplicates after restart or across multiple processes.
 - No queue, network listener, identity provider, secrets manager, or production persistence is implemented in this increment.
 
@@ -33,7 +33,7 @@ Run:
 npm test
 ```
 
-The repository CI workflow must pass before claiming L4 verification. This environment has not independently executed the Node.js suite; report CI status from GitHub Actions when available.
+The repository CI workflow must pass before claiming L4 verification. The GitHub Actions run for this branch has not yet been observed; report CI status only after checking the actual run.
 
 ## Next increments
 
@@ -49,6 +49,6 @@ The repository CI workflow must pass before claiming L4 verification. This envir
 - All test cases pass in CI.
 - Live mode cannot invoke an adapter.
 - No unregistered task can invoke an adapter.
-- Missing capabilities fail closed.
-- Repeated idempotency keys do not repeat the simulation within the same dispatcher process.
-- Results explicitly distinguish simulated outcomes from external execution.
+- Missing required or requested capabilities fail closed.
+- Repeated idempotency keys do not repeat the handler within the same dispatcher process.
+- Results distinguish the requested execution mode and do not claim side-effect absence without evidence.
