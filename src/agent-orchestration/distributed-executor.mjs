@@ -1,4 +1,4 @@
-import { evaluateFanout, evaluateDelegation } from "./policy.mjs";
+import { evaluateFanout, evaluateDelegation, validateAgentTask } from "./policy.mjs";
 
 const SWARMS = new Set(["governance", "engineering", "validation", "systems"]);
 
@@ -12,9 +12,15 @@ async function runAttempt(provider, task, { timeoutMs, signal }) {
   if (signal?.aborted) throw abortError();
   const controller = new AbortController();
   const relayAbort = () => controller.abort(signal?.reason);
+  let abortListener;
   signal?.addEventListener("abort", relayAbort, { once: true });
   let timer;
   try {
+    const cancellation = signal ? new Promise((_, reject) => {
+      abortListener = () => reject(abortError());
+      signal.addEventListener("abort", abortListener, { once: true });
+      if (signal.aborted) abortListener();
+    }) : new Promise(() => {});
     const timeout = new Promise((_, reject) => {
       timer = setTimeout(() => {
         controller.abort(new Error("task_timeout"));
@@ -24,17 +30,18 @@ async function runAttempt(provider, task, { timeoutMs, signal }) {
       }, timeoutMs);
     });
     const execution = Promise.resolve().then(() => provider.run(task, { signal: controller.signal }));
-    return await Promise.race([execution, timeout]);
+    return await Promise.race([execution, timeout, cancellation]);
   } finally {
     clearTimeout(timer);
     signal?.removeEventListener("abort", relayAbort);
+    if (abortListener) signal?.removeEventListener("abort", abortListener);
   }
 }
 
 async function executeTask(task, { provider, checker, auditSink, ledger, timeoutMs, maxRetries, signal }) {
   const claim = await ledger.claim(task.idempotency_key, task.task_id);
-  if (!claim.accepted) {
-    return { task_id: task.task_id, status: "blocked", error_code: "idempotency_conflict" };
+  if (!claim.accepted || claim.replay) {
+    return { task_id: task.task_id, status: "blocked", error_code: claim.reason ?? "idempotency_already_claimed" };
   }
   await auditSink.append({ type: "task.assigned", task_id: task.task_id, swarm_id: task.swarm_id, agent_role: task.agent_role });
   let providerResult;
@@ -113,7 +120,9 @@ export async function runDistributedSwarm({
   const keys = new Set();
   const groups = new Map();
   for (const task of tasks) {
-    if (!task || !SWARMS.has(task.swarm_id)) throw new TypeError("unknown_swarm");
+    const validation = validateAgentTask(task);
+    if (!validation.valid) throw new TypeError(`task_invalid:${task?.task_id ?? "unknown"}:${validation.errors.join(",")}`);
+    if (!SWARMS.has(task.swarm_id)) throw new TypeError("unknown_swarm");
     if (ids.has(task.task_id)) throw new TypeError("duplicate_task_id");
     if (keys.has(task.idempotency_key)) throw new TypeError("duplicate_idempotency_key");
     ids.add(task.task_id);
@@ -180,5 +189,12 @@ export async function resolveAgentDisagreement({ taskId, candidates, adjudicator
       !Array.isArray(decision.evidence_refs) || decision.evidence_refs.length === 0) {
     return { status: "partial", reason: "adjudication_evidence_incomplete" };
   }
-  return { status: decision.decision === "defer" ? "partial" : "completed", adjudicator_role: adjudicator.role, ...decision };
+  return {
+    status: decision.decision === "defer" ? "partial" : "completed",
+    task_id: taskId,
+    adjudicator_role: adjudicator.role,
+    decision: decision.decision,
+    rationale: decision.rationale,
+    evidence_refs: decision.evidence_refs
+  };
 }
