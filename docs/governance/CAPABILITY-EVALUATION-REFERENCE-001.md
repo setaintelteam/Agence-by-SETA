@@ -9,6 +9,13 @@ This module is a deterministic, side-effect-free policy evaluator. It evaluates 
 
 The caller must obtain principal and grant records from an authoritative trust boundary and provide the configured trusted issuer list. A caller-supplied `evidence_status: verified` value is not itself proof of identity. Do not wire this function directly to untrusted Make webhook fields or client payloads.
 
+## Machine-readable grant contract
+
+- Grant schema: `schemas/authorization/capability-grant/1.0.0.schema.json`.
+- Non-authoritative fixture: `examples/authorization/capability-grant-test.json`.
+- A grant is scoped to one principal, capability, resource type/ID, and mode; wildcard resource IDs are rejected.
+- Revoked grants require a revocation evidence reference. Schema validation checks shape only; it does not establish issuer trust, signature validity, or that the referenced evidence is genuine.
+
 ## Input contract
 
 - `principal`: principal ID, active status, verified evidence status, and issuer.
@@ -32,7 +39,7 @@ The caller must obtain principal and grant records from an authoritative trust b
 
 ## Test coverage
 
-`tests/authorization/evaluate-capabilities.test.mjs` covers exact-scope allow, deny-overrides-allow, missing capability, resource mismatch, mode mismatch, expiry, revocation, untrusted grant issuer, unverified principal evidence, disabled operation, malformed input, multiple required capabilities, impossible calendar dates, and malformed evaluation timestamps.
+`tests/authorization/evaluate-capabilities.test.mjs` covers exact-scope allow, deny-overrides-allow, missing capability, resource mismatch, mode mismatch, expiry, revocation, untrusted grant issuer, unverified principal evidence, disabled operation, malformed input, multiple required capabilities, impossible calendar dates, and malformed evaluation timestamps. The registry/grant Ajv validator adds positive and negative schema cases for reviewed legacy mappings and capability grants.
 
 ## Known limitations
 
