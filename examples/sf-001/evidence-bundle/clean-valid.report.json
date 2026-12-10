@@ -1,0 +1,14 @@
+{
+  "status": "valid",
+  "anchor_status": "present",
+  "recovery": {
+    "sequence": 5,
+    "head_hash": "1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "trust": {
+    "sequence": 4,
+    "head_hash": "2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "finding_counts": {},
+  "findings": []
+}
