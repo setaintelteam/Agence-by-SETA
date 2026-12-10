@@ -117,6 +117,12 @@ export function validateTaskEnvelope(input) {
     hasOnlyKeys(auth, AUTHORIZATION_KEYS, "$.authorization", errors);
     if (!DECISIONS.has(auth.decision)) errors.push({ path: "$.authorization.decision", code: "invalid_enum" });
     requireStringArray(auth.scope, "$.authorization.scope", errors, 200);
+    if (Array.isArray(auth.scope) && auth.scope.length === 0) errors.push({ path: "$.authorization.scope", code: "empty_scope" });
+    if (auth.decision === "APPROVED") {
+      for (const key of ["approver", "approved_at", "expires_at"]) {
+        if (auth[key] === undefined) errors.push({ path: `$.authorization.${key}`, code: "required_for_approval" });
+      }
+    }
     for (const key of ["approver"]) {
       if (auth[key] !== undefined) requireString(auth[key], `$.authorization.${key}`, errors, { max: 200 });
     }
