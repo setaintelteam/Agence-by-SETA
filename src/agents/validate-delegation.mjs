@@ -44,8 +44,8 @@ export function validateDelegation(delegation, parentAuthority, childRole, polic
   const requested = delegation.capability_refs;
   const parentAllowed = parentAuthority.effective_capabilities;
   const roleAllowed = childRole.allowed_capabilities;
-  const parentDenied = parentAuthority.denied_capabilities ?? [];
-  const roleDenied = childRole.denied_capabilities ?? [];
+  const parentDenied = Array.isArray(parentAuthority.denied_capabilities) ? parentAuthority.denied_capabilities : [];
+  const roleDenied = Array.isArray(childRole.denied_capabilities) ? childRole.denied_capabilities : [];
   for (const [name, value] of [["delegated_capabilities", requested], ["parent_capabilities", parentAllowed], ["role_capabilities", roleAllowed], ["parent_denials", parentDenied], ["role_denials", roleDenied]]) {
     if (!uniqueStrings(value)) errors.push("invalid_" + name);
   }
