@@ -1,0 +1,80 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { evaluateCapabilityRequest } from "../../src/authorization/evaluate-capabilities.mjs";
+
+const base = {
+  principal: { principal_id: "member-1", status: "active", evidence_status: "verified", issuer: "identity.example.test" },
+  operation: { operation_id: "repo.file.read", status: "enabled", required_capabilities: ["repo.file.read"], allowed_modes: ["test"], side_effect_class: "read_only" },
+  resource: { resource_type: "repository", resource_id: "repo-1" },
+  mode: "test",
+  now: "2026-12-09T20:00:00Z",
+  trustedIssuers: ["identity.example.test"],
+  grants: [{ grant_id: "grant-1", principal_id: "member-1", capability_id: "repo.file.read", resource_type: "repository", resource_id: "repo-1", mode: "test", effect: "allow", status: "active", valid_from: "2026-12-01T00:00:00Z", expires_at: "2027-01-01T00:00:00Z", issuer: "identity.example.test" }]
+};
+
+test("allows when every required capability has an active exact-scope grant", () => {
+  const result = evaluateCapabilityRequest(base);
+  assert.equal(result.decision, "ALLOW");
+  assert.deepEqual(result.matched_capabilities, ["repo.file.read"]);
+});
+
+test("deny overrides a matching allow", () => {
+  const denyGrant = { ...base.grants[0], grant_id: "grant-deny", effect: "deny" };
+  const result = evaluateCapabilityRequest({ ...base, grants: [...base.grants, denyGrant] });
+  assert.equal(result.decision, "DENY");
+  assert.equal(result.reason, "explicit_deny");
+});
+
+test("denies when a required capability is missing", () => {
+  const operation = { ...base.operation, required_capabilities: ["repo.file.read", "repo.file.write"] };
+  const result = evaluateCapabilityRequest({ ...base, operation });
+  assert.equal(result.reason, "missing_or_out_of_scope_grant");
+});
+
+test("denies a grant scoped to a different resource", () => {
+  const result = evaluateCapabilityRequest({ ...base, resource: { resource_type: "repository", resource_id: "repo-2" } });
+  assert.equal(result.decision, "DENY");
+});
+
+test("denies a grant scoped to a different mode", () => {
+  const result = evaluateCapabilityRequest({ ...base, mode: "simulation" });
+  assert.equal(result.decision, "DENY");
+});
+
+test("denies expired grants", () => {
+  const grants = [{ ...base.grants[0], expires_at: "2026-12-09T19:59:59Z" }];
+  assert.equal(evaluateCapabilityRequest({ ...base, grants }).decision, "DENY");
+});
+
+test("ignores revoked grants", () => {
+  const grants = [{ ...base.grants[0], status: "revoked" }];
+  assert.equal(evaluateCapabilityRequest({ ...base, grants }).decision, "DENY");
+});
+
+test("denies grants from an untrusted issuer", () => {
+  const grants = [{ ...base.grants[0], issuer: "unknown.example.test" }];
+  assert.equal(evaluateCapabilityRequest({ ...base, grants }).decision, "DENY");
+});
+
+test("denies unverified principal evidence", () => {
+  const principal = { ...base.principal, evidence_status: "asserted" };
+  const result = evaluateCapabilityRequest({ ...base, principal });
+  assert.equal(result.reason, "principal_not_verified");
+});
+
+test("denies disabled operations", () => {
+  const operation = { ...base.operation, status: "disabled" };
+  assert.equal(evaluateCapabilityRequest({ ...base, operation }).decision, "DENY");
+});
+
+test("denies malformed input", () => {
+  assert.equal(evaluateCapabilityRequest(null).reason, "invalid_request");
+});
+
+test("requires every capability when multiple capabilities are declared", () => {
+  const operation = { ...base.operation, required_capabilities: ["repo.file.read", "repo.metadata.read"] };
+  const grants = [...base.grants, { ...base.grants[0], grant_id: "grant-2", capability_id: "repo.metadata.read" }];
+  const result = evaluateCapabilityRequest({ ...base, operation, grants });
+  assert.equal(result.decision, "ALLOW");
+  assert.equal(result.matched_capabilities.length, 2);
+});
