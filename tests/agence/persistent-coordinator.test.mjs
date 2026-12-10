@@ -90,7 +90,7 @@ test("persistent idempotency rejects same key with changed payload", async () =>
   });
 });
 
-test("accepted event without terminal record is indeterminate and is never replayed", async () => {
+test("accepted event with a different fingerprint returns conflict and is not replayed", async () => {
   await harness(async ({ store, coordinator, adapter }) => {
     const key = "task:MEMBER-WAVE2-001:wave2-key-001:accepted";
     const fingerprint = "deliberately-existing-claim";
