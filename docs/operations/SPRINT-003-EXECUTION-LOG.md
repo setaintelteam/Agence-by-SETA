@@ -79,3 +79,8 @@ A draft pull request was attempted for `sprint-003-next-wave` targeting `main`, 
 - Documentation index and root README now link the crosswalk.
 
 **S3-E status:** initial L2 documentation artifact exists; architecture owner review and canonical path inventory remain open. No integration, deployment, or physical execution is implied.
+
+
+## Branch reconciliation gate
+
+A comparison against `main` shows this branch is 19 commits ahead and 1 commit behind, with merge base `5a0b73aae4c228c0a91ec482e739d0e937fa7a88`. The newer main-only commit `ecbb879087812e7e6e4bd1733ae605adc5775993` adds `.github/workflows/sprint-004-ci.yml`. This branch has not yet incorporated that workflow commit. Reconcile and re-run validation before opening or updating a pull request; do not merge this branch as-is.
