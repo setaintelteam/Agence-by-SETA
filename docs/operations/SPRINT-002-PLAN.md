@@ -127,3 +127,13 @@ At close, record commit SHAs, CI run URLs, test commands, observed outcomes, lim
 - [Identity and authorization trust model](../governance/IDENTITY-AUTHORIZATION-TRUST-MODEL-001.md)
 - [Provider adapter contract](../architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [SF-001 persistence qualification plan](../../specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md)
+
+
+## GitHub tracking issues
+
+- [#10 — Standards-based Task Envelope validation and hosted CI](https://github.com/setaintelteam/Agence-by-SETA/issues/10)
+- [#11 — Identity and authorization trust-model review](https://github.com/setaintelteam/Agence-by-SETA/issues/11)
+- [#12 — Provider adapter conformance fixtures and read-only adapter scope](https://github.com/setaintelteam/Agence-by-SETA/issues/12)
+- [#13 — SF-001 persistence qualification harness](https://github.com/setaintelteam/Agence-by-SETA/issues/13)
+
+Sprint 001 carryovers remain separately tracked in issues #4–#7. Sprint 002 does not close them automatically.
