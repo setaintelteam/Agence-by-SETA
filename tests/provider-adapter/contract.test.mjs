@@ -13,70 +13,86 @@ const ajv = new Ajv2020({ allErrors: true, strict: true });
 addFormats(ajv, { mode: "full" });
 const validate = ajv.compile(schema);
 
-function assertValid(value) {
+function assertSchemaValid(value) {
   assert.equal(validate(value), true, JSON.stringify(validate.errors, null, 2));
 }
-function assertInvalid(value) {
+function assertSchemaInvalid(value) {
   assert.equal(validate(value), false);
 }
+function isReadOnlySafe(candidate) {
+  return candidate.side_effect_class === "read_only" &&
+    candidate.supported_modes.every(mode => mode === "simulation" || mode === "test");
+}
+function conforms(inv, desc) {
+  return isReadOnlySafe(desc) &&
+    desc.supported_operations.includes(inv.operation) &&
+    desc.supported_modes.includes(inv.mode) &&
+    desc.required_capabilities.every(cap => inv.granted_capabilities.includes(cap)) &&
+    inv.adapter_id === desc.adapter_id &&
+    inv.adapter_version === desc.adapter_version;
+}
 
-test("read-only descriptor conforms to adapter contract", () => {
-  assertValid(descriptor);
-  assert.equal(descriptor.side_effect_class, "read_only");
-  assert.deepEqual(descriptor.supported_modes, ["simulation", "test"]);
+test("read-only descriptor conforms to schema and safe profile", () => {
+  assertSchemaValid(descriptor);
+  assert.equal(isReadOnlySafe(descriptor), true);
 });
 
-test("invocation fixture conforms and requests only declared capability", () => {
-  assertValid(invocation);
-  assert.ok(descriptor.supported_operations.includes(invocation.operation));
-  assert.ok(descriptor.supported_modes.includes(invocation.mode));
-  assert.ok(descriptor.required_capabilities.every(cap => invocation.granted_capabilities.includes(cap)));
+test("invocation fixture conforms to schema and descriptor", () => {
+  assertSchemaValid(invocation);
+  assert.equal(conforms(invocation, descriptor), true);
 });
 
-test("simulation result conforms to normalized result contract", () => {
-  assertValid(result);
+test("simulation result conforms to normalized result schema", () => {
+  assertSchemaValid(result);
   assert.equal(result.mode_used, "simulation");
   assert.equal(result.outcome, "succeeded");
 });
 
-test("descriptor rejects live mode for this read-only fixture", () => {
-  const invalid = { ...descriptor, supported_modes: ["simulation", "live"] };
-  assertInvalid(invalid);
+test("read-only profile rejects a descriptor that advertises live mode", () => {
+  const unsafe = { ...descriptor, supported_modes: ["simulation", "live"] };
+  assertSchemaValid(unsafe);
+  assert.equal(isReadOnlySafe(unsafe), false);
 });
 
-test("descriptor rejects write-capable classification for read-only fixture", () => {
-  const invalid = { ...descriptor, side_effect_class: "irreversible_write" };
-  assertValid(invalid);
-  assert.notEqual(invalid.side_effect_class, "read_only");
+test("read-only profile rejects a write-capable descriptor", () => {
+  const unsafe = { ...descriptor, side_effect_class: "irreversible_write" };
+  assertSchemaValid(unsafe);
+  assert.equal(isReadOnlySafe(unsafe), false);
 });
 
-test("invocation rejects undeclared operation", () => {
+test("conformance rejects an undeclared operation", () => {
   const invalid = { ...invocation, operation: "directory.delete" };
-  assertValid(invalid);
-  assert.equal(descriptor.supported_operations.includes(invalid.operation), false);
+  assertSchemaValid(invalid);
+  assert.equal(conforms(invalid, descriptor), false);
 });
 
-test("invocation rejects missing required capability at conformance layer", () => {
+test("conformance rejects a missing required capability", () => {
   const invalid = { ...invocation, granted_capabilities: [] };
-  assertValid(invalid);
-  assert.equal(descriptor.required_capabilities.every(cap => invalid.granted_capabilities.includes(cap)), false);
+  assertSchemaValid(invalid);
+  assert.equal(conforms(invalid, descriptor), false);
 });
 
-test("invocation rejects live mode at conformance layer", () => {
+test("conformance rejects live invocation against read-only descriptor", () => {
   const invalid = { ...invocation, mode: "live" };
-  assertValid(invalid);
-  assert.equal(descriptor.supported_modes.includes(invalid.mode), false);
+  assertSchemaValid(invalid);
+  assert.equal(conforms(invalid, descriptor), false);
 });
 
-test("result rejects unknown outcome", () => {
-  assertInvalid({ ...result, outcome: "maybe" });
+test("conformance rejects adapter identity or version substitution", () => {
+  const invalid = { ...invocation, adapter_id: "other.adapter" };
+  assertSchemaValid(invalid);
+  assert.equal(conforms(invalid, descriptor), false);
 });
 
-test("result rejects malformed timestamp", () => {
-  assertInvalid({ ...result, completed_at: "not-a-date" });
+test("schema rejects unknown result outcome", () => {
+  assertSchemaInvalid({ ...result, outcome: "maybe" });
 });
 
-test("all fixtures contain no provider secrets", () => {
+test("schema rejects malformed result timestamp", () => {
+  assertSchemaInvalid({ ...result, completed_at: "not-a-date" });
+});
+
+test("fixtures contain no provider secret fields", () => {
   const serialized = JSON.stringify([descriptor, invocation, result]).toLowerCase();
   for (const marker of ["api_key", "access_token", "client_secret", "password"]) {
     assert.equal(serialized.includes(marker), false, marker);
