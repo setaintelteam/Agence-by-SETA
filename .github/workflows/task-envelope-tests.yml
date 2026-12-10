@@ -1,0 +1,25 @@
+name: Task Envelope Tests
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "src/task-envelope/**"
+      - "schemas/task-envelope/**"
+      - "examples/task-envelope/**"
+      - "tests/task-envelope/**"
+      - "package.json"
+      - ".github/workflows/task-envelope-tests.yml"
+
+jobs:
+  node-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run task-envelope tests
+        run: npm test
