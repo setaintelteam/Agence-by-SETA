@@ -192,3 +192,11 @@
 - A subsequent branch commit is being used to test whether registration enables the push trigger.
 - No test pass is claimed until a hosted run reports successful jobs.
 - No package lockfile is present on the Sprint 004 branch; this workflow therefore runs `npm test` directly and does not use `npm ci`.
+
+
+### Workflow registration check
+- The former workflow ID `447797433` is confirmed `deleted` (GitHub reports its path as `BuildFailed`).
+- The replacement workflow `Sprint 004 CI` is confirmed `active` with workflow ID `447894467`.
+- The workflow is registered on `main` and present on the Sprint 004 branch.
+- GitHub's commit-scoped push-run query returned no run for the latest documentation commit `c2ce79ea2bd106fdca7092fa13641bad16e9108d`; combined commit status also contains no checks. Therefore workflow activation is confirmed, but a hosted job has not yet been observed.
+- Next verification step: confirm repository Actions policy permits branch push runs or trigger the workflow manually from GitHub Actions. Do not mark CI passed until the Node.js 20 and 22 jobs complete successfully.
