@@ -213,3 +213,20 @@ test("ignores a revoked deny grant and preserves a valid allow grant", () => {
   const result = evaluateCapabilityRequest({ ...base, grants: [...base.grants, revokedDeny] });
   assert.equal(result.decision, "ALLOW");
 });
+
+
+test("blocks live mode even when an otherwise matching live grant exists", () => {
+  const liveOperation = { ...base.operation, allowed_modes: ["live"] };
+  const liveGrant = { ...base.grants[0], mode: "live" };
+  const result = evaluateCapabilityRequest({
+    ...base, operation: liveOperation, mode: "live", grants: [liveGrant]
+  });
+  assert.equal(result.decision, "DENY");
+  assert.equal(result.reason, "live_mode_blocked");
+});
+
+test("rejects unsupported execution modes", () => {
+  const result = evaluateCapabilityRequest({ ...base, mode: "production" });
+  assert.equal(result.decision, "DENY");
+  assert.equal(result.reason, "invalid_request");
+});
