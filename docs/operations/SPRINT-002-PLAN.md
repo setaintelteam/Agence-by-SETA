@@ -127,6 +127,7 @@ At close, record commit SHAs, CI run URLs, test commands, observed outcomes, lim
 - [Threat Model 001](../governance/THREAT-MODEL-001.md)
 - [Provider adapter contract](../architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [SF-001 persistence qualification plan](../../specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md)
+- [SF-001 Qualification Harness 001](../architecture/SF-001-QUALIFICATION-HARNESS-001.md)
 - [Operation and capability registry contract](../governance/OPERATION-AND-CAPABILITY-REGISTRY-001.md)
 
 
