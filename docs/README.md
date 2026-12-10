@@ -3,6 +3,7 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [Sprint 008 — OpenAI agent expansion and swarm orchestration](operations/SPRINT-008-AGENT-SWARMS-PLAN.md)
 - [Documentation completion checklist](operations/DOCUMENTATION-CHECKLIST.md)
 - [Sprint 001 plan](operations/SPRINT-001-PLAN.md)
 - [Sprint 001 execution log](operations/SPRINT-001-EXECUTION-LOG.md)
@@ -10,6 +11,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 002 execution log](operations/SPRINT-002-EXECUTION-LOG.md)
 
 ## Architecture
+- [Agent, sub-agent, and swarm architecture 001](../specs/agence/SETA-AGENT-SUBAGENT-SWARM-001.md)
+- [Agent registry 1.0.0](../specs/agence/agent-registry-1.0.0.json)
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [Agence reference architecture 001](architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md)
