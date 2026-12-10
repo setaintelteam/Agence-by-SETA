@@ -135,7 +135,7 @@ test("rejects duplicate event IDs already present in imported storage", async ()
     previous_hash: first.hash,
     payload: first.payload
   };
-  const canonical = JSON.stringify(Object.fromEntries(Object.entries(body).sort(([a], [b]) => a.localeCompare(b))));
+  const canonical = JSON.stringify(Object.fromEntries(Object.entries(body).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)));
   const duplicate = { ...body, hash: createHash("sha256").update(canonical, "utf8").digest("hex") };
   store.entries.push(duplicate);
   await assert.rejects(ledger.verify(), /duplicate event_id/);
