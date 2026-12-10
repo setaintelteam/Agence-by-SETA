@@ -1,0 +1,42 @@
+{
+  "catalogue_version": "0.1.0",
+  "status": "proposed",
+  "swarm_profiles": [
+    {
+      "swarm_type_id": "engineering-delivery",
+      "name": "Engineering Delivery Swarm",
+      "purpose": "Turn an approved engineering objective into a reviewed, tested, documented change.",
+      "roles": ["swarm-coordinator", "systems-architect", "builder-agent", "test-engineer", "documentation-agent", "independent-verifier"],
+      "required_gates": ["scope-approved", "tests-recorded", "independent-review"],
+      "default_execution_class": "simulation",
+      "dispatch_authorized": false
+    },
+    {
+      "swarm_type_id": "research-and-evidence",
+      "name": "Research and Evidence Swarm",
+      "purpose": "Gather source-backed evidence, compare findings, and preserve provenance and uncertainty.",
+      "roles": ["swarm-coordinator", "intake-analyst", "research-agent", "independent-verifier", "documentation-agent"],
+      "required_gates": ["source-provenance", "uncertainty-review", "independent-review"],
+      "default_execution_class": "simulation",
+      "dispatch_authorized": false
+    },
+    {
+      "swarm_type_id": "security-assurance",
+      "name": "Security and Assurance Swarm",
+      "purpose": "Review threat boundaries, capability scopes, failure modes, and negative test coverage.",
+      "roles": ["swarm-coordinator", "security-reviewer", "systems-architect", "test-engineer", "independent-verifier"],
+      "required_gates": ["threat-review", "least-privilege-review", "negative-tests", "independent-review"],
+      "default_execution_class": "simulation",
+      "dispatch_authorized": false
+    },
+    {
+      "swarm_type_id": "operations-observability",
+      "name": "Operations and Observability Swarm",
+      "purpose": "Observe simulated queues, budgets, lineage, and failure state without triggering external actions.",
+      "roles": ["swarm-coordinator", "operations-observer", "test-engineer", "documentation-agent"],
+      "required_gates": ["read-only-scope", "budget-check", "trace-completeness"],
+      "default_execution_class": "simulation",
+      "dispatch_authorized": false
+    }
+  ]
+}
