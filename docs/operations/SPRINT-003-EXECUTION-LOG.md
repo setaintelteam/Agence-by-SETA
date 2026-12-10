@@ -132,3 +132,14 @@ A comparison against `main` shows this branch is 19 commits ahead and 1 commit b
 - Added `specs/agence/S4-C-RESOURCE-AND-ADAPTER-CLASSIFICATION-001.md` documenting the record contract and the remaining native Haskell SETA-VH integration gate.
 - These are authored source/test artifacts. No test pass is claimed until the files are executed in a clean checkout; full CI and branch reconciliation remain pending.
 - SETA-VH remains a virtual accounting model; no physical resource provisioning or production dispatch is implied.
+
+
+## Sprint 004 — S4-C2 native SETA-VH integration
+
+- Updated `seta-vh/src/SETA/Types.hs` with distinct `Unknown`, `Simulation`, `Virtual`, and `Physical` constructors and a typed classification carrying opaque evidence references.
+- Updated `AllocationRequest` with a requested classification; `Allocation` now records an observed classification; `LedgerEvent` records both requested and observed classifications for every accepted lifecycle event.
+- Updated `SETA.Engine.submitRequest` to treat the engine as a virtual-capacity accounting boundary: explicit virtual requests are accepted; explicit simulation/physical substitution is rejected; unknown remains unknown and is not upgraded.
+- Structural physical evidence references must be nonempty and unique. They remain pointers only, not authenticated evidence or execution authority.
+- Expanded `seta-vh/test/Main.hs` with virtual round-trip/audit checks, simulation and physical mismatch rejection, missing physical evidence rejection, and unknown preservation.
+- Updated `specs/sreek-os/SETA-VH-001.md` with the native contract and limits.
+- Haskell tests are authored but not run: GHC/Cabal execution is unavailable in the current environment. No compile or test pass is claimed. JavaScript and full repository tests also remain pending clean-checkout verification.
