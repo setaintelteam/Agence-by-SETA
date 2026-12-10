@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:task-envelope:1.1.0",
+  "title": "SETA Task Envelope 1.1.0",
+  "description": "Task Envelope 1.1.0 adds an explicit execution classification. Version 1.0.0 remains supported without implicit reclassification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "envelope_version",
+    "task_id",
+    "task_type",
+    "created_at",
+    "actor",
+    "mode",
+    "authorization",
+    "idempotency_key",
+    "payload",
+    "execution_classification"
+  ],
+  "properties": {
+    "envelope_version": {
+      "const": "1.1.0"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "task_type": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200,
+      "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "principal_id",
+        "principal_type"
+      ],
+      "properties": {
+        "principal_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "principal_type": {
+          "type": "string",
+          "enum": [
+            "human",
+            "service",
+            "agent",
+            "system"
+          ]
+        }
+      }
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "simulation",
+        "test",
+        "live"
+      ]
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "scope"
+      ],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": [
+            "DENY",
+            "TEST_ONLY",
+            "APPROVED"
+          ]
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "approver": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "payload": {
+      "type": "object"
+    },
+    "deadline_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "parent_task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2000
+      },
+      "uniqueItems": true
+    },
+    "requested_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "uniqueItems": true
+    },
+    "execution_classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification_version",
+        "execution_class"
+      ],
+      "properties": {
+        "classification_version": {
+          "const": "1.0.0"
+        },
+        "execution_class": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "simulation",
+            "virtual",
+            "physical"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "execution_class": {
+                "const": "physical"
+              }
+            },
+            "required": [
+              "execution_class"
+            ]
+          },
+          "then": {
+            "required": [
+              "evidence_refs"
+            ],
+            "properties": {
+              "evidence_refs": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "authorization": {
+            "properties": {
+              "decision": {
+                "const": "DENY"
+              }
+            },
+            "type": "object"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "simulation",
+              "test"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "authorization": {
+            "properties": {
+              "decision": {
+                "const": "TEST_ONLY"
+              }
+            },
+            "type": "object"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "mode": {
+            "enum": [
+              "simulation",
+              "test"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "authorization"
+        ],
+        "properties": {
+          "authorization": {
+            "required": [
+              "decision"
+            ],
+            "properties": {
+              "decision": {
+                "const": "APPROVED"
+              }
+            },
+            "type": "object"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "authorization": {
+            "required": [
+              "approver",
+              "approved_at",
+              "expires_at"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
