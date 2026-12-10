@@ -207,3 +207,25 @@ test("terminal event without an accepted claim is never replayed", async () => {
     assert.equal(result.execution, "UNKNOWN");
   });
 });
+
+test("dispatcher exception is recorded as an unknown execution outcome", async () => {
+  await harness(async ({ store, registry, dispatcher }) => {
+    const uncertainDispatcher = {
+      listAdapters: () => dispatcher.listAdapters(),
+      async dispatch() { throw new Error("simulated interruption at dispatcher boundary"); }
+    };
+    const coordinator = createPersistentTaskCoordinator({
+      auditStore: store,
+      dispatcher: uncertainDispatcher,
+      adapterRegistry: registry
+    });
+    const result = await coordinator.submit(fixture, {
+      authenticatedPrincipalId: "MEMBER-WAVE2-001", adapterVersion: "1.2.0"
+    });
+    assert.equal(result.status, "INDETERMINATE");
+    assert.equal(result.execution, "UNKNOWN");
+    assert.equal(result.error.code, "dispatcher_exception");
+    const terminal = await store.list();
+    assert.equal(terminal.at(-1).record.result.status, "INDETERMINATE");
+  });
+});
