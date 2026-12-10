@@ -5,53 +5,185 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "record_version", "decision_id", "decision_status", "decision",
-    "reason_code", "principal_id", "principal_evidence_ref",
-    "operation_id", "registry_version", "policy_version",
-    "resource_type", "resource_id", "mode", "grant_ids",
-    "approval_evidence_refs", "request_digest", "evaluated_at",
-    "expires_at", "audit_correlation_id", "execution_authorized"
+    "record_version",
+    "decision_id",
+    "decision_status",
+    "decision",
+    "reason_code",
+    "principal_id",
+    "principal_evidence_ref",
+    "operation_id",
+    "registry_version",
+    "policy_version",
+    "resource_type",
+    "resource_id",
+    "mode",
+    "grant_ids",
+    "approval_evidence_refs",
+    "request_digest",
+    "evaluated_at",
+    "expires_at",
+    "audit_correlation_id",
+    "execution_authorized"
   ],
   "properties": {
-    "record_version": { "type": "string", "const": "1.0.0" },
-    "decision_id": { "type": "string", "minLength": 1, "maxLength": 200 },
-    "decision_status": { "enum": ["proposed", "test", "superseded"] },
-    "decision": { "enum": ["allow", "deny"] },
-    "reason_code": {
+    "record_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "decision_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "decision_status": {
       "enum": [
-        "approved_scope_match", "missing_principal_evidence",
-        "untrusted_principal_evidence", "missing_capability_grant",
-        "grant_scope_mismatch", "grant_expired", "grant_revoked",
-        "explicit_deny", "missing_approval_evidence",
-        "request_digest_mismatch", "operation_disabled",
-        "mode_not_permitted", "policy_unavailable",
-        "malformed_request", "live_mode_blocked"
+        "proposed",
+        "test",
+        "superseded"
       ]
     },
-    "principal_id": { "type": "string", "minLength": 1, "maxLength": 200 },
-    "principal_evidence_ref": { "type": "string", "format": "uri" },
-    "operation_id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){2,}$", "maxLength": 160 },
-    "registry_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
-    "policy_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
-    "resource_type": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[^*]+$" },
-    "resource_id": { "type": "string", "minLength": 1, "maxLength": 300, "pattern": "^[^*]+$" },
-    "mode": { "enum": ["simulation", "test", "live"] },
-    "grant_ids": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 200 } },
-    "approval_evidence_refs": { "type": "array", "uniqueItems": true, "items": { "type": "string", "format": "uri" } },
-    "request_digest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
-    "evaluated_at": { "type": "string", "format": "date-time" },
-    "expires_at": { "type": "string", "format": "date-time" },
-    "audit_correlation_id": { "type": "string", "minLength": 1, "maxLength": 200 },
-    "execution_authorized": { "type": "boolean", "const": false }
+    "decision": {
+      "enum": [
+        "allow",
+        "deny"
+      ]
+    },
+    "reason_code": {
+      "enum": [
+        "approved_scope_match",
+        "missing_principal_evidence",
+        "untrusted_principal_evidence",
+        "missing_capability_grant",
+        "grant_scope_mismatch",
+        "grant_expired",
+        "grant_revoked",
+        "explicit_deny",
+        "missing_approval_evidence",
+        "request_digest_mismatch",
+        "operation_disabled",
+        "mode_not_permitted",
+        "policy_unavailable",
+        "malformed_request",
+        "live_mode_blocked",
+        "invalid_request",
+        "principal_not_verified",
+        "operation_not_enabled_or_invalid",
+        "mode_not_allowed",
+        "invalid_resource_scope",
+        "missing_or_out_of_scope_grant",
+        "invalid_authorization_adapter_input",
+        "invalid_task_envelope",
+        "principal_binding_mismatch",
+        "operation_not_registered_or_enabled",
+        "requested_capability_not_registered",
+        "resource_scope_not_registered",
+        "envelope_explicitly_denied"
+      ]
+    },
+    "principal_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "principal_evidence_ref": {
+      "type": "string",
+      "format": "uri"
+    },
+    "operation_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){2,}$",
+      "maxLength": 160
+    },
+    "registry_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "policy_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "resource_type": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^[^*]+$"
+    },
+    "resource_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "pattern": "^[^*]+$"
+    },
+    "mode": {
+      "enum": [
+        "simulation",
+        "test",
+        "live"
+      ]
+    },
+    "grant_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    },
+    "approval_evidence_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "request_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "evaluated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "audit_correlation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "execution_authorized": {
+      "type": "boolean",
+      "const": false
+    }
   },
   "allOf": [
     {
-      "if": { "properties": { "mode": { "const": "live" } }, "required": ["mode"] },
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "live"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
       "then": {
         "properties": {
-          "decision": { "const": "deny" },
-          "reason_code": { "const": "live_mode_blocked" },
-          "decision_status": { "const": "proposed" }
+          "decision": {
+            "const": "deny"
+          },
+          "reason_code": {
+            "const": "live_mode_blocked"
+          },
+          "decision_status": {
+            "const": "proposed"
+          }
         }
       }
     }
