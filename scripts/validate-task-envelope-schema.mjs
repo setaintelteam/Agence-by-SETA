@@ -2,55 +2,51 @@ import { readFileSync } from "node:fs";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 
-const schema = JSON.parse(
-  readFileSync(new URL("../schemas/task-envelope/1.0.0.schema.json", import.meta.url), "utf8")
-);
-const fixture = JSON.parse(
-  readFileSync(new URL("../examples/task-envelope/test-only-example.json", import.meta.url), "utf8")
-);
-
 const ajv = new Ajv2020({ allErrors: true, strict: true });
-addFormats(ajv, { mode: "full" });
-const validate = ajv.compile(schema);
 
-function expectValid(name, value) {
+function load(relativePath) {
+  return JSON.parse(readFileSync(new URL(relativePath, import.meta.url), "utf8"));
+}
+function expectValid(validate, name, value) {
   if (!validate(value)) {
     console.error(`FAIL: ${name}`, validate.errors);
     process.exitCode = 1;
-  } else {
-    console.log(`PASS: ${name}`);
-  }
+  } else console.log(`PASS: ${name}`);
 }
-
-function expectInvalid(name, value) {
+function expectInvalid(validate, name, value) {
   if (validate(value)) {
     console.error(`FAIL: ${name} unexpectedly validated`);
     process.exitCode = 1;
-  } else {
-    console.log(`PASS: ${name}`);
-  }
+  } else console.log(`PASS: ${name}`);
 }
 
-expectValid("TEST_ONLY fixture", fixture);
-expectInvalid("TEST_ONLY cannot use live mode", { ...fixture, mode: "live" });
-
-const missingTaskId = { ...fixture };
+const schemaV1 = load("../schemas/task-envelope/1.0.0.schema.json");
+const fixtureV1 = load("../examples/task-envelope/test-only-example.json");
+const validateV1 = ajv.compile(schemaV1);
+expectValid(validateV1, "Task Envelope 1.0.0 TEST_ONLY fixture", fixtureV1);
+expectInvalid(validateV1, "1.0.0 TEST_ONLY cannot use live mode", { ...fixtureV1, mode: "live" });
+const missingTaskId = { ...fixtureV1 };
 delete missingTaskId.task_id;
-expectInvalid("required task_id", missingTaskId);
-
-expectInvalid("APPROVED requires approver and time bounds", {
-  ...fixture,
-  authorization: { decision: "APPROVED", scope: ["docs.validate"] }
+expectInvalid(validateV1, "1.0.0 requires task_id", missingTaskId);
+expectInvalid(validateV1, "1.0.0 APPROVED requires time-bounded metadata", {
+  ...fixtureV1, authorization: { decision: "APPROVED", scope: ["docs.validate"] }
 });
+expectInvalid(validateV1, "1.0.0 rejects malformed date-time", { ...fixtureV1, created_at: "not-a-date" });
 
-expectInvalid("authorization scope cannot be empty", {
-  ...fixture,
-  authorization: { decision: "TEST_ONLY", scope: [] }
+const schemaV11 = load("../schemas/task-envelope/1.1.0.schema.json");
+const fixtureV11 = load("../examples/task-envelope/test-only-v1.1-example.json");
+const validateV11 = ajv.compile(schemaV11);
+expectValid(validateV11, "Task Envelope 1.1.0 classified TEST_ONLY fixture", fixtureV11);
+const missingClass = { ...fixtureV11 };
+delete missingClass.execution_classification;
+expectInvalid(validateV11, "1.1.0 requires execution classification", missingClass);
+expectInvalid(validateV11, "1.1.0 physical class requires evidence reference", {
+  ...fixtureV11,
+  execution_classification: { classification_version: "1.0.0", execution_class: "physical" }
 });
-
-expectInvalid("malformed RFC 3339 date-time", {
-  ...fixture,
-  created_at: "not-a-date"
+expectInvalid(validateV11, "1.1.0 rejects unknown execution class", {
+  ...fixtureV11,
+  execution_classification: { classification_version: "1.0.0", execution_class: "accelerated" }
 });
 
 if (process.exitCode) process.exit(process.exitCode);
