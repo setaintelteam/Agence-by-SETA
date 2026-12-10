@@ -32,9 +32,9 @@
 - Reuse of an idempotency key with a different request is rejected.
 - Simulation/test mode must not invoke live side-effect adapters.
 
-## Current smoke-check evidence
+## Current implementation and test evidence
 
-The checked-in example was parsed as JSON and checked for required fields, task type pattern, mode/decision enum membership, actor type, and TEST_ONLY mode restriction using a lightweight structural smoke check. This is not equivalent to running a standards-compliant JSON Schema Draft 2020-12 validator.
+A dependency-free Node.js validator is implemented in `src/task-envelope/validate.mjs`. Eleven Node built-in tests cover the positive fixture and negative authorization, shape, enum, type, and additional-property cases. All 11 passed in a local Node.js v22.16.0 harness reconstructed from the committed source and fixture. The local container could not clone the GitHub repository due unavailable network DNS; the GitHub Actions workflow is configured for manual dispatch and pull requests but has not yet been run on GitHub. This is not equivalent to a full JSON Schema Draft 2020-12 conformance run.
 
 ## Exit criteria for L4
 
