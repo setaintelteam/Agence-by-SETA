@@ -1,0 +1,12 @@
+{
+  "contract_version": "1.0.0",
+  "adapter_id": "seta.docs.validator",
+  "task_type": "seta.docs.validate",
+  "version": "1.0.0",
+  "supported_modes": ["test", "simulation"],
+  "required_capabilities": ["docs.validate"],
+  "payload_schema": { "type": "object" },
+  "timeout_ms": 5000,
+  "cancellation": "cooperative",
+  "idempotency": "process-local"
+}
