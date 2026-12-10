@@ -71,3 +71,12 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - Root cause from the job log: conditional schema branches used nested `properties` without declaring the nested `authorization` value as an object; Ajv strictTypes rejected the schema.
 - Corrective commit: `fix: declare object types in conditional schema branches` (commit SHA recorded in repository history).
 - A new push will rerun the workflow. This correction is not considered verified until the new run completes successfully.
+
+
+## Follow-up after CI diagnosis
+
+- The Task Envelope schema now declares nested authorization objects explicitly in the conditional branches to satisfy Ajv strict type checks (commit `7130ae8a1d188f935983e4d1b5490bc689fee88d`).
+- The schema validation script now uses a clearly malformed date-time string for its portable format-negative test (commit `008e5bf8a66190df0024f8640b83cdffc25e0531`).
+- The Task Envelope workflow was touched to request a fresh run (commit `1431826ae017669e17f5549af5a27889174c68f5`).
+- The latest observed Task Envelope test workflow result is still a failure on a pre-correction commit. A successful post-fix Task Envelope workflow result has not yet been observed.
+- The repository currently has no committed package lock; clean-install reproducibility remains an open acceptance item.
