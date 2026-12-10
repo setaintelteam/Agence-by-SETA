@@ -30,3 +30,7 @@ With GHC and Cabal installed:
 
 tamMaximum = (3^27 - 1) / 2  
 tamMinimum = -tamMaximum
+
+## Licensing
+
+No explicit open-source license has been assigned to this package yet. Do not assume redistribution or reuse rights beyond the repository's current access terms until the owner selects a license.
