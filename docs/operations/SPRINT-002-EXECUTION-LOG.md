@@ -47,3 +47,19 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 3. Complete #12: adapter descriptor and conformance fixtures.
 4. Complete #13: backend-independent persistence qualification harness.
 5. Update checklist and sprint log with commit/test evidence.
+
+
+## Execution started — S2-01 Task Envelope schema validation
+
+**Start date:** 2026-12-09  
+**Implementation commits:**
+- `86bb97bcfa3b9e19c93bf59e4056f912069c09c9` — pin Ajv 8.17.1 and ajv-formats 3.0.1 as development dependencies.
+- `41f9e72f90fb5a3caa17c35b794ca539584c825e` — add standards-based JSON Schema Draft 2020-12 tests.
+- `b6c6f445f8b96851f4df1de333cb1a2bde2a0da3` — install dependencies in GitHub Actions before running tests.
+- A follow-up test-fixture correction replaces an ambiguous impossible calendar date with an unambiguously malformed date-time string.
+
+**Implemented checks:** schema dialect declaration, accepted TEST_ONLY fixture, missing required field, invalid date-time format, TEST_ONLY/live mode restriction, additional property rejection, and required APPROVED metadata.
+
+**Hosted CI:** GitHub Actions run #48 / run ID `48453507562` was observed queued for the workflow push. Final conclusion is pending; no passing result is claimed.
+
+**Current limitation:** this workflow uses exact direct dependency versions but the repository does not yet have a committed package lock. Lockfile generation and clean-install verification remain open.
