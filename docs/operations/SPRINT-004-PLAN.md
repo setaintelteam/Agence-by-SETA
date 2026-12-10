@@ -1,7 +1,7 @@
 # SETA BUILD SPRINT 004 — Security and Contract Hardening
 
 **Proposed window:** 2026-12-10 through 2026-12-16  
-**Status:** In progress — S4-01 through S4-04 contracts committed; automated verification blocked  
+**Status:** In progress — S4-01 through S4-04 contracts committed; Sprint 004 CI workflow registered; hosted test run pending  
 **Base:** `sprint-003/native-agence-core-v2`  
 **Working branch:** `sprint-004/security-and-contract-hardening`  
 **Prerequisite:** Review and resolve Sprint 003 PR #3 before treating this increment as integrated.
@@ -59,6 +59,7 @@ Sprint 003 provides an in-memory dispatcher, explicit adapter registry, fail-clo
 - [ ] Adapter conformance fixtures cover positive, negative, boundary, timeout, cancellation, duplicate, and failure paths.
 - [x] Audit-event schema includes attribution and redaction requirements.
 - [ ] Full test suite and hosted CI pass, with evidence recorded.
+- [x] Register a dedicated Node.js 20/22 Sprint 004 CI workflow on the default branch and working branch.
 - [ ] Live execution remains rejected and no production integration is activated.
 
 ## Explicitly out of scope
