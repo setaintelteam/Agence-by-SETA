@@ -39,14 +39,14 @@ function requireTimestamp(value, path, errors, optional = false) {
   }
 }
 
-function requireStringArray(value, path, errors) {
+function requireStringArray(value, path, errors, max = 200) {
   if (!Array.isArray(value)) {
     errors.push({ path, code: "invalid_array" });
     return;
   }
   const seen = new Set();
   value.forEach((item, index) => {
-    requireString(item, `${path}[${index}]`, errors, { max: 2000 });
+    requireString(item, `${path}[${index}]`, errors, { max });
     if (typeof item === "string") {
       if (seen.has(item)) errors.push({ path: `${path}[${index}]`, code: "duplicate_item" });
       seen.add(item);
@@ -92,7 +92,7 @@ export function validateTaskEnvelope(input) {
     const auth = input.authorization;
     hasOnlyKeys(auth, AUTHORIZATION_KEYS, "$.authorization", errors);
     if (!DECISIONS.has(auth.decision)) errors.push({ path: "$.authorization.decision", code: "invalid_enum" });
-    requireStringArray(auth.scope, "$.authorization.scope", errors);
+    requireStringArray(auth.scope, "$.authorization.scope", errors, 200);
     for (const key of ["approver"]) {
       if (auth[key] !== undefined) requireString(auth[key], `$.authorization.${key}`, errors, { max: 200 });
     }
@@ -110,7 +110,7 @@ export function validateTaskEnvelope(input) {
     if (input[key] !== undefined) requireString(input[key], `$.${key}`, errors, { max: 200 });
   }
   for (const key of ["evidence_refs", "requested_capabilities"]) {
-    if (input[key] !== undefined) requireStringArray(input[key], `$.${key}`, errors);
+    if (input[key] !== undefined) requireStringArray(input[key], `$.${key}`, errors, key === "evidence_refs" ? 2000 : 200);
   }
 
   return { valid: errors.length === 0, errors };
