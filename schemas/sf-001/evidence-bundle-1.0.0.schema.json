@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://sreekforces.example/schemas/sf-001/evidence-bundle-1.0.0.schema.json",
+  "$id": "urn:sf-001:schema:evidence-bundle:1.0.0",
   "title": "SF-001 Evidence Bundle 001",
   "type": "object",
   "additionalProperties": false,
@@ -27,12 +27,14 @@
     },
     "report": {
       "type": "object",
+      "additionalProperties": false,
       "required": ["status", "anchor_status", "recovery", "trust", "finding_counts", "findings"],
       "properties": {
         "status": { "enum": ["valid", "review_required", "anchor_missing", "anchor_invalid", "anchor_rollback_or_divergence"] },
         "anchor_status": { "enum": ["present", "anchor_missing", "anchor_invalid", "anchor_rollback_or_divergence"] },
         "recovery": {
           "type": "object",
+          "additionalProperties": false,
           "required": ["sequence", "head_hash"],
           "properties": {
             "sequence": { "type": "integer", "minimum": 0 },
@@ -41,6 +43,7 @@
         },
         "trust": {
           "type": "object",
+          "additionalProperties": false,
           "required": ["sequence", "head_hash"],
           "properties": {
             "sequence": { "type": "integer", "minimum": 0 },
