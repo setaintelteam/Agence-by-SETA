@@ -153,3 +153,9 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Initial provider adapter contract created — implementation and conformance remain open.
 - [x] SF-001 persistence qualification plan created — no backend is certified.
 - [ ] Sprint 002 acceptance criteria and carryover issues closed with evidence.
+
+
+## Sprint 002 kickoff additions
+- [x] Threat Model 001 document created and indexed (L2 design baseline; verification backlog remains open).
+- [ ] Hosted Task Envelope CI passes against the corrected schema.
+- [ ] Identity and authorization threat tests implemented and passing.
