@@ -1,0 +1,22 @@
+{
+  "record_version": "1.0.0",
+  "decision_id": "DECISION-TEST-0001",
+  "decision_status": "test",
+  "decision": "deny",
+  "reason_code": "missing_approval_evidence",
+  "principal_id": "TEST-PRINCIPAL-001",
+  "principal_evidence_ref": "https://example.invalid/evidence/principal-test-001",
+  "operation_id": "docs.task.validate",
+  "registry_version": "1.0.0",
+  "policy_version": "1.0.0",
+  "resource_type": "task-envelope",
+  "resource_id": "TEST-TASK-001",
+  "mode": "test",
+  "grant_ids": ["GRANT-TEST-001"],
+  "approval_evidence_refs": [],
+  "request_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "evaluated_at": "2026-12-09T20:00:00Z",
+  "expires_at": "2026-12-09T20:05:00Z",
+  "audit_correlation_id": "AUDIT-TEST-0001",
+  "execution_authorized": false
+}
