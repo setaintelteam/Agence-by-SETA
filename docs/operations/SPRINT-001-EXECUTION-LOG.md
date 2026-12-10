@@ -30,8 +30,12 @@
 - Task Envelope schema JSON parses successfully.
 - Example JSON parses successfully.
 - Lightweight checks passed for required fields, task-type pattern, enum membership, actor type, and TEST_ONLY mode restriction.
+- Implemented a dependency-free Node.js Task Envelope validator in `src/task-envelope/validate.mjs`.
+- Added 11 Node built-in test cases covering valid fixtures, required fields, type patterns, modes, authorization boundaries, unknown fields, and invalid payloads.
+- The 11 test cases passed in a local Node.js v22.16.0 harness reconstructed from the committed source and fixture. The container could not clone GitHub due unavailable network DNS, so this was not a direct checkout test.
+- Added a GitHub Actions workflow for manual dispatch and pull-request validation. The workflow has not yet been run on GitHub.
 - A full JSON Schema Draft 2020-12 conformance run has not yet been performed.
-- No production code has been released.
+- No production service has been deployed.
 
 ## Make environment inspected
 
@@ -55,6 +59,7 @@
 ## Actions not taken
 
 - No Make scenario was activated or edited.
+- The Task Envelope-to-Make mapping document was added; unresolved numeric operation/mode/permission/identity mappings remain explicit blockers for scenario patching.
 - No webhook was sent.
 - No production deployment or external side effect was attempted.
 - No paid plan, storage capacity, VPS, or GPU resource was purchased or provisioned.
