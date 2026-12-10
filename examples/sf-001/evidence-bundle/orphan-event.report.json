@@ -1,0 +1,24 @@
+{
+  "status": "review_required",
+  "anchor_status": "present",
+  "recovery": {
+    "sequence": 5,
+    "head_hash": "1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "trust": {
+    "sequence": 4,
+    "head_hash": "2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "finding_counts": {
+    "orphan_execution_event": 1
+  },
+  "findings": [
+    {
+      "status": "orphan_execution_event",
+      "trust_event_id": "sf001-recovery-SYNTHETIC-ORPHAN-001",
+      "trust_sequence": 4,
+      "trust_action": "key_revoked",
+      "key_id": "SYNTHETIC-KEY-001"
+    }
+  ]
+}
