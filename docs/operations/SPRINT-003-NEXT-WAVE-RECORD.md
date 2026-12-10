@@ -43,3 +43,11 @@ No Make scenario, external integration, production mode, paid service, or physic
 ## Hosted validation blocker
 
 Draft pull request creation was attempted but GitHub returned HTTP 403: at least one email address must be verified on the connected GitHub account. No PR was created, no PR-triggered workflow ran, and no clean-checkout or full-suite result is available. The branch remains unmerged; retry PR creation after the account verification prerequisite is resolved.
+
+
+## S3-E — Architecture traceability
+
+File: `docs/architecture/SETA-ARCHITECTURE-TRACEABILITY-001.md`.
+
+The initial crosswalk maps Agence Core, SREEK OS, TRINE, TRIKA, SF-001, ATLAS, FVGPU-001, and authorization governance to repository evidence, conservative maturity, boundaries, dependencies, and next evidence. It explicitly marks unknown canonical paths and unresolved decisions rather than inventing them. This is a documentation baseline, not proof of implementation or integration.
+
