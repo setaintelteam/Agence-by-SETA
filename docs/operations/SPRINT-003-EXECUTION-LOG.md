@@ -121,3 +121,14 @@ A comparison against `main` shows this branch is 19 commits ahead and 1 commit b
 - Explicit migration maps valid v1.0.0 records to v1.1.0 with `execution_class: "unknown"`; it does not infer from mode, device labels, workload, FPS, payload, or evidence strings.
 - Physical classification requires a non-empty evidence reference structurally. The reference is not authenticated proof and does not authorize execution.
 - Tests have been authored but not executed in a clean checkout; Ajv dependencies are not installed in the current local runtime. Hosted CI and branch reconciliation remain pending. No merge, production dispatch, or physical execution occurred.
+
+
+## Sprint 004 — S4-C resource and adapter propagation
+
+- Added `src/execution/resource-allocation.mjs` with versioned allocation records, explicit requested/observed classifications, legacy normalization to `unknown`, and exact-class mismatch rejection.
+- Added `tests/execution/resource-allocation.test.mjs` for legacy unknown behavior, matching virtual records, class substitution, and non-inference from resource labels/target FPS.
+- Updated the local read-only fixture adapter to descriptor version 1.1.0. It declares a simulation-class fixture boundary, propagates request classification into results, preserves legacy unknown, and rejects explicit virtual/physical substitution.
+- Expanded adapter tests for classification round trips, malformed class declarations, and class substitution.
+- Added `specs/agence/S4-C-RESOURCE-AND-ADAPTER-CLASSIFICATION-001.md` documenting the record contract and the remaining native Haskell SETA-VH integration gate.
+- These are authored source/test artifacts. No test pass is claimed until the files are executed in a clean checkout; full CI and branch reconciliation remain pending.
+- SETA-VH remains a virtual accounting model; no physical resource provisioning or production dispatch is implied.
