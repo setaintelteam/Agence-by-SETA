@@ -35,6 +35,19 @@ Native implementation: `src/adapters/sreek-chat/conversation.mjs`.
 
 This first pass validates and normalizes the request only. It does not call an LLM, reproduce the Make agent runtime/provider connection, execute the system prompt, or implement GB-024/025/026. TRINE arithmetic and TRIKA policy evaluation must be connected as separately testable native services before conversational parity can be claimed.
 
+### 7222646 — SREEK OS Desktop Session Gateway v1
+
+Live scenario and module-configuration inspection confirmed:
+- inactive instant webhook trigger, hook ID `3120957`;
+- calls controller scenario `SCN_7222651` and waits for its result;
+- maps the webhook's session, identity, instance, action, state, idempotency and resource fields into the controller;
+- responds HTTP 200 with JSON fields for session decision, execution/persistence/renderer state, resource decision and admitted virtual-resource quantities;
+- no external connections were declared.
+
+Native contract: `src/adapters/sreek-os/desktop-session-webhook.mjs`.
+
+The new function is a pure request-to-response contract only. It is not an HTTP server, does not register a network listener, and does not publish a webhook URL. It composes with the native desktop-session simulator and preserves the response shape for future API integration.
+
 ## Test coverage
 
 `tests/adapters/native-migration-adapters.test.mjs` covers desktop session resource admission, identity status, state transition predicates including close behavior, idempotency-key requirement, and conversation request normalization.
