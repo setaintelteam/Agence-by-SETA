@@ -65,7 +65,8 @@ A maturity claim must link to evidence (commit, test output, integration record,
 │   ├── atlas/
 │   └── fvgpu/
 ├── examples/
-└── tests/
+├── tests/
+└── trine/
 ```
 
 ## Initial delivery sequence
@@ -88,7 +89,7 @@ A maturity claim must link to evidence (commit, test output, integration record,
 | Task lifecycle state machine | L3 | Deterministic transition helper and 8 tests; all 22 repository tests passed in the local harness. |
 | Agence reference architecture | L2 | Logical components and adapter contract documented. |
 | Make envelope adapter | L2 | Mapping documented; numeric operation/mode/permission and identity mappings remain unresolved. |
-| TRINE / TRIKA | L1–L2 | Baselines preserved; compilers/runtimes not claimed. |
+| TRINE / TRIKA | L1–L2 | Baselines preserved; a first Haskell balanced-ternary/TAM arithmetic package is committed but not yet compiled. No compiler/runtime is claimed. |
 | SF-001 | L2 | Ledger and backend qualification requirements documented; durable persistence unverified. |
 
 ## Contribution and change control
