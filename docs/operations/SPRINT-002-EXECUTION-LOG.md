@@ -131,3 +131,13 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - These tests are committed but have not been executed in a verified clean environment or hosted run.
 - A draft PR was attempted to trigger hosted verification, but GitHub rejected PR creation because the connected account has no verified email address. No PR was opened.
 
+
+## S2-04 provider adapter conformance implementation — 2026-12-10
+
+- Added `schemas/provider-adapter/1.0.0.schema.json` with JSON Schema Draft 2020-12 definitions for descriptors, invocations, and normalized results (commit `5f56c412da431e78bac11a8bab5f39896425b88d`).
+- Added a bounded read-only adapter descriptor, simulation invocation, and normalized simulation result fixtures (commits `4079019`, `74a264f`, `546890f`).
+- Added executable Node test coverage for schema shape, read-only profile restrictions, supported operation/mode, required capabilities, adapter identity/version binding, result outcomes/timestamps, and secret-field absence (final test commit `a896cfb194e23342b53dd982c7c1a1d9548529ed`).
+- Updated GitHub Actions path filters so provider-adapter schema, fixtures, tests, and contract changes trigger the suite (commit `4d6999daa9265988852c6d4d810cc60714a34b36`).
+- Indexed the schema in `docs/README.md` (commit `d23beb9df0bcd07ba6cca3cfdc2a14216ae9efd8`).
+- These are contract and fixture tests, not a live provider integration. No credentials were added; no write adapter was selected or activated.
+- Hosted CI result for the final provider-adapter commits is not yet verified. Acceptance remains open until a green run is observed.
