@@ -84,3 +84,13 @@ A draft pull request was attempted for `sprint-003-next-wave` targeting `main`, 
 ## Branch reconciliation gate
 
 A comparison against `main` shows this branch is 19 commits ahead and 1 commit behind, with merge base `5a0b73aae4c228c0a91ec482e739d0e937fa7a88`. The newer main-only commit `ecbb879087812e7e6e4bd1733ae605adc5775993` adds `.github/workflows/sprint-004-ci.yml`. This branch has not yet incorporated that workflow commit. Reconcile and re-run validation before opening or updating a pull request; do not merge this branch as-is.
+
+
+## S3-E — Decision register expansion
+
+- `21275ccdb822d5da09abc16cd230a9627d6e9432` — added ADR-008 through ADR-011.
+- ADR-008 accepts the simulation/virtual/physical classification as a governance invariant while leaving schema enforcement open.
+- ADR-009 records the unresolved TRINE/TRIKA interoperability boundary.
+- ADR-010 records ATLAS scientific-model validation and provenance gates.
+- ADR-011 records SF-001 backend qualification requirements and prohibits durability claims from in-memory evidence.
+- No runtime, backend, language ABI, or scientific validation approach was selected by implication.
