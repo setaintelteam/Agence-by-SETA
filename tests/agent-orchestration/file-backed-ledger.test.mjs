@@ -33,7 +33,10 @@ test("persists events and verifies the append-only hash chain across instances",
   await second.append({type:"run.finished",run_id:"r1"});
   const snapshot=await first.snapshot();
   assert.deepEqual(snapshot.map((event)=>event.type),["run.started","run.finished"]);
-  assert.deepEqual(await second.verify(),{valid:true,event_count:2,head_hash:(await second.verify()).head_hash});
+  const verification=await second.verify();
+  assert.equal(verification.valid,true);
+  assert.equal(verification.event_count,2);
+  assert.match(verification.head_hash,/^[a-f0-9]{64}$/);
 });
 
 test("serializes concurrent claims from independent ledger instances", async (t) => {
@@ -100,4 +103,13 @@ test("runs a four-swarm fake-provider integration and persists reconciliation", 
   assert.equal(events.filter((event)=>event.type==="task.result").length,4);
   assert.ok(events.some((event)=>event.type==="distributed_run.reconciled"));
   assert.equal((await ledger.verify()).valid,true);
+});
+
+test("does not classify a terminal task as interrupted", async (t) => {
+  const directory=await sandbox(t);
+  const ledger=createFileBackedSharedLedger({directory});
+  await ledger.append({type:"task.assigned",task_id:"finished-task"});
+  await ledger.append({type:"task.result",task_id:"finished-task",status:"completed"});
+  const report=await ledger.recoveryReport();
+  assert.equal(report.interrupted.length,0);
 });
