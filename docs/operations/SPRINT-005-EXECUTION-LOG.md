@@ -67,7 +67,7 @@ No test pass or production readiness is claimed in this log.
 
 ## Branch and hosted validation observation
 
-- Latest observed branch comparison: 99 commits ahead of `main`, 15 behind; merge base `5a0b73aae4c228c0a91ec482e739d0e937fa7a88`. The branch remains diverged and must be reconciled before relying on hosted CI.
+- Latest observed branch comparison: 101 commits ahead of `main`, 15 behind; merge base `5a0b73aae4c228c0a91ec482e739d0e937fa7a88`. The branch remains diverged and must be reconciled before relying on hosted CI.
 - The latest observed push run for the current branch head was run `48508584205` against legacy workflow ID `447797433`, conclusion `startup_failure`. This is a workflow startup failure, not a test assertion result and not evidence that the new tests passed or failed.
 - No merge, PR update, workflow activation, provider call, paid usage, or production dispatch was performed.
 
@@ -87,3 +87,8 @@ During this build, several GitHub content updates were mistakenly sent to the de
 ## Verification environment
 
 A clean checkout could not be obtained because the execution environment could not resolve `github.com`. No local `npm ci`, schema validation, or Node test run is claimed. The hosted workflow currently fails at startup on the legacy workflow ID noted above; the new source and tests remain unverified.
+
+## Dedicated validation workflow
+
+- Added `.github/workflows/agent-swarm-validation.yml` on `sprint-003-next-wave` to install the pinned package dependencies, validate agent/swarm/delegation schemas, and run focused agent tests under Node 22.
+- No run was returned for the newest workflow commit at the time of this check. Await a GitHub Actions result before marking tests passed.
