@@ -32,3 +32,8 @@ export {
   createTAMRegisterFile,
   TAM_REGISTER_WORD_BOUNDS
 } from "./register-file.mjs";
+
+export {
+  createTAMMachine,
+  TAM_V1_OPCODES
+} from "./tam-machine.mjs";
