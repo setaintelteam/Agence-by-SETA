@@ -160,3 +160,15 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Clean-checkout hosted CI evidence and security review.
 
 **Acceptance:** the reference modules pass clean-checkout CI; a named SF-001 storage engine provides consistent snapshots and atomic replay; recovery behavior is fault-tested on supported platforms; integrity and provenance are independently verified. Do not mark production recovery complete based on reference modules alone.
+
+## SF-001 journal concurrency and reconciliation
+- [x] Atomic directory-lock reference for independent journal instances — Build 009.
+- [x] Bounded lock wait, ownership-checked release, and explicit stale-lock diagnostics — Build 009.
+- [x] Verified journal event-count and head-hash checkpoint reconciliation — Build 009.
+- [ ] Child-process stress and process-termination fault tests.
+- [ ] Filesystem/platform durability qualification and directory metadata sync.
+- [ ] Fencing/lease protocol for distributed storage.
+- [ ] Authenticated checkpoint signatures and key rotation.
+- [ ] TRINE sequence/trit agreement with a concrete SF-001 ledger engine.
+
+**Acceptance:** multi-process tests pass on every supported filesystem; stale-lock recovery is operator-safe; checkpoint values have authenticated origin; database transaction coupling and crash-replay semantics are proven before production claims.
