@@ -156,3 +156,23 @@ An adapter is not a live connection; a role registry is not a deployed workforce
 - Wave 002 adds 14 deterministic test cases. Static source inspection confirms the intended validation, concurrency, cancellation-race, retry-cap, idempotency, delegation, and independent-check paths are present; this is not a substitute for executing the tests.
 - Push run `48473956726` (commit `00cbf1e6df4ef8a3c9cd29a4e1049d24e5a1e94f`) again ended in `startup_failure` against deleted workflow ID `447797433`; GitHub returned zero jobs. The dedicated workflow file is present on the branch, but the repository's Actions workflow registration remains an external blocker.
 
+
+## Wave 003 — Resilience, shared state, and qualification
+
+### Implemented slice
+
+- Added `file-backed-ledger.mjs`: restart-persistent JSONL event journal using Node.js built-ins, sequence numbers, SHA-256 hash chaining, serialized writer claims, and fsync on append.
+- Added atomic idempotency-claim semantics across independent ledger instances on the same host using an exclusive lock directory.
+- Added full-chain verification and fail-closed handling for altered records and truncated final lines.
+- Added recovery inspection for tasks with an assignment event but no terminal result. Recovery is manual-review-only; interrupted work is never automatically replayed.
+- Updated distributed execution to persist assignment, retry, provider-result, checker-result, cancellation, task-result, and run-reconciliation events.
+- Added a qualification contract for the SF-001 local file adapter and seven focused tests, including a four-swarm fake-provider end-to-end run.
+
+### Qualification status and boundaries
+
+- Test source is committed; no test runner has yet executed it. The repository's Actions workflow registration remains blocked by the stale deleted workflow ID.
+- This is a durable local single-host development/test journal, not a replicated distributed database, production SF-001 service, backup strategy, or tamper-proof audit system.
+- A crashed process can leave a lock directory. The implementation fails closed rather than stealing a potentially live lock; an operator must confirm the owning process is gone before removing a stale lock.
+- Hash chaining detects accidental corruption and unsophisticated modification; it does not authenticate writers or prevent a privileged administrator from rewriting the complete journal.
+- No automatic retry/replay of interrupted tasks is enabled. Provider-side idempotency and a qualified recovery authorization protocol are prerequisites.
+- No OpenAI paid usage, production dispatch, Make activation, or external writes were performed.
