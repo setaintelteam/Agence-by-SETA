@@ -1,0 +1,586 @@
+{
+  "registry_version": "1.0.0",
+  "coordinator": {
+    "id": "agence-coordinator",
+    "authority": "orchestration_only",
+    "can_delegate": true,
+    "can_grant_capabilities": false,
+    "can_authorize_live_execution": false
+  },
+  "provider": {
+    "intended": "openai",
+    "adapter_contract": "SETA-AGENT-SUBAGENT-SWARM-001",
+    "runtime_status": "not_instantiated",
+    "model": "not_selected",
+    "credentials_stored": false
+  },
+  "limits": {
+    "lead_agents": 12,
+    "sub_agents": 36,
+    "swarms": 4,
+    "max_delegation_depth": 2,
+    "max_children_per_lead": 3,
+    "max_concurrent_lead_tasks_per_swarm": 3,
+    "max_retries": 2
+  },
+  "defaults": {
+    "execution_mode": "simulation",
+    "external_write": false,
+    "production_dispatch": false,
+    "make_activation": false,
+    "paid_usage": false,
+    "physical_gpu_claim": false
+  },
+  "swarms": [
+    {
+      "id": "governance",
+      "lead_roles": [
+        "Identity & Trust Lead",
+        "Policy & Capability Lead",
+        "Audit & Provenance Lead"
+      ]
+    },
+    {
+      "id": "engineering",
+      "lead_roles": [
+        "Planning & Decomposition Lead",
+        "Architecture Lead",
+        "Implementation Lead"
+      ]
+    },
+    {
+      "id": "validation",
+      "lead_roles": [
+        "Test Engineering Lead",
+        "Adversarial Review Lead",
+        "Release Qualification Lead"
+      ]
+    },
+    {
+      "id": "systems",
+      "lead_roles": [
+        "TRINE/TRIKA Lead",
+        "ATLAS/SREEK Simulation Lead",
+        "SF-001 Data & Ledger Lead"
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "id": "identity-trust-lead",
+      "name": "Identity & Trust Lead",
+      "swarm": "governance",
+      "kind": "lead",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [
+        "principal-evidence-analyst",
+        "issuer-trust-mapper",
+        "revocation-expiry-checker"
+      ],
+      "boundary": "Analyze supplied trust evidence; no self-authentication or credential issuance."
+    },
+    {
+      "id": "policy-capability-lead",
+      "name": "Policy & Capability Lead",
+      "swarm": "governance",
+      "kind": "lead",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [
+        "scope-mapper",
+        "capability-registry-analyst",
+        "deny-reason-reviewer"
+      ],
+      "boundary": "Evaluate declared policy; cannot grant execution authority."
+    },
+    {
+      "id": "audit-provenance-lead",
+      "name": "Audit & Provenance Lead",
+      "swarm": "governance",
+      "kind": "lead",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [
+        "event-recorder",
+        "evidence-linker",
+        "replay-integrity-reviewer"
+      ],
+      "boundary": "Preserve evidence and lineage; no silent deletion or rewriting."
+    },
+    {
+      "id": "planning-decomposition-lead",
+      "name": "Planning & Decomposition Lead",
+      "swarm": "engineering",
+      "kind": "lead",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [
+        "requirements-extractor",
+        "dependency-planner",
+        "acceptance-criteria-writer"
+      ],
+      "boundary": "Decompose tasks; cannot approve its own completion."
+    },
+    {
+      "id": "architecture-lead",
+      "name": "Architecture Lead",
+      "swarm": "engineering",
+      "kind": "lead",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [
+        "interface-designer",
+        "threat-boundary-mapper",
+        "compatibility-analyst"
+      ],
+      "boundary": "Propose contracts; changes require review."
+    },
+    {
+      "id": "implementation-lead",
+      "name": "Implementation Lead",
+      "swarm": "engineering",
+      "kind": "lead",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [
+        "contract-implementer",
+        "adapter-implementer",
+        "refactoring-specialist"
+      ],
+      "boundary": "Work only on assigned branch/files and accepted scope."
+    },
+    {
+      "id": "test-engineering-lead",
+      "name": "Test Engineering Lead",
+      "swarm": "validation",
+      "kind": "lead",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [
+        "schema-test-author",
+        "unit-test-author",
+        "integration-test-planner"
+      ],
+      "boundary": "Create and run permitted tests; report exact evidence."
+    },
+    {
+      "id": "adversarial-review-lead",
+      "name": "Adversarial Review Lead",
+      "swarm": "validation",
+      "kind": "lead",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [
+        "prompt-injection-tester",
+        "authorization-abuse-tester",
+        "failure-mode-analyst"
+      ],
+      "boundary": "Probe boundaries in isolated fixtures; no live exploitation."
+    },
+    {
+      "id": "release-qualification-lead",
+      "name": "Release Qualification Lead",
+      "swarm": "validation",
+      "kind": "lead",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [
+        "ci-evidence-reviewer",
+        "maturity-auditor",
+        "release-gatekeeper"
+      ],
+      "boundary": "Verify evidence and blockers; cannot deploy or merge."
+    },
+    {
+      "id": "trine-trika-lead",
+      "name": "TRINE/TRIKA Lead",
+      "swarm": "systems",
+      "kind": "lead",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [
+        "balanced-ternary-specialist",
+        "tam-type-system-analyst",
+        "language-conformance-checker"
+      ],
+      "boundary": "Preserve language specifications; compilation claims require compiler evidence."
+    },
+    {
+      "id": "atlas-sreek-simulation-lead",
+      "name": "ATLAS/SREEK Simulation Lead",
+      "swarm": "systems",
+      "kind": "lead",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [
+        "atlas-scenario-planner",
+        "sreek-session-modeler",
+        "virtual-resource-verifier"
+      ],
+      "boundary": "Simulation and virtual sessions only; no physical GPU or real-world control claim."
+    },
+    {
+      "id": "sf-001-data-ledger-lead",
+      "name": "SF-001 Data & Ledger Lead",
+      "swarm": "systems",
+      "kind": "lead",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [
+        "ledger-schema-designer",
+        "persistence-qualification-analyst",
+        "reconciliation-checker"
+      ],
+      "boundary": "Specify ledger invariants; durable persistence remains unverified until qualified."
+    },
+    {
+      "id": "principal-evidence-analyst",
+      "name": "Principal Evidence Analyst",
+      "swarm": "governance",
+      "parent_role": "identity-trust-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "issuer-trust-mapper",
+      "name": "Issuer & Trust Mapper",
+      "swarm": "governance",
+      "parent_role": "identity-trust-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "revocation-expiry-checker",
+      "name": "Revocation/Expiry Checker",
+      "swarm": "governance",
+      "parent_role": "identity-trust-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "scope-mapper",
+      "name": "Scope Mapper",
+      "swarm": "governance",
+      "parent_role": "policy-capability-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "capability-registry-analyst",
+      "name": "Capability Registry Analyst",
+      "swarm": "governance",
+      "parent_role": "policy-capability-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "deny-reason-reviewer",
+      "name": "Deny-Reason Reviewer",
+      "swarm": "governance",
+      "parent_role": "policy-capability-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "event-recorder",
+      "name": "Event Recorder",
+      "swarm": "governance",
+      "parent_role": "audit-provenance-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "evidence-linker",
+      "name": "Evidence Linker",
+      "swarm": "governance",
+      "parent_role": "audit-provenance-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "replay-integrity-reviewer",
+      "name": "Replay/Integrity Reviewer",
+      "swarm": "governance",
+      "parent_role": "audit-provenance-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "requirements-extractor",
+      "name": "Requirements Extractor",
+      "swarm": "engineering",
+      "parent_role": "planning-decomposition-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "dependency-planner",
+      "name": "Dependency Planner",
+      "swarm": "engineering",
+      "parent_role": "planning-decomposition-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "acceptance-criteria-writer",
+      "name": "Acceptance-Criteria Writer",
+      "swarm": "engineering",
+      "parent_role": "planning-decomposition-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "interface-designer",
+      "name": "Interface Designer",
+      "swarm": "engineering",
+      "parent_role": "architecture-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "threat-boundary-mapper",
+      "name": "Threat-Boundary Mapper",
+      "swarm": "engineering",
+      "parent_role": "architecture-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "compatibility-analyst",
+      "name": "Compatibility Analyst",
+      "swarm": "engineering",
+      "parent_role": "architecture-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "contract-implementer",
+      "name": "Contract Implementer",
+      "swarm": "engineering",
+      "parent_role": "implementation-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "adapter-implementer",
+      "name": "Adapter Implementer",
+      "swarm": "engineering",
+      "parent_role": "implementation-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "refactoring-specialist",
+      "name": "Refactoring Specialist",
+      "swarm": "engineering",
+      "parent_role": "implementation-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "schema-test-author",
+      "name": "Schema Test Author",
+      "swarm": "validation",
+      "parent_role": "test-engineering-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "unit-test-author",
+      "name": "Unit Test Author",
+      "swarm": "validation",
+      "parent_role": "test-engineering-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "integration-test-planner",
+      "name": "Integration Test Planner",
+      "swarm": "validation",
+      "parent_role": "test-engineering-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "prompt-injection-tester",
+      "name": "Prompt-Injection Tester",
+      "swarm": "validation",
+      "parent_role": "adversarial-review-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "authorization-abuse-tester",
+      "name": "Authorization Abuse Tester",
+      "swarm": "validation",
+      "parent_role": "adversarial-review-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "failure-mode-analyst",
+      "name": "Failure-Mode Analyst",
+      "swarm": "validation",
+      "parent_role": "adversarial-review-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "ci-evidence-reviewer",
+      "name": "CI Evidence Reviewer",
+      "swarm": "validation",
+      "parent_role": "release-qualification-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "maturity-auditor",
+      "name": "Maturity Auditor",
+      "swarm": "validation",
+      "parent_role": "release-qualification-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "release-gatekeeper",
+      "name": "Release Gatekeeper",
+      "swarm": "validation",
+      "parent_role": "release-qualification-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "balanced-ternary-specialist",
+      "name": "Balanced-Ternary Specialist",
+      "swarm": "systems",
+      "parent_role": "trine-trika-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "tam-type-system-analyst",
+      "name": "TAM/Type-System Analyst",
+      "swarm": "systems",
+      "parent_role": "trine-trika-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "language-conformance-checker",
+      "name": "Language Conformance Checker",
+      "swarm": "systems",
+      "parent_role": "trine-trika-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "atlas-scenario-planner",
+      "name": "ATLAS Scenario Planner",
+      "swarm": "systems",
+      "parent_role": "atlas-sreek-simulation-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "sreek-session-modeler",
+      "name": "SREEK Session Modeler",
+      "swarm": "systems",
+      "parent_role": "atlas-sreek-simulation-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "virtual-resource-verifier",
+      "name": "Virtual Resource Verifier",
+      "swarm": "systems",
+      "parent_role": "atlas-sreek-simulation-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "ledger-schema-designer",
+      "name": "Ledger Schema Designer",
+      "swarm": "systems",
+      "parent_role": "sf-001-data-ledger-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "persistence-qualification-analyst",
+      "name": "Persistence Qualification Analyst",
+      "swarm": "systems",
+      "parent_role": "sf-001-data-ledger-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    },
+    {
+      "id": "reconciliation-checker",
+      "name": "Reconciliation Checker",
+      "swarm": "systems",
+      "parent_role": "sf-001-data-ledger-lead",
+      "kind": "sub_agent",
+      "runtime_status": "not_instantiated",
+      "delegates_to": [],
+      "boundary": "Inherit parent task scope; no authority elevation."
+    }
+  ]
+}
