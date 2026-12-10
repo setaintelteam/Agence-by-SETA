@@ -31,8 +31,8 @@
 - Example JSON parses successfully.
 - Lightweight checks passed for required fields, task-type pattern, enum membership, actor type, and TEST_ONLY mode restriction.
 - Implemented a dependency-free Node.js Task Envelope validator in `src/task-envelope/validate.mjs`.
-- Added 12 Node built-in test cases covering valid fixtures, required fields, type patterns, modes, authorization boundaries, unknown fields, and invalid payloads.
-- The 12 test cases passed in a local Node.js v22.16.0 harness reconstructed from the committed source and fixture. The container could not clone GitHub due unavailable network DNS, so this was not a direct checkout test.
+- Added 14 Node built-in test cases covering valid fixtures, required fields, type patterns, modes, authorization boundaries, unknown fields, and invalid payloads.
+- The 14 test cases passed in a local Node.js v22.16.0 harness reconstructed from the committed source and fixture. The container could not clone GitHub due unavailable network DNS, so this was not a direct checkout test.
 - Added a GitHub Actions workflow for manual dispatch and pull-request validation. The workflow has not yet been run on GitHub.
 - A full JSON Schema Draft 2020-12 conformance run has not yet been performed.
 - No production service has been deployed.
