@@ -205,3 +205,13 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Unknown canonical specification paths and open architecture decisions explicitly marked for inventory/review.
 - [ ] Architecture owner review and canonical path inventory for TRIKA, ATLAS, and FVGPU-001.
 - [ ] Add decision owners, alternatives, dates, and evidence as open decisions are resolved.
+
+
+## Sprint 003 — architecture decision register
+
+- [x] ADR-008 records the virtual/simulated versus physical execution governance invariant; implementation enforcement remains open.
+- [x] ADR-009 records TRINE/TRIKA interoperability as an open decision requiring canonical specs and conformance vectors.
+- [x] ADR-010 records ATLAS scientific-model provenance, validation, and uncertainty gates.
+- [x] ADR-011 records SF-001 backend qualification and durability vocabulary.
+- [ ] Assign decision owners and review dates; resolve open ADRs only with evidence.
+- [ ] Implement and test explicit execution-class enforcement in versioned contracts.
