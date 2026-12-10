@@ -38,7 +38,16 @@ export async function runAgenceDryRun({
       task_count: tasks.length, admitted_count: 0 };
   }
 
-  // The shared event contract requires task_id on every event. The executor\n  // reconciliation event is run-scoped, so anchor it to the first admitted task.\n  const executionAuditSink = {\n    append: (event) => auditSink.append({ ...event, task_id: event.task_id ?? admitted[0].task_id })\n  };\n\n  let execution;\n  try {\n    execution = await runDistributedSwarm({\n      tasks: admitted, provider, checker, auditSink: executionAuditSink, ledger,
+  // The shared event contract requires task_id on every event. The executor
+  // reconciliation event is run-scoped, so anchor it to the first admitted task.
+  const executionAuditSink = {
+    append: (event) => auditSink.append({ ...event, task_id: event.task_id ?? admitted[0].task_id })
+  };
+
+  let execution;
+  try {
+    execution = await runDistributedSwarm({
+      tasks: admitted, provider, checker, auditSink: executionAuditSink, ledger,
       maxConcurrentPerSwarm, maxRetries, timeoutMs, signal
     });
   } finally {
