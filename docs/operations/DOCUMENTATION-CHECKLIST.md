@@ -145,3 +145,18 @@
 ## Change control
 
 Update this checklist in the same pull request as the deliverable it tracks. For every item closed, add the source path and, where applicable, a test/run/commit/evidence link. Keep unresolved decisions visible rather than silently choosing defaults.
+
+
+## SF-001 backup, restore, and recovery journal
+
+- [x] Deterministic backup manifest and artifact checksum validation reference — Build 006.
+- [x] Local filesystem backup export, independent inventory verification, and isolated new-target restore reference — Build 007.
+- [x] File-backed hash-chained recovery journal and transaction/recovery lifecycle reducer reference — Build 008.
+- [ ] Cross-process locking, stale-lock recovery, and race-safe filesystem reservations.
+- [ ] Crash-safe journal checkpointing, compaction, and orphan-stage scavenging.
+- [ ] Database-native consistent snapshot, atomic transaction coupling, and idempotent replay.
+- [ ] Authenticated journal provenance, encryption/key management, and key rotation.
+- [ ] Process-kill, host-reboot, disk-full, and concurrent-writer fault drills.
+- [ ] Clean-checkout hosted CI evidence and security review.
+
+**Acceptance:** the reference modules pass clean-checkout CI; a named SF-001 storage engine provides consistent snapshots and atomic replay; recovery behavior is fault-tested on supported platforms; integrity and provenance are independently verified. Do not mark production recovery complete based on reference modules alone.
