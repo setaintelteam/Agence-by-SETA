@@ -188,3 +188,57 @@ test("passes a normalized immutable invocation to the adapter", async () => {
   assert.equal(result.adapter_result.result_version, "1.0.0");
   assert.equal(result.adapter_result.side_effects, "not_claimed");
 });
+
+test("enforces the declared deadline cooperatively and records TIMED_OUT", async () => {
+  const shortDescriptor = { ...descriptor, timeout_ms: 20 };
+  const waiting = {
+    descriptor: shortDescriptor,
+    async simulate(invocation) {
+      return await new Promise(resolve => {
+        invocation.signal.addEventListener("abort", () => resolve({ observed_abort: true }), { once: true });
+      });
+    }
+  };
+  const dispatcher = createDispatcher({ adapters: [waiting], ...testBoundaries() });
+  const result = await dispatcher.dispatch({ ...fixture, idempotency_key: "IDEMPOTENCY-TIMEOUT" }, credentials);
+  assert.equal(result.status, "TIMED_OUT");
+  assert.equal(result.events.at(-1).to, "TIMED_OUT");
+  assert.equal(result.adapter_result.status, "TIMED_OUT");
+  assert.equal(result.error.code, "adapter_timeout");
+  assert.equal(result.handler_may_still_be_running, true);
+});
+
+test("caller cancellation aborts the adapter and records CANCELLED", async () => {
+  const waiting = {
+    descriptor,
+    async simulate(invocation) {
+      return await new Promise(resolve => {
+        invocation.signal.addEventListener("abort", () => resolve({ observed_abort: true }), { once: true });
+      });
+    }
+  };
+  const dispatcher = createDispatcher({ adapters: [waiting], ...testBoundaries() });
+  const controller = new AbortController();
+  const pending = dispatcher.dispatch({ ...fixture, idempotency_key: "IDEMPOTENCY-CANCEL" }, {
+    ...credentials, signal: controller.signal
+  });
+  setTimeout(() => controller.abort(), 10);
+  const result = await pending;
+  assert.equal(result.status, "CANCELLED");
+  assert.equal(result.events.at(-1).to, "CANCELLED");
+  assert.equal(result.adapter_result.status, "CANCELLED");
+  assert.equal(result.error.code, "caller_cancelled");
+});
+
+test("already-aborted caller signal prevents adapter invocation", async () => {
+  let calls = 0;
+  const neverStart = { ...adapter, async simulate() { calls += 1; return {}; } };
+  const dispatcher = createDispatcher({ adapters: [neverStart], ...testBoundaries() });
+  const controller = new AbortController();
+  controller.abort();
+  const result = await dispatcher.dispatch({ ...fixture, idempotency_key: "IDEMPOTENCY-PRE-CANCEL" }, {
+    ...credentials, signal: controller.signal
+  });
+  assert.equal(result.status, "CANCELLED");
+  assert.equal(calls, 0);
+});
