@@ -36,6 +36,7 @@ request = AllocationRequest
   namespaceA
   "IDEMP-001"
   (ResourceVector 2 2048 1 4096 10000 1000)
+  virtualExecutionClassification
 
 main :: IO ()
 main = do
@@ -44,6 +45,10 @@ main = do
 
   assertEqual "request begins pending approval" (Just Requested)
     (allocationState <$> findAllocation (RequestId "REQ-001") submitted)
+  assertEqual "requested class is explicitly virtual" (Just virtualExecutionClassification)
+    (requestedExecutionClassification . allocationRequest <$> findAllocation (RequestId "REQ-001") submitted)
+  assertEqual "observed allocation boundary is virtual" (Just virtualExecutionClassification)
+    (allocationObservedExecutionClassification <$> findAllocation (RequestId "REQ-001") submitted)
   assertTrue "reservation before approval is blocked"
     (isLeft (reserveAllocation namespaceA "MEMBER-A" 101 (RequestId "REQ-001") submitted))
 
@@ -68,6 +73,10 @@ main = do
     (allocationState <$> findAllocation (RequestId "REQ-001") destroyed)
   assertEqual "audit sequence is append-only and ordered" [1..8]
     (map eventSequence (auditEvents destroyed))
+  assertTrue "audit events preserve requested virtual class"
+    (all ((== virtualExecutionClassification) . eventRequestedExecutionClassification) (auditEvents destroyed))
+  assertTrue "audit events preserve observed virtual class"
+    (all ((== virtualExecutionClassification) . eventObservedExecutionClassification) (auditEvents destroyed))
 
   duplicateSubmit <- rightOrFail (submitRequest namespaceA "MEMBER-A" 110 request submitted)
   assertEqual "same idempotency key and request does not duplicate allocation" submitted duplicateSubmit
@@ -75,8 +84,21 @@ main = do
   assertTrue "idempotency key cannot be reused for a different request"
     (isLeft (submitRequest namespaceA "MEMBER-A" 110 conflictingRequest submitted))
 
+  assertEqual "simulation cannot substitute for virtual allocation" (Left ExecutionClassMismatch)
+    (submitRequest namespaceA "MEMBER-A" 111
+      (request { requestId = RequestId "REQ-SIM", idempotencyKey = "IDEMP-SIM"
+               , requestedExecutionClassification = ExecutionClassification Simulation [] }) submitted)
+  assertEqual "physical cannot substitute for virtual allocation" (Left ExecutionClassMismatch)
+    (submitRequest namespaceA "MEMBER-A" 112
+      (request { requestId = RequestId "REQ-PHYS", idempotencyKey = "IDEMP-PHYS"
+               , requestedExecutionClassification = ExecutionClassification Physical ["evidence://pointer-only"] }) submitted)
+  assertEqual "physical without evidence reference is invalid" (Left InvalidExecutionClassification)
+    (submitRequest namespaceA "MEMBER-A" 113
+      (request { requestId = RequestId "REQ-PHYS-NO-EVIDENCE", idempotencyKey = "IDEMP-PHYS-NO-EVIDENCE"
+               , requestedExecutionClassification = ExecutionClassification Physical [] }) submitted)
+
   assertTrue "namespace isolation rejects cross-member access"
-    (isLeft (approveRequest (Namespace "member-B") "APPROVER-B" 111 (RequestId "REQ-001") submitted))
+    (isLeft (approveRequest (Namespace "member-B") "APPROVER-B" 114 (RequestId "REQ-001") submitted))
 
   oversized <- rightOrFail (newLedger capacity)
   let largeRequest = request
@@ -84,16 +106,20 @@ main = do
         , idempotencyKey = "IDEMP-LARGE"
         , requestedResources = ResourceVector 9 0 0 0 0 0
         }
-  largeSubmitted <- rightOrFail (submitRequest namespaceA "MEMBER-A" 112 largeRequest oversized)
-  largeApproved <- rightOrFail (approveRequest namespaceA "APPROVER-A" 113 (RequestId "REQ-LARGE") largeSubmitted)
+  largeSubmitted <- rightOrFail (submitRequest namespaceA "MEMBER-A" 115 largeRequest oversized)
+  largeApproved <- rightOrFail (approveRequest namespaceA "APPROVER-A" 116 (RequestId "REQ-LARGE") largeSubmitted)
   assertTrue "over-capacity reservation is rejected"
-    (isLeft (reserveAllocation namespaceA "APPROVER-A" 114 (RequestId "REQ-LARGE") largeApproved))
+    (isLeft (reserveAllocation namespaceA "APPROVER-A" 117 (RequestId "REQ-LARGE") largeApproved))
 
-  let negativeRequest = request { requestedResources = ResourceVector (-1) 0 0 0 0 0 }
+  let negativeRequest = request
+        { requestId = RequestId "REQ-NEG"
+        , idempotencyKey = "IDEMP-NEG"
+        , requestedResources = ResourceVector (-1) 0 0 0 0 0
+        }
   assertTrue "negative resources are rejected"
-    (isLeft (submitRequest namespaceA "MEMBER-A" 115 negativeRequest emptyLedger))
+    (isLeft (submitRequest namespaceA "MEMBER-A" 118 negativeRequest emptyLedger))
 
-  putStrLn "SETA-VH-001 acceptance tests passed."
+  putStrLn "SETA-VH-001 execution-class acceptance tests passed."
 
 isLeft :: Either a b -> Bool
 isLeft (Left _) = True
