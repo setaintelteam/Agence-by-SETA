@@ -43,3 +43,6 @@ Use L0–L6 maturity levels from the repository README and attach evidence to ev
 
 
 - [SF-001 Recovery Authority 001](architecture/SF-001-APPEND-ONLY-LEDGER-001.md#10-recovery-authority-policy) — application-layer quorum approvals and audited recovery decisions; no automatic registry mutation.
+
+
+- [SF-001 Recovery Execution Bridge 001](architecture/SF-001-APPEND-ONLY-LEDGER-001.md#11-recovery-execution-bridge) — operator-gated execution of approved signer suspension/revocation decisions.
