@@ -6,7 +6,8 @@
   "description": "Versioned specifications and validation tools for Agence by SETA.",
   "scripts": {
     "test": "node --test",
-    "console:dev": "node src/console/start.mjs"
+    "console:dev": "node src/console/start.mjs",
+    "validate:schema": "node scripts/validate-task-envelope-schema.mjs"
   },
   "engines": {
     "node": ">=20"
