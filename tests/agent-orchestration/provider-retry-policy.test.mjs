@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {evaluateProviderRetry} from "../../src/agent-orchestration/provider-retry-policy.mjs";
+const task={idempotency_key:"stable-key",requested_capabilities:["read","propose"]};
+test("refuses retries when provider semantics are undeclared",()=>assert.equal(evaluateProviderRetry({providerContract:{},task,attempt:1,failureClass:"transient_before_acceptance"}).retry,false));
+test("refuses retry when side-effecting provider declares no idempotency",()=>assert.equal(evaluateProviderRetry({providerContract:{idempotency_semantics:"none"},task,attempt:1,failureClass:"transient_before_acceptance"}).code,"PROVIDER_NOT_IDEMPOTENT"));
+test("allows bounded retry with stable idempotency key",()=>assert.equal(evaluateProviderRetry({providerContract:{idempotency_semantics:"idempotency_key"},task,attempt:1,failureClass:"transient_before_acceptance"}).retry,true));
+test("rejects retry after provider acceptance may have occurred",()=>assert.equal(evaluateProviderRetry({providerContract:{idempotency_semantics:"idempotency_key"},task,attempt:1,failureClass:"timeout_after_acceptance"}).retry,false));
+test("rejects read-only semantic for non-read-only task",()=>assert.equal(evaluateProviderRetry({providerContract:{idempotency_semantics:"read_only"},task,attempt:1,failureClass:"transient_before_acceptance"}).code,"READ_ONLY_TASK_REQUIRED"));
+test("caps retry count",()=>assert.equal(evaluateProviderRetry({providerContract:{idempotency_semantics:"idempotency_key"},task,attempt:2,failureClass:"transient_before_acceptance"}).retry,false));
