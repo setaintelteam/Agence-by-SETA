@@ -25,9 +25,8 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
-          cache: "npm"
-      - name: Install locked dependencies
-        run: npm ci --ignore-scripts --no-audit
+      - name: Install pinned package dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
       - name: Enforce dependency security audit
         run: npm audit --audit-level=moderate
       - name: Validate Task Envelope JSON Schema Draft 2020-12
