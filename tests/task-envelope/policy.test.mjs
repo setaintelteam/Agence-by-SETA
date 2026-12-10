@@ -1,0 +1,117 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { evaluateTaskPolicy } from "../../src/task-envelope/policy.mjs";
+
+const fixture = JSON.parse(
+  readFileSync(new URL("../../examples/task-envelope/test-only-example.json", import.meta.url), "utf8")
+);
+const context = {
+  authenticatedActor: { principal_id: fixture.actor.principal_id },
+  grantedCapabilities: ["seta.docs.validate", "docs.validate"]
+};
+const liveEnvelope = {
+  ...fixture,
+  mode: "live",
+  authorization: { decision: "APPROVED", scope: ["records.read"] },
+  task_type: "seta.records.read"
+};
+const validApproval = {
+  decision: "APPROVED",
+  task_id: liveEnvelope.task_id,
+  task_type: liveEnvelope.task_type,
+  scope: ["records.read"],
+  approver_id: "APPROVER-001",
+  approved_at: "2026-12-09T10:00:00Z",
+  expires_at: "2026-12-09T12:00:00Z"
+};
+
+test("denies when authenticated actor does not match envelope actor", () => {
+  const result = evaluateTaskPolicy(fixture, {
+    ...context,
+    authenticatedActor: { principal_id: "OTHER-ACTOR" }
+  });
+  assert.equal(result.code, "ACTOR_NOT_AUTHENTICATED_OR_MISMATCHED");
+});
+
+test("denies when task capability is missing", () => {
+  const result = evaluateTaskPolicy(fixture, {
+    ...context,
+    grantedCapabilities: []
+  });
+  assert.equal(result.code, "CAPABILITY_NOT_GRANTED");
+});
+
+test("denies explicit DENY decisions", () => {
+  const result = evaluateTaskPolicy({
+    ...fixture,
+    authorization: { ...fixture.authorization, decision: "DENY" }
+  }, context);
+  assert.equal(result.code, "EXPLICITLY_DENIED");
+});
+
+test("allows TEST_ONLY in simulation and test modes", () => {
+  for (const mode of ["simulation", "test"]) {
+    const result = evaluateTaskPolicy({ ...fixture, mode }, context);
+    assert.equal(result.allowed, true);
+    assert.equal(result.mode, mode);
+  }
+});
+
+test("denies TEST_ONLY in live mode", () => {
+  const result = evaluateTaskPolicy({ ...fixture, mode: "live" }, context);
+  assert.equal(result.code, "TEST_ONLY_CANNOT_RUN_LIVE");
+});
+
+test("requires a trusted approval record for live execution", () => {
+  const result = evaluateTaskPolicy(liveEnvelope, {
+    ...context,
+    grantedCapabilities: ["seta.records.read"]
+  }, new Date("2026-12-09T11:00:00Z"));
+  assert.equal(result.code, "TRUSTED_LIVE_APPROVAL_REQUIRED");
+});
+
+test("denies live approval task or type mismatch", () => {
+  const result = evaluateTaskPolicy(liveEnvelope, {
+    ...context,
+    grantedCapabilities: ["seta.records.read"],
+    approvalRecord: { ...validApproval, task_type: "seta.other" }
+  }, new Date("2026-12-09T11:00:00Z"));
+  assert.equal(result.code, "APPROVAL_TASK_MISMATCH");
+});
+
+test("denies live approval scope mismatch", () => {
+  const result = evaluateTaskPolicy(liveEnvelope, {
+    ...context,
+    grantedCapabilities: ["seta.records.read"],
+    approvalRecord: { ...validApproval, scope: ["records.write"] }
+  }, new Date("2026-12-09T11:00:00Z"));
+  assert.equal(result.code, "APPROVAL_SCOPE_MISMATCH");
+});
+
+test("denies approval that is not yet valid", () => {
+  const result = evaluateTaskPolicy(liveEnvelope, {
+    ...context,
+    grantedCapabilities: ["seta.records.read"],
+    approvalRecord: validApproval
+  }, new Date("2026-12-09T09:00:00Z"));
+  assert.equal(result.code, "APPROVAL_NOT_YET_VALID");
+});
+
+test("denies expired approval", () => {
+  const result = evaluateTaskPolicy(liveEnvelope, {
+    ...context,
+    grantedCapabilities: ["seta.records.read"],
+    approvalRecord: validApproval
+  }, new Date("2026-12-09T12:00:00Z"));
+  assert.equal(result.code, "APPROVAL_EXPIRED");
+});
+
+test("allows a current matching trusted live approval", () => {
+  const result = evaluateTaskPolicy(liveEnvelope, {
+    ...context,
+    grantedCapabilities: ["seta.records.read"],
+    approvalRecord: validApproval
+  }, new Date("2026-12-09T11:00:00Z"));
+  assert.deepEqual(result, { allowed: true, code: "LIVE_APPROVAL_VERIFIED", mode: "live" });
+});
