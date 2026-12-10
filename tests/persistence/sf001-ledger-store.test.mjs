@@ -51,6 +51,25 @@ test("same-event replay is idempotent through the filesystem store", async () =>
   assert.equal((await ledger.verify()).entry_count, 1);
 }));
 
+test("concurrent identical event replay resolves to one committed entry", async () => withRoot(async rootDir => {
+  const namespace = await createFilesystemJsonAdapter({ rootDir })
+    .openQualificationNamespace("ledger-replay-race-001");
+  const ledgerA = createSf001Ledger({
+    store: createFilesystemSf001LedgerStore({ namespace }),
+    clock: () => new Date("2026-12-10T13:00:00.000Z")
+  });
+  const ledgerB = createSf001Ledger({
+    store: createFilesystemSf001LedgerStore({ namespace }),
+    clock: () => new Date("2026-12-10T13:00:00.000Z")
+  });
+  const results = await Promise.all([
+    ledgerA.append({ event_id: "same-race-event", payload: { value: 42 } }),
+    ledgerB.append({ event_id: "same-race-event", payload: { value: 42 } })
+  ]);
+  assert.deepEqual(results.map(result => result.disposition).sort(), ["accepted", "duplicate"]);
+  assert.equal((await ledgerA.verify()).entry_count, 1);
+}));
+
 test("atomic append rejects stale heads rather than losing concurrent ledger writes", async () => withRoot(async rootDir => {
   const namespace = await createFilesystemJsonAdapter({ rootDir })
     .openQualificationNamespace("ledger-race-001");
