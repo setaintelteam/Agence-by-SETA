@@ -2,6 +2,17 @@ name: Agence Repository Tests
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - "sprint-003/**"
+    paths:
+      - "src/**"
+      - "schemas/**"
+      - "examples/**"
+      - "tests/**"
+      - "specs/**"
+      - "package.json"
+      - ".github/workflows/task-envelope-tests.yml"
   pull_request:
     paths:
       - "src/**"
