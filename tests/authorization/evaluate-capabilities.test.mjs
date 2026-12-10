@@ -107,7 +107,7 @@ test("denies when the resource identity is incomplete", () => {
 });
 
 test("denies when trusted issuer configuration is missing", () => {
-  assert.equal(evaluateCapabilityRequest({ ...base, trustedIssuers: [] }).reason, "principal_not_verified");
+  assert.equal(evaluateCapabilityRequest({ ...base, trustedIssuers: [] }).reason, "invalid_request");
 });
 
 test("rejects impossible calendar timestamps", () => {
@@ -118,4 +118,140 @@ test("rejects impossible calendar timestamps", () => {
 test("rejects malformed evaluation timestamp", () => {
   const result = evaluateCapabilityRequest({ ...base, now: "2026-12-09 20:00:00" });
   assert.equal(result.reason, "invalid_request");
+});
+
+test("accepts fractional seconds with a numeric UTC offset", () => {
+  const result = evaluateCapabilityRequest({
+    ...base,
+    now: "2026-12-09T15:00:00.125-05:00",
+    grants: [{
+      ...base.grants[0],
+      valid_from: "2026-12-01T00:00:00.000Z",
+      expires_at: "2027-01-01T00:00:00.000+00:00"
+    }]
+  });
+  assert.equal(result.decision, "ALLOW");
+});
+
+test("rejects invalid month, day, leap day, clock time, and UTC offset", () => {
+  for (const now of [
+    "2026-13-01T00:00:00Z",
+    "2026-04-31T00:00:00Z",
+    "2025-02-29T00:00:00Z",
+    "2026-12-09T24:00:00Z",
+    "2026-12-09T20:00:00+24:00",
+    "2026-12-09T20:00:00+00:60"
+  ]) {
+    assert.equal(evaluateCapabilityRequest({ ...base, now }).reason, "invalid_request", now);
+  }
+});
+
+test("rejects whitespace-only principal, issuer, operation, and resource identifiers", () => {
+  assert.equal(evaluateCapabilityRequest({
+    ...base, principal: { ...base.principal, principal_id: "   " }
+  }).reason, "principal_not_verified");
+  assert.equal(evaluateCapabilityRequest({
+    ...base, principal: { ...base.principal, issuer: " " }
+  }).reason, "principal_not_verified");
+  assert.equal(evaluateCapabilityRequest({
+    ...base, operation: { ...base.operation, operation_id: " " }
+  }).reason, "operation_not_enabled_or_invalid");
+  assert.equal(evaluateCapabilityRequest({
+    ...base, resource: { ...base.resource, resource_id: " " }
+  }).reason, "invalid_resource_scope");
+});
+
+test("rejects empty, whitespace-only, and duplicate required capabilities", () => {
+  for (const required_capabilities of [[], [""], ["   "], ["repo.file.read", "repo.file.read"]]) {
+    assert.equal(evaluateCapabilityRequest({
+      ...base, operation: { ...base.operation, required_capabilities }
+    }).reason, "operation_not_enabled_or_invalid");
+  }
+});
+
+test("rejects blank mode and malformed trusted issuer configuration", () => {
+  assert.equal(evaluateCapabilityRequest({ ...base, mode: " " }).reason, "invalid_request");
+  assert.equal(evaluateCapabilityRequest({ ...base, trustedIssuers: [" "] }).reason, "invalid_request");
+});
+
+test("does not turn a policy allow into execution authorization", () => {
+  const result = evaluateCapabilityRequest(base);
+  assert.equal(result.decision, "ALLOW");
+  assert.equal(Object.hasOwn(result, "execution_authorized"), false);
+});
+
+
+test("treats the grant valid_from instant as inclusive", () => {
+  const grant = { ...base.grants[0], valid_from: base.now };
+  assert.equal(evaluateCapabilityRequest({ ...base, grants: [grant] }).decision, "ALLOW");
+});
+
+test("treats the grant expires_at instant as exclusive", () => {
+  const grant = { ...base.grants[0], expires_at: base.now };
+  assert.equal(evaluateCapabilityRequest({ ...base, grants: [grant] }).decision, "DENY");
+});
+
+test("ignores an expired deny grant and preserves a valid allow grant", () => {
+  const expiredDeny = {
+    ...base.grants[0],
+    grant_id: "grant-expired-deny",
+    effect: "deny",
+    valid_from: "2026-12-01T00:00:00Z",
+    expires_at: "2026-12-09T19:59:59Z"
+  };
+  const result = evaluateCapabilityRequest({ ...base, grants: [...base.grants, expiredDeny] });
+  assert.equal(result.decision, "ALLOW");
+});
+
+test("ignores a revoked deny grant and preserves a valid allow grant", () => {
+  const revokedDeny = {
+    ...base.grants[0],
+    grant_id: "grant-revoked-deny",
+    effect: "deny",
+    status: "revoked"
+  };
+  const result = evaluateCapabilityRequest({ ...base, grants: [...base.grants, revokedDeny] });
+  assert.equal(result.decision, "ALLOW");
+});
+
+
+test("blocks live mode even when an otherwise matching live grant exists", () => {
+  const liveOperation = { ...base.operation, allowed_modes: ["live"] };
+  const liveGrant = { ...base.grants[0], mode: "live" };
+  const result = evaluateCapabilityRequest({
+    ...base, operation: liveOperation, mode: "live", grants: [liveGrant]
+  });
+  assert.equal(result.decision, "DENY");
+  assert.equal(result.reason, "live_mode_blocked");
+});
+
+test("rejects unsupported execution modes", () => {
+  const result = evaluateCapabilityRequest({ ...base, mode: "production" });
+  assert.equal(result.decision, "DENY");
+  assert.equal(result.reason, "invalid_request");
+});
+
+
+test("does not treat caller role or identity_verified claims as principal evidence", () => {
+  const principal = {
+    principal_id: "member-1",
+    status: "active",
+    issuer: "identity.example.test",
+    role: "admin",
+    identity_verified: true
+  };
+  const result = evaluateCapabilityRequest({ ...base, principal });
+  assert.equal(result.decision, "DENY");
+  assert.equal(result.reason, "principal_not_verified");
+});
+
+test("does not treat an untrusted issuer string as verified principal evidence", () => {
+  const principal = {
+    ...base.principal,
+    issuer: "untrusted.example.test",
+    evidence_status: "verified"
+  };
+  const result = evaluateCapabilityRequest({ ...base, principal });
+  assert.equal(result.decision, "DENY");
+  assert.equal(result.reason, "principal_not_verified");
 });
