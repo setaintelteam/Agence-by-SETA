@@ -158,3 +158,5 @@ The next large build adds three provider-neutral foundations while retaining a p
 - **S5-H audit event contract:** `schemas/agent-audit-event/1.0.0.schema.json` defines trace-linked decision events for proposals, planning, grant verification, delegation, context attachment, evaluation, rejection, and cancellation. The schema is a contract only; durable or tamper-evident storage is not implemented.
 
 The schema-validation script now compiles the context-packet and audit-event schemas in addition to the agent, swarm, delegation, and capability-grant schemas. Tests are authored but remain unexecuted until a clean runtime is available.
+
+The scheduler contract is versioned at `schemas/agent-schedule-plan/1.0.0.schema.json`. It fixes the plan execution class to `simulation`, task states to `planned`, and `dispatch_authorized` to `false`; it caps plans at 64 tasks and 100 budget units. The schema compiler includes this contract.
