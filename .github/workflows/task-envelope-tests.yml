@@ -1,13 +1,19 @@
 name: Task Envelope Tests
 
 on:
+  push:
+    branches: [main, console-seta-foundation-001]
   workflow_dispatch:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - "src/task-envelope/**"
+      - "src/console/**"
+      - "console/**"
       - "schemas/task-envelope/**"
       - "examples/task-envelope/**"
       - "tests/task-envelope/**"
+      - "tests/console/**"
       - "package.json"
       - ".github/workflows/task-envelope-tests.yml"
 
