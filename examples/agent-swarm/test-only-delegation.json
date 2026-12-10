@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "delegation_id": "DELEGATION-TEST-001",
+  "parent_agent_instance_id": "AGENT-ORCHESTRATOR-TEST-001",
+  "child_agent_instance_id": "AGENT-RESEARCH-TEST-001",
+  "parent_task_id": "TASK-ROOT-001",
+  "child_task_id": "TASK-RESEARCH-001",
+  "depth": 2,
+  "capability_refs": ["source.read", "evidence.record"],
+  "scope": {
+    "operation_ids": ["research.collect"],
+    "resource_ids": ["fixture-source-set-001"]
+  },
+  "execution_class": "simulation",
+  "budget_units": 20,
+  "timeout_seconds": 600,
+  "expires_at": "2027-01-01T00:00:00Z",
+  "status": "proposed",
+  "dispatch_authorized": false
+}
