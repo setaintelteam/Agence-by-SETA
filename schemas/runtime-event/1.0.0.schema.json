@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.invalid/schemas/runtime-event/1.0.0.schema.json",
+  "title": "SETA Runtime Event 1.0.0",
+  "type": "object",
+  "required": ["type", "task_id"],
+  "properties": {
+    "type": {"type":"string","enum":["task.assigned","task.retry_scheduled","provider.result","task.cancelled","task.checked","task.result","distributed_run.reconciled","batch.reconciled","idempotency.claimed","recovery.approved","recovery.abandoned","resource.reserved","resource.consumed","resource.released","authorization.denied","authorization.allowed"]},
+    "task_id": {"type":"string","minLength":1,"maxLength":160},
+    "swarm_id": {"type":"string","maxLength":80},
+    "agent_role": {"type":"string","maxLength":120},
+    "provider": {"type":"string","maxLength":120},
+    "provider_status": {"type":"string","maxLength":80},
+    "status": {"type":"string","maxLength":80},
+    "attempt": {"type":"integer","minimum":1},
+    "sequence": {"type":"integer","minimum":1},
+    "recorded_at": {"type":"string","format":"date-time"}
+  },
+  "additionalProperties": true,
+  "maxProperties": 32
+}
