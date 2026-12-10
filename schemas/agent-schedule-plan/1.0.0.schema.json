@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:agent-schedule-plan:1.0.0",
+  "title": "Agence Agent Schedule Plan 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "plan_id", "created_at", "execution_class", "total_budget_units", "tasks", "dispatch_authorized"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "plan_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "created_at": {"type": "string", "format": "date-time"},
+    "execution_class": {"const": "simulation"},
+    "total_budget_units": {"type": "integer", "minimum": 1, "maximum": 100},
+    "dispatch_authorized": {"const": false},
+    "tasks": {
+      "type": "array", "minItems": 1, "maxItems": 64,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["task_id", "ordinal", "state", "depends_on", "budget_units"],
+        "properties": {
+          "task_id": {"type": "string", "minLength": 1, "maxLength": 128},
+          "ordinal": {"type": "integer", "minimum": 1, "maximum": 64},
+          "state": {"const": "planned"},
+          "depends_on": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "budget_units": {"type": "integer", "minimum": 1, "maximum": 100},
+          "deadline_at": {"type": ["string", "null"], "format": "date-time"}
+        }
+      }
+    }
+  }
+}
