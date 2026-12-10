@@ -13,8 +13,8 @@
 
 ## A. Product and project definition
 
-- [x] Product/repository purpose and distinction from Agence by GPT — `README.md`.
-- [x] Project maturity scale and evidence convention — `README.md`.
+- [x] Product/repository purpose and distinction from Agence by GPT — README.md.
+- [x] Project maturity scale and evidence convention — README.md.
 - [ ] Product requirements document: users, core jobs, non-goals, constraints, measurable outcomes.
 - [ ] Glossary and canonical naming/terminology for Agence, SETA, SREEK OS, TRINE, TRIKA, SF-001, ATLAS, and FVGPU-001.
 - [ ] Release scope and roadmap with explicit dependencies and decision owners.
@@ -23,11 +23,11 @@
 
 ## B. Architecture and system boundaries
 
-- [x] Logical reference architecture — `docs/architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md`.
+- [x] Logical reference architecture — docs/architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md.
 - [x] Control-plane/data-plane distinction and adapter boundary — reference architecture.
-- [x] Make adapter mapping and unresolved numeric mappings — `docs/architecture/MAKE-TASK-ENVELOPE-ADAPTER-MAPPING.md`.
+- [x] Make adapter mapping and unresolved numeric mappings — docs/architecture/MAKE-TASK-ENVELOPE-ADAPTER-MAPPING.md.
 - [ ] Component-level diagrams and sequence diagrams for intake, validation, authorization, dispatch, execution, result, and audit.
-- [x] Initial architecture decision register artifact — `docs/architecture/DECISION-REGISTER-001.md` (decisions remain open).
+- [x] Initial architecture decision register artifact — docs/architecture/DECISION-REGISTER-001.md (decisions remain open).
 - [ ] Runtime/deployment decision record, including explicit alternatives and selection rationale.
 - [ ] Queue, retry, timeout, cancellation, concurrency, and idempotency architecture.
 - [ ] Failure-mode and dependency map.
@@ -36,27 +36,27 @@
 
 ## C. Contracts, APIs, and data
 
-- [x] Task Envelope v1 specification — `specs/agence/SETA-TASK-ENVELOPE-001.md`.
-- [x] Task Lifecycle v1 specification — `specs/agence/SETA-TASK-LIFECYCLE-001.md`.
-- [x] Task Envelope JSON Schema and test fixture — `schemas/task-envelope/` and `examples/task-envelope/`.
-- [x] Local validator and lifecycle helper exist — `src/task-envelope/`.
+- [x] Task Envelope v1 specification — specs/agence/SETA-TASK-ENVELOPE-001.md.
+- [x] Task Lifecycle v1 specification — specs/agence/SETA-TASK-LIFECYCLE-001.md.
+- [x] Task Envelope JSON Schema and test fixture — schemas/task-envelope/ and examples/task-envelope/.
+- [x] Local validator and lifecycle helper exist — src/task-envelope/.
 - [ ] OpenAPI/API surface specification for service endpoints and error responses.
 - [ ] Versioning, compatibility, deprecation, and migration policy for all public contracts.
-- [x] Initial operation/capability registry contract — `docs/governance/OPERATION-AND-CAPABILITY-REGISTRY-001.md` (proposal only; no legacy numeric meanings assigned).
-- [x] Draft operation-registry JSON Schema and proposed fixture — `schemas/operation-registry/` and `examples/operation-registry/` (structural checks only; Ajv conformance and negative fixtures open).
+- [x] Initial operation/capability registry contract — docs/governance/OPERATION-AND-CAPABILITY-REGISTRY-001.md (proposal only; no legacy numeric meanings assigned).
+- [x] Draft operation-registry JSON Schema and proposed fixture — schemas/operation-registry/ and examples/operation-registry/ (structural checks only; Ajv conformance and negative fixtures open).
 - [ ] Approved task-type catalogue and reviewed numeric compatibility mappings.
 - [ ] Result/evidence envelope and canonical evidence-reference format.
-- [x] Standards-based Draft 2020-12 schema validation script exists — `scripts/validate-task-envelope-schema.mjs`; hosted execution and broader fuzz/property coverage remain open.
+- [x] Standards-based Draft 2020-12 schema validation script exists — scripts/validate-task-envelope-schema.mjs; hosted execution and broader fuzz/property coverage remain open.
 
 **Acceptance:** all externally exchanged records are versioned, schema-validated, documented with examples, and covered by automated compatibility tests.
 
 ## D. Identity, authorization, and governance
 
-- [x] Safe execution modes and maturity gates — `docs/governance/SAFE-EXECUTION-AND-MATURITY.md`.
+- [x] Safe execution modes and maturity gates — docs/governance/SAFE-EXECUTION-AND-MATURITY.md.
 - [x] Explicit distinction between TEST_ONLY, simulation, test, and live posture in current design records.
-- [x] Initial identity/authorization trust-model artifact — `docs/governance/IDENTITY-AUTHORIZATION-TRUST-MODEL-001.md` (requirements only; no issuer selected).
+- [x] Initial identity/authorization trust-model artifact — docs/governance/IDENTITY-AUTHORIZATION-TRUST-MODEL-001.md (requirements only; no issuer selected).
 - [ ] Identity issuer, principal lifecycle, verification, expiry, and revocation implementation/verification.
-- [x] Initial permission/capability contract — `docs/governance/OPERATION-AND-CAPABILITY-REGISTRY-001.md` (proposal only; no grants or numeric scale assigned).
+- [x] Initial permission/capability contract — docs/governance/OPERATION-AND-CAPABILITY-REGISTRY-001.md (proposal only; no grants or numeric scale assigned).
 - [ ] Implemented permission/capability evaluation and scope rules.
 - [ ] Human approval workflow, approver authority, expiry, and revocation.
 - [ ] Threat model, abuse cases, data classification, privacy, and retention policy.
@@ -70,7 +70,7 @@
 - [x] Make mapping design and blockers — architecture mapping document.
 - [x] Initial operation/capability registry proposal — legacy Make numeric values remain unresolved.
 - [ ] Reviewed and approved Make operation/mode/permission numeric mappings.
-- [x] Initial provider adapter contract artifact — `docs/architecture/PROVIDER-ADAPTER-CONTRACT-001.md` (not yet certified).
+- [x] Initial provider adapter contract artifact — docs/architecture/PROVIDER-ADAPTER-CONTRACT-001.md (not yet certified).
 - [ ] Adapter interface implementation and conformance test suite.
 - [ ] Model-provider adapter contract: request/response, tool calls, streaming, usage, timeout, errors, and fallback policy.
 - [ ] Tool-provider adapter contract: scopes, permissions, idempotency, rate limits, and side-effect classification.
@@ -81,10 +81,11 @@
 
 ## F. Persistence and arithmetic ledger
 
-- [x] SF-001 ledger and persistence contract exists — `specs/sf-001/`.
+- [x] SF-001 ledger and persistence contract exists — specs/sf-001/.
 - [ ] Data model, consistency guarantees, transaction boundaries, and conflict policy.
 - [ ] Retention, backup, restore, export, deletion, and disaster-recovery procedures.
-- [x] SF-001 persistence qualification plan — `specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md`.
+- [x] SF-001 persistence qualification plan — specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md.
+- [x] Deterministic backup-manifest validator and restore-preflight reference layer — src/sf-001/backup-manifest.mjs; 13 local Node tests pass in the implementation harness. This does not perform backend backup or restore.
 - [ ] Qualification suite proving write/read integrity, durability, recovery, concurrency, and auditability.
 - [ ] Clear distinction between virtual storage model, local test fixtures, and a verified durable backend.
 
@@ -92,9 +93,9 @@
 
 ## G. TRINE, TRIKA, and cross-project specifications
 
-- [x] TRINE language baseline is preserved under `specs/trine/`.
-- [x] TRIKA language baseline is preserved under `specs/trika/`.
-- [x] Initial Haskell balanced-ternary/TAM package and Cabal test suite exist under `trine/`.
+- [x] TRINE language baseline is preserved under specs/trine/.
+- [x] TRIKA language baseline is preserved under specs/trika/.
+- [x] Initial Haskell balanced-ternary/TAM package and Cabal test suite exist under trine/.
 - [ ] GHC/Cabal compile and test evidence.
 - [ ] TRINE/TRIKA interoperability and conformance fixtures.
 - [ ] Explicit language/toolchain version and license decision (no license is selected on the user's behalf).
@@ -103,9 +104,9 @@
 
 ## H. Quality, testing, and release
 
-- [x] Node test command exists in `package.json`.
+- [x] Node test command exists in package.json.
 - [x] 22 local Node tests are recorded in the Sprint 001 execution log.
-- [x] GitHub Actions workflow exists under `.github/workflows/`.
+- [x] GitHub Actions workflow exists under .github/workflows/.
 - [ ] Confirm GitHub Actions run and preserve run URL/result (workflow now installs pinned Ajv/Ajv Formats and runs schema validation plus Node tests).
 - [ ] Add schema-standard conformance and coverage reporting.
 - [ ] Add security/dependency scanning and secret scanning review.
@@ -143,54 +144,3 @@
 ## Change control
 
 Update this checklist in the same pull request as the deliverable it tracks. For every item closed, add the source path and, where applicable, a test/run/commit/evidence link. Keep unresolved decisions visible rather than silently choosing defaults.
-
-
-## Sprint 002 tracking
-
-- [x] Sprint 002 plan created — `docs/operations/SPRINT-002-PLAN.md`.
-- [x] Initial architecture decision register created — decisions remain open.
-- [x] Initial identity/authorization trust model created — requirements only.
-- [x] Initial provider adapter contract created — implementation and conformance remain open.
-- [x] SF-001 persistence qualification plan created — no backend is certified.
-- [ ] Sprint 002 acceptance criteria and carryover issues closed with evidence.
-
-
-## Sprint 002 kickoff additions
-- [x] Threat Model 001 document created and indexed (L2 design baseline; verification backlog remains open).
-- [ ] Hosted Task Envelope CI passes against the corrected schema.
-- [ ] Identity and authorization threat tests implemented and passing.
-
-
-## Capability evaluation work
-
-- [x] Pure fail-closed capability evaluator and 14 denial/allow test cases committed (`src/authorization/`, `tests/authorization/`).
-- [x] Trust-boundary and limitations documented (`docs/governance/CAPABILITY-EVALUATION-REFERENCE-001.md`).
-- [ ] Run the committed Node test suite from a clean repository checkout and capture CI evidence. A temporary reconstructed Node 22.16.0 harness passed 14/14 cases; this is not a clean checkout.
-- [ ] Add cryptographic evidence verification, policy versioning, approval binding, durable audit, and revocation integration before production use.
-
-- [x] Capability grant Draft 2020-12 schema and non-authoritative fixture committed (`schemas/authorization/capability-grant/` and `examples/authorization/`).
-- [x] Registry validator expanded to cover reviewed legacy mapping evidence and capability grant positive/negative cases; full Ajv run remains pending.
-
-
-## Authorization decision record work
-
-- [x] Draft 1.0.0 decision-record schema and non-authoritative fixture committed (`schemas/authorization/decision-record/` and `examples/authorization/decision-record-test.json`).
-- [x] Contract documentation defines exact principal/operation/resource/mode/version/grant/approval/request-digest binding and explicitly states the record is not an execution token.
-- [x] Ajv validator extended with 10 positive/negative decision-record cases, including immutable `execution_authorized: false` and live-mode deny-only invariant.
-- [ ] Execute the full Ajv suite from a clean checkout and capture a successful hosted CI run.
-- [ ] Implement semantic time-window checks, canonical request hashing, cryptographic evidence verification, authoritative grant/approval resolution, revocation, and durable tamper-evident audit before integration.
-
-**Acceptance:** a decision record is accepted only when its digest matches the canonical request, evidence is independently verified, the decision is unexpired and correctly scoped, and the audit record is durably appended. Schema validity alone is insufficient.
-
-
-## Sprint 003 — larger sprint preparation
-
-- [x] Three-week Sprint 003 plan opened with five parallel workstreams and explicit acceptance gates.
-- [x] Sprint 003 execution log opened; preparation is separated from the formal execution window.
-- [x] Decision-record semantic validator implemented for canonical JSON SHA-256 digest binding, exact operation/resource/mode scope, timestamp ordering, expiry, and live-mode deny-only checks.
-- [x] Fourteen semantic validator tests authored; execution from a clean checkout and hosted CI evidence remain open.
-- [x] Aggregate command `npm run validate:all` added for schema validation and the Node test suite.
-- [ ] Generate and commit a reproducible package lock; verify clean install.
-- [ ] Obtain successful hosted CI evidence for the aggregate suite.
-
-**Boundary:** semantic validation does not authenticate identities, verify signatures, establish grant/approval authority, check authoritative revocation, or provide durable audit. It is not a production authorization boundary.
