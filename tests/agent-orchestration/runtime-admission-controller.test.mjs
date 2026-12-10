@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createRuntimeAdmissionController} from "../../src/agent-orchestration/runtime-admission-controller.mjs";
+import {createResourceGovernor} from "../../src/agent-orchestration/resource-governor.mjs";
+import {createInMemorySharedLedger} from "../../src/agent-orchestration/shared-ledger.mjs";
+import {createValidatedAuditSink} from "../../src/agent-orchestration/event-contract.mjs";
+function fixture(){const events=[];const auditSink=createValidatedAuditSink({append:async(event)=>{events.push(event);return event;}});const controller=createRuntimeAdmissionController({governor:createResourceGovernor(),ledger:createInMemorySharedLedger(),auditSink});return {controller,events};}
+const task=(extra={})=>({contract_version:"1.0.0",task_id:"admit-1",correlation_id:"c1",parent_task_id:null,agent_role:"planner",swarm_id:"engineering",objective:"Prepare a bounded proposal",acceptance_criteria:["review"],execution_mode:"simulation",budget:{max_model_calls:2,max_tool_calls:1,max_tokens:100},delegation_depth:0,delegation_limit:0,requested_capabilities:["read","propose"],evidence_required:true,idempotency_key:"idem-admit-1",...extra});
+test("admits scoped work with independent host grant and records evidence",async()=>{const f=fixture();const result=await f.controller.admit({task:task(),operation:"read",grants:["read"]});assert.equal(result.admitted,true);assert.equal(result.dispatch_authorized,false);assert.equal(f.events.length,2);});
+test("denies work when host grant is absent",async()=>{const f=fixture();const result=await f.controller.admit({task:task(),operation:"read"});assert.equal(result.admitted,false);assert.equal(result.code,"CAPABILITY_NOT_GRANTED");});
+test("charges and releases an admitted reservation",async()=>{const f=fixture();await f.controller.admit({task:task(),operation:"read",grants:["read"]});assert.equal((await f.controller.charge("admit-1","model_calls",1)).accepted,true);assert.equal((await f.controller.release("admit-1")).released,true);assert.equal(f.controller.snapshot().admitted.length,0);});
+test("rejects duplicate task admission and idempotency claims",async()=>{const f=fixture();await f.controller.admit({task:task(),operation:"read",grants:["read"]});assert.equal((await f.controller.admit({task:task(),operation:"read",grants:["read"]})).code,"TASK_ALREADY_ADMITTED");});
+test("never returns dispatch authorization",async()=>{const f=fixture();const result=await f.controller.admit({task:task(),operation:"propose",grants:["propose"]});assert.equal(result.dispatch_authorized,false);});
