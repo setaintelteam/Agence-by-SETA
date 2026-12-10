@@ -65,8 +65,11 @@ A maturity claim must link to evidence (commit, test output, integration record,
 │   ├── atlas/
 │   └── fvgpu/
 ├── examples/
+├── src/
+│   └── task-envelope/
 ├── tests/
-└── trine/
+├── trine/
+└── .github/workflows/
 ```
 
 ## Initial delivery sequence
