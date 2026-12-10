@@ -67,8 +67,8 @@ No test pass or production readiness is claimed in this log.
 
 ## Branch and hosted validation observation
 
-- Latest observed branch comparison during this build: 81 commits ahead of `main`, 1 commit behind; merge base remains `5a0b73aae4c228c0a91ec482e739d0e937fa7a88`. The main-only CI workflow commit remains unreconciled.
-- The latest observed push run before this log update was run `48487512121` against legacy workflow ID `447797433`, conclusion `startup_failure`. This is a workflow startup failure, not a test assertion result and not evidence that the new swarm tests passed or failed.
+- Latest observed branch comparison: 99 commits ahead of `main`, 15 behind; merge base `5a0b73aae4c228c0a91ec482e739d0e937fa7a88`. The branch remains diverged and must be reconciled before relying on hosted CI.
+- The latest observed push run for the current branch head was run `48508584205` against legacy workflow ID `447797433`, conclusion `startup_failure`. This is a workflow startup failure, not a test assertion result and not evidence that the new tests passed or failed.
 - No merge, PR update, workflow activation, provider call, paid usage, or production dispatch was performed.
 
 ## S5-B/C build record — structural layer
@@ -79,3 +79,11 @@ No test pass or production readiness is claimed in this log.
 - Added negative tests for capability escalation, wildcard grants, role mismatch, explicit deny, scope expansion, class substitution, virtual/physical/unknown classes, excess budget/time, expiry, forged parent references, self-delegation, and dispatch authorization.
 - The validator is deliberately not an identity provider or grant authority. Every result states `authorization_established: false`; no external execution is possible from this helper.
 - Extended `validate-agent-swarm-schemas.mjs` to include the delegation schema and fixture and semantic role checks. Tests and schema validation remain authored but unexecuted in a clean checkout.
+
+## Repository targeting correction
+
+During this build, several GitHub content updates were mistakenly sent to the default branch. The seven files created by those updates were then removed from `main` in explicit cleanup commits; checks confirm those seven paths are absent from `main` and present on `sprint-003-next-wave`. No pre-existing main-branch file was overwritten, no merge or force-push occurred, and the main-branch commit history was not rewritten. The cleanup commits remain in main history, so the branch comparison now reports 15 main-only commits. All subsequent sprint writes explicitly target `sprint-003-next-wave`.
+
+## Verification environment
+
+A clean checkout could not be obtained because the execution environment could not resolve `github.com`. No local `npm ci`, schema validation, or Node test run is claimed. The hosted workflow currently fails at startup on the legacy workflow ID noted above; the new source and tests remain unverified.
