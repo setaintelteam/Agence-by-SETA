@@ -83,12 +83,15 @@ test("does not execute the same actor/idempotency key twice in one process", asy
   let calls = 0;
   const counted = { ...adapter, async simulate() { calls += 1; return { calls }; } };
   const dispatcher = createDispatcher({ adapters: [counted] });
-  const first = await dispatcher.dispatch(fixture, { authenticatedPrincipalId: "TEST-MEMBER-001" });
-  const second = await dispatcher.dispatch({ ...fixture, task_id: "ANOTHER-TASK-ID" }, {
-    authenticatedPrincipalId: "TEST-MEMBER-001"
-  });
+  const [first, second] = await Promise.all([
+    dispatcher.dispatch(fixture, { authenticatedPrincipalId: "TEST-MEMBER-001" }),
+    dispatcher.dispatch({ ...fixture, task_id: "ANOTHER-TASK-ID" }, {
+      authenticatedPrincipalId: "TEST-MEMBER-001"
+    })
+  ]);
   assert.equal(first.status, "SUCCEEDED");
-  assert.equal(second.duplicate, true);
+  assert.equal(second.status, "SUCCEEDED");
+  assert.equal([first, second].filter(result => result.duplicate === true).length, 1);
   assert.equal(calls, 1);
 });
 
