@@ -4,6 +4,7 @@ This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
 - [Sprint 008 — SF-001 ephemeral ledger reference](operations/SPRINT-008-SF001-LEDGER-REFERENCE.md)
+- [Sprint 008 — SF-001 idempotency lifecycle reference](operations/SPRINT-008-HOUR-02-IDEMPOTENCY-REFERENCE.md)
 - [Documentation completion checklist](operations/DOCUMENTATION-CHECKLIST.md)
 - [Sprint 001 plan](operations/SPRINT-001-PLAN.md)
 - [Sprint 001 execution log](operations/SPRINT-001-EXECUTION-LOG.md)
