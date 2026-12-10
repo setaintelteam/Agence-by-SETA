@@ -37,3 +37,7 @@ export {
   createTAMMachine,
   TAM_V1_OPCODES
 } from "./tam-machine.mjs";
+
+export {
+  createTAMMemory
+} from "./tam-memory.mjs";
