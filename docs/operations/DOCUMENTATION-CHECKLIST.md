@@ -85,7 +85,8 @@
 - [ ] Data model, consistency guarantees, transaction boundaries, and conflict policy.
 - [ ] Retention, backup, restore, export, deletion, and disaster-recovery procedures.
 - [x] SF-001 persistence qualification plan — specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md.
-- [x] Deterministic backup-manifest validator and restore-preflight reference layer — src/sf-001/backup-manifest.mjs; 13 local Node tests pass in the implementation harness. This does not perform backend backup or restore.
+- [x] Deterministic backup-manifest validator and restore-preflight reference layer — src/sf-001/backup-manifest.mjs; 13 local Node tests passed in an isolated implementation harness, but the committed 14-test suite remains unverified in hosted CI.
+- [x] Local filesystem backup reference adapter — src/sf-001/filesystem-backup-adapter.mjs; supports manifest-backed artifact export, independent file enumeration, byte verification, and isolated new-target restore. This is not connected to a live database and is not durability-certified; Build 007 test execution remains pending.
 - [ ] Qualification suite proving write/read integrity, durability, recovery, concurrency, and auditability.
 - [ ] Clear distinction between virtual storage model, local test fixtures, and a verified durable backend.
 
