@@ -229,3 +229,34 @@ test("dispatcher exception is recorded as an unknown execution outcome", async (
     assert.equal(terminal.at(-1).record.result.status, "INDETERMINATE");
   });
 });
+
+test("persistent coordinator refuses simulation mode in the TEST_ONLY lane", async () => {
+  await harness(async ({ store, coordinator }) => {
+    const result = await coordinator.submit({ ...fixture, mode: "simulation" }, {
+      authenticatedPrincipalId: "MEMBER-WAVE2-001", adapterVersion: "1.2.0"
+    });
+    assert.equal(result.status, "REJECTED");
+    assert.equal(result.error, "test_only_mode_required");
+    assert.equal((await store.list()).length, 0);
+  });
+});
+
+test("persistent coordinator refuses APPROVED authorization in the TEST_ONLY lane", async () => {
+  await harness(async ({ store, coordinator }) => {
+    const result = await coordinator.submit({
+      ...fixture,
+      authorization: {
+        decision: "APPROVED",
+        scope: ["docs.validate"],
+        approver: "TEST-APPROVER-001",
+        approved_at: "2026-12-09T20:00:00-05:00",
+        expires_at: "2026-12-10T20:00:00-05:00"
+      }
+    }, {
+      authenticatedPrincipalId: "MEMBER-WAVE2-001", adapterVersion: "1.2.0"
+    });
+    assert.equal(result.status, "REJECTED");
+    assert.equal(result.error, "test_only_authorization_required");
+    assert.equal((await store.list()).length, 0);
+  });
+});
