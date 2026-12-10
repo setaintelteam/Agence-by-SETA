@@ -1,4 +1,5 @@
 name: Task Envelope Tests
+# Sprint 002: standards-based Task Envelope schema validation and test suite
 
 on:
   push:
