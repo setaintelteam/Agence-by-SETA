@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:operation-registry-entry:1.0.0",
+  "title": "SETA Operation Registry Entry 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "registry_version",
+    "operation_id",
+    "status",
+    "description",
+    "input_schema",
+    "output_schema",
+    "required_capabilities",
+    "resource_scope",
+    "allowed_modes",
+    "side_effect_class",
+    "idempotency",
+    "limits",
+    "adapter_constraints",
+    "evidence_requirements"
+  ],
+  "properties": {
+    "registry_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "operation_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){2,}$",
+      "maxLength": 160
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "enabled",
+        "deprecated",
+        "disabled"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "input_schema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "output_schema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "required_capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){2,}$"
+      }
+    },
+    "resource_scope": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "allowed_modes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "simulation",
+          "test",
+          "live"
+        ]
+      }
+    },
+    "side_effect_class": {
+      "enum": [
+        "read_only",
+        "reversible_write",
+        "irreversible_write"
+      ]
+    },
+    "idempotency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "key_scope",
+        "duplicate_behavior"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "key_scope": {
+          "enum": [
+            "task",
+            "principal_task",
+            "resource_task",
+            "provider"
+          ]
+        },
+        "duplicate_behavior": {
+          "enum": [
+            "return_prior_result",
+            "reject_duplicate",
+            "reconcile_before_retry"
+          ]
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_rate_per_minute",
+        "max_payload_bytes",
+        "max_duration_seconds"
+      ],
+      "properties": {
+        "max_rate_per_minute": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_payload_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_duration_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_cost_minor_units": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "adapter_constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "adapter_id",
+          "minimum_version"
+        ],
+        "properties": {
+          "adapter_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minimum_version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "maximum_version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          }
+        }
+      }
+    },
+    "evidence_requirements": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
