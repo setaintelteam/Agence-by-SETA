@@ -94,3 +94,13 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 
 - Added Draft 2020-12 operation-registry entry schema at `schemas/operation-registry/1.0.0.schema.json` and a proposed non-enabled fixture at `examples/operation-registry/proposed-docs-task-validate.json`.
 - A lightweight structural check passed JSON parsing, required-field presence, top-level field allowlisting, identifier patterns, and allowed-mode checks. This is not Ajv/JSON Schema conformance; full validator coverage remains open.
+
+## S2-05 — SF-001 qualification harness initial implementation
+
+- Added `src/sf001/qualification.mjs` with the twelve stable SFQ identifiers and a backend-neutral evidence report builder.
+- Added `tests/sf-001/qualification.test.mjs` with eight tests covering stable IDs, NOT_RUN defaults, evidence requirements, partial results, full-pass gating, failure precedence, required provenance, and duplicate/unknown IDs.
+- Added `specs/sf-001/SF-001-QUALIFICATION-HARNESS-001.md` documenting the report contract and limitations.
+- Local Node.js v22.16.0 verification of the reconstructed source/test files: 8 tests passed, 0 failed. This is a focused local harness check, not a clean checkout or hosted CI result.
+- GitHub Actions runs on current main and this branch have been observed ending in startup_failure before job creation (zero jobs). Hosted verification remains blocked.
+- The connected GitHub account rejected pull-request creation with HTTP 403: at least one email address must be verified. The feature branch is committed but not merged.
+- No persistence backend is selected; ADR-003 remains OPEN. This harness does not prove storage durability, recovery, isolation, or production readiness.
