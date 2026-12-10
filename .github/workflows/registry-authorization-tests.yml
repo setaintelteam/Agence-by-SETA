@@ -31,7 +31,7 @@ jobs:
         with:
           node-version: "22"
       - name: Install pinned JSON Schema validator
-        run: npm install --no-save --no-package-lock ajv@8.17.1 ajv-formats@3.0.1
+        run: npm install --no-save --no-package-lock ajv@8.20.0 ajv-formats@3.0.1
       - name: Validate operation registry and capability grant schemas
         run: npm run validate:registry
       - name: Run unit and policy tests
