@@ -13,7 +13,6 @@ on:
       - "scripts/**"
       - "package.json"
       - "package-lock.json"
-      - "package-lock.json"
       - ".github/workflows/sprint-006-validation.yml"
   pull_request:
     branches: [main]
@@ -24,6 +23,7 @@ on:
       - "examples/**"
       - "scripts/**"
       - "package.json"
+      - "package-lock.json"
       - ".github/workflows/sprint-006-validation.yml"
   workflow_dispatch:
 
@@ -31,7 +31,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: sprint-006-validation-\${{ github.ref }}
+  group: sprint-007-validation-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
