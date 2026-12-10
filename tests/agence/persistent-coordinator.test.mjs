@@ -9,15 +9,16 @@ import { createAdapterContractRegistry } from "../../src/agence/adapter-contract
 import { createPersistentTaskCoordinator } from "../../src/agence/persistent-coordinator.mjs";
 
 const fixture = {
-  schema_version: "1.0.0",
+  envelope_version: "1.0.0",
   task_id: "WAVE2-TASK-001",
   task_type: "seta.docs.validate",
+  created_at: "2026-12-09T20:00:00-05:00",
   idempotency_key: "wave2-key-001",
   mode: "test",
-  actor: { principal_id: "MEMBER-WAVE2-001" },
+  actor: { principal_id: "MEMBER-WAVE2-001", principal_type: "human" },
   authorization: { decision: "TEST_ONLY", scope: ["docs.validate"] },
-  requested_capabilities: [],
-  payload: { target: "docs/index.md" }
+  payload: { target: "docs/index.md", operation: "validate" },
+  correlation_id: "WAVE2-CORRELATION-001"
 };
 
 async function harness(run, { terminalWriteFails = false } = {}) {
