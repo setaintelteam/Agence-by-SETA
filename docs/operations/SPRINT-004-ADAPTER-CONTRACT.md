@@ -20,7 +20,7 @@ Required fields:
 
 ## Invocation
 
-A normalized invocation binds task ID, adapter ID, idempotency key, mode, payload, and deadline. The optional runtime AbortSignal is passed in-process and is not a serializable credential or persisted task field. Only test/simulation modes are accepted.
+A normalized invocation binds task ID, adapter ID, idempotency key, mode, payload, and deadline. The dispatcher passes an in-process AbortSignal as a runtime-only field; it is not a serializable credential or persisted task field. Only test/simulation modes are accepted.
 
 ## Result and errors
 
@@ -42,4 +42,4 @@ Under `examples/adapters/`:
 - valid and live-mode-invalid invocations;
 - valid success and timeout results.
 
-Run with Node.js 20+ using `npm test`. Hosted CI and local execution remain blocked/unverified in the current environment; do not infer test success from committed files.
+Run with Node.js 20+ using `npm test`. Automated test execution remains unverified in the current environment; do not infer test success from committed files.
