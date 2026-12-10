@@ -1,12 +1,31 @@
 const EFFECTS = new Set(["allow", "deny"]);
 const GRANT_STATES = new Set(["active", "revoked"]);
+const EXECUTION_MODES = new Set(["simulation", "test", "live"]);
+const RFC3339 = /^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2}):(\\d{2})(?:\\.\\d+)?(Z|([+-])(\\d{2}):(\\d{2}))$/;
 
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
 function validTime(value) {
-  return typeof value === "string" && Number.isFinite(Date.parse(value));
+  if (typeof value !== "string") return false;
+  const match = RFC3339.exec(value);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const hour = Number(match[4]);
+  const minute = Number(match[5]);
+  const second = Number(match[6]);
+  const offsetHour = match[9] === undefined ? 0 : Number(match[9]);
+  const offsetMinute = match[10] === undefined ? 0 : Number(match[10]);
+  const leapYear = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  const monthDays = [31, leapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  if (month < 1 || month > 12 || day < 1 || day > monthDays[month - 1] ||
+      hour > 23 || minute > 59 || second > 59 || offsetHour > 23 || offsetMinute > 59) {
+    return false;
+  }
+  return Number.isFinite(Date.parse(value));
 }
 
 function deny(reason, details = {}) {
@@ -24,17 +43,17 @@ export function evaluateCapabilityRequest(input) {
   if (!isRecord(principal) || !isRecord(operation) || !isRecord(resource) || !Array.isArray(grants) || !Array.isArray(trustedIssuers) || !validTime(now)) {
     return deny("invalid_request");
   }
-  if (typeof principal.principal_id !== "string" || principal.principal_id.length === 0 || principal.status !== "active" || principal.evidence_status !== "verified" || typeof principal.issuer !== "string" || !trustedIssuers.includes(principal.issuer)) {
+  if (typeof principal.principal_id !== "string" || principal.principal_id.trim().length === 0 || principal.status !== "active" || principal.evidence_status !== "verified" || typeof principal.issuer !== "string" || principal.issuer.trim().length === 0 || !trustedIssuers.includes(principal.issuer)) {
     return deny("principal_not_verified");
   }
-  if (operation.status !== "enabled" || typeof operation.operation_id !== "string" || !Array.isArray(operation.required_capabilities) || operation.required_capabilities.length === 0 || !Array.isArray(operation.allowed_modes)) {
+  if (operation.status !== "enabled" || typeof operation.operation_id !== "string" || operation.operation_id.trim().length === 0 || !Array.isArray(operation.required_capabilities) || operation.required_capabilities.length === 0 || !Array.isArray(operation.allowed_modes) || operation.allowed_modes.length === 0) {
     return deny("operation_not_enabled_or_invalid");
   }
-  if (!operation.allowed_modes.includes(mode)) return deny("mode_not_allowed");
-  if (typeof resource.resource_type !== "string" || typeof resource.resource_id !== "string" || !resource.resource_type || !resource.resource_id) {
+  if (!EXECUTION_MODES.has(mode) || !operation.allowed_modes.includes(mode)) return deny("mode_not_allowed");
+  if (typeof resource.resource_type !== "string" || typeof resource.resource_id !== "string" || resource.resource_type.trim().length === 0 || resource.resource_id.trim().length === 0) {
     return deny("invalid_resource_scope");
   }
-  if (operation.required_capabilities.some((capability) => typeof capability !== "string" || !capability)) {
+  if (operation.required_capabilities.some((capability) => typeof capability !== "string" || capability.trim().length === 0) || new Set(operation.required_capabilities).size !== operation.required_capabilities.length) {
     return deny("invalid_required_capability");
   }
 
