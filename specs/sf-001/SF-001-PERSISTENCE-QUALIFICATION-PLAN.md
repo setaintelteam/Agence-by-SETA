@@ -60,3 +60,8 @@ Record backend/version, configuration, test environment, dataset size, workload,
 ## Status language
 
 Until all required tests pass against a named backend, use: **“SF-001 persistence design specified; durable backend not yet qualified.”**
+
+
+## Executable harness
+
+See [SF-001 Qualification Harness 001](../../docs/architecture/SF-001-QUALIFICATION-HARNESS-001.md) for the backend-independent runner contract, base checks, skipped-check semantics, and evidence limits. The runner self-tests do not qualify a durable backend.
