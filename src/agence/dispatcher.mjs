@@ -16,19 +16,22 @@ function makeResult(envelope, status, extra = {}) {
     task_id: envelope.task_id,
     status,
     execution_mode: envelope.mode,
-    simulated: true,
-    side_effects_performed: false,
+    simulated: envelope.mode !== "live",
+    // A JavaScript callback is not sandboxed. Adapter code is trusted code;
+    // therefore the runtime cannot independently attest that it caused no effects.
+    side_effects_performed: "not_verified",
     completed_at: new Date().toISOString(),
     ...extra
   };
 }
 
 /**
- * Construct an in-memory, simulation-only Agence dispatcher.
+ * Construct an in-memory dispatcher whose policy rejects live execution.
  *
- * This is an initial local runtime foundation, not a durable queue or production
- * service. The caller must supply an authenticated principal from a trusted
- * identity boundary; matching an envelope field alone is not authentication.
+ * This is not a durable queue or production service. The caller must supply an
+ * authenticated principal from a trusted identity boundary; matching an envelope
+ * field alone is not authentication. Registered adapter callbacks are trusted
+ * application code and are not sandboxed by this runtime.
  */
 export function createDispatcher({ adapters = [], clock = () => new Date() } = {}) {
   const registry = new Map();
@@ -68,7 +71,7 @@ export function createDispatcher({ adapters = [], clock = () => new Date() } = {
           task_id: envelope?.task_id ?? null,
           status: "REJECTED",
           simulated: false,
-          side_effects_performed: false,
+          side_effects_performed: "not_applicable",
           errors: validation.errors
         };
       }
