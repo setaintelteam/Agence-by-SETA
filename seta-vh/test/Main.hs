@@ -69,6 +69,9 @@ main = do
 
   duplicateSubmit <- rightOrFail (submitRequest namespaceA "MEMBER-A" 110 request submitted)
   assertEqual "same idempotency key and request does not duplicate allocation" submitted duplicateSubmit
+  let conflictingRequest = request { requestId = RequestId "REQ-OTHER" }
+  assertTrue "idempotency key cannot be reused for a different request"
+    (isLeft (submitRequest namespaceA "MEMBER-A" 110 conflictingRequest submitted))
 
   assertTrue "namespace isolation rejects cross-member access"
     (isLeft (approveRequest (Namespace "member-B") "APPROVER-B" 111 (RequestId "REQ-001") submitted))
