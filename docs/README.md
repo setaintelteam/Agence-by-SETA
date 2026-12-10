@@ -3,6 +3,7 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [Sprint 009 — SF-001 audit event integration](operations/SPRINT-009-SF001-AUDIT-EVENT-INTEGRATION.md)
 - [Sprint 008 — SF-001 ephemeral ledger reference](operations/SPRINT-008-SF001-LEDGER-REFERENCE.md)
 - [Sprint 008 — SF-001 idempotency lifecycle reference](operations/SPRINT-008-HOUR-02-IDEMPOTENCY-REFERENCE.md)
 - [Documentation completion checklist](operations/DOCUMENTATION-CHECKLIST.md)
