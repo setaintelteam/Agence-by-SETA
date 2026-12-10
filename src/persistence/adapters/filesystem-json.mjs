@@ -10,15 +10,17 @@ function assertRunId(runId) {
 }
 
 function emptyState() {
-  return { version: STATE_VERSION, values: {}, events: [] };
+  return { version: STATE_VERSION, values: {}, events: [], logs: {} };
 }
 
 function validateState(state) {
   if (!state || typeof state !== "object" || state.version !== STATE_VERSION ||
       !state.values || typeof state.values !== "object" || Array.isArray(state.values) ||
-      !Array.isArray(state.events)) {
+      !Array.isArray(state.events) ||
+      (state.logs !== undefined && (!state.logs || typeof state.logs !== "object" || Array.isArray(state.logs)))) {
     throw new Error("filesystem adapter state is invalid or has an unsupported version");
   }
+  if (state.logs === undefined) state.logs = {};
   return state;
 }
 
@@ -139,6 +141,43 @@ export function createFilesystemJsonAdapter(options = {}) {
         },
         async readEvents() {
           return structuredClone((await loadState(statePath)).events);
+        },
+        async readAppendOnlyLog(logId) {
+          if (typeof logId !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._-]{2,79}$/.test(logId)) {
+            throw new TypeError("logId must be 3–80 safe identifier characters");
+          }
+          const state = await loadState(statePath);
+          return structuredClone(state.logs[logId] ?? []);
+        },
+        async appendLogEntry(logId, entry) {
+          if (typeof logId !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._-]{2,79}$/.test(logId)) {
+            throw new TypeError("logId must be 3–80 safe identifier characters");
+          }
+          if (!entry || typeof entry.event_id !== "string" || entry.event_id.length === 0 ||
+              !Number.isSafeInteger(entry.sequence) || entry.sequence < 1 ||
+              typeof entry.previous_hash !== "string" || typeof entry.hash !== "string") {
+            throw new TypeError("append-only log entry has an invalid envelope");
+          }
+          return enqueue(async () => {
+            const state = await loadState(statePath);
+            const entries = state.logs[logId] ?? [];
+            const duplicate = entries.find(item => item.event_id === entry.event_id);
+            if (duplicate) {
+              if (JSON.stringify(duplicate) !== JSON.stringify(entry)) {
+                throw new Error("append-only log event_id conflicts with an existing record");
+              }
+              return { disposition: "duplicate" };
+            }
+            const previous = entries.at(-1);
+            const expectedSequence = entries.length + 1;
+            const expectedPreviousHash = previous?.hash ?? "0".repeat(64);
+            if (entry.sequence !== expectedSequence || entry.previous_hash !== expectedPreviousHash) {
+              throw new Error("append-only log head conflict");
+            }
+            state.logs[logId] = [...entries, structuredClone(entry)];
+            await persist(state);
+            return { disposition: "accepted" };
+          });
         },
         async transact(operations) {
           if (!Array.isArray(operations) || operations.length === 0) throw new TypeError("transaction requires a non-empty operations array");
