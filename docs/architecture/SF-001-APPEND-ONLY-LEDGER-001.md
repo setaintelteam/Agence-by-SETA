@@ -40,7 +40,7 @@ Object keys are recursively sorted before hashing. Non-finite numbers, undefined
 - Reusing an event ID with a different payload fails.
 - Verification checks record shape, sequence, unique event IDs, previous-hash linkage, and each SHA-256 digest.
 - Export includes all entries, count, head hash, and a bundle checksum.
-- Import validates the bundle checksum and complete chain before writing; import requires an empty target ledger.
+- Import validates the bundle checksum and complete chain before writing; import requires an empty target ledger. Stores that implement `appendEntries()` receive the validated batch in one atomic write. Generic stores exposing only `appendEntry()` use a sequential fallback, which is validated before writing but is not all-or-nothing if a later storage write fails.
 
 ## 5. Filesystem store bridge and independent checkpoints
 
@@ -78,7 +78,7 @@ These tests are not yet executed; no pass claim is made.
 - This unkeyed hash chain does **not** authenticate the writer or prevent a privileged attacker from rewriting the entire ledger and recomputing every hash.
 - No digital signatures, key management, trusted timestamps, external anchoring, consensus, access control, encryption-at-rest, or multi-writer conflict resolution are implemented.
 - A store adapter must enforce append-only access and atomic append. The ledger module alone cannot enforce storage immutability.
-- No power-loss, host-restart, backup, or production durability claim follows from these tests.
+- No power-loss, host-restart, backup, or production durability claim follows from these tests. Atomic batch append is scoped to the single filesystem namespace instance and does not extend to multiple processes or hosts.
 - Financial values should use integer minor units or an explicitly specified decimal representation; binary floating-point amounts must not be treated as authoritative money.
 
 ## 8. Acceptance boundary
