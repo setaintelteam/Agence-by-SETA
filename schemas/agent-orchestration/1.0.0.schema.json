@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.example/schemas/agent-orchestration/1.0.0.schema.json",
+  "title": "SETA Agent Orchestration Envelope 1.0.0",
+  "description": "A bounded task envelope for coordinator, lead-agent, sub-agent, and swarm orchestration. Model output is not authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "task_id", "correlation_id", "agent_role", "swarm_id", "objective", "acceptance_criteria", "execution_mode", "budget", "delegation_depth", "delegation_limit", "requested_capabilities", "evidence_required", "idempotency_key"],
+  "properties": {
+    "contract_version": { "const": "1.0.0" },
+    "task_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "correlation_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "parent_task_id": { "type": ["string", "null"], "maxLength": 128 },
+    "agent_role": { "type": "string", "minLength": 1, "maxLength": 96 },
+    "swarm_id": { "enum": ["governance", "engineering", "validation", "systems"] },
+    "objective": { "type": "string", "minLength": 1, "maxLength": 4000 },
+    "acceptance_criteria": { "type": "array", "minItems": 1, "maxItems": 20, "items": { "type": "string", "minLength": 1, "maxLength": 500 } },
+    "input_refs": { "type": "array", "maxItems": 50, "items": { "type": "string", "minLength": 1, "maxLength": 2048 } },
+    "execution_mode": { "enum": ["simulation", "test", "read_only", "propose"] },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_model_calls", "max_tool_calls", "max_tokens"],
+      "properties": {
+        "max_model_calls": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "max_tool_calls": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "max_tokens": { "type": "integer", "minimum": 1, "maximum": 200000 }
+      }
+    },
+    "deadline": { "type": "string", "format": "date-time" },
+    "delegation_depth": { "type": "integer", "minimum": 0, "maximum": 2 },
+    "delegation_limit": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "requested_capabilities": { "type": "array", "uniqueItems": true, "maxItems": 12, "items": { "enum": ["read", "propose", "write_branch"] } },
+    "evidence_required": { "type": "boolean" },
+    "idempotency_key": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "approval_ref": { "type": ["string", "null"], "maxLength": 2048 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "delegation_depth": { "const": 2 } }, "required": ["delegation_depth"] },
+      "then": { "properties": { "delegation_limit": { "const": 0 } } }
+    },
+    {
+      "if": { "properties": { "execution_mode": { "enum": ["simulation", "test", "read_only", "propose"] } }, "required": ["execution_mode"] },
+      "then": { "properties": { "requested_capabilities": { "items": { "enum": ["read", "propose", "write_branch"] } } } }
+    }
+  ]
+}
