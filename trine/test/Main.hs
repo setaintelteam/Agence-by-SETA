@@ -23,6 +23,7 @@ main = do
   assertEqual "zero canonical form" [Zero] (getTrits (fromIntegerBalanced 0))
   assertEqual "negative one" [Minus] (getTrits (fromIntegerBalanced (-1)))
   assertEqual "positive one" [Plus] (getTrits (fromIntegerBalanced 1))
+  assertEqual "trailing zero normalization" [Plus] (getTrits (fromTrits [Plus, Zero, Zero]))
   assertEqual "balanced addition" 7
     (toIntegerBalanced (add (fromIntegerBalanced 4) (fromIntegerBalanced 3)))
   assertEqual "balanced subtraction" (-7)
@@ -38,6 +39,10 @@ main = do
   assertTrue "TAM addition overflow rejected" $
     case (toTAMWord tamMaximum, toTAMWord 1) of
       (Right a, Right b) -> isLeft (tamAdd a b)
+      _ -> False
+  assertTrue "TAM multiplication overflow rejected" $
+    case (toTAMWord tamMaximum, toTAMWord 2) of
+      (Right a, Right b) -> isLeft (tamMultiply a b)
       _ -> False
   putStrLn "TRINE arithmetic tests passed."
 
