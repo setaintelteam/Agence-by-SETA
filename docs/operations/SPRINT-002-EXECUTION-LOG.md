@@ -141,3 +141,12 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - The active Task Envelope Tests workflow file exists on the branch, but no green hosted run has been observed. CI remains blocked/unverified.
 - Local validation performed for the SF-001 harness only: 5/5 harness self-tests passed under Node.js 22.16.0. This did not execute the full repository test suite.
 - GitHub issue #13 progress update was rejected because the connected account has no verified email address; issue remains open. The repository execution log is the current progress record.
+
+
+## Local filesystem adapter experiment — 2026-12-10
+
+- Added `src/persistence/adapters/filesystem-json.mjs`, a local single-host JSON snapshot adapter for synthetic qualification data. It serializes writes within one process and uses temporary-file writes, fsync, rename, and best-effort directory sync.
+- Added `tests/persistence/filesystem-json.test.mjs` for separate-process reopen, concurrent in-process writes, event idempotency, prevalidated batch transactions, backup checksum/restore, and abandoned temporary-write recovery.
+- These five adapter tests are committed but have not yet run in hosted CI or a local repository checkout. Do not report them as passing.
+- The adapter is an experimental local qualification target only. It is not selected as the production SF-001 backend; separate-process reopen is not host-restart/power-loss evidence, and no multi-process/multi-host, encryption-at-rest, network, regional, or production durability claims are made.
+- SF-001 remains unqualified pending actual test execution, a reviewed failure model, and independent backup/recovery evidence.
