@@ -19,12 +19,14 @@
 
 ## Delivered implementation slices
 
+- task-contract-validator.mjs: combines core task policy and optional TRINE/TRIKA metadata validation.
+- runtime-admission-controller.mjs: composes capability decisions, resource reservation, idempotency claim, and validated audit records; it does not dispatch.
 - capability-policy.mjs
 - resource-governor.mjs
 - event-contract.mjs
 - provider-retry-policy.mjs
 - atlas-workload-planner.mjs
-- associated deterministic node:test suites
+- 10 deterministic test files for the Sprint 010 feature slices (38 newly authored test cases across the sprint)
 - JSON Schemas for runtime events, ATLAS workloads, and resource-governor limits
 - architecture, governance, provider, SF-001, and ATLAS contracts
 
@@ -40,6 +42,10 @@
 - [ ] ATLAS planner rejects physical execution claims and non-simulation modes.
 - [ ] No test depends on paid provider access or Make activation.
 - [ ] No maturity level above L3 is claimed until runner evidence exists.
+
+## Current verification record
+
+The branch is 26 commits ahead of Wave 004 with no divergence at the recorded comparison. GitHub still associates the observed push run with the prior deleted workflow registration and reports startup failure; the new Sprint 010 workflow file is committed, but a successful run has not yet been observed. Tests remain authored, not executed. Source and contracts are therefore L3 at most.
 
 ## Explicit exclusions
 
