@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://sreekforces.example/schemas/task-envelope/1.0.0.schema.json",
+  "$id": "urn:seta:schemas:task-envelope:1.0.0",
   "title": "SETA Task Envelope 1.0.0",
   "description": "Portable task request contract for Agence by SETA. Draft schema; replace the reserved example identifier before publication.",
   "type": "object",
