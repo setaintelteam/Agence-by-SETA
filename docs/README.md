@@ -38,3 +38,5 @@ Use L0–L6 maturity levels from the repository README and attach evidence to ev
 - [Agence Threat Model 001](governance/THREAT-MODEL-001.md) — trust boundaries, threat register, security invariants, and verification backlog.
 
 - [SF-001 Qualification Harness 001](architecture/SF-001-QUALIFICATION-HARNESS-001.md) — backend-independent qualification runner contract and limitations.
+
+- [SF-001 append-only integrity ledger](architecture/SF-001-APPEND-ONLY-LEDGER-001.md) — hash-chained event format, idempotency, verification, and export/import contract.
