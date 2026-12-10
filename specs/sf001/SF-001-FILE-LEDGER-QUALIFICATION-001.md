@@ -20,7 +20,7 @@ The journal identifies tasks with an assignment event but no terminal result eve
 
 ## Limits
 
-This is a durable local-file adapter for single-host test and development. It is not a distributed database, replicated storage, SF-001 production service, tamper-proof audit system, or backup strategy. SHA-256 chaining detects accidental modification and simple corruption; it does not authenticate writers or prevent an administrator from rewriting the entire journal. Lock directories left behind by a crashed process are not stolen automatically; an operator must verify the owner is no longer active before removing one.
+This is a durable local-file adapter for single-host test and development. It is not a distributed database, replicated storage, SF-001 production service, tamper-proof audit system, or backup strategy. SHA-256 chaining detects accidental modification and simple corruption; it does not authenticate writers or prevent an administrator from rewriting the entire journal. Lock directories contain an owner record with the process ID and creation time. A lock left behind by a crashed process is not stolen automatically; an operator must verify that process is no longer active before removing the lock directory. If the crash occurs before the owner record is written, the lock has no owner metadata and must be treated as requiring manual investigation.
 
 ## Qualification gates
 
