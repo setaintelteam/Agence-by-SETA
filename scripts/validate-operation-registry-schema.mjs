@@ -77,9 +77,28 @@ expect(validateDecision, "decision record requires audit correlation", Object.fr
 expect(validateDecision, "decision record rejects duplicate grant IDs", { ...decisionFixture, grant_ids: ["GRANT-TEST-001", "GRANT-TEST-001"] }, false);
 
 
+
+
+expect(validateRegistry, "whitespace-only operation description", { ...registryFixture, description: "   " }, false);
+expect(validateRegistry, "whitespace-only resource scope", { ...registryFixture, resource_scope: ["   "] }, false);
+expect(validateRegistry, "whitespace-only evidence requirement", { ...registryFixture, evidence_requirements: ["   "] }, false);
+expect(validateRegistry, "invalid adapter identifier", { ...registryFixture, adapter_constraints: [{ adapter_id: " ", minimum_version: "1.0.0" }] }, false);
+expect(validateRegistry, "negative legacy mapping value", { ...registryFixture, legacy_mappings: [{ ...reviewedLegacyMapping, value: -1 }] }, false);
+expect(validateRegistry, "whitespace-only mapping approver", { ...registryFixture, legacy_mappings: [{ ...reviewedLegacyMapping, approved_by: "   " }] }, false);
+
+const auditSchema = JSON.parse(readFileSync(new URL("../schemas/authorization/audit-event/1.0.0.schema.json", import.meta.url), "utf8"));
+const auditFixture = JSON.parse(readFileSync(new URL("../examples/authorization/audit-event-test.json", import.meta.url), "utf8"));
+const validateAudit = ajv.compile(auditSchema);
+
+expect(validateAudit, "non-authoritative authorization audit event fixture", auditFixture, true);
+expect(validateAudit, "audit event rejects execution authorization", { ...auditFixture, execution_authorized: true }, false);
+expect(validateAudit, "audit event rejects live allow", { ...auditFixture, mode: "live", decision: "allow", reason_code: "approved_scope_match", decision_status: "proposed" }, false);
+expect(validateAudit, "audit event requires request digest", Object.fromEntries(Object.entries(auditFixture).filter(([key]) => key !== "request_digest")), false);
+expect(validateAudit, "audit event rejects duplicate grant IDs", { ...auditFixture, grant_ids: ["GRANT-1", "GRANT-1"] }, false);
+
 if (failures > 0) {
   console.error(`${failures} schema validation case(s) failed.`);
   process.exitCode = 1;
 } else {
-  console.log("All operation registry, capability grant, and authorization decision-record schema cases passed.");
+  console.log("All operation registry, capability grant, decision-record, and audit-event schema cases passed.");
 }
