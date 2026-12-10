@@ -78,3 +78,34 @@ test("requires every capability when multiple capabilities are declared", () => 
   assert.equal(result.decision, "ALLOW");
   assert.equal(result.matched_capabilities.length, 2);
 });
+
+test("denies a principal from an untrusted issuer", () => {
+  const principal = { ...base.principal, issuer: "unknown.example.test" };
+  assert.equal(evaluateCapabilityRequest({ ...base, principal }).reason, "principal_not_verified");
+});
+
+test("denies grants that are not yet valid", () => {
+  const grants = [{ ...base.grants[0], valid_from: "2026-12-10T00:00:00Z" }];
+  assert.equal(evaluateCapabilityRequest({ ...base, grants }).decision, "DENY");
+});
+
+test("denies grants with an invalid or reversed validity interval", () => {
+  const invalid = [{ ...base.grants[0], valid_from: "not-a-time" }];
+  const reversed = [{ ...base.grants[0], valid_from: "2027-01-02T00:00:00Z", expires_at: "2027-01-01T00:00:00Z" }];
+  assert.equal(evaluateCapabilityRequest({ ...base, grants: invalid }).decision, "DENY");
+  assert.equal(evaluateCapabilityRequest({ ...base, grants: reversed }).decision, "DENY");
+});
+
+test("denies when operation does not permit the requested mode", () => {
+  const operation = { ...base.operation, allowed_modes: ["simulation"] };
+  assert.equal(evaluateCapabilityRequest({ ...base, operation }).reason, "mode_not_allowed");
+});
+
+test("denies when the resource identity is incomplete", () => {
+  const resource = { resource_type: "repository", resource_id: "" };
+  assert.equal(evaluateCapabilityRequest({ ...base, resource }).reason, "invalid_resource_scope");
+});
+
+test("denies when trusted issuer configuration is missing", () => {
+  assert.equal(evaluateCapabilityRequest({ ...base, trustedIssuers: [] }).reason, "principal_not_verified");
+});
