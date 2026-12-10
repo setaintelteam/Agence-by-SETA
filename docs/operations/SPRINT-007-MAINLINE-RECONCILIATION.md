@@ -88,3 +88,18 @@ The branch `package.json` matches `main` and declares Ajv `8.17.1`. The Sprint 0
 - Main: untouched.
 - PR/merge: none.
 - Deployment, Make activation, live dispatch, paid infrastructure, and physical GPU provisioning: none.
+
+
+## Sprint 007 — dependency hardening and follow-up push
+
+The repository manifest and the two pre-existing schema/test workflows were aligned to Ajv `8.20.0` on this branch:
+
+- `package.json` — Ajv devDependency updated from `8.17.1` to `8.20.0`.
+- `.github/workflows/registry-authorization-tests.yml` — explicit install pin updated to `8.20.0`.
+- `.github/workflows/task-envelope-tests.yml` — explicit install pin updated to `8.20.0`.
+
+This prevents those workflow install commands from reintroducing the older dependency when they run. The update is branch-only; no test execution is claimed.
+
+The push for the dependency-alignment commit `2889a1ca0238deefe47d4c24a02242fc982c9e32` generated run `48470876190`, again associated with deleted workflow ID `447797433` and conclusion `startup_failure`. CI routing therefore remains unresolved.
+
+Latest comparison against main at this checkpoint: 40 commits ahead, 1 behind; merge base remains `5a0b73aae4c228c0a91ec482e739d0e937fa7a88`. The incoming main commit's workflow file content is copied, but ancestry is not reconciled. Main remains untouched.
