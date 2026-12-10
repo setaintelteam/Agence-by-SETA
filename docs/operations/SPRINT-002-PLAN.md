@@ -2,8 +2,8 @@
 
 **Sprint ID:** SPRINT-002  
 **Preparation opened:** 2026-12-09  
-**Execution window:** 2026-12-16 through 2026-12-23 (America/New_York)  
-**Status:** Planning baseline; preparation opened 2026-12-09; execution begins 2026-12-16  
+**Execution window:** 2026-12-09 through 2026-12-16 (America/New_York)  
+**Status:** Active; kickoff 2026-12-09  
 **Primary objective:** Move Agence from its initial documentation baseline toward a reproducible, testable core with explicit trust, adapter, and persistence contracts.
 
 ## Sprint goal
@@ -84,12 +84,11 @@ Sprint 001 is not declared complete by opening Sprint 002. Carryover work must b
 
 | Date | Focus | Exit evidence |
 |---|---|---|
-| Dec 16 | Sprint kickoff and contract validation | Baseline test run and validator selected |
-| Dec 16 | Sprint kickoff and contract validation | Baseline test run and validator selected |
-| Dec 17–18 | Architecture and identity trust model | Reviewed decisions and threat boundaries |
-| Dec 19–20 | Adapter and persistence contracts | Interface and qualification matrices |
-| Dec 21–22 | Integration of documentation and CI evidence | Linked checks and clean-checkout instructions |
-| Dec 23 | Sprint review | Accepted work, carryovers, risks, Sprint 003 proposal |
+| Dec 9 | Kickoff; Task Envelope validation and CI diagnosis | Validator tests committed; hosted verification blocker recorded |
+| Dec 10–11 | Identity, authorization, and threat-model review | Threat register and security invariants |
+| Dec 12–13 | Provider adapter conformance fixtures | Read-only interface and negative fixtures |
+| Dec 14–15 | SF-001 qualification harness and integration | Measurable tests, evidence template, documentation review |
+| Dec 16 | Sprint review | Accepted work, carryovers, risks, Sprint 003 proposal |
 
 Dates are targets, not claims that work or tests have occurred. Preparation work performed before Dec 16 is tracked separately and does not count as sprint execution.
 
@@ -125,6 +124,7 @@ At close, record commit SHAs, CI run URLs, test commands, observed outcomes, lim
 - [Sprint 001 execution log](SPRINT-001-EXECUTION-LOG.md)
 - [Architecture decision register](../architecture/DECISION-REGISTER-001.md)
 - [Identity and authorization trust model](../governance/IDENTITY-AUTHORIZATION-TRUST-MODEL-001.md)
+- [Threat Model 001](../governance/THREAT-MODEL-001.md)
 - [Provider adapter contract](../architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [SF-001 persistence qualification plan](../../specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md)
 - [Operation and capability registry contract](../governance/OPERATION-AND-CAPABILITY-REGISTRY-001.md)
