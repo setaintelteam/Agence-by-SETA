@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sf-001:schema:trust-history-checkpoint:1.0.0",
+  "title": "SF-001 Trust History Checkpoint 001",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "version", "sequence", "head_hash"],
+  "properties": {
+    "format": { "const": "SF-001-TRUST-HISTORY-CHECKPOINT-001" },
+    "version": { "const": 1 },
+    "sequence": { "type": "integer", "minimum": 0 },
+    "head_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}
