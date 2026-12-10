@@ -112,6 +112,9 @@ A maturity claim must link to evidence (commit, test output, integration record,
 | TRINE / TRIKA | L1–L2 | Baselines preserved; a first Haskell balanced-ternary/TAM arithmetic package is committed but not yet compiled. No compiler/runtime is claimed. |
 | SETA-VH-001 | L3 source / unverified | Haskell virtual-resource ledger, lifecycle, TRINE arithmetic bridge, and TRIKA policy modules committed; GHC/Cabal compilation and acceptance tests remain unverified. Simulation-only; no physical hardware claims. |
 | SF-001 | L2 | Ledger and backend qualification requirements documented; durable persistence unverified. |
+| Native Agence dispatcher / coordination | L3 source / unverified | Test/simulation dispatcher plus persistent accepted/terminal event coordinator, exact-version adapter contracts, and restart-safe idempotency decisions committed. Tests are committed; hosted execution remains unverified. |
+| Native adapters | L3 source / unverified | SREEK OS desktop-session simulation, approval test intake, SREEK CHAT normalization, and FVGPU request validation carried forward on the current-main Wave 2 branch. No production identity, VM, LLM call, or physical GPU allocation. |
+| TRINE JavaScript reference kernel | L3 source / unverified | Balanced-ternary arithmetic, 27-trit ALU, register file, and three-trit unit carried forward. Not a compiler or TAM runtime; TRIKA implementation is not claimed. |
 
 ## Contribution and change control
 
