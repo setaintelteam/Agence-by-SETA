@@ -3,7 +3,7 @@ name: Task Envelope Tests
 
 on:
   push:
-    branches: [main, console-seta-foundation-001]
+    branches: [main, "**"]
   workflow_dispatch:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
@@ -23,7 +23,8 @@ on:
       - "scripts/**"
       - "tests/console/**"
       - "package.json"
-      - ".github/workflows/task-envelope-tests.yml"
+      - ".github/workflows/**"
+      - "package-lock.json"
 
 jobs:
   node-tests:
