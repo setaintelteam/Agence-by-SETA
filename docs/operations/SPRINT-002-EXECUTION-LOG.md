@@ -249,3 +249,13 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - Added `tests/persistence/sf001-recovery-authority.test.mjs` for quorum, denial, expiry, replay, signature, and tamper cases. Tests are committed but unexecuted; no local or hosted pass is claimed.
 - Security boundary: this is application-layer multisignature policy, not threshold cryptography. It emits an authorization decision only; it does not change trust-registry state, replace a root key, or execute recovery. Root compromise/loss still requires independently held, out-of-band recovery anchors and a separately controlled operator procedure.
 - Updated the SF-001 architecture specification and documentation index. Work remains on `sprint-004/active-execution`; `main`, production services, and Make scenarios were not changed or activated.
+
+
+## SF-001 Recovery Execution Bridge 001 — 2026-12-10
+
+- Added `src/persistence/sf001-recovery-execution-bridge.mjs` to connect verified quorum recovery decisions to the Trust Authority.
+- Execution requires a valid recovery audit chain, an authorized decision, a proposal still within its issue/expiry window, and a separate operator callback returning literal `true`.
+- `suspend_signer` withdraws only the `sf001.checkpoint.sign` purpose. `revoke_signer` revokes the key. Root-authority replacement is explicitly routed to an out-of-band procedure and cannot mutate the registry through this bridge.
+- Trust Authority root-signed events serve as execution records. Deterministic event IDs reconcile retries after a committed action.
+- Added `tests/persistence/sf001-recovery-execution-bridge.test.mjs` for suspension, revocation, operator denial, root replacement isolation, missing/expired decisions, and retry reconciliation. Tests are committed but unexecuted; no local or hosted pass is claimed.
+- Scope remains single-instance serialization only; no cross-process lock or atomic transaction spans the recovery and trust stores. The operator callback must be connected to a real authenticated approval channel before any deployment. No production activation, Make changes, or main-branch changes were made.
