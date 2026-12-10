@@ -54,9 +54,9 @@ function exactKeys(value, keys) {
 }
 
 function validateReport(report) {
-  if (!isRecord(report) || !REPORT_STATUSES.has(report.status) ||
+  if (!exactKeys(report, ["status", "anchor_status", "recovery", "trust", "finding_counts", "findings"]) || !REPORT_STATUSES.has(report.status) ||
       !["present", "anchor_missing", "anchor_invalid", "anchor_rollback_or_divergence"].includes(report.anchor_status) ||
-      !isRecord(report.recovery) || !isRecord(report.trust) ||
+      !exactKeys(report.recovery, ["sequence", "head_hash"]) || !exactKeys(report.trust, ["sequence", "head_hash"]) ||
       !Number.isSafeInteger(report.recovery.sequence) || report.recovery.sequence < 0 ||
       !Number.isSafeInteger(report.trust.sequence) || report.trust.sequence < 0 ||
       !/^[a-f0-9]{64}$/.test(report.recovery.head_hash) ||
@@ -104,6 +104,7 @@ function validateBundleShape(bundle) {
       !/^[a-f0-9]{64}$/.test(bundle.provenance.trust_head_hash) ||
       typeof bundle.provenance.generated_at !== "string" ||
       Number.isNaN(Date.parse(bundle.provenance.generated_at)) ||
+      new Date(bundle.provenance.generated_at).toISOString() !== bundle.provenance.generated_at ||
       bundle.provenance.time_source !== "caller_supplied_untrusted_clock" ||
       typeof bundle.bundle_hash !== "string" || !/^[a-f0-9]{64}$/.test(bundle.bundle_hash)) {
     throw new TypeError("invalid SF-001 evidence bundle structure");
