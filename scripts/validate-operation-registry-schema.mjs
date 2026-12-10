@@ -41,3 +41,21 @@ if (failures > 0) {
   console.error(`${failures} operation-registry schema test(s) failed.`);
   process.exitCode = 1;
 } else console.log("All operation-registry schema tests passed.");
+
+const reviewedLegacyMapping = {
+  transport: "make",
+  field: "operation_code",
+  value: 7,
+  mapping_version: "1.0.0",
+  approved_by: "registry-owner",
+  approved_at: "2026-12-09T20:00:00Z",
+  evidence_ref: "https://example.invalid/evidence/mapping-review"
+};
+expectValid("explicitly reviewed legacy mapping shape", {
+  ...fixture,
+  legacy_mappings: [reviewedLegacyMapping]
+});
+expectInvalid("legacy mapping requires approval evidence", {
+  ...fixture,
+  legacy_mappings: [{ ...reviewedLegacyMapping, approved_by: undefined }]
+});
