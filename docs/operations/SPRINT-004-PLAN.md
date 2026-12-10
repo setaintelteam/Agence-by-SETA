@@ -1,7 +1,7 @@
 # SETA BUILD SPRINT 004 — Security and Contract Hardening
 
 **Proposed window:** 2026-12-10 through 2026-12-16  
-**Status:** In progress — S4-01 and S4-02 implementation increment committed; automated verification pending  
+**Status:** In progress — S4-01/S4-02 interfaces and dispatcher integration committed; automated verification blocked  
 **Base:** `sprint-003/native-agence-core-v2`  
 **Working branch:** `sprint-004/security-and-contract-hardening`  
 **Prerequisite:** Review and resolve Sprint 003 PR #3 before treating this increment as integrated.
@@ -12,7 +12,7 @@ Harden the native Agence core's trust boundaries and adapter contracts. Convert 
 
 ## Starting point
 
-Sprint 003 provides an in-memory dispatcher, explicit adapter registry, fail-closed mode/capability evaluation, lifecycle integration, and simulation-only behavior. Its limitations remain: caller identity is not authenticated by the dispatcher; adapter callbacks are trusted JavaScript and are not sandboxed; idempotency is process-local; there is no durable event store, queue, identity provider, or production runtime. PR #3 is still a draft and its CI success does not establish production readiness.
+Sprint 003 provides an in-memory dispatcher, explicit adapter registry, fail-closed mode/capability evaluation, lifecycle integration, and simulation-only behavior. Sprint 004 now requires injected identity and approval verifiers at dispatch; those trusted implementations are not included. Adapter callbacks remain trusted JavaScript and are not sandboxed; idempotency is process-local; there is no durable event store, queue, identity provider, or production runtime. PR #3 is still a draft and its CI success does not establish production readiness.
 
 ## Work packages
 
