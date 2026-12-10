@@ -167,7 +167,8 @@
             "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
           }
         }
-      }
+      },
+      "uniqueItems": true
     },
     "evidence_requirements": {
       "type": "array",
@@ -176,6 +177,60 @@
       "items": {
         "type": "string",
         "minLength": 1
+      }
+    },
+    "legacy_mappings": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "transport",
+          "field",
+          "value",
+          "mapping_version",
+          "approved_by",
+          "approved_at",
+          "evidence_ref"
+        ],
+        "properties": {
+          "transport": {
+            "type": "string",
+            "minLength": 1
+          },
+          "field": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "mapping_version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "approved_by": {
+            "type": "string",
+            "minLength": 1
+          },
+          "approved_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "evidence_ref": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
       }
     }
   }
