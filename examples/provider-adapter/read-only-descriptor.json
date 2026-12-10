@@ -1,0 +1,33 @@
+{
+  "kind": "adapter_descriptor",
+  "adapter_id": "fixture.directory-read",
+  "adapter_version": "1.0.0",
+  "provider_id": "fixture.local",
+  "supported_operations": [
+    "directory.lookup"
+  ],
+  "required_capabilities": [
+    "directory.read"
+  ],
+  "supported_modes": [
+    "simulation",
+    "test"
+  ],
+  "input_schema_id": "directory.lookup.input/1.0.0",
+  "output_schema_id": "directory.lookup.output/1.0.0",
+  "side_effect_class": "read_only",
+  "idempotency": {
+    "required": false,
+    "scope": "none"
+  },
+  "timeout_ms": 5000,
+  "cancellation": true,
+  "health_check": "local_static",
+  "error_codes": [
+    "INPUT_INVALID",
+    "CAPABILITY_DENIED",
+    "MODE_UNSUPPORTED",
+    "DEADLINE_EXCEEDED",
+    "PROVIDER_UNAVAILABLE"
+  ]
+}
