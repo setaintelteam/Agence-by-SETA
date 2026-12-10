@@ -20,7 +20,7 @@ function requireText(value, label) {
 
 function validateArtifactPath(value) {
   requireText(value, 'artifact path');
-  if (value.startsWith('/') || value.includes('\\\\') || value.includes('\\0') || /^[A-Za-z]:/.test(value)) {
+  if (value.startsWith('/') || value.includes('\\') || value.includes('\0') || /^[A-Za-z]:/.test(value)) {
     fail('unsafe artifact path: ' + value);
   }
   const parts = value.split('/');
@@ -138,7 +138,7 @@ export async function exportFilesystemBackup({
     for (const artifact of prepared) {
       await writeBytes(resolveInside(stagingPath, artifact.path), artifact.bytes);
     }
-    await writeBytes(path.join(stagingPath, MANIFEST_FILE), Buffer.from(JSON.stringify(manifest, null, 2) + '\\n'));
+    await writeBytes(path.join(stagingPath, MANIFEST_FILE), Buffer.from(JSON.stringify(manifest, null, 2) + '\n'));
     await fs.rename(stagingPath, finalPath);
     return {
       backupId,
