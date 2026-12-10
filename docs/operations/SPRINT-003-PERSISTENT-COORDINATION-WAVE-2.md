@@ -37,7 +37,7 @@
 
 ## Tests committed
 
-`tests/agence/persistent-coordinator.test.mjs` covers accepted/terminal event ordering, terminal replay without repeat dispatch, changed-payload conflict, incomplete accepted claims, terminal write failure, exact adapter version rejection, and principal mismatch. The tests are committed but have not yet been executed in a successful CI run. A dedicated `.github/workflows/native-core-wave-2.yml` was added to run the complete schema and Node test suite on this branch.
+`tests/agence/persistent-coordinator.test.mjs` covers accepted/terminal event ordering, terminal replay without repeat dispatch, changed-payload conflict, incomplete accepted claims, terminal write failure, exact adapter and contract versions, principal mismatch, contract metadata parity, and orphaned terminal-event rejection. The tests are committed but have not yet been executed in a successful CI run. A dedicated `.github/workflows/native-core-wave-2.yml` was added to run the complete schema and Node test suite on this branch.
 
 ## Acceptance gates
 
