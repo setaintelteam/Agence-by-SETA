@@ -183,3 +183,8 @@ The first trust-verification component is implemented in `src/agents/verify-capa
 The verifier deliberately returns `authorization_established: false`. Cryptographic verification establishes that a trusted issuer signed the payload; it does not establish that the task should execute, that a child delegation is attenuated, or that a human approved a side effect. The issuer registry and revocation snapshot are trust inputs and must never be accepted from the grant itself or from an agent-controlled context packet. The initial schema and verifier are simulation-only. Key lifecycle, issuer enrollment, secure revocation distribution, parent-chain verification, and dispatch authorization remain separate work.
 
 The implementation does not create keys, provision issuers, persist trust roots, contact a revocation service, or invoke providers. Test keys are generated ephemerally inside unit tests only.
+
+
+### 5.3 Parent-chain grant attenuation
+
+`src/agents/verify-capability-grant-chain.mjs` accepts an ordered root-to-leaf list of signed grants. Each grant must independently pass issuer signature and revocation checks. Every child must identify the immediately preceding parent grant, parent agent instance, and parent task; child subject identity must be distinct; capability, operation, and resource sets must be subsets; execution class must be unchanged; child issuance cannot predate the parent; and child expiry cannot exceed parent expiry. Duplicate grant IDs and broken signatures fail closed. The chain result always reports `authorization_established: false`. A valid chain is not permission to dispatch or perform a side effect.
