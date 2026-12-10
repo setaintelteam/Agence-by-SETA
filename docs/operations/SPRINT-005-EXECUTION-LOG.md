@@ -1,7 +1,7 @@
 # Sprint 005 — Execution Log
 
 **Opened:** 2026-12-10 (America/New_York)  
-**Status:** Wave A foundation artifacts authored; validation pending.  
+**Status:** Wave A foundations and first S5-B/C structural delegation layer authored; validation pending.  
 **Branch:** `sprint-003-next-wave`  
 **Release:** Not released; no agent runtime or production dispatch is active.
 
@@ -17,10 +17,20 @@ See [Sprint 005 plan](SPRINT-005-PLAN.md) and [Agent and Swarm contract](../../s
 | `specs/agence/AGENCE-AGENT-SWARM-001.md` | Agent, delegation, swarm, context, evaluation, and trust contract | Authored |
 | `schemas/agent-definition/1.0.0.schema.json` | Versioned role/agent definition structure | Authored; schema validation pending |
 | `schemas/agent-swarm/1.0.0.schema.json` | Bounded swarm plan structure; dispatch must remain false | Authored; schema validation pending |
-| `examples/agent-swarm/agent-role-catalogue-0.1.0.json` | Twelve proposed specialist role definitions | Authored; catalogue validation pending |\n| `examples/agent-swarm/swarm-profile-catalogue-0.1.0.json` | Four proposed swarms: engineering, research, security, and operations | Authored |
-| `examples/agent-swarm/test-only-swarm-plan.json` | Three-node simulation-only example | Authored |\n| `examples/agent-swarm/research-agent-definition.json` | Proposed bounded research-role fixture | Authored |\n| `scripts/validate-agent-swarm-schemas.mjs` | Draft 2020-12 schema and fixture validation; role catalogue uniqueness check | Authored; execution pending |
+| `schemas/agent-delegation/1.0.0.schema.json` | Simulation-only, bounded delegation envelope | Authored; schema validation pending |
+| `examples/agent-swarm/agent-role-catalogue-0.1.0.json` | Twelve proposed specialist role definitions | Authored; catalogue validation pending |
+| `examples/agent-swarm/swarm-profile-catalogue-0.1.0.json` | Four proposed swarms: engineering, research, security, and operations | Authored |
+| `examples/agent-swarm/test-only-swarm-plan.json` | Three-node simulation-only example | Authored |
+| `examples/agent-swarm/research-agent-definition.json` | Proposed bounded research-role fixture | Authored |
+| `examples/agent-swarm/test-only-delegation.json` | Simulation-only research child delegation | Authored |
+| `scripts/validate-agent-swarm-schemas.mjs` | Draft 2020-12 schema and fixture validation; role catalogue uniqueness check | Authored; execution pending |
 | `src/agents/validate-swarm-plan.mjs` | Deterministic structural, DAG, depth, fan-out, and budget checks | Source authored; execution pending |
-| `tests/agents/validate-swarm-plan.test.mjs` | Negative and positive planner tests | Test source authored; execution pending |\n| `package.json` | Adds `validate:agent-swarm` to `validate:all` | Updated |
+| `src/agents/validate-agent-definition.mjs` | Agent role/capability definition consistency checks | Source authored; execution pending |
+| `src/agents/validate-delegation.mjs` | Capability, role, scope, class, depth, expiry, budget, and timeout attenuation checks | Source authored; execution pending |
+| `tests/agents/validate-swarm-plan.test.mjs` | Negative and positive planner tests | Test source authored; execution pending |
+| `tests/agents/validate-agent-definition.test.mjs` | Agent definition negative and positive cases | Test source authored; execution pending |
+| `tests/agents/validate-delegation.test.mjs` | Parent/child attenuation and escalation rejection cases | Test source authored; execution pending |
+| `package.json` | Adds `validate:agent-swarm` to `validate:all` | Updated |
 
 ## Implemented planning rules
 
@@ -33,7 +43,7 @@ See [Sprint 005 plan](SPRINT-005-PLAN.md) and [Agent and Swarm contract](../../s
 
 ## Important boundary
 
-The initial validator is a structural planning guard. It does not authenticate agent identities, verify capability grants, enforce a trusted issuer, dispatch tasks, invoke model providers, or establish durable audit. S5-B remains responsible for a separately reviewed capability attenuation boundary. The role catalogue is proposed data, not provisioned model instances.
+The swarm planner remains a structural planning guard. The new agent-definition and delegation validators also perform structural checks only: they do not authenticate agent identities, establish trusted grants, enforce an issuer or revocation authority, dispatch tasks, invoke model providers, or establish durable audit. Every delegation validation result explicitly returns `authorization_established: false`. The parent authority object must eventually be populated by a trusted runtime; caller-provided IDs are not proof of identity. The role catalogue is proposed data, not provisioned model instances.
 
 ## Validation record
 
@@ -48,8 +58,8 @@ No test pass or production readiness is claimed in this log.
 
 ## Follow-on build sequence
 
-1. Add an agent definition validator and catalogue consistency checks.
-2. Add capability attenuation and delegation validation.
+1. Add role-catalogue/schema consistency checks and complete the S5-B trust review.
+2. Add authenticated identity and grant issuer design; do not treat structural validation as authorization.
 3. Add hierarchy and DAG planner tests, including malformed and adversarial inputs.
 4. Add context packet provenance and sensitivity contract.
 5. Add simulated scheduler state machine and independent evaluation records.
@@ -60,3 +70,12 @@ No test pass or production readiness is claimed in this log.
 - Latest observed branch comparison during this build: 81 commits ahead of `main`, 1 commit behind; merge base remains `5a0b73aae4c228c0a91ec482e739d0e937fa7a88`. The main-only CI workflow commit remains unreconciled.
 - The latest observed push run before this log update was run `48487512121` against legacy workflow ID `447797433`, conclusion `startup_failure`. This is a workflow startup failure, not a test assertion result and not evidence that the new swarm tests passed or failed.
 - No merge, PR update, workflow activation, provider call, paid usage, or production dispatch was performed.
+
+## S5-B/C build record — structural layer
+
+- Added `validate-agent-definition.mjs` and tests for malformed role definitions, wildcard capabilities, overlapping allow/deny lists, invalid versions, and invalid limits.
+- Added a versioned delegation schema and test fixture. The schema fixes initial delegation execution to `simulation`, requires `status: proposed`, and fixes `dispatch_authorized: false`.
+- Added `validate-delegation.mjs`. It checks parent reference consistency, rejects self-delegation, restricts capabilities to the intersection of parent effective capabilities and child-role allow-list, enforces explicit denials, narrows operation/resource scope, preserves execution class, and bounds depth, budget, timeout, and expiry.
+- Added negative tests for capability escalation, wildcard grants, role mismatch, explicit deny, scope expansion, class substitution, virtual/physical/unknown classes, excess budget/time, expiry, forged parent references, self-delegation, and dispatch authorization.
+- The validator is deliberately not an identity provider or grant authority. Every result states `authorization_established: false`; no external execution is possible from this helper.
+- Extended `validate-agent-swarm-schemas.mjs` to include the delegation schema and fixture and semantic role checks. Tests and schema validation remain authored but unexecuted in a clean checkout.
