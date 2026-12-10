@@ -38,3 +38,8 @@ The repository's aggregate command remains `npm run validate:all`. The branch wo
 6. Keep SF-001 durability status unqualified until a named persistent backend passes the failure model in `SF-001-PERSISTENCE-QUALIFICATION-PLAN.md`.
 
 No Make scenario, external integration, production mode, paid service, or physical compute resource was changed or activated.
+
+
+## Hosted validation blocker
+
+Draft pull request creation was attempted but GitHub returned HTTP 403: at least one email address must be verified on the connected GitHub account. No PR was created, no PR-triggered workflow ran, and no clean-checkout or full-suite result is available. The branch remains unmerged; retry PR creation after the account verification prerequisite is resolved.
