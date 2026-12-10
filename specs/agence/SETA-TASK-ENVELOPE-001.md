@@ -1,4 +1,4 @@
-# SETA-TASK-ENVELOPE-001 — Task Envelope v1
+# SETA-TASK-ENVELOPE-001 — Task Envelope
 
 **Status:** Draft specification (L2).  
 **Purpose:** Define a portable, versioned task record shared by Agence services and downstream automation such as Make.
@@ -12,11 +12,11 @@
 - A task request is not proof that the task ran or succeeded.
 - Results must report actual execution state and evidence separately from requested intent.
 
-## Required fields
+## Required fields common to v1.0.0 and v1.1.0
 
 | Field | Meaning |
 |---|---|
-| `envelope_version` | Contract version; initial value `1.0.0`. |
+| `envelope_version` | Contract version: `1.0.0` or `1.1.0`. |
 | `task_id` | Caller-generated unique task identifier. |
 | `task_type` | Namespaced operation identifier. |
 | `created_at` | RFC 3339 timestamp. |
@@ -25,6 +25,24 @@
 | `authorization` | Explicit decision and scope for this operation. |
 | `idempotency_key` | Stable key used to prevent duplicate side effects. |
 | `payload` | Task-specific data validated by its own schema. |
+
+## Version 1.1.0 execution classification
+
+Version `1.1.0` adds the required `execution_classification` object:
+
+- `classification_version`: currently `1.0.0`.
+- `execution_class`: one of `unknown`, `simulation`, `virtual`, or `physical`.
+- `evidence_refs`: optional unique references; required and non-empty for a declared `physical` class.
+
+An evidence reference is only a pointer. Schema validation does not authenticate its source, integrity, freshness, or meaning and does not authorize physical execution. Physical execution remains disabled pending independent device/host evidence verification and a separate authorization/integration boundary.
+
+## Legacy compatibility and migration
+
+- Version `1.0.0` remains valid under its original schema and does not acquire an inferred execution class.
+- A consumer that needs a `1.1.0` envelope must use an explicit migration step.
+- The current migration helper maps a valid `1.0.0` envelope to `1.1.0` with `execution_class: "unknown"`.
+- It does not mutate the source object and refuses invalid inputs or non-`1.0.0` sources.
+- Do not infer classification from `mode`, device names, workload labels, target FPS, payload content, or evidence-reference strings.
 
 ## Optional fields
 
@@ -53,11 +71,11 @@ A state transition must be recorded with timestamp, actor/system, and reason. A 
 
 ## Result contract
 
-A result record should include `task_id`, `status`, `started_at`, `completed_at`, `output` or structured error, `evidence_refs`, and `execution_mode`. Report whether an action was simulated or actually executed.
+A result record should include `task_id`, `status`, `started_at`, `completed_at`, `output` or structured error, `evidence_refs`, and `execution_mode`. Report whether an action was simulated or actually executed. In future result-contract revisions, the actual execution class must be reported separately from requested classification.
 
 ## Validation and dispatch sequence
 
-1. Parse and validate the envelope.
+1. Parse and validate the envelope version against its matching schema.
 2. Authenticate the actor and resolve its current permissions.
 3. Validate task-specific payload against a versioned schema.
 4. Evaluate authorization and requested capability scope.
@@ -69,13 +87,13 @@ A result record should include `task_id`, `status`, `started_at`, `completed_at`
 
 ## Compatibility
 
-Breaking changes require a new major version. Additive optional fields may use a minor version. Clarifications that do not alter validation behavior may use a patch version.
+Breaking changes require a new major version. Additive optional fields may use a minor version. Clarifications that do not alter validation behavior may use a patch version. Version-specific schemas remain immutable once published; corrections that alter validation behavior require a new version.
 
 ## Open questions
 
 - Canonical identity issuer and identifier format.
 - Canonical evidence URI format and retention policy.
 - Task-specific payload schema registry and signing strategy.
-- Whether the first implementation uses JSON Schema Draft 2020-12 throughout.
+- Trusted source and verification protocol for physical device/host evidence.
 
 These remain open until decided and tested; this document does not imply implementation.
