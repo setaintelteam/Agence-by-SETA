@@ -17,6 +17,7 @@
 - `README.md` — repository purpose, architecture principles, maturity levels, delivery sequence.
 - `specs/agence/SETA-TASK-ENVELOPE-001.md` — versioned task envelope contract.
 - `schemas/task-envelope/1.0.0.schema.json` — JSON Schema Draft 2020-12 contract.
+- `scripts/validate-task-envelope-schema.mjs` — Ajv 2020-12 schema validation script with positive and negative cases.
 - `docs/governance/SAFE-EXECUTION-AND-MATURITY.md` — execution modes and maturity gates.
 - `docs/architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md` — logical architecture and adapter boundary.
 - `specs/trine/TRINE-001-language-baseline.md` — preserved TRINE baseline.
@@ -41,7 +42,7 @@
 - Implemented a deterministic task lifecycle state machine in `src/task-envelope/lifecycle.mjs`; it returns a new task object, appends sequenced events, rejects skipped transitions, and blocks transitions from terminal states.
 - Added 22 Node built-in test cases across Task Envelope validation (14) and task lifecycle transitions (8) covering valid fixtures, required fields, type patterns, modes, authorization boundaries, unknown fields, and invalid payloads.
 - All 22 tests passed in a local Node.js v22.16.0 harness reconstructed from the committed source and fixture. The container could not clone GitHub due unavailable network DNS, so this was not a direct checkout test.
-- Added a GitHub Actions workflow for manual dispatch and pull-request validation. The workflow has not yet been run on GitHub.
+- Added a GitHub Actions workflow for manual dispatch and pull-request validation. It installs pinned Ajv/Ajv Formats packages, runs standards-based schema validation, and runs the Node tests. The workflow has not yet been run on GitHub.
 - A full JSON Schema Draft 2020-12 conformance run has not yet been performed.
 - The Haskell TRINE package has not been compiled because GHC and Cabal are not installed in the current environment; its test suite is committed but unexecuted.
 - The SETA-VH-001 package and acceptance tests are also uncompiled/unexecuted because GHC and Cabal are not installed. The package is simulation-only and its ledger is in-memory, not durable SF-001 storage.
