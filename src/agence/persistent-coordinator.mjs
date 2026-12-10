@@ -45,6 +45,12 @@ export function createPersistentTaskCoordinator({ auditStore, dispatcher, adapte
       if (authenticatedPrincipalId !== envelope.actor.principal_id) {
         return response("REJECTED", { error: "actor_authentication_mismatch" });
       }
+      if (envelope.mode !== "test") {
+        return response("REJECTED", { error: "test_only_mode_required" });
+      }
+      if (envelope.authorization?.decision !== "TEST_ONLY") {
+        return response("REJECTED", { error: "test_only_authorization_required" });
+      }
       if (typeof adapterVersion !== "string" || !adapterVersion) {
         return response("REJECTED", { error: "adapter_version_required" });
       }
