@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:resource-allocation:1.0.0",
+  "title": "SETA Resource Allocation Record 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "allocation_record_version",
+    "allocation_id",
+    "requested_execution_classification",
+    "observed_execution_classification"
+  ],
+  "properties": {
+    "allocation_record_version": {
+      "const": "1.0.0"
+    },
+    "allocation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "requested_execution_classification": {
+      "$ref": "#/$defs/classification"
+    },
+    "observed_execution_classification": {
+      "$ref": "#/$defs/classification"
+    },
+    "resource_label": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "target_fps": {
+      "type": "number",
+      "minimum": 0
+    }
+  },
+  "$defs": {
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification_version",
+        "execution_class"
+      ],
+      "properties": {
+        "classification_version": {
+          "const": "1.0.0"
+        },
+        "execution_class": {
+          "enum": [
+            "unknown",
+            "simulation",
+            "virtual",
+            "physical"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "execution_class": {
+                "const": "physical"
+              }
+            },
+            "required": [
+              "execution_class"
+            ]
+          },
+          "then": {
+            "required": [
+              "evidence_refs"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
