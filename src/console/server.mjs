@@ -146,14 +146,13 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
 
         const key = envelope.idempotency_key;
         const fingerprint = stableStringify(envelope);
-        const previousTaskId = idempotency.get(key);
-        if (previousTaskId) {
-          const previous = tasks.get(previousTaskId);
+        const previous = idempotency.get(key);
+        if (previous) {
           if (previous.fingerprint !== fingerprint) {
             sendJson(response, 409, failure("IDEMPOTENCY_CONFLICT", "The idempotency key was already used for a different request.", [], envelope.correlation_id));
             return;
           }
-          sendJson(response, 200, { task: previous.record, replayed: true, execution_status: "NOT_DISPATCHED" });
+          sendJson(response, 200, { task: tasks.get(previous.task_id), replayed: true, execution_status: "NOT_DISPATCHED" });
           return;
         }
 
@@ -185,7 +184,7 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
           storage: "ephemeral-memory"
         };
         tasks.set(envelope.task_id, record);
-        idempotency.set(key, envelope.task_id);
+        idempotency.set(key, { task_id: envelope.task_id, fingerprint });
         sendJson(response, 201, { task: record, replayed: false, execution_status: "NOT_DISPATCHED" });
         return;
       }
