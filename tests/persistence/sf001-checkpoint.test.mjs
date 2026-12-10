@@ -90,3 +90,30 @@ test("rejects malformed or inconsistent checkpoint records", async () => {
   assert.equal((await checkpoints.verify()).status, "invalid");
   await assert.rejects(checkpoints.record(), /malformed/);
 });
+
+
+test("refuses to create a checkpoint from a corrupted ledger", async () => {
+  const store = createStore();
+  const ledger = createSf001Ledger({ store });
+  const checkpoints = createSf001IntegrityCheckpoint({
+    ledger,
+    checkpointStore: createCheckpointStore()
+  });
+  await ledger.append({ event_id: "corrupt-before-checkpoint", payload: { value: 1 } });
+  store.entries[0].payload.value = 999;
+  await assert.rejects(checkpoints.record(), /invalid SF-001 ledger/);
+});
+
+test("reports current ledger corruption even when the checkpointed head remains present", async () => {
+  const store = createStore();
+  const ledger = createSf001Ledger({ store });
+  const checkpoints = createSf001IntegrityCheckpoint({
+    ledger,
+    checkpointStore: createCheckpointStore()
+  });
+  await ledger.append({ event_id: "corrupt-after-checkpoint", payload: { value: 1 } });
+  await checkpoints.record();
+  store.entries[0].payload.value = 999;
+  const result = await checkpoints.verify();
+  assert.equal(result.status, "ledger_invalid");
+});
