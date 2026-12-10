@@ -69,3 +69,24 @@ test("reports missing checkpoint without claiming integrity anchoring", async ()
   });
   assert.equal((await checkpoints.verify()).status, "missing");
 });
+
+
+test("rejects malformed or inconsistent checkpoint records", async () => {
+  const ledger = createSf001Ledger({ store: createStore() });
+  let stored = {
+    format: "SF-001-INDEPENDENT-CHECKPOINT-001",
+    ledger_format: "SF-001-LEDGER-001",
+    sequence: 1,
+    head_hash: "a".repeat(64),
+    entry_count: 0
+  };
+  const checkpoints = createSf001IntegrityCheckpoint({
+    ledger,
+    checkpointStore: {
+      async read() { return structuredClone(stored); },
+      async write(value) { stored = structuredClone(value); }
+    }
+  });
+  assert.equal((await checkpoints.verify()).status, "invalid");
+  await assert.rejects(checkpoints.record(), /malformed/);
+});
