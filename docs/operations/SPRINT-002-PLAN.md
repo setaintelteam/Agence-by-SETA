@@ -3,7 +3,7 @@
 **Sprint ID:** SPRINT-002  
 **Preparation opened:** 2026-12-09  
 **Execution window:** 2026-12-09 through 2026-12-16 (America/New_York)  
-**Status:** Open for planning; execution evidence tracked per work item  
+**Status:** Preparation underway; implementation evidence tracked per work item  
 **Primary objective:** Move Agence from its initial documentation baseline toward a reproducible, testable core with explicit trust, adapter, and persistence contracts.
 
 ## Sprint goal
@@ -132,6 +132,7 @@ At close, record commit SHAs, CI run URLs, test commands, observed outcomes, lim
 - [Identity and authorization trust model](../governance/IDENTITY-AUTHORIZATION-TRUST-MODEL-001.md)
 - [Provider adapter contract](../architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [SF-001 persistence qualification plan](../../specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md)
+- [SF-001 qualification harness](../../specs/sf-001/SF-001-QUALIFICATION-HARNESS-001.md)
 
 
 ## GitHub tracking issues
