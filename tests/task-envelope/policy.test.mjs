@@ -42,6 +42,16 @@ test("denies when task capability is missing", () => {
   assert.equal(result.code, "CAPABILITY_NOT_GRANTED");
 });
 
+test("denies malformed requested capability lists", () => {
+  const result = evaluateTaskPolicy({ ...fixture, requested_capabilities: "docs.admin" }, context);
+  assert.equal(result.code, "INVALID_ENVELOPE");
+});
+
+test("denies when an explicitly requested capability is not granted", () => {
+  const result = evaluateTaskPolicy({ ...fixture, requested_capabilities: ["docs.admin"] }, context);
+  assert.equal(result.code, "CAPABILITY_NOT_GRANTED");
+});
+
 test("denies explicit DENY decisions", () => {
   const result = evaluateTaskPolicy({
     ...fixture,
