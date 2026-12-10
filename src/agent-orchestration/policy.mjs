@@ -32,7 +32,8 @@ export function evaluateDelegation(parent, child) {
   if (!parentCheck.valid) return { allowed: false, reason: "parent_task_invalid", errors: parentCheck.errors };
   if (!childCheck.valid) return { allowed: false, reason: "child_task_invalid", errors: childCheck.errors };
   if (parent.delegation_depth >= 2 || parent.delegation_limit === 0) return { allowed: false, reason: "delegation_depth_or_limit_reached" };
-  if (child.parent_task_id !== parent.task_id) return { allowed: false, reason: "parent_reference_mismatch" };\n  if (child.correlation_id !== parent.correlation_id) return { allowed: false, reason: "correlation_mismatch" };
+  if (child.parent_task_id !== parent.task_id) return { allowed: false, reason: "parent_reference_mismatch" };
+  if (child.correlation_id !== parent.correlation_id) return { allowed: false, reason: "correlation_mismatch" };
   if (child.delegation_depth !== parent.delegation_depth + 1) return { allowed: false, reason: "delegation_depth_mismatch" };
   if (child.delegation_limit > 3) return { allowed: false, reason: "child_fanout_exceeded" };
   const inherited = new Set(parent.requested_capabilities);
