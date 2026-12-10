@@ -71,7 +71,7 @@ test("rejects aggregate budget overflow", () => {
   assert.ok(result.errors.some((error) => error.code === "aggregate_budget_exceeded"));
 });
 
-test("rejects a parent capability set that is not represented as a bounded task contract", () => {
+test("keeps capability authorization separate from structural DAG planning", () => {
   const plan = structuredClone(fixture);
   plan.nodes[1].capability_refs = ["*"];
   const result = validateSwarmPlan(plan);
