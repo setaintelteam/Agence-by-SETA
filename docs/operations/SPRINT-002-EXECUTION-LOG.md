@@ -87,3 +87,7 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - No identity provider, external adapter, or production execution path was enabled.
 - No spending, hosted deployment, or physical hardware allocation was initiated.
 - Do not close issues #10 or #13 until hosted CI and review evidence are recorded.
+
+- Local harness verification: Node.js v22.16.0 ran the eight SF-001 qualification report unit tests successfully (8 passed, 0 failed). The source and test files were reconstructed from the branch contents in an isolated local harness; this is not a clean Git checkout and does not qualify a storage backend.
+- GitHub Actions attempts for this branch ended in `startup_failure` before a job was created (zero jobs); no schema or full-repository CI result is claimed.
+- Pull request creation was blocked by GitHub with HTTP 403 because the connected account requires at least one verified email address. The working branch remains unmerged for review.
