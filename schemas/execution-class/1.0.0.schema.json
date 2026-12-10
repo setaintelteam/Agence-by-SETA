@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:execution-class:1.0.0",
+  "title": "SETA Execution Class 1.0.0",
+  "description": "Classification contract. Evidence references are pointers for review, not proof of physical execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["classification_version", "execution_class"],
+  "properties": {
+    "classification_version": { "const": "1.0.0" },
+    "execution_class": {
+      "type": "string",
+      "enum": ["unknown", "simulation", "virtual", "physical"]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 2000 },
+      "uniqueItems": true
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "execution_class": { "const": "physical" } }, "required": ["execution_class"] },
+      "then": { "required": ["evidence_refs"], "properties": { "evidence_refs": { "minItems": 1 } } }
+    }
+  ]
+}
