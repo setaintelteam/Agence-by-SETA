@@ -47,7 +47,7 @@ The repository does not currently have a committed npm lockfile on the current-m
 
 ## Validation status
 
-No runtime test result is claimed. The GitHub Actions startup issue previously observed on this repository must be resolved or a supported local Node test run must be performed before this work is considered qualified. Do not merge solely on the basis of source inspection.
+An isolated V8 harness exercised the exact timestamp-validation logic against nine cases (valid UTC, fractional seconds with offset, leap day, invalid leap day, invalid offset hour/minute, year zero, invalid clock, and non-RFC3339 input): 9/9 passed. This is a focused parser check, not execution of the repository's Node test suite. The GitHub Actions startup issue previously observed on this repository remains unresolved, and the full test suite has not run. Do not merge solely on the basis of source inspection or this isolated check.
 
 ## Operational boundaries
 
