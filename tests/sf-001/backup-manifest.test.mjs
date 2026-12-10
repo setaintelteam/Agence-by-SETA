@@ -23,6 +23,10 @@ test('canonical JSON rejects cycles and non-JSON values', () => {
   assert.throws(() => canonicalJson(cyclic), /circular reference/);
   assert.throws(() => canonicalJson({ n: Number.NaN }), /non-finite/);
   assert.throws(() => canonicalJson({ n: 1n }), /not JSON data/);
+  const sparse = []; sparse.length = 1;
+  assert.throws(() => canonicalJson(sparse), /array hole/);
+  const symbolKey = {}; symbolKey[Symbol('hidden')] = true;
+  assert.throws(() => canonicalJson(symbolKey), /symbol key/);
 });
 test('balanced ternary checkpoint sequence vectors are correct', () => {
   assert.equal(encodeBalancedTernary(0n), '0');
@@ -46,6 +50,10 @@ test('manifest checksum detects changed metadata and artifact inventory', () => 
   assert.throws(() => verifyBackupManifest({ ...manifest, artifacts: [] }), /artifacts must be a non-empty array/);
   assert.throws(() => verifyBackupManifest({ ...manifest, unexpected: true }), /unsupported fields/);
 });
+test('manifest rejects unsupported input format versions', () => {
+  assert.throws(() => createBackupManifest(input({ format: 'SF001-BACKUP-MANIFEST-0' })), /unsupported format/);
+});
+
 test('manifest rejects an invalid balanced-ternary checkpoint sequence', () => {
   assert.throws(() => createBackupManifest(input({
     checkpoint: { ...input().checkpoint, sequenceTrits: '+-' }
