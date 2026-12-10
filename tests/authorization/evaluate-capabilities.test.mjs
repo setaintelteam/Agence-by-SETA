@@ -107,7 +107,7 @@ test("denies when the resource identity is incomplete", () => {
 });
 
 test("denies when trusted issuer configuration is missing", () => {
-  assert.equal(evaluateCapabilityRequest({ ...base, trustedIssuers: [] }).reason, "principal_not_verified");
+  assert.equal(evaluateCapabilityRequest({ ...base, trustedIssuers: [] }).reason, "invalid_request");
 });
 
 test("rejects impossible calendar timestamps", () => {
@@ -118,4 +118,64 @@ test("rejects impossible calendar timestamps", () => {
 test("rejects malformed evaluation timestamp", () => {
   const result = evaluateCapabilityRequest({ ...base, now: "2026-12-09 20:00:00" });
   assert.equal(result.reason, "invalid_request");
+});
+
+test("accepts fractional seconds with a numeric UTC offset", () => {
+  const result = evaluateCapabilityRequest({
+    ...base,
+    now: "2026-12-09T15:00:00.125-05:00",
+    grants: [{
+      ...base.grants[0],
+      valid_from: "2026-12-01T00:00:00.000Z",
+      expires_at: "2027-01-01T00:00:00.000+00:00"
+    }]
+  });
+  assert.equal(result.decision, "ALLOW");
+});
+
+test("rejects invalid month, day, leap day, clock time, and UTC offset", () => {
+  for (const now of [
+    "2026-13-01T00:00:00Z",
+    "2026-04-31T00:00:00Z",
+    "2025-02-29T00:00:00Z",
+    "2026-12-09T24:00:00Z",
+    "2026-12-09T20:00:00+24:00",
+    "2026-12-09T20:00:00+00:60"
+  ]) {
+    assert.equal(evaluateCapabilityRequest({ ...base, now }).reason, "invalid_request", now);
+  }
+});
+
+test("rejects whitespace-only principal, issuer, operation, and resource identifiers", () => {
+  assert.equal(evaluateCapabilityRequest({
+    ...base, principal: { ...base.principal, principal_id: "   " }
+  }).reason, "principal_not_verified");
+  assert.equal(evaluateCapabilityRequest({
+    ...base, principal: { ...base.principal, issuer: " " }
+  }).reason, "principal_not_verified");
+  assert.equal(evaluateCapabilityRequest({
+    ...base, operation: { ...base.operation, operation_id: " " }
+  }).reason, "operation_not_enabled_or_invalid");
+  assert.equal(evaluateCapabilityRequest({
+    ...base, resource: { ...base.resource, resource_id: " " }
+  }).reason, "invalid_resource_scope");
+});
+
+test("rejects empty, whitespace-only, and duplicate required capabilities", () => {
+  for (const required_capabilities of [[], [""], ["   "], ["repo.file.read", "repo.file.read"]]) {
+    assert.equal(evaluateCapabilityRequest({
+      ...base, operation: { ...base.operation, required_capabilities }
+    }).reason, "operation_not_enabled_or_invalid");
+  }
+});
+
+test("rejects blank mode and malformed trusted issuer configuration", () => {
+  assert.equal(evaluateCapabilityRequest({ ...base, mode: " " }).reason, "invalid_request");
+  assert.equal(evaluateCapabilityRequest({ ...base, trustedIssuers: [" "] }).reason, "invalid_request");
+});
+
+test("does not turn a policy allow into execution authorization", () => {
+  const result = evaluateCapabilityRequest(base);
+  assert.equal(result.decision, "ALLOW");
+  assert.equal(Object.hasOwn(result, "execution_authorized"), false);
 });
