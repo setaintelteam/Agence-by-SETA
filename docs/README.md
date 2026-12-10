@@ -8,6 +8,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 001 execution log](operations/SPRINT-001-EXECUTION-LOG.md)
 - [Sprint 002 plan](operations/SPRINT-002-PLAN.md)
 - [Sprint 002 execution log](operations/SPRINT-002-EXECUTION-LOG.md)
+- [Sprint 003 native core wave 1 report](operations/SPRINT-003-NATIVE-CORE-WAVE-1.md)
 
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
@@ -28,6 +29,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [SF-001 persistence qualification plan](../specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md)
 - [SETA-VH-001 virtual allocation engine](../specs/sreek-os/SETA-VH-001.md)
 - TRINE and TRIKA language baselines are maintained under `specs/`.
+- [TRINE JavaScript reference kernel — Wave 1](trine/TRINE-JAVASCRIPT-REFERENCE-KERNEL-WAVE-1.md).
+- [SF-001 local ledger adapter qualification notes](ledger/SF-001-LOCAL-LEDGER-ADAPTER.md).
 
 ## Haskell packages
 - [TRINE arithmetic package](../trine/README.md) — balanced-ternary reference arithmetic and 27-trit TAM word.
