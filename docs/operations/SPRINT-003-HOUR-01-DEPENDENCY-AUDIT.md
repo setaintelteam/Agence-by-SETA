@@ -46,5 +46,6 @@ Workflow change commit: `5632d3ed9e52224fa1d8131b7f7a54e0e7df7813`.
 
 - The diagnostic step initially failed because `npm audit` requires a lockfile; the workflow was corrected to install declared dev dependencies first.
 - With Ajv 8.17.1, the audit identified GHSA-2g4f-4pwh-qvx6 and offered 8.20.0 as a compatible non-major fix.
-- Ajv 8.20.0 has been committed in package.json. CI run `48453148592` is in progress; the patched dependency has not yet been declared clear until the audit result and full tests finish.
+- Ajv 8.20.0 has been committed in package.json. CI run `48453148592` completed successfully; `npm audit` reported an empty vulnerabilities object and zero moderate/high/critical findings.
 - The current CI-generated lock metadata is ephemeral. A committed package-lock.json remains necessary before calling dependency installation reproducible.
+- CI run `48453148592`: 5/5 Draft 2020-12 schema cases passed; 26/26 Node tests passed; workflow conclusion: success.
