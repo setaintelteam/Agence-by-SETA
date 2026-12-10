@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - "sprint-003/**"
+      - "sprint-004/**"
     paths:
       - "src/**"
       - "schemas/**"
