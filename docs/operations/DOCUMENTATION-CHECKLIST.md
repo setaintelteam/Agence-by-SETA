@@ -44,7 +44,7 @@
 - [ ] Versioning, compatibility, deprecation, and migration policy for all public contracts.
 - [ ] Task-type registry, capability registry, and operation-code registry.
 - [ ] Result/evidence envelope and canonical evidence-reference format.
-- [ ] Schema conformance test and negative/fuzz/property test coverage.
+- [x] Standards-based Draft 2020-12 schema validation script exists — `scripts/validate-task-envelope-schema.mjs`; hosted execution and broader fuzz/property coverage remain open.
 
 **Acceptance:** all externally exchanged records are versioned, schema-validated, documented with examples, and covered by automated compatibility tests.
 
@@ -102,7 +102,7 @@
 - [x] Node test command exists in `package.json`.
 - [x] 22 local Node tests are recorded in the Sprint 001 execution log.
 - [x] GitHub Actions workflow exists under `.github/workflows/`.
-- [ ] Confirm GitHub Actions run and preserve run URL/result.
+- [ ] Confirm GitHub Actions run and preserve run URL/result (workflow now installs pinned Ajv/Ajv Formats and runs schema validation plus Node tests).
 - [ ] Add schema-standard conformance and coverage reporting.
 - [ ] Add security/dependency scanning and secret scanning review.
 - [ ] Define release tags, changelog, rollback, and release sign-off.
