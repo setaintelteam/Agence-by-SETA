@@ -10,9 +10,9 @@ module TRINE.Numeric.TAMWord
   ) where
 
 import TRINE.Numeric.BalancedTernary
-  ( BalancedTernary
-  , Trit(..)
+  ( Trit(..)
   , fromIntegerBalanced
+  , getTrits
   , fromTrits
   , toIntegerBalanced
   )
@@ -33,7 +33,7 @@ toTAMWord :: Integer -> Either String TAMWord
 toTAMWord value
   | value < tamMinimum || value > tamMaximum = Left "TAM 27-trit word overflow"
   | otherwise =
-      let BalancedTernary digits = fromIntegerBalanced value
+      let digits = getTrits (fromIntegerBalanced value)
           padded = take tamWidth (digits ++ repeat Zero)
       in Right (TAMWord padded)
 
