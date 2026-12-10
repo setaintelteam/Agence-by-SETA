@@ -173,3 +173,15 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - Security boundary: unkeyed SHA-256 chaining detects partial/accidental edits when a trusted head is retained, but does not authenticate writers or prevent privileged full-ledger rewrite. No signatures, trusted timestamps, access controls, consensus, or production durability claims.
 
 - Follow-up test-fixture correction (`f6a0aef610794db143939cd6f493d12142d37548`) aligns the handcrafted duplicate-chain hash with the ledger's code-point canonical key ordering. This correction is committed but still unexecuted.
+
+
+## SF-001 filesystem store integration and independent checkpoint — 2026-12-10
+
+- Added `src/persistence/adapters/sf001-ledger-store.mjs` to bridge the ledger contract to the filesystem adapter's dedicated append-only log operations.
+- Extended the filesystem namespace with `readAppendOnlyLog()` and `appendLogEntry()`. The append operation validates event identity, expected next sequence, and previous hash inside the namespace's serialized write queue before atomically persisting the updated snapshot.
+- Stale concurrent appends through separate ledger objects sharing one namespace are rejected rather than silently overwriting a newer head. Automatic retry is deliberately left to the caller.
+- Added `src/persistence/sf001-checkpoint.mjs`, an injected independent-checkpoint interface that can detect truncation or replacement below a previously retained sequence/hash and refuses to move a checkpoint backwards.
+- Added integration tests in `tests/persistence/sf001-ledger-store.test.mjs` and `tests/persistence/sf001-checkpoint.test.mjs`. Test execution remains pending; no passing result is claimed.
+- Independence is a deployment requirement, not something the code can prove: the checkpoint store must be administered and retained separately from the ledger store. Neither the local filesystem adapter nor the checkpoint helper provides tamper-proof immutability, multi-process locking, writer authentication, or production durability.
+- Updated `docs/architecture/SF-001-APPEND-ONLY-LEDGER-001.md` with the integration contract and evidence boundaries.
+- All changes remain on `sprint-004/active-execution`. `main` was not changed; no Make scenario was activated and no external service was configured.
