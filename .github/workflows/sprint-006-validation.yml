@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "sprint-006/**"
+      - "sprint-007/**"
     paths:
       - "src/**"
       - "tests/**"
@@ -11,6 +12,8 @@ on:
       - "examples/**"
       - "scripts/**"
       - "package.json"
+      - "package-lock.json"
+      - "package-lock.json"
       - ".github/workflows/sprint-006-validation.yml"
   pull_request:
     branches: [main]
@@ -43,11 +46,7 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"
-      - name: Install pinned JSON Schema validator
-        run: npm install --ignore-scripts --no-audit --no-fund --no-save --no-package-lock ajv@8.17.1 ajv-formats@3.0.1
-      - name: Validate task envelope schema
-        run: npm run validate:schema
-      - name: Validate operation registry schema
-        run: npm run validate:registry
-      - name: Run complete Node test suite
-        run: npm test
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run aggregate schema and Node validation
+        run: npm run validate:all
