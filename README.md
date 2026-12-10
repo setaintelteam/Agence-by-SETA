@@ -106,6 +106,10 @@ A maturity claim must link to evidence (commit, test output, integration record,
 6. Integrate Make only after the contracts are stable; keep scenarios inactive until test evidence is reviewed.
 
 
+## Sprint 010 — Platform Foundation Expansion
+
+Sprint 010 adds deny-by-default capability evaluation, bounded resource accounting, secret-free runtime event validation, provider idempotency-aware retry decisions, and ATLAS simulation-only workload planning. See [the sprint execution record](docs/operations/SPRINT-010-PLATFORM-FOUNDATION-EXPANSION.md). Source maturity remains L3 until the independent Sprint 010 CI workflow executes successfully.
+
 ## Current implementation snapshot
 
 | Component | Current maturity | Evidence / limitation |
