@@ -150,3 +150,13 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - These five adapter tests are committed but have not yet run in hosted CI or a local repository checkout. Do not report them as passing.
 - The adapter is an experimental local qualification target only. It is not selected as the production SF-001 backend; separate-process reopen is not host-restart/power-loss evidence, and no multi-process/multi-host, encryption-at-rest, network, regional, or production durability claims are made.
 - SF-001 remains unqualified pending actual test execution, a reviewed failure model, and independent backup/recovery evidence.
+
+
+## Expanded SF-001 qualification integration — 2026-12-10
+
+- Upgraded `src/persistence/qualification-harness.mjs` to version 1.1.0. It now executes SFQ-002 namespace reopen, SFQ-004 batch transaction, SFQ-006 local backup/restore, and SFQ-007 abandoned temporary-write recovery only when the namespace implements the corresponding methods. Capability declarations alone cannot pass checks.
+- Added an integrated adapter test expecting eight passed checks and four explicitly skipped checks (access control, retention, export/import, capacity). This expectation is committed but has not yet been run; no pass result is claimed.
+- Added namespace reopen to the filesystem adapter and serialized backup snapshots behind the namespace write queue.
+- Narrowed concurrency metadata to `single-namespace-instance-serialized-writes`; multiple adapter instances and multiple processes remain unsupported/unqualified.
+- Updated Sprint Validation to use `npm install` because no package lock is committed. Dependencies are version-pinned in package.json, but lockfile reproducibility remains an open task.
+- The latest push commit has no associated GitHub Actions run in the observed response. Hosted CI remains unverified; no test execution is claimed for this increment.
