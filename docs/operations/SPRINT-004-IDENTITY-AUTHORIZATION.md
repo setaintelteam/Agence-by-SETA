@@ -22,5 +22,5 @@ Run `npm test` with Node.js 20 or later. Tests cover unverified and malformed id
 
 - No identity provider, key management, token issuance, or revocation service is implemented.
 - No approval signing or approval service is implemented.
-- Existing dispatcher integration still uses its legacy caller-supplied principal consistency check; this new boundary is not yet wired into dispatch.
+- The dispatcher now requires an injected identity boundary and approval verifier. It rejects caller-supplied identity IDs as authentication. No cryptographic verifier or approval service is bundled, so integrations must supply and independently validate those trust boundaries.
 - No production authentication or authorization claim is made.
