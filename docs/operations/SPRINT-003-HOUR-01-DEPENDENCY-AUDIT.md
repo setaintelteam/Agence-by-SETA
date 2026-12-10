@@ -7,6 +7,8 @@
 
 ## Findings
 
+6. The detailed JSON audit report identified direct dependency Ajv 8.17.1 as affected by GHSA-2g4f-4pwh-qvx6 (ReDoS when using the `$data` option), with vulnerable range `>=7.0.0-alpha.0 <8.18.0`. npm reported a compatible non-major fix at Ajv 8.20.0.
+
 1. The root `package.json` declares no dependencies or devDependencies. It only defines the Node test script and Node >=20 engine requirement.
 2. There is no root `package-lock.json` on the working branch.
 3. CI installs `ajv@8.17.1` and `ajv-formats@3.0.1` with `npm install --no-save --no-package-lock`.
@@ -14,6 +16,10 @@
 5. Because no lockfile is committed, transitive dependency resolution is not pinned. The direct package versions are pinned in the workflow command, but the complete install graph is not reproducible from a committed lockfile.
 
 ## Change made
+
+- Added Ajv and ajv-formats as explicit development dependencies.
+- Updated Ajv from 8.17.1 to 8.20.0, the patched version npm reported as available.
+- Updated CI to install declared dependencies and create npm's lock metadata before running the audit. The lockfile is currently generated on the runner; a committed lockfile is still required for fully reproducible installs.
 
 The repository validation workflow now includes a non-blocking `npm audit --json` diagnostic step immediately after installation. Its purpose is to expose the advisory metadata in CI logs without hiding schema and unit-test results while triage is pending.
 
@@ -38,4 +44,7 @@ Workflow change commit: `5632d3ed9e52224fa1d8131b7f7a54e0e7df7813`.
 
 ## Verification status
 
-The prior CI run passed five Draft 2020-12 schema cases and 26 Node tests. That run predates the new JSON audit diagnostic step. A new run for the workflow change has not yet been confirmed in the available GitHub Actions results.
+- The diagnostic step initially failed because `npm audit` requires a lockfile; the workflow was corrected to install declared dev dependencies first.
+- With Ajv 8.17.1, the audit identified GHSA-2g4f-4pwh-qvx6 and offered 8.20.0 as a compatible non-major fix.
+- Ajv 8.20.0 has been committed in package.json. CI run `48453148592` is in progress; the patched dependency has not yet been declared clear until the audit result and full tests finish.
+- The current CI-generated lock metadata is ephemeral. A committed package-lock.json remains necessary before calling dependency installation reproducible.
