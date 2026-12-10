@@ -81,5 +81,5 @@ if (failures > 0) {
   console.error(`${failures} schema validation case(s) failed.`);
   process.exitCode = 1;
 } else {
-  console.log("All operation registry and capability grant schema cases passed.");
+  console.log("All operation registry, capability grant, and authorization decision-record schema cases passed.");
 }
