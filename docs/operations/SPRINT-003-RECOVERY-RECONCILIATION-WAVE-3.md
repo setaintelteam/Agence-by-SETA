@@ -24,6 +24,10 @@
 | Fingerprint or metadata mismatch | CLAIM_MISMATCH / TERMINAL_MISMATCH | Manual review |
 | Invalid hash chain | LEDGER_INTEGRITY_FAILURE | Stop interpreting ledger contents |
 
+- `src/agence/recovery-ledger-scan.mjs` adds `inspectRecoveryLedger`, which builds a read-only queue across all recognized task coordination event pairs and summarizes classifications without writing to the ledger.
+- The batch scan reports unclassified task events separately and stops before interpreting records if ledger integrity verification fails.
+- `tests/agence/recovery-ledger-scan.test.mjs` covers completed and accepted-only tasks in one scan, integrity failure, unclassified events, and invalid store contracts.
+
 ## Explicit limitations
 
 - This inspector is read-only; it does not repair records, append events, retry tasks, or contact external adapters.
