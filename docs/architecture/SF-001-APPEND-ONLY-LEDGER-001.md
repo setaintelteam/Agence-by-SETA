@@ -2,7 +2,7 @@
 
 **Status:** L2 implementation; storage backend and production qualification are not complete.  
 **Branch:** `sprint-004/active-execution`  
-**Module:** `src/persistence/sf001-ledger.mjs`
+**Modules:** `src/persistence/sf001-ledger.mjs`, `src/persistence/adapters/sf001-ledger-store.mjs`, `src/persistence/sf001-checkpoint.mjs`
 
 ## 1. Purpose
 
@@ -17,7 +17,7 @@ The caller injects a store implementing:
 - `readEntries()` — return the ordered ledger entries.
 - `appendEntry(entry)` — atomically append exactly one entry or fail without partial insertion.
 
-The ledger serializes operations within one JavaScript instance. The store must provide atomic append semantics. Multiple ledger instances, processes, or hosts are not coordinated by this module. A production store requires its own locking/transaction and durability qualification.
+The ledger serializes operations within one JavaScript instance. The filesystem bridge uses a dedicated log namespace and an atomic adapter-side append that checks sequence and previous hash inside the namespace write queue. Concurrent writers through separate ledger instances sharing the same namespace do not silently overwrite: a stale append is rejected and must be retried by the caller. The guarantee is limited to one namespace adapter instance in one process. Multiple adapter instances, processes, or hosts are not coordinated. A production store requires its own locking/transaction and durability qualification.
 
 ## 3. Record format
 
@@ -42,7 +42,13 @@ Object keys are recursively sorted before hashing. Non-finite numbers, undefined
 - Export includes all entries, count, head hash, and a bundle checksum.
 - Import validates the bundle checksum and complete chain before writing; import requires an empty target ledger.
 
-## 5. Test coverage added
+## 5. Filesystem store bridge and independent checkpoints
+
+`createFilesystemSf001LedgerStore()` adapts the filesystem namespace's append-only log operations to the ledger store contract. The adapter persists logs separately from ordinary key/value data and exposes only append/read operations through this bridge. The filesystem adapter itself still supports generic state restore and cleanup; this is not tamper-proof immutability against a privileged local operator.
+
+`createSf001IntegrityCheckpoint()` records `{sequence, head_hash}` through an injected checkpoint store. The checkpoint store must be separately administered and retained from the ledger store. Verification detects truncation or replacement that no longer contains the anchored hash at the anchored sequence. The module cannot prove that two stores are operationally independent, prevent checkpoint-store rollback, or authenticate the checkpoint writer. A production deployment must select and qualify a genuinely independent checkpoint service and access policy.
+
+## 6. Test coverage added
 
 `tests/persistence/sf001-ledger.test.mjs` currently contains eleven test cases covering:
 
@@ -60,7 +66,13 @@ Object keys are recursively sorted before hashing. Non-finite numbers, undefined
 
 The tests are committed; execution results must be recorded separately after a real test run.
 
-## 6. Security and evidence limits
+Additional committed integration coverage:
+- `tests/persistence/sf001-ledger-store.test.mjs`: namespace reopen, replay idempotency, stale-head rejection under concurrent ledger instances, and log isolation.
+- `tests/persistence/sf001-checkpoint.test.mjs`: checkpoint write/verify, truncation detection, monotonic checkpoint enforcement, and missing-checkpoint reporting.
+
+These tests are not yet executed; no pass claim is made.
+
+## 7. Security and evidence limits
 
 - SHA-256 chaining detects accidental or partial modification when a trusted head hash is retained independently.
 - This unkeyed hash chain does **not** authenticate the writer or prevent a privileged attacker from rewriting the entire ledger and recomputing every hash.
@@ -69,6 +81,6 @@ The tests are committed; execution results must be recorded separately after a r
 - No power-loss, host-restart, backup, or production durability claim follows from these tests.
 - Financial values should use integer minor units or an explicitly specified decimal representation; binary floating-point amounts must not be treated as authoritative money.
 
-## 7. Acceptance boundary
+## 8. Acceptance boundary
 
 The ledger core is an L2 implementation candidate once its tests execute successfully in a clean checkout. SF-001 remains unqualified until a named store passes the full persistence qualification matrix and security controls are independently reviewed.
