@@ -15,10 +15,15 @@ export {
 
 export {
   addTritWords,
+  compareTritWords,
   fullAdderTable,
   fullAdderTrit,
   negateTritWord,
   subtractTritWords
 } from "./alu.mjs";
 
-export { executeThreeTritUnit, THREE_TRIT_WIDTH } from "./three-trit-unit.mjs";
+export {
+  executeThreeTritUnit,
+  THREE_TRIT_ALU_OPERATIONS,
+  THREE_TRIT_WIDTH
+} from "./three-trit-unit.mjs";
