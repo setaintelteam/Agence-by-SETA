@@ -49,9 +49,10 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 5. Update checklist and sprint log with commit/test evidence.
 
 
-## Execution started — S2-01 Task Envelope schema validation
+## Pre-sprint implementation work — S2-01 Task Envelope schema validation
 
-**Start date:** 2026-12-09  
+**Preparation activity date:** 2026-12-09  
+**Classification:** Work performed before the formal Sprint 002 execution window; retain as evidence/carryover, not as proof that the sprint window has begun.  
 **Implementation commits:**
 - `86bb97bcfa3b9e19c93bf59e4056f912069c09c9` — pin Ajv 8.17.1 and ajv-formats 3.0.1 as development dependencies.
 - `41f9e72f90fb5a3caa17c35b794ca539584c825e` — add standards-based JSON Schema Draft 2020-12 tests.
@@ -80,3 +81,13 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - The Task Envelope workflow was touched to request a fresh run (commit `1431826ae017669e17f5549af5a27889174c68f5`).
 - The latest observed Task Envelope test workflow result is still a failure on a pre-correction commit. A successful post-fix Task Envelope workflow result has not yet been observed.
 - The repository currently has no committed package lock; clean-install reproducibility remains an open acceptance item.
+
+
+## Additional preparation — operation and capability registry
+
+- Added `docs/governance/OPERATION-AND-CAPABILITY-REGISTRY-001.md` as an L2 proposal.
+- The proposal defines canonical string identifiers, capability scope, adapter registration fields, and acceptance tests.
+- Existing Make `operation_code` values 1–9 and numeric permission/mode fields remain explicitly unresolved. No meanings or mappings were invented.
+- Updated the documentation checklist and index to reflect the proposal-only maturity.
+- Corrected the Sprint 002 plan to a single formal execution window of Dec 16–23, 2026; Dec 9 is preparation only.
+- No Make scenarios were modified or activated.
