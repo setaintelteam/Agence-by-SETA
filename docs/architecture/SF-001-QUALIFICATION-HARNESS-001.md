@@ -79,3 +79,17 @@ The observed local Node.js 22.16.0 run passed 5/5 harness self-tests. This resul
 ## 7. Current status
 
 **SF-001 persistence design specified; durable backend not yet qualified.**
+
+
+## 8. Local filesystem adapter experiment
+
+A local single-host JSON snapshot adapter is implemented at `src/persistence/adapters/filesystem-json.mjs`. It is intended only for isolated, synthetic qualification data and explicitly reports `local-filesystem-only` durability scope. It serializes writes within one Node.js process and uses temporary-file write, file sync, rename, and best-effort directory sync for snapshot replacement.
+
+Adapter-specific tests are added at `tests/persistence/filesystem-json.test.mjs` for:
+- reopening state from a separate Node.js process on the same host;
+- concurrent in-process writes and idempotent event replay;
+- prevalidated atomic batch updates;
+- backup checksum verification and restore;
+- ignored abandoned temporary files after an interrupted pre-rename write.
+
+These tests are committed but have not yet been executed in hosted CI. The separate-process test is not a host-restart or power-loss test. The adapter is not selected as SF-001's production backend and does not establish multi-process or multi-host safety, encryption at rest, network partition tolerance, storage-service availability, regional recovery, or production readiness. Backup/restore currently validates a local artifact format, not an independently stored or offsite backup service.
