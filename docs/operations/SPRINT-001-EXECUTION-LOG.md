@@ -24,6 +24,7 @@
 - `trine/` — first Haskell reference arithmetic package, including balanced-ternary conversion/arithmetic, TAM 27-trit bounds, and a Cabal test suite.
 - `seta-vh/` — SETA-VH-001 Haskell package with typed virtual resource ledger, allocation state machine, TRINE arithmetic bridge, TRIKA policy checks, and acceptance tests.
 - `specs/sreek-os/SETA-VH-001.md` — SETA-VH-001 architecture and accounting invariants.
+- The previously referenced `setaintelteam/SREEK-OS` repository lookup returned 404 through the connected account; no new repository was created. SETA-VH-001 is temporarily located in `seta-vh/` within Agence-by-SETA.
 - `specs/sf-001/SF-001-LEDGER-AND-PERSISTENCE-CONTRACT.md` — SF-001 ledger and storage qualification requirements.
 - `examples/task-envelope/test-only-example.json` — test-only envelope fixture.
 - `tests/task-envelope/VALIDATION-CASES.md` — positive, negative, and runtime test plan.
