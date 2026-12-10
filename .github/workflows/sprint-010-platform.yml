@@ -1,0 +1,52 @@
+name: Sprint 010 Platform Foundation
+
+on:
+  push:
+    branches:
+      - "sprint-010/**"
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "schemas/**"
+      - "specs/**"
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/sprint-010-platform.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "schemas/**"
+      - "specs/**"
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/sprint-010-platform.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sprint-010-platform-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualify:
+    name: Node.js 22 contract and runtime qualification
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install declared dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Validate platform schemas
+        run: npm run validate:platform
+      - name: Validate all repository contracts and tests
+        run: npm run validate:all
