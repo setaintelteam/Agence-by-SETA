@@ -44,6 +44,7 @@ async function executeTask(task, { provider, checker, auditSink, ledger, timeout
     return { task_id: task.task_id, status: "blocked", error_code: claim.reason ?? "idempotency_already_claimed" };
   }
   await auditSink.append({ type: "task.assigned", task_id: task.task_id, swarm_id: task.swarm_id, agent_role: task.agent_role });
+  await ledger.append({ type: "task.assigned", task_id: task.task_id, swarm_id: task.swarm_id, agent_role: task.agent_role });
   let providerResult;
   let attempts = 0;
   while (attempts <= maxRetries) {
@@ -64,16 +65,21 @@ async function executeTask(task, { provider, checker, auditSink, ledger, timeout
       providerResult = { status: "failed", error_code: error?.code ?? "provider_threw" };
     }
     if (attempts <= maxRetries) {
-      await auditSink.append({ type: "task.retry_scheduled", task_id: task.task_id, attempt: attempts, reason: providerResult?.error_code ?? providerResult?.status });
+      const retryEvent = { type: "task.retry_scheduled", task_id: task.task_id, attempt: attempts, reason: providerResult?.error_code ?? providerResult?.status };
+      await auditSink.append(retryEvent);
+      await ledger.append(retryEvent);
     }
   }
-  await auditSink.append({
+  const providerEvent = {
     type: "provider.result", task_id: task.task_id, attempts,
     provider: providerResult?.provider ?? provider.provider ?? "unknown",
     provider_status: providerResult?.status ?? "invalid"
-  });
+  };
+  await auditSink.append(providerEvent);
+  await ledger.append(providerEvent);
   if (providerResult?.status === "cancelled") {
     await auditSink.append({ type: "task.cancelled", task_id: task.task_id });
+    await ledger.append({ type: "task.cancelled", task_id: task.task_id });
     return { task_id: task.task_id, status: "cancelled", error_code: providerResult.error_code };
   }
   if (providerResult?.status === "refused") {
@@ -99,7 +105,9 @@ async function executeTask(task, { provider, checker, auditSink, ledger, timeout
     evidence_valid: checked, attempts,
     error_code: checked ? null : (check?.reason ?? "independent_check_failed")
   };
-  await auditSink.append({ type: "task.checked", task_id: task.task_id, checker_role: result.checker_role, evidence_valid: checked, final_status: result.status });
+  const checkedEvent = { type: "task.checked", task_id: task.task_id, checker_role: result.checker_role, evidence_valid: checked, final_status: result.status };
+  await auditSink.append(checkedEvent);
+  await ledger.append(checkedEvent);
   return result;
 }
 
