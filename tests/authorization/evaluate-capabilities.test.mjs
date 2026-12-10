@@ -109,3 +109,13 @@ test("denies when the resource identity is incomplete", () => {
 test("denies when trusted issuer configuration is missing", () => {
   assert.equal(evaluateCapabilityRequest({ ...base, trustedIssuers: [] }).reason, "principal_not_verified");
 });
+
+test("rejects impossible calendar timestamps", () => {
+  const grants = [{ ...base.grants[0], expires_at: "2026-02-30T00:00:00Z" }];
+  assert.equal(evaluateCapabilityRequest({ ...base, grants }).decision, "DENY");
+});
+
+test("rejects malformed evaluation timestamp", () => {
+  const result = evaluateCapabilityRequest({ ...base, now: "2026-12-09 20:00:00" });
+  assert.equal(result.reason, "invalid_request");
+});
