@@ -1,0 +1,17 @@
+{
+  "kind": "adapter_invocation",
+  "task_id": "TASK-ADAPTER-TEST-001",
+  "correlation_id": "CORR-ADAPTER-TEST-001",
+  "adapter_id": "fixture.directory-read",
+  "adapter_version": "1.0.0",
+  "operation": "directory.lookup",
+  "mode": "simulation",
+  "input": {
+    "query": "sample"
+  },
+  "granted_capabilities": [
+    "directory.read"
+  ],
+  "idempotency_key": null,
+  "deadline": "2026-12-10T18:00:00Z"
+}
