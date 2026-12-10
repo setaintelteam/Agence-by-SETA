@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:seta:schemas:task-envelope:1.0.0",
   "title": "SETA Task Envelope 1.0.0",
-  "description": "Portable task request contract for Agence by SETA. Draft schema; replace the reserved example identifier before publication.",
+  "description": "Portable task request contract for Agence by SETA. Structural validation is separate from trusted identity, policy, and live-execution authorization.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -161,11 +161,20 @@
           "authorization": {
             "properties": {
               "decision": {
-                "const": "DENY"
+                "const": "DENY",
+                "type": "string"
               }
-            }
+            },
+            "type": "object",
+            "required": [
+              "decision"
+            ]
           }
-        }
+        },
+        "type": "object",
+        "required": [
+          "authorization"
+        ]
       },
       "then": {
         "properties": {
@@ -184,11 +193,20 @@
           "authorization": {
             "properties": {
               "decision": {
-                "const": "TEST_ONLY"
+                "const": "TEST_ONLY",
+                "type": "string"
               }
-            }
+            },
+            "type": "object",
+            "required": [
+              "decision"
+            ]
           }
-        }
+        },
+        "type": "object",
+        "required": [
+          "authorization"
+        ]
       },
       "then": {
         "properties": {
@@ -213,11 +231,14 @@
             ],
             "properties": {
               "decision": {
-                "const": "APPROVED"
+                "const": "APPROVED",
+                "type": "string"
               }
-            }
+            },
+            "type": "object"
           }
-        }
+        },
+        "type": "object"
       },
       "then": {
         "properties": {
