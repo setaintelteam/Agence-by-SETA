@@ -32,14 +32,14 @@ The caller must obtain principal and grant records from an authoritative trust b
 
 ## Test coverage
 
-`tests/authorization/evaluate-capabilities.test.mjs` covers exact-scope allow, deny-overrides-allow, missing capability, resource mismatch, mode mismatch, expiry, revocation, untrusted grant issuer, unverified principal evidence, disabled operation, malformed input, and multiple required capabilities.
+`tests/authorization/evaluate-capabilities.test.mjs` covers exact-scope allow, deny-overrides-allow, missing capability, resource mismatch, mode mismatch, expiry, revocation, untrusted grant issuer, unverified principal evidence, disabled operation, malformed input, multiple required capabilities, impossible calendar dates, and malformed evaluation timestamps.
 
 ## Known limitations
 
 - No signature verification, issuer discovery, key rotation, revocation feed, or authoritative grant store.
 - No policy version resolution, separation-of-duties rule, approval evidence, or live-mode authorization.
 - No persistence, audit append, concurrency protection, or replay protection.
-- Timestamp parsing currently relies on JavaScript Date parsing; stricter RFC 3339 validation is a follow-up.
+- Timestamp parsing enforces RFC 3339 date-time shape, calendar validity, and timezone bounds; full conformance fuzzing remains open.
 - This module is not a production security boundary and must not be treated as an authorization service.
 
 ## Acceptance before integration
