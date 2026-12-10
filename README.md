@@ -37,25 +37,28 @@ A maturity claim must link to evidence (commit, test output, integration record,
 ## Initial system domains
 
 - **Agence Core:** task intake, planning, dispatch, tool adapters, results, and audit evidence.
-- **SETA Task Envelope:** versioned cross-system task contract.
+- **SETA Task Envelope and Policy:** versioned task contract plus a separate trusted authorization decision layer. The policy evaluator does not execute tasks.
 - **TRINE:** balanced-ternary language and arithmetic machine specification.
 - **TRIKA:** threefold language, isolation boundaries, and typed ownership model.
 - **SF-001:** arithmetic ledger and virtual storage contract; durable persistence remains unverified until a backend passes qualification tests.
-- **SREEK OS:** desktop/session architecture; existing test-only gateway is not a production desktop.
-- **ATLAS:** simulation and repository/workflow coordination; no physical-world or GPU capability is implied.
-- **FVGPU-001:** virtual GPU request and allocation simulation only unless separately verified hardware integration is documented.
+- **SREEK OS:** virtual desktop/session architecture; session simulation is not a production desktop or physical host.
+- **ATLAS:** multiscale biological simulation architecture; scientific provenance and model validation are required at every supported scale.
+- **FVGPU-001:** virtual GPU request, allocation, and workload simulation only unless a separately approved hardware adapter supplies verifiable evidence.
 
 ## Repository layout
 
 ```text
 .
+├── .github/workflows/
 ├── README.md
 ├── docs/
 │   ├── architecture/
 │   ├── governance/
 │   └── operations/
+├── examples/
 ├── schemas/
 │   └── task-envelope/
+├── scripts/
 ├── specs/
 │   ├── agence/
 │   ├── trine/
@@ -64,8 +67,11 @@ A maturity claim must link to evidence (commit, test output, integration record,
 │   ├── sreek-os/
 │   ├── atlas/
 │   └── fvgpu/
-├── examples/
+├── src/
+│   └── task-envelope/
 └── tests/
+    ├── task-envelope/
+    └── sf-001/
 ```
 
 ## Initial delivery sequence
@@ -74,8 +80,9 @@ A maturity claim must link to evidence (commit, test output, integration record,
 2. Specify safety, authorization, idempotency, and error semantics.
 3. Preserve TRINE and TRIKA language contracts as versioned specifications.
 4. Define SF-001 persistence qualification and ledger invariants.
-5. Add machine-readable schemas, examples, and validation tests.
-6. Integrate Make only after the contracts are stable; keep scenarios inactive until test evidence is reviewed.
+5. Add machine-readable schemas, examples, and automated validation.
+6. Add domain specifications for ATLAS, SREEK OS, and FVGPU-001.
+7. Integrate Make only after the contracts are stable; keep scenarios inactive until test evidence is reviewed.
 
 ## Contribution and change control
 
@@ -85,8 +92,11 @@ A maturity claim must link to evidence (commit, test output, integration record,
 - Record assumptions, unresolved questions, and test limitations.
 - Never mark a feature complete based only on a successful API call or a design document.
 
+## Sprint 002 verification
+
+The active sprint branch adds automated Draft 2020-12 schema checks, a task authorization policy evaluator, SF-001 adapter qualification requirements, and draft architecture baselines for ATLAS, SREEK OS, and FVGPU-001. See `docs/operations/SPRINT-002-EXECUTION-LOG.md` for commit and test evidence.
+
 ## Status
 
-**Repository baseline:** initialized.  
-**Current maturity:** L1–L2 for this repository's initial project framing; individual systems have their own maturity and must be assessed separately.  
+**Repository baseline:** initialized; Sprint 002 changes are on a separate working branch until reviewed and merged.  
 **Production deployment:** not established by this README.
