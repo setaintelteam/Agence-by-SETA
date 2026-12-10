@@ -3,7 +3,8 @@
 **Repository:** setaintelteam/Agence-by-SETA
 **Working branch:** sprint-002/active-execution
 **Base:** main at 43bc5314494553e5eb4417565b893e07763ac861
-**Status:** Active; Hours 1–5 substantially completed. Final review/handoff remains.
+**Status:** Execution workstreams completed; owner review and dependency advisory follow-up remain.
+**Timing note:** Work was executed in the planned hour-by-hour sequence. Wall-clock elapsed time was not independently measured; this log does not claim six full hours elapsed.
 
 ## Hour 1 — Repository inventory
 
@@ -16,7 +17,7 @@
 ## Hour 2 — Schema validation and CI
 
 - Added .github/workflows/repository-validation.yml.
-- Added scripts/validate-task-envelope-schema.mjs using Ajv Draft 2020-12 and ajv-formats with full format validation.
+- Added scripts/validate-task-envelope-schema.mjs using Ajv 8.17.1 Draft 2020-12 and ajv-formats 3.0.1 with full format validation.
 - Initial strict validation exposed missing nested object types in the schema conditional branches.
 - Corrected both conditional branches and added positive/negative schema cases.
 - Tightened RFC 3339 calendar validation in src/task-envelope/validate.mjs.
@@ -29,7 +30,7 @@
 - Added src/task-envelope/policy.mjs as a deterministic policy evaluator.
 - Added tests/task-envelope/policy.test.mjs.
 - Evaluator uses trusted identity/capability context and requires a trusted approval record for live APPROVED requests.
-- Added malformed and ungranted capability-request rejection tests.
+- Added malformed policy-context, malformed capability-list, ungranted capability, and invalid approval timestamp rejection tests.
 - Evaluator makes decisions only; it does not dispatch or execute tasks.
 
 ## Hour 4 — SF-001 interface contract
@@ -46,6 +47,14 @@
 - Added specs/fvgpu/SETA-FVGPU-001-SIMULATION-CONTRACT.md.
 - Updated README.md to index the new architecture domains, policy layer, source, tests, and CI.
 - Kept scientific simulation, virtual desktop sessions, and virtual GPU accounting distinct from verified physical execution.
+
+## Hour 6 — Final review and handoff
+
+- Reviewed the working branch's current recursive file inventory and key source/specification files.
+- Confirmed the branch remains separate from main and has not been merged.
+- Verified the final workflow run for the current policy-test commit.
+- Recorded remaining dependency-audit and integration blockers.
+- No Make scenarios were edited or activated.
 
 ## Automated evidence
 
@@ -67,33 +76,31 @@ Successful GitHub Actions run:
 - JSON Schema cases: 5 passed.
 - Node test suite: 24 passed, 0 failed.
 
+Final policy hardening run:
+- Run ID: 48452274424
+- Commit: d00c26df13e697d8404ad81ac4ff35b1b2b0e42f
+- Runtime: Node.js 20.20.2; npm 10.8.2.
+- Schema validator: Ajv 8.17.1 with ajv-formats 3.0.1.
+- JSON Schema Draft 2020-12 cases: 5 passed with format assertion enabled.
+- Node test suite: 26 passed, 0 failed.
+
 Earlier CI runs failed while the strict schema issue was present. Those failures were investigated and corrected; they remain in the Actions history.
 
 ## Known issues and limits
 
-- CI dependency installation emitted a moderate-severity npm audit warning. The precise advisory and remediation remain open; no automatic force-upgrade was applied.
+- CI dependency installation emitted a moderate-severity npm audit warning. The exact advisory and remediation remain open; no automatic force-upgrade was applied.
 - Policy evaluator is a pure-function boundary, not a complete production authorization service.
 - Approval revocation, cryptographic provenance, separation of duties, tenant boundaries, and resource-specific scope semantics remain future requirements.
 - SF-001 adapter is not implemented; persistence and recovery remain untested.
 - ATLAS, SREEK OS, and FVGPU-001 files are architecture/specification baselines, not deployed systems.
+- TRINE/TRIKA remain design baselines; compilers and conformance suites are not established here.
 - No Make scenarios were edited or activated.
 - No production deployment, spending, VPS, or GPU provisioning occurred.
 
-## Hour 6 — Final review checklist
+## Sprint exit assessment
 
-- [ ] Review all sprint diffs and ensure no unrelated changes.
-- [ ] Inspect the npm audit advisory and choose a pinned, reproducible dependency strategy.
-- [ ] Run final CI on the final sprint commit.
-- [ ] Verify all links and file paths in README.
-- [ ] Record final commit SHA, test output, known blockers, and handoff recommendation.
-- [ ] Keep branch unmerged pending owner review.
+**Completed in this branch:** repository inventory, strict schema CI, task-envelope validator hardening, first task policy evaluator, SF-001 adapter contract and qualification matrix, ATLAS/SREEK OS/FVGPU architecture baselines, README index, and test evidence.
 
-## Next work after Sprint 002
+**Not completed / carried forward:** npm audit advisory triage, real identity/approval integration, SF-001 backend selection and durable persistence qualification, Make integration, language implementation, validated biological models, remote desktop runtime, and any physical GPU adapter.
 
-1. Implement SF-001 backend adapter in an isolated test namespace after backend selection.
-2. Integrate identity and approval services with the task policy layer.
-3. Build reproducible conformance tooling for TRINE and TRIKA.
-4. Implement ATLAS evidence/model registry foundations.
-5. Implement SREEK OS test-only session lifecycle.
-6. Implement FVGPU-001 deterministic quota/admission simulator.
-7. Integrate Make only after contract and test evidence is accepted.
+**Disposition:** Ready for owner review as a documentation and validation milestone. Do not merge to main or enable production workflows until the remaining review items are accepted.
