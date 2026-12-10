@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const fixture = name => JSON.parse(readFileSync(new URL(`../../examples/adapters/${name}`, import.meta.url), "utf8"));
 import { validateAdapterDescriptor, validateAdapterInvocation, validateAdapterResult } from "../../src/adapters/contract.mjs";
 
 const descriptor = {
@@ -58,4 +60,21 @@ test("accepts cancellation and rejects unsupported result status or side-effect 
     result_version: "1.0.0", status: "LIVE_EXECUTED", side_effects: "performed"
   });
   assert.equal(invalid.valid, false);
+});
+
+test("validates checked-in positive and negative conformance fixtures", () => {
+  assert.equal(validateAdapterDescriptor(fixture("valid-descriptor-1.0.0.json")).valid, true);
+  assert.equal(validateAdapterDescriptor(fixture("invalid-live-descriptor-1.0.0.json")).valid, false);
+  assert.equal(validateAdapterInvocation(fixture("valid-invocation-1.0.0.json")).valid, true);
+  assert.equal(validateAdapterInvocation(fixture("invalid-live-invocation-1.0.0.json")).valid, false);
+  assert.equal(validateAdapterResult(fixture("valid-success-result-1.0.0.json")).valid, true);
+  assert.equal(validateAdapterResult(fixture("valid-timeout-result-1.0.0.json")).valid, true);
+});
+
+test("rejects extra fields so contract versions cannot silently drift", () => {
+  assert.ok(validateAdapterDescriptor({ ...descriptor, unexpected: true }).errors.some(e => e.code === "additional_property"));
+  assert.ok(validateAdapterInvocation({ ...invocation, unexpected: true }).errors.some(e => e.code === "additional_property"));
+  assert.ok(validateAdapterResult({
+    result_version: "1.0.0", status: "CANCELLED", side_effects: "not_claimed", unexpected: true
+  }).errors.some(e => e.code === "additional_property"));
 });
