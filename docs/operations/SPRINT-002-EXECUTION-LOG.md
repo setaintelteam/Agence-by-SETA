@@ -229,3 +229,13 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - Added integration tests for ledger-backed signed checkpoint creation/verification, retired-key verification and rotation, revoked-key rejection, and refusal to sign a corrupted ledger.
 - Updated the architecture specification with the service contract and lifecycle policy. The key registry, secure key custody, revocation authority, and independent storage operations remain deployment responsibilities.
 - Tests are committed but unexecuted. No local test pass or hosted CI pass is claimed. All work remains on sprint-004/active-execution; main and production integrations remain untouched.
+
+
+## SF-001 Trust Authority 001 — 2026-12-10
+
+- Added `src/persistence/sf001-trust-authority.mjs`, an append-only trust registry with root-authority-signed events and a SHA-256 audit chain.
+- Implemented signer-key registration, purpose-specific authorization and withdrawal, key retirement, key revocation, audit verification, verification-key resolution, and authorization queries. Duplicate key IDs are prohibited; retired keys remain available for historical verification but cannot sign; revoked keys are rejected.
+- Added `createSf001GovernedCheckpointService()` and updated the signed checkpoint service to resolve asynchronous trust records, require an active registered signing key, and enforce explicit `sf001.checkpoint.sign` authorization when governed.
+- Added `tests/persistence/sf001-trust-authority.test.mjs` covering registration/authorization, withdrawal, retirement, revocation, unknown/duplicate key rejection, audit tampering, and governed checkpoint signing.
+- Updated the SF-001 architecture specification and documentation index. Root authority key custody/pinning, quorum governance, independent registry administration, and distributed storage guarantees remain outside this implementation.
+- Tests are committed but unexecuted. No local test pass or hosted CI pass is claimed. All work remains on `sprint-004/active-execution`; `main` and production integrations remain untouched.
