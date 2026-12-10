@@ -89,3 +89,9 @@ test("rejects unknown authorization properties", () => {
   assert.equal(result.valid, false);
   assert.ok(result.errors.some(error => error.path === "$.authorization.bypass_policy"));
 });
+
+test("rejects impossible calendar dates", () => {
+  const result = validateTaskEnvelope({ ...fixture, created_at: "2026-02-31T20:00:00-05:00" });
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.path === "$.created_at" && error.code === "invalid_datetime"));
+});
