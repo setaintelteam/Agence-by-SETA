@@ -136,3 +136,13 @@ At close, record:
 - [Architecture baseline](../architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md)
 - [Safe execution policy](../governance/SAFE-EXECUTION-AND-MATURITY.md)
 - [Make adapter mapping](../architecture/MAKE-TASK-ENVELOPE-ADAPTER-MAPPING.md)
+
+
+## GitHub issue tracking
+
+- [#4 — Verify Task Envelope schema conformance and hosted CI](https://github.com/setaintelteam/Agence-by-SETA/issues/4)
+- [#5 — Complete Agence architecture decision register](https://github.com/setaintelteam/Agence-by-SETA/issues/5)
+- [#6 — Specify identity, authorization, approval, and threat model](https://github.com/setaintelteam/Agence-by-SETA/issues/6)
+- [#7 — Define provider adapter and SF-001 persistence qualification contracts](https://github.com/setaintelteam/Agence-by-SETA/issues/7)
+
+Issues are open work items; their creation is not evidence that the work is complete.
