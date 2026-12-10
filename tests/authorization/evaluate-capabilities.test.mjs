@@ -230,3 +230,28 @@ test("rejects unsupported execution modes", () => {
   assert.equal(result.decision, "DENY");
   assert.equal(result.reason, "invalid_request");
 });
+
+
+test("does not treat caller role or identity_verified claims as principal evidence", () => {
+  const principal = {
+    principal_id: "member-1",
+    status: "active",
+    issuer: "identity.example.test",
+    role: "admin",
+    identity_verified: true
+  };
+  const result = evaluateCapabilityRequest({ ...base, principal });
+  assert.equal(result.decision, "DENY");
+  assert.equal(result.reason, "principal_not_verified");
+});
+
+test("does not treat an untrusted issuer string as verified principal evidence", () => {
+  const principal = {
+    ...base.principal,
+    issuer: "untrusted.example.test",
+    evidence_status: "verified"
+  };
+  const result = evaluateCapabilityRequest({ ...base, principal });
+  assert.equal(result.decision, "DENY");
+  assert.equal(result.reason, "principal_not_verified");
+});
