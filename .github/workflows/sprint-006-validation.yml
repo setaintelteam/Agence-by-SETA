@@ -1,0 +1,53 @@
+name: Sprint 006 Validation
+
+on:
+  push:
+    branches:
+      - "sprint-006/**"
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "schemas/**"
+      - "examples/**"
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/sprint-006-validation.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "schemas/**"
+      - "examples/**"
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/sprint-006-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sprint-006-validation-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Schema and Node validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+      - name: Install pinned JSON Schema validator
+        run: npm install --ignore-scripts --no-audit --no-fund --no-save --no-package-lock ajv@8.17.1 ajv-formats@3.0.1
+      - name: Validate task envelope schema
+        run: npm run validate:schema
+      - name: Validate operation registry schema
+        run: npm run validate:registry
+      - name: Run complete Node test suite
+        run: npm test
