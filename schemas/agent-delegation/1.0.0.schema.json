@@ -4,30 +4,115 @@
   "title": "Agence Agent Delegation 1.0.0",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "delegation_id", "parent_agent_instance_id", "child_agent_instance_id", "parent_task_id", "child_task_id", "depth", "capability_refs", "scope", "execution_class", "budget_units", "timeout_seconds", "expires_at", "status", "dispatch_authorized"],
+  "required": [
+    "schema_version",
+    "delegation_id",
+    "parent_agent_instance_id",
+    "child_agent_instance_id",
+    "parent_task_id",
+    "child_task_id",
+    "depth",
+    "capability_refs",
+    "scope",
+    "execution_class",
+    "budget_units",
+    "timeout_seconds",
+    "expires_at",
+    "status",
+    "dispatch_authorized"
+  ],
   "properties": {
-    "schema_version": { "const": "1.0.0" },
-    "delegation_id": { "type": "string", "minLength": 1, "maxLength": 128 },
-    "parent_agent_instance_id": { "type": "string", "minLength": 1, "maxLength": 128 },
-    "child_agent_instance_id": { "type": "string", "minLength": 1, "maxLength": 128 },
-    "parent_task_id": { "type": "string", "minLength": 1, "maxLength": 128 },
-    "child_task_id": { "type": "string", "minLength": 1, "maxLength": 128 },
-    "depth": { "type": "integer", "minimum": 1, "maximum": 4 },
-    "capability_refs": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$" } },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "delegation_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "parent_agent_instance_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "child_agent_instance_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "parent_task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "child_task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "depth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "capability_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$"
+      }
+    },
     "scope": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["operation_ids", "resource_ids"],
+      "required": [
+        "operation_ids",
+        "resource_ids"
+      ],
       "properties": {
-        "operation_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
-        "resource_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }
+        "operation_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "resource_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
       }
     },
-    "execution_class": { "enum": ["unknown", "simulation", "virtual", "physical"] },
-    "budget_units": { "type": "integer", "minimum": 1, "maximum": 100 },
-    "timeout_seconds": { "type": "integer", "minimum": 1, "maximum": 900 },
-    "expires_at": { "type": "string", "format": "date-time" },
-    "status": { "const": "proposed" },
-    "dispatch_authorized": { "const": false }
+    "execution_class": {
+      "const": "simulation"
+    },
+    "budget_units": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "timeout_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 900
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "const": "proposed"
+    },
+    "dispatch_authorized": {
+      "const": false
+    }
   }
 }
