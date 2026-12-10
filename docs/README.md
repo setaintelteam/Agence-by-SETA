@@ -63,3 +63,7 @@ Use L0–L6 maturity levels from the repository README and attach evidence to ev
 - [SF-001 Trust Root Pin 001](architecture/SF-001-TRUST-ROOT-PIN-001.md) — Ed25519 root-key fingerprint pinning with an independently authenticated comparison value.
 - [Sprint 008 plan](operations/SPRINT-008-PLAN.md) — root trust distribution, independent verification, integration, and qualification workstreams.
 - [Sprint 008 execution log](operations/SPRINT-008-EXECUTION-LOG.md) — implementation inventory, validation status, and remaining trust-distribution controls.
+
+- [SF-001 Independent Trust Verification 001](architecture/SF-001-INDEPENDENT-TRUST-VERIFICATION-001.md) — independently replays root-signed Trust Authority history against an external root pin and optional retained checkpoint.
+- [Sprint 009 plan](operations/SPRINT-009-PLAN.md) — large-build workstreams for registry replay, rollback detection, evidence integration, and qualification.
+- [Sprint 009 execution log](operations/SPRINT-009-EXECUTION-LOG.md) — delivered files, validation status, and remaining acceptance gates.
