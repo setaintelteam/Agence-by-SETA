@@ -6,6 +6,7 @@ on:
       - sprint-005/sf001-backup-restore
       - sprint-006/sf001-storage-restore-engine
       - sprint-007/sf001-recovery-journal
+      - sprint-008/sf001-locking-reconciliation
   pull_request:
     branches:
       - main
