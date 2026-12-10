@@ -10,9 +10,10 @@ module TRINE.Numeric.TAMWord
   ) where
 
 import TRINE.Numeric.BalancedTernary
-  ( BalancedTernary(..)
+  ( BalancedTernary
   , Trit(..)
   , fromIntegerBalanced
+  , fromTrits
   , toIntegerBalanced
   )
 
@@ -37,7 +38,7 @@ toTAMWord value
       in Right (TAMWord padded)
 
 fromTAMWord :: TAMWord -> Integer
-fromTAMWord (TAMWord digits) = toIntegerBalanced (BalancedTernary digits)
+fromTAMWord (TAMWord digits) = toIntegerBalanced (fromTrits digits)
 
 tamAdd :: TAMWord -> TAMWord -> Either String TAMWord
 tamAdd left right = toTAMWord (fromTAMWord left + fromTAMWord right)
