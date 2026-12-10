@@ -122,3 +122,12 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 3. Build provider adapter conformance fixtures with read-only fake adapters.
 4. Implement the SF-001 qualification harness without claiming physical durability.
 
+
+### Authorization policy verification work
+
+- Existing pure capability evaluator and test suite were reviewed. The evaluator explicitly states that it consumes already-resolved trust evidence and does not authenticate principals or verify signatures.
+- Added six regression tests for untrusted principal issuer, not-yet-valid grants, malformed/reversed grant validity windows, unsupported mode, incomplete resource scope, and missing trusted-issuer configuration.
+- Test update commit: `891b3432d8c9b9950c976555ba8c470bb366fcba`.
+- These tests are committed but have not been executed in a verified clean environment or hosted run.
+- A draft PR was attempted to trigger hosted verification, but GitHub rejected PR creation because the connected account has no verified email address. No PR was opened.
+
