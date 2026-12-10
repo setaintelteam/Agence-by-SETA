@@ -1,0 +1,16 @@
+{
+  "event_version": "1.0.0",
+  "event_id": "EVT-2026-0001",
+  "event_type": "AUTHORIZATION_DECIDED",
+  "occurred_at": "2026-12-10T12:00:00.000Z",
+  "actor": { "principal_ref": "PRINCIPAL-HASH-001", "issuer": "seta.test", "verified": true },
+  "task": { "task_id": "TASK-001", "task_type": "seta.docs.validate" },
+  "action": "seta.docs.validate",
+  "resource_ref": "RESOURCE-OPAQUE-001",
+  "policy": { "decision": "ALLOW_TEST_OR_SIMULATION", "reason_codes": [] },
+  "approval_ref": "APPROVAL-REF-001",
+  "adapter": { "adapter_id": "seta.docs.validator", "version": "1.0.0" },
+  "result": { "status": "SUCCEEDED" },
+  "correlation_id": "CORRELATION-001",
+  "idempotency_fingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}
