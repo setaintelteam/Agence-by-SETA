@@ -63,3 +63,27 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 **Hosted CI:** GitHub Actions run #48 / run ID `48453507562` was observed queued for the workflow push. Final conclusion is pending; no passing result is claimed.
 
 **Current limitation:** this workflow uses exact direct dependency versions but the repository does not yet have a committed package lock. Lockfile generation and clean-install verification remain open.
+
+## 2026-12-09 — Sprint preparation implementation started
+
+### S2-01 — Task Envelope schema validation
+- GitHub Actions run on the latest main commit exposed an Ajv 2020 strict-mode schema compilation failure: conditional subschemas used properties without explicit object types.
+- Updated the three conditional branches to declare object/string types and explicit required fields.
+- Expanded the schema validator from six checks to twelve positive/negative cases, including a structurally valid APPROVED/live envelope. This is a schema-structure test only; it does not authorize or execute live work.
+- Updated CI path filters to include Sprint 002 and SF-001 sources/specifications.
+- Hosted verification for this branch is pending.
+
+### S2-05 — SF-001 qualification harness
+- Added a backend-neutral qualification plan/report module with the twelve stable SFQ test identifiers.
+- Added report validation requiring backend provenance, observed results, and evidence references.
+- Missing tests default to NOT_RUN; PASS is impossible without evidence for all twelve tests; any FAIL makes the overall outcome FAIL.
+- Added unit tests for stable IDs, incomplete reports, evidence requirements, full-pass gating, failure handling, and duplicate/unknown IDs.
+- This harness records evidence; it is not a database and does not prove persistence, durability, recovery, or tenant isolation.
+
+### Current sprint status
+- Work is underway during the planned preparation window (December 9–15).
+- No backend is selected; ADR-003 remains open.
+- No Make scenario was edited or activated.
+- No identity provider, external adapter, or production execution path was enabled.
+- No spending, hosted deployment, or physical hardware allocation was initiated.
+- Do not close issues #10 or #13 until hosted CI and review evidence are recorded.
