@@ -12,6 +12,7 @@ const sessionPayload = {
   authentication_status: "verified",
   session_state: "new",
   instance_state: "running",
+  idempotency_key: "IDEMP-001",
   requested_vcpu: 2,
   capacity_vcpu: 4,
   requested_vgpu: 1,
@@ -22,30 +23,43 @@ const sessionPayload = {
   capacity_storage_gb: 40
 };
 
-test("desktop session simulator accepts a valid start without claiming physical execution", () => {
+test("desktop session simulator mirrors Make admission result without physical execution", () => {
   const result = simulateDesktopSession(sessionPayload);
-  assert.equal(result.decision, "ACCEPTED_FOR_SIMULATION");
-  assert.equal(result.session.next_state, "active");
+  assert.equal(result.session_decision, "session_start_accepted_simulation");
+  assert.equal(result.resource_decision, "ALLOCATED_SIMULATION");
+  assert.equal(result.allocated_vcpu, 2);
+  assert.equal(result.remaining_vcpu, 2);
   assert.equal(result.physical_execution, false);
-  assert.equal(result.persistence, "not_implemented");
+  assert.equal(result.persistence_status, "NOT_PERSISTED_STORAGE_QUOTA_BLOCKED");
+  assert.equal(result.reservation_status, "ADMISSION_ONLY_NOT_RESERVED");
 });
 
 test("desktop session simulator rejects unverified identity", () => {
   const result = simulateDesktopSession({ ...sessionPayload, authentication_status: "unverified" });
-  assert.equal(result.decision, "REJECTED");
-  assert.ok(result.errors.includes("authentication_not_verified"));
+  assert.equal(result.session_decision, "blocked_authentication");
 });
 
 test("desktop session simulator rejects insufficient virtual capacity", () => {
   const result = simulateDesktopSession({ ...sessionPayload, capacity_vcpu: 1 });
-  assert.equal(result.decision, "REJECTED");
-  assert.ok(result.errors.includes("insufficient_vcpu"));
+  assert.equal(result.resource_decision, "CAPACITY_DENIED_OR_INVALID");
+  assert.equal(result.session_decision, "blocked_resource_capacity");
+  assert.equal(result.allocated_vcpu, 0);
 });
 
-test("desktop session simulator rejects invalid state transitions", () => {
-  const result = simulateDesktopSession({ ...sessionPayload, session_state: "active" });
-  assert.equal(result.decision, "REJECTED");
-  assert.equal(result.reason, "invalid_session_transition");
+test("desktop session simulator mirrors Make's close predicate for active and suspended sessions", () => {
+  const active = simulateDesktopSession({ ...sessionPayload, requested_action: "close", session_state: "active" });
+  const suspended = simulateDesktopSession({ ...sessionPayload, requested_action: "close", session_state: "suspended" });
+  const fresh = simulateDesktopSession({ ...sessionPayload, requested_action: "close", session_state: "new" });
+  assert.equal(active.session_decision, "session_close_accepted_simulation");
+  assert.equal(suspended.session_decision, "session_close_accepted_simulation");
+  assert.equal(fresh.session_decision, "blocked_invalid_session_transition");
+});
+
+test("desktop session simulator requires an idempotency key but does not claim durable deduplication", () => {
+  const result = simulateDesktopSession({ ...sessionPayload, idempotency_key: "" });
+  assert.equal(result.session_decision, "blocked_missing_idempotency_key");
+  const accepted = simulateDesktopSession(sessionPayload);
+  assert.equal(accepted.idempotency, "input_key_echo_only_no_durable_deduplication");
 });
 
 test("conversation adapter normalizes a supported request without pretending to run a model", () => {
