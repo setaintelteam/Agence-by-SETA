@@ -49,3 +49,4 @@ Use L0–L6 maturity levels from the repository README and attach evidence to ev
 
 - [SF-001 Recovery Audit & Continuity Authority 001](architecture/SF-001-RECOVERY-AUDIT-CONTINUITY-001.md) — read-only reconciliation of recovery decisions, trust events, and separately retained continuity anchors.
 - [Sprint 005 plan](operations/SPRINT-005-PLAN.md) — expanded recovery continuity, evidence, governance, integration, and validation workstreams.
+- [Sprint 005 execution log](operations/SPRINT-005-EXECUTION-LOG.md) — implementation evidence, CI status, limitations, and carry-forward work.
