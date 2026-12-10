@@ -1,6 +1,7 @@
 import { validateTaskEnvelope } from "../task-envelope/validate.mjs";
 import { transitionTaskState } from "../task-envelope/lifecycle.mjs";
 import { evaluateTaskPolicy } from "../policy/evaluate.mjs";
+import { evaluateAuthorization } from "../policy/authorize.mjs";
 
 function freezeCopy(value) {
   if (Array.isArray(value)) return Object.freeze(value.map(freezeCopy));
@@ -18,7 +19,6 @@ function makeResult(envelope, status, events, extra = {}) {
     status,
     execution_mode: envelope?.mode ?? null,
     simulated: envelope?.mode !== "live",
-    // JavaScript adapter callbacks are trusted code, not sandboxed code.
     side_effects_performed: "not_verified",
     events,
     ...extra
@@ -26,14 +26,23 @@ function makeResult(envelope, status, events, extra = {}) {
 }
 
 /**
- * In-memory Agence dispatcher. This is not a durable queue or production service.
- * authenticatedPrincipalId must come from a trusted caller boundary; comparing it
- * with envelope.actor is only a consistency check, not authentication.
+ * In-memory, simulation-only dispatcher.
  *
- * Adapter callbacks are trusted application code and are not sandboxed. The
- * simulate contract must be reviewed to ensure adapters do not perform side effects.
+ * identityBoundary.authenticate(credential) must be backed by a trusted
+ * cryptographic verifier. verifyApproval(authorization, principal, envelope)
+ * must independently verify the approval's authenticity, binding, expiry and
+ * revocation state, then return normalized verified claims. Neither verifier
+ * is implemented by this package. Never pass caller-supplied identity claims
+ * or an envelope's "verified" flag as a substitute.
+ *
+ * Adapter callbacks remain trusted application code, not sandboxed code.
  */
-export function createDispatcher({ adapters = [], clock = () => new Date() } = {}) {
+export function createDispatcher({
+  adapters = [],
+  identityBoundary,
+  verifyApproval,
+  clock = () => new Date()
+} = {}) {
   const registry = new Map();
   const idempotency = new Map();
   const inFlight = new Map();
@@ -63,7 +72,7 @@ export function createDispatcher({ adapters = [], clock = () => new Date() } = {
       }));
     },
 
-    async dispatch(envelope, { authenticatedPrincipalId } = {}) {
+    async dispatch(envelope, { credential } = {}) {
       const validation = validateTaskEnvelope(envelope);
       if (!validation.valid) {
         return {
@@ -88,23 +97,75 @@ export function createDispatcher({ adapters = [], clock = () => new Date() } = {
       };
       const reject = code => {
         advance("REJECTED", code);
-        return makeResult(envelope, "REJECTED", task.events, {
-          errors: [{ code }]
-        });
+        return makeResult(envelope, "REJECTED", task.events, { errors: [{ code }] });
       };
 
       advance("VALIDATED", "task_envelope_valid");
-      if (typeof authenticatedPrincipalId !== "string" ||
-          authenticatedPrincipalId.length === 0 ||
-          authenticatedPrincipalId !== envelope.actor.principal_id) {
+      if (envelope.mode === "live") return reject("live_execution_disabled");
+      if (!identityBoundary || typeof identityBoundary.authenticate !== "function") {
+        return reject("trusted_identity_boundary_unavailable");
+      }
+      if (typeof verifyApproval !== "function") {
+        return reject("trusted_approval_verifier_unavailable");
+      }
+
+      let authentication;
+      try {
+        authentication = await identityBoundary.authenticate(credential);
+      } catch {
+        return reject("identity_boundary_failed");
+      }
+      if (authentication?.authenticated !== true ||
+          authentication.principal?.verified !== true ||
+          typeof authentication.principal.subject !== "string" ||
+          authentication.principal.subject !== envelope.actor.principal_id) {
         return reject("actor_authentication_mismatch");
       }
-      if (envelope.mode === "live") return reject("live_execution_disabled");
+      const principal = authentication.principal;
+
+      let approval;
+      try {
+        approval = await verifyApproval(envelope.authorization, principal, envelope);
+      } catch {
+        return reject("approval_verification_failed");
+      }
+      if (!approval || approval.verified !== true) return reject("approval_not_verified");
 
       const adapter = registry.get(envelope.task_type);
       if (!adapter) return reject("adapter_not_registered");
 
-      const policy = evaluateTaskPolicy(envelope, adapter);
+      const capabilities = [...new Set([
+        ...(adapter.requiredCapabilities ?? []),
+        ...(envelope.requested_capabilities ?? [])
+      ])];
+      const authorizationChecks = capabilities.map(capability => evaluateAuthorization({
+        principal,
+        approval,
+        request: {
+          task_id: envelope.task_id,
+          action: envelope.task_type,
+          resource: envelope.payload.resource ?? envelope.task_type,
+          capability,
+          mode: envelope.mode
+        },
+        now: clock().getTime()
+      }));
+      const denied = authorizationChecks.find(check => !check.allowed);
+      if (denied) {
+        advance("REJECTED", "authorization_denied");
+        return makeResult(envelope, "REJECTED", task.events, {
+          authorization: denied,
+          errors: denied.reasons.map(code => ({ code }))
+        });
+      }
+
+      // Evaluate adapter capability/mode policy against verifier-returned scope,
+      // never the untrusted scope supplied in the task envelope.
+      const trustedEnvelope = {
+        ...envelope,
+        authorization: { decision: "TEST_ONLY", scope: approval.scope }
+      };
+      const policy = evaluateTaskPolicy(trustedEnvelope, adapter);
       if (!policy.allowed) {
         advance("REJECTED", "policy_denied");
         return makeResult(envelope, "REJECTED", task.events, {
@@ -113,7 +174,7 @@ export function createDispatcher({ adapters = [], clock = () => new Date() } = {
         });
       }
 
-      const idempotencyKey = `${envelope.actor.principal_id}:${envelope.idempotency_key}`;
+      const idempotencyKey = `${principal.subject}:${envelope.idempotency_key}`;
       if (idempotency.has(idempotencyKey)) {
         return { ...idempotency.get(idempotencyKey), duplicate: true };
       }
@@ -130,7 +191,7 @@ export function createDispatcher({ adapters = [], clock = () => new Date() } = {
             taskId: envelope.task_id,
             taskType: envelope.task_type,
             mode: envelope.mode,
-            actorId: envelope.actor.principal_id,
+            actorId: principal.subject,
             startedAt
           }));
           advance("SUCCEEDED", "simulation_completed");
