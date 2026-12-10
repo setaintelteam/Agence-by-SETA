@@ -102,6 +102,10 @@ test('restore creates a verified isolated target and never overwrites', async (t
   await assert.rejects(() => restoreFilesystemBackupToNewTarget({
     bundlePath: exported.bundlePath, targetPath
   }), /already exists/);
+  await assert.rejects(() => restoreFilesystemBackupToNewTarget({
+    bundlePath: exported.bundlePath,
+    targetPath: path.join(exported.bundlePath, 'nested-restore')
+  }), /outside the source backup bundle/);
 });
 
 test('interrupted restore removes staging and leaves no visible target', async (t) => {
