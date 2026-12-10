@@ -111,3 +111,22 @@ test("requires an empty target for bundle import", async () => {
   await target.append({ event_id: "target-existing", payload: { local: true } });
   await assert.rejects(target.importBundle(await source.exportBundle()), /empty target ledger/);
 });
+
+test("rejects unexpected ledger entry fields", async () => {
+  const store = createStore();
+  const ledger = createSf001Ledger({ store, clock: fixedClock() });
+  await ledger.append({ event_id: "strict-entry", payload: { accepted: true } });
+  store.entries[0].unrecognized = "not part of the format";
+  await assert.rejects(ledger.verify(), /invalid ledger entry/);
+});
+
+test("rejects duplicate event IDs already present in imported storage", async () => {
+  const store = createStore();
+  const ledger = createSf001Ledger({ store, clock: fixedClock() });
+  await ledger.append({ event_id: "unique-entry", payload: { value: 1 } });
+  const duplicate = structuredClone(store.entries[0]);
+  duplicate.sequence = 2;
+  duplicate.previous_hash = store.entries[0].hash;
+  store.entries.push(duplicate);
+  await assert.rejects(ledger.verify(), /invalid ledger entry|duplicate event_id/);
+});
