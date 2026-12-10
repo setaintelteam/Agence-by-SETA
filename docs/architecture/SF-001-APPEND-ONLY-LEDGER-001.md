@@ -114,3 +114,14 @@ Supported operations:
 Missing, denied, expired, or tampered recovery decisions do not mutate the Trust Authority. The bridge serializes calls within one instance only; it does not provide cross-process coordination or an atomic transaction spanning the recovery and trust stores. The operator callback must be backed by a real authenticated approval channel in deployment; a test callback is not an identity system. The bridge does not hold private keys or activate itself in production.
 
 `tests/persistence/sf001-recovery-execution-bridge.test.mjs` covers suspension, revocation, operator denial, out-of-band root handling, missing/expired decisions, and deterministic retry reconciliation. Tests are committed but not yet executed.
+
+
+## 12. Recovery audit and continuity authority
+
+`src/persistence/sf001-recovery-audit-continuity.mjs` implements `SF-001-RECOVERY-AUDIT-CONTINUITY-001`. It verifies the Recovery Authority and Trust Authority audit logs, reconciles approved recovery proposals against deterministic Trust Authority event IDs, and reports pending, expired-unexecuted, mismatched, orphaned, executed, and out-of-band-required cases. Root-authority replacement remains outside the in-band execution path.
+
+The auditor accepts a separately administered continuity anchor store that pins the recovery and trust log sequence/hash heads. It detects truncation or divergence at the retained sequence and refuses malformed or backward anchor updates. Reading an audit is read-only; writing an anchor requires the explicit `recordAnchor()` call.
+
+The anchor store's operational independence is not provable by this module. It does not independently re-verify approver signatures beyond the source authority's `verify()` contract, does not provide trusted time, and does not prevent a privileged operator who can rewrite both logs and the anchor. It is not a production continuity service until clean-checkout tests, anchor administration, and recovery procedures are independently validated.
+
+See [SF-001 Recovery Audit & Continuity Authority 001](SF-001-RECOVERY-AUDIT-CONTINUITY-001.md) and [Sprint 005 plan](../operations/SPRINT-005-PLAN.md).
