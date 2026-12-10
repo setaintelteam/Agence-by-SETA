@@ -37,12 +37,12 @@
 
 ## Tests committed
 
-`tests/agence/persistent-coordinator.test.mjs` covers accepted/terminal event ordering, terminal replay without repeat dispatch, changed-payload conflict, incomplete accepted claims, terminal write failure, exact adapter and contract versions, principal mismatch, contract metadata parity, orphaned terminal-event rejection, and unknown outcomes on dispatcher exceptions, and rejection of simulation/APPROVED requests from the TEST_ONLY lane. The tests are committed but have not yet been executed in a successful CI run. A dedicated `.github/workflows/native-core-wave-2.yml` was added to run the complete schema and Node test suite on this branch.
+`tests/agence/persistent-coordinator.test.mjs` covers accepted/terminal event ordering, terminal replay without repeat dispatch, changed-payload conflict, incomplete accepted claims, terminal write failure, exact adapter and contract versions, principal mismatch, contract metadata parity, orphaned terminal-event rejection, unknown outcomes on dispatcher exceptions, and rejection of simulation/APPROVED requests from the TEST_ONLY lane. The tests are committed but have not yet been executed in a successful CI run. A dedicated `.github/workflows/native-core-wave-2.yml` was added to run the complete schema and Node test suite on this branch.
 
 ## CI evidence
 
 - Dedicated validation workflow `.github/workflows/native-core-wave-2.yml` is committed and scoped to this branch.
-- Latest queried push run for commit `06287848646172aff2b657c9e9e6ba4c19cde381` returned run `48457640791`, `startup_failure`, workflow ID `447797433`; the returned run had no test job evidence. Combined commit status returned no status checks.
+- Latest queried push run for the branch's latest reviewed commit returned run `48457741715`, `startup_failure`, workflow ID `447797433`; the returned run had no test job evidence. Combined commit status returned no status checks.
 - The new dedicated workflow has not yet produced a separately observable successful run. Do not claim that schema validation or Node tests passed.
 
 ## Acceptance gates
