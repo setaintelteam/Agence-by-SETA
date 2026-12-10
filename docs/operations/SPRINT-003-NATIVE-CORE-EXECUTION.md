@@ -1,6 +1,6 @@
 # Sprint 003 — Native Agence Core Execution Plan
 
-**Status:** CI trigger repair committed; awaiting hosted execution evidence.  
+**Status:** CI trigger repair committed; hosted workflow dispatch is still blocked by a stale/deleted workflow registration.  
 **Working branch:** `sprint-003/ci-trigger-repair`  
 **Base:** latest `main` at branch creation.  
 **Execution posture:** repository validation and simulation only. Live execution remains disabled.
@@ -61,9 +61,10 @@ Establish a reliable test gate on the current repository before porting or exten
 ## Verification log
 
 - CI trigger repair commit: `0fcb3a60caf7103ed538edb3c8d4fa89b46c6e53`.
-- Hosted Actions result: pending; no passing result claimed.
+- Push after the workflow edit produced run #203 / ID `48455134880`, but it invoked workflow ID `447797433` (`BuildFailed`, deleted) and ended in `startup_failure` with zero jobs. This is not a test result. The updated workflow file is present in the branch, but GitHub's run association still resolves to the stale workflow registration.
+- Latest observed branch comparison: 2 commits ahead, 0 behind `main` (base `b44560add27029f326ad3915b8f41a1b49c0adb0`).
 - Local full-suite result: not run in this environment.
-- Pull request: not opened; GitHub previously rejected issue/PR creation pending verified email on the connected account.
+- Pull request: not opened; GitHub previously rejected issue/PR creation pending verified email on the connected account. Do not treat branch readiness as PR review or merge approval.
 
 ## Definition of done
 
