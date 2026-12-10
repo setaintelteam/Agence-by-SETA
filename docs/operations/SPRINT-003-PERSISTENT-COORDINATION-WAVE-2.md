@@ -7,6 +7,7 @@
 ## Implemented
 
 - `src/agence/adapter-contract.mjs`: immutable semantic-versioned adapter contracts and exact task/adapter/contract version registry.
+- `schemas/adapter-contract/1.0.0.schema.json` plus `scripts/validate-adapter-contract-schema.mjs`: machine-readable contract and seven positive/negative validation cases; `npm run validate:all` now includes this validator.
 - `src/agence/persistent-coordinator.mjs`: writes a persistent accepted event before dispatch and a terminal event after dispatch.
 - Coordinator checks caller-supplied principal consistency, exact adapter version, contract version, supported mode, and contract metadata parity with the registered dispatcher adapter.
 - Request fingerprints use canonical key ordering and SHA-256 to bind an idempotency key to the full task request and adapter versions.
@@ -36,11 +37,11 @@
 
 ## Tests committed
 
-`tests/agence/persistent-coordinator.test.mjs` covers accepted/terminal event ordering, terminal replay without repeat dispatch, changed-payload conflict, incomplete accepted claims, terminal write failure, exact adapter version rejection, and principal mismatch. The tests are committed but have not yet been executed in a successful CI run.
+`tests/agence/persistent-coordinator.test.mjs` covers accepted/terminal event ordering, terminal replay without repeat dispatch, changed-payload conflict, incomplete accepted claims, terminal write failure, exact adapter version rejection, and principal mismatch. The tests are committed but have not yet been executed in a successful CI run. A dedicated `.github/workflows/native-core-wave-2.yml` was added to run the complete schema and Node test suite on this branch.
 
 ## Acceptance gates
 
-- [ ] Execute the full Node test suite in a working reproducible environment.
+- [ ] Execute the full Node test suite and adapter-contract schema validator in a working reproducible environment.
 - [ ] Resolve GitHub Actions startup failure before claiming CI qualification.
 - [ ] Add a real trusted identity adapter before treating principal IDs as authenticated.
 - [ ] Qualify file-locking and crash recovery before multi-process or production use.
