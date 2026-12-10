@@ -28,13 +28,15 @@
 - Authorization expiry must be evaluated against the execution time.
 - Live mode must require current approval, actor permissions, and policy checks.
 - An approval must be bound to the requested operation and resource scope.
+- Authorization scope must contain at least one item.
+- An `APPROVED` decision requires an approver, approval timestamp, and expiry timestamp.
 - A duplicate idempotency key with the same request returns the prior result or a safe duplicate response.
 - Reuse of an idempotency key with a different request is rejected.
 - Simulation/test mode must not invoke live side-effect adapters.
 
 ## Current implementation and test evidence
 
-A dependency-free Node.js validator is implemented in `src/task-envelope/validate.mjs`. Twelve Node built-in tests cover the positive fixture and negative authorization, shape, enum, type, and additional-property cases. All 12 passed in a local Node.js v22.16.0 harness reconstructed from the committed source and fixture. The local container could not clone the GitHub repository due unavailable network DNS; the GitHub Actions workflow is configured for manual dispatch and pull requests but has not yet been run on GitHub. This is not equivalent to a full JSON Schema Draft 2020-12 conformance run.
+A dependency-free Node.js validator is implemented in `src/task-envelope/validate.mjs`. Fourteen Node built-in tests cover the positive fixture and negative authorization, shape, enum, type, and additional-property cases. All 14 passed in a local Node.js v22.16.0 harness reconstructed from the committed source and fixture. The local container could not clone the GitHub repository due unavailable network DNS; the GitHub Actions workflow is configured for manual dispatch and pull requests but has not yet been run on GitHub. This is not equivalent to a full JSON Schema Draft 2020-12 conformance run.
 
 ## Exit criteria for L4
 
