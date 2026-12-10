@@ -46,7 +46,7 @@ Object keys are recursively sorted before hashing. Non-finite numbers, undefined
 
 `createFilesystemSf001LedgerStore()` adapts the filesystem namespace's append-only log operations to the ledger store contract. The adapter persists logs separately from ordinary key/value data and exposes only append/read operations through this bridge. The filesystem adapter itself still supports generic state restore and cleanup; this is not tamper-proof immutability against a privileged local operator.
 
-`createSf001IntegrityCheckpoint()` records `{sequence, head_hash}` through an injected checkpoint store. The checkpoint store must be separately administered and retained from the ledger store. Checkpoint creation first requires a successful full-chain ledger verification. Checkpoint verification also verifies the entire current ledger before comparing the anchored sequence/hash, returning `ledger_invalid` if any current record fails chain verification. After a healthy chain is established, verification detects truncation or replacement that no longer contains the anchored hash at the anchored sequence. The module cannot prove that two stores are operationally independent, prevent checkpoint-store rollback, or authenticate the checkpoint writer. A production deployment must select and qualify a genuinely independent checkpoint service and access policy.
+`createSf001IntegrityCheckpoint()` records `{sequence, head_hash}` through an injected checkpoint store. The checkpoint store must be separately administered and retained from the ledger store. Checkpoint creation first requires a successful full-chain ledger verification. Checkpoint verification also verifies the entire current ledger before comparing the anchored sequence/hash, returning `ledger_invalid` if any current record fails chain verification. After a healthy chain is established, verification detects truncation or replacement that no longer contains the anchored hash at the anchored sequence. The unsigned checkpoint helper cannot prove that two stores are operationally independent or prevent checkpoint-store rollback. `src/persistence/sf001-signed-checkpoint.mjs` adds a separate Ed25519 envelope: it signs the canonical checkpoint body with a runtime-supplied private key and verifies it using a public key resolved by key ID. Private-key storage and public-key trust are external responsibilities. A production deployment must qualify an independent checkpoint service, key custody, key rotation, revocation, and resolver policy.
 
 ## 6. Test coverage added
 
@@ -68,7 +68,8 @@ The tests are committed; execution results must be recorded separately after a r
 
 Additional committed integration coverage:
 - `tests/persistence/sf001-ledger-store.test.mjs`: namespace reopen, replay idempotency, stale-head rejection under concurrent ledger instances, and log isolation.
-- `tests/persistence/sf001-checkpoint.test.mjs`: checkpoint write/verify, truncation detection, monotonic checkpoint enforcement, missing-checkpoint reporting, and malformed-checkpoint rejection.
+- `tests/persistence/sf001-checkpoint.test.mjs`: checkpoint write/verify, truncation detection, monotonic checkpoint enforcement, missing-checkpoint reporting, malformed-checkpoint rejection, and full-chain corruption detection.
+- `tests/persistence/sf001-signed-checkpoint.test.mjs`: Ed25519 sign/verify, tamper detection, unknown-key handling, malformed-envelope rejection, canonical Base64 enforcement, and key-input validation.
 
 These tests are not yet executed; no pass claim is made.
 
@@ -76,7 +77,7 @@ These tests are not yet executed; no pass claim is made.
 
 - SHA-256 chaining detects accidental or partial modification when a trusted head hash is retained independently.
 - This unkeyed hash chain does **not** authenticate the writer or prevent a privileged attacker from rewriting the entire ledger and recomputing every hash.
-- No digital signatures, key management, trusted timestamps, external anchoring, consensus, access control, encryption-at-rest, or multi-writer conflict resolution are implemented.
+- Ed25519 signing and verification primitives are implemented for checkpoint envelopes, but key management is not: private-key custody, public-key distribution, rotation, revocation, trusted timestamps, external anchoring, consensus, access control, encryption-at-rest, and multi-writer conflict resolution remain outside this implementation.
 - A store adapter must enforce append-only access and atomic append. The ledger module alone cannot enforce storage immutability.
 - No power-loss, host-restart, backup, or production durability claim follows from these tests. Atomic batch append is scoped to the single filesystem namespace instance and does not extend to multiple processes or hosts.
 - Financial values should use integer minor units or an explicitly specified decimal representation; binary floating-point amounts must not be treated as authoritative money.
