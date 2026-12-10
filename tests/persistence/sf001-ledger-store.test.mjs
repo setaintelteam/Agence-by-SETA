@@ -125,3 +125,15 @@ test("exports and imports a ledger through filesystem-backed stores", async () =
   assert.deepEqual(await target.readAll(), await source.readAll());
   assert.equal((await target.verify()).status, "valid");
 }));
+
+
+test("filesystem batch append validates the whole batch before committing", async () => withRoot(async rootDir => {
+  const namespace = await createFilesystemJsonAdapter({ rootDir })
+    .openQualificationNamespace("ledger-batch-atomic-001");
+  const batch = [
+    { event_id: "batch-001", sequence: 1, previous_hash: "0".repeat(64), hash: "a".repeat(64) },
+    { event_id: "batch-002", sequence: 3, previous_hash: "a".repeat(64), hash: "b".repeat(64) }
+  ];
+  await assert.rejects(namespace.appendLogEntries("sf001-ledger-001", batch), /sequence or hash-head conflict/);
+  assert.deepEqual(await namespace.readAppendOnlyLog("sf001-ledger-001"), []);
+}));
