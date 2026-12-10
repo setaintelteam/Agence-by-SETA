@@ -8,6 +8,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 001 execution log](operations/SPRINT-001-EXECUTION-LOG.md)
 - [Sprint 002 plan](operations/SPRINT-002-PLAN.md)
 - [Sprint 002 execution log](operations/SPRINT-002-EXECUTION-LOG.md)
+- [SF-001 Build 006 execution log](operations/BUILD-006-SF001-BACKUP-RESTORE-LOG.md)
 
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
