@@ -9,8 +9,9 @@
     "console:dev": "node src/console/start.mjs",
     "validate:schema": "node scripts/validate-task-envelope-schema.mjs",
     "validate:registry": "node scripts/validate-operation-registry-schema.mjs",
-    "validate:all": "npm run validate:schema && npm run validate:registry && npm run validate:agents && npm test",
-    "validate:agents": "node scripts/validate-agent-orchestration.mjs"
+    "validate:all": "npm run validate:schema && npm run validate:registry && npm run validate:agents && npm run test:agent-runtime && npm test",
+    "validate:agents": "node scripts/validate-agent-orchestration.mjs",
+    "test:agent-runtime": "node --test tests/agent-orchestration/*.test.mjs"
   },
   "engines": {
     "node": ">=20"
