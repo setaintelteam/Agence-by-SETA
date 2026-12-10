@@ -19,6 +19,7 @@ Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” T
 - [Sprint 006 release qualification](docs/operations/SPRINT-006-HOUR-12-RELEASE-QUALIFICATION.md)
 - [Sprint 007 mainline reconciliation](docs/operations/SPRINT-007-MAINLINE-RECONCILIATION.md)
 - [Sprint 008 SF-001 ephemeral ledger reference](docs/operations/SPRINT-008-SF001-LEDGER-REFERENCE.md)
+- [Sprint 009 SF-001 audit event integration](docs/operations/SPRINT-009-SF001-AUDIT-EVENT-INTEGRATION.md)
 - [console.seta foundation](console/README.md)
 
 ## Current engineering posture
