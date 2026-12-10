@@ -31,6 +31,7 @@ test('append creates sequential hash-linked durable records', async (t) => {
   const inspected = await journal.inspect();
   assert.equal(inspected.eventCount, 2);
   assert.equal(inspected.headHash, second.hash);
+  assert.deepEqual(deriveRecoveryState(inspected.events)['op-1'], { transaction: 'committed', recovery: 'none' });
 });
 
 test('concurrent appends through one journal instance serialize without sequence collision', async (t) => {
