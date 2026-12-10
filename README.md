@@ -50,6 +50,7 @@ A maturity claim must link to evidence (commit, test output, integration record,
 ```text
 .
 ├── README.md
+├── console/
 ├── docs/
 │   ├── architecture/
 │   ├── governance/
@@ -65,7 +66,12 @@ A maturity claim must link to evidence (commit, test output, integration record,
 │   ├── atlas/
 │   └── fvgpu/
 ├── examples/
+├── src/
+│   ├── console/
+│   └── task-envelope/
 ├── tests/
+│   ├── console/
+│   └── task-envelope/
 └── trine/
 ```
 
@@ -88,6 +94,7 @@ A maturity claim must link to evidence (commit, test output, integration record,
 | Task Envelope tests | L3 | 14 envelope tests passed in a local Node.js v22.16.0 harness; GitHub Actions has not yet run. |
 | Task lifecycle state machine | L3 | Deterministic transition helper and 8 tests; all 22 repository tests passed in the local harness. |
 | Agence reference architecture | L2 | Logical components and adapter contract documented. |
+| console.seta local API | L3 | Loopback-only development API, static service catalogue, test-only task intake, and HTTP tests added; CI verification pending. |
 | Make envelope adapter | L2 | Mapping documented; numeric operation/mode/permission and identity mappings remain unresolved. |
 | TRINE / TRIKA | L1–L2 | Baselines preserved; a first Haskell balanced-ternary/TAM arithmetic package is committed but not yet compiled. No compiler/runtime is claimed. |
 | SF-001 | L2 | Ledger and backend qualification requirements documented; durable persistence unverified. |
@@ -99,6 +106,10 @@ A maturity claim must link to evidence (commit, test output, integration record,
 - Do not activate production automations or incur paid usage without explicit approval.
 - Record assumptions, unresolved questions, and test limitations.
 - Never mark a feature complete based only on a successful API call or a design document.
+
+## console.seta
+
+The initial console.seta local-development control-plane API is specified in console/ and implemented under src/console/. It is loopback-only, test-only, and backed by ephemeral process memory. It does not dispatch Make tasks or claim SF-001 persistence. See console/README.md.
 
 ## Status
 
