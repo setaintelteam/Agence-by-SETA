@@ -45,3 +45,7 @@ Use L0–L6 maturity levels from the repository README and attach evidence to ev
 - [Agence Threat Model 001](governance/THREAT-MODEL-001.md) — trust boundaries, threat register, security invariants, and verification backlog.
 
 - [Provider Adapter Schema 1.0.0](../schemas/provider-adapter/1.0.0.schema.json) — versioned descriptor, invocation, and result contract.
+
+
+- [Sprint 009 Wave 003 — Resilience, Shared State & Qualification](operations/SPRINT-009-MULTI-AGENT-RUNTIME-PLAN.md)
+- [SF-001 File-Backed Event Ledger Qualification Contract](../specs/sf001/SF-001-FILE-LEDGER-QUALIFICATION-001.md)
