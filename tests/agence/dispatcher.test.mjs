@@ -34,7 +34,7 @@ test("dispatches a TEST_ONLY task through the simulation handler", async () => {
   });
   assert.equal(result.status, "SUCCEEDED");
   assert.equal(result.simulated, true);
-  assert.equal(result.side_effects_performed, false);
+  assert.equal(result.side_effects_performed, "not_verified");
   assert.deepEqual(result.output, {
     accepted_target: "repository-documentation",
     validation: "SIMULATED"
@@ -87,6 +87,16 @@ test("rejects a task when the adapter capability is outside the authorization sc
   });
   assert.equal(result.status, "REJECTED");
   assert.ok(result.errors.some(error => error.code === "missing_capability:docs.publish"));
+});
+
+test("rejects requested capabilities outside the authorization scope", async () => {
+  const dispatcher = createDispatcher({ adapters: [adapter] });
+  const result = await dispatcher.dispatch({
+    ...fixture,
+    requested_capabilities: ["identity.admin"]
+  }, { authenticatedPrincipalId: "TEST-MEMBER-001" });
+  assert.equal(result.status, "REJECTED");
+  assert.ok(result.errors.some(error => error.code === "missing_capability:identity.admin"));
 });
 
 test("does not execute the same actor/idempotency key twice", async () => {
