@@ -17,12 +17,11 @@ export function createSf001IntegrityCheckpoint({ ledger, checkpointStore }) {
 
   async function currentCheckpoint() {
     const entries = await ledger.readAll();
-    const verification = await ledger.verify();
     return {
       format: FORMAT,
       ledger_format: "SF-001-LEDGER-001",
-      sequence: verification.head_sequence,
-      head_hash: verification.head_hash,
+      sequence: entries.length,
+      head_hash: entries.at(-1)?.hash ?? GENESIS_HASH,
       entry_count: entries.length
     };
   }
