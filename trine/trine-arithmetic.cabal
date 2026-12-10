@@ -3,7 +3,6 @@ name:               trine-arithmetic
 version:            0.1.0.0
 synopsis:           Balanced-ternary reference arithmetic for TRINE
 description:        Reference numeric kernel and 27-trit TAM word boundary checks.
-license:            BSD-3-Clause
 build-type:         Simple
 
 library
