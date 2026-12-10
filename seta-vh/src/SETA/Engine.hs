@@ -63,9 +63,16 @@ appendEvent
   -> AllocationState
   -> Ledger
 appendEvent ledger rid action actor timestamp fromState toState =
-  let event = LedgerEvent
+  let (requestedClass, observedClass) =
+        case findAllocation rid ledger of
+          Just allocation ->
+            ( requestedExecutionClassification (allocationRequest allocation)
+            , allocationObservedExecutionClassification allocation
+            )
+          Nothing -> (unknownExecutionClassification, unknownExecutionClassification)
+      event = LedgerEvent
         (length (auditEvents ledger) + 1)
-        rid action actor timestamp fromState toState
+        rid action actor timestamp fromState toState requestedClass observedClass
   in ledger { auditEvents = auditEvents ledger ++ [event] }
 
 replaceAllocation :: Allocation -> Ledger -> Ledger
@@ -87,14 +94,22 @@ submitRequest callerNamespace actor timestamp request ledger = do
   validateAction actor timestamp
   checkNamespaceIsolation callerNamespace (requestNamespace request)
   checkNonNegativeResources (requestedResources request)
+  validateExecutionClassification (requestedExecutionClassification request)
   let requestIdentifier = case requestId request of RequestId value -> value
       namespaceIdentifier = case requestNamespace request of Namespace value -> value
       nonBlank value = any (not . isSpace) value
+      requestedClass = executionClass (requestedExecutionClassification request)
   if not (nonBlank (requesterId request)) ||
      not (nonBlank (idempotencyKey request)) ||
      not (nonBlank requestIdentifier) ||
      not (nonBlank namespaceIdentifier)
     then Left InvalidRequest
+    else Right ()
+  -- This engine is a virtual-capacity accounting boundary. Unknown remains
+  -- unknown for legacy requests; explicit simulation/physical labels cannot
+  -- be substituted for this virtual boundary.
+  if requestedClass /= Unknown && requestedClass /= Virtual
+    then Left ExecutionClassMismatch
     else Right ()
   case lookupIdempotency (idempotencyKey request) (idempotencyRecords ledger) of
     Just (existingId, existingRequest)
@@ -104,7 +119,11 @@ submitRequest callerNamespace actor timestamp request ledger = do
       if any ((== requestId request) . requestId . allocationRequest) (allocations ledger)
         then Left DuplicateRequestIdentifier
         else
-          let allocation = Allocation request Requested Nothing
+          let observedClass =
+                if requestedClass == Unknown
+                  then unknownExecutionClassification
+                  else virtualExecutionClassification
+              allocation = Allocation request Requested Nothing observedClass
               next = ledger
                 { allocations = allocations ledger ++ [allocation]
                 , idempotencyRecords = idempotencyRecords ledger ++
