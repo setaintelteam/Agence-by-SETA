@@ -1,4 +1,4 @@
-import { executeArithmetic, decodeBalancedTernary } from "./balanced-ternary.mjs";
+import { executeArithmetic, decodeBalancedTernary, assertTamWord } from "./balanced-ternary.mjs";
 import { createTAMRegisterFile } from "./register-file.mjs";
 import { createTAMMemory } from "./tam-memory.mjs";
 
