@@ -1,0 +1,44 @@
+name: Native Core Wave 2 Validation
+
+on:
+  push:
+    branches:
+      - sprint-003/persistent-coordination-wave-2
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "src/agence/**"
+      - "src/ledger/**"
+      - "src/policy/**"
+      - "src/adapters/**"
+      - "schemas/adapter-contract/**"
+      - "tests/agence/**"
+      - "tests/ledger/**"
+      - "tests/adapters/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/native-core-wave-2.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-core-wave-2-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned schema validator
+        run: npm install --no-save --no-package-lock ajv@8.17.1 ajv-formats@3.0.1
+      - name: Validate schemas and run full test suite
+        run: npm run validate:all
