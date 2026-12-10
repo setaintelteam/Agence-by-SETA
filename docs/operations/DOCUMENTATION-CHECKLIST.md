@@ -159,3 +159,11 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Threat Model 001 document created and indexed (L2 design baseline; verification backlog remains open).
 - [ ] Hosted Task Envelope CI passes against the corrected schema.
 - [ ] Identity and authorization threat tests implemented and passing.
+
+
+## Capability evaluation work
+
+- [x] Pure fail-closed capability evaluator and 12 denial/allow test cases committed (`src/authorization/`, `tests/authorization/`).
+- [x] Trust-boundary and limitations documented (`docs/governance/CAPABILITY-EVALUATION-REFERENCE-001.md`).
+- [ ] Run the committed Node test suite from a clean repository checkout and capture CI evidence.
+- [ ] Add cryptographic evidence verification, policy versioning, approval binding, durable audit, and revocation integration before production use.
