@@ -66,7 +66,7 @@ test("accepts APPROVED live mode structurally", () => {
   const result = validateTaskEnvelope({
     ...fixture,
     mode: "live",
-    authorization: { decision: "APPROVED", scope: ["docs.validate"] }
+    authorization: { decision: "APPROVED", scope: ["docs.validate"], approver: "TEST-APPROVER-001", approved_at: "2026-12-09T20:00:00-05:00", expires_at: "2026-12-10T20:00:00-05:00" }
   });
   assert.deepEqual(result, { valid: true, errors: [] });
 });
@@ -94,4 +94,22 @@ test("rejects impossible calendar dates", () => {
   const result = validateTaskEnvelope({ ...fixture, created_at: "2026-02-31T20:00:00-05:00" });
   assert.equal(result.valid, false);
   assert.ok(result.errors.some(error => error.path === "$.created_at" && error.code === "invalid_datetime"));
+});
+
+test("rejects APPROVED without time-bounded approval metadata", () => {
+  const result = validateTaskEnvelope({
+    ...fixture,
+    authorization: { decision: "APPROVED", scope: ["docs.validate"] }
+  });
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.code === "required_for_approval"));
+});
+
+test("rejects an empty authorization scope", () => {
+  const result = validateTaskEnvelope({
+    ...fixture,
+    authorization: { decision: "TEST_ONLY", scope: [] }
+  });
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.code === "empty_scope"));
 });
