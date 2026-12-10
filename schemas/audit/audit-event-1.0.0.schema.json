@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.invalid/schemas/audit/audit-event-1.0.0.schema.json",
+  "title": "SETA Audit Event 1.0.0",
+  "description": "Allowlisted metadata-only audit event. Never include credentials, raw payloads, free text, or arbitrary metadata.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_version", "event_id", "event_type", "occurred_at", "actor", "task", "action", "policy", "correlation_id"],
+  "properties": {
+    "event_version": { "const": "1.0.0" },
+    "event_id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{2,199}$" },
+    "event_type": { "enum": ["TASK_RECEIVED", "TASK_VALIDATED", "AUTHENTICATION_SUCCEEDED", "AUTHENTICATION_FAILED", "AUTHORIZATION_DECIDED", "ADAPTER_STARTED", "ADAPTER_COMPLETED", "ADAPTER_FAILED", "ADAPTER_CANCELLED", "ADAPTER_TIMED_OUT"] },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "actor": {
+      "type": "object", "additionalProperties": false,
+      "required": ["principal_ref", "verified"],
+      "properties": {
+        "principal_ref": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{2,199}$", "description": "Pseudonymous principal reference; never a person's name or email." },
+        "issuer": { "type": "string", "minLength": 1 },
+        "verified": { "type": "boolean" }
+      }
+    },
+    "task": {
+      "type": "object", "additionalProperties": false, "required": ["task_id", "task_type"],
+      "properties": {
+        "task_id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{2,199}$" },
+        "task_type": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{2,199}$" }
+      }
+    },
+    "action": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{2,199}$" },
+    "resource_ref": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{2,199}$", "description": "Opaque non-sensitive resource reference." },
+    "policy": {
+      "type": "object", "additionalProperties": false, "required": ["decision", "reason_codes"],
+      "properties": {
+        "decision": { "enum": ["ALLOW_TEST_OR_SIMULATION", "DENY", "NOT_EVALUATED"] },
+        "reason_codes": { "type": "array", "items": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{2,199}$" } }
+      }
+    },
+    "approval_ref": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{2,199}$", "description": "Opaque approval reference only; never embed approval content." },
+    "adapter": {
+      "type": "object", "additionalProperties": false, "required": ["adapter_id", "version"],
+      "properties": {
+        "adapter_id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{2,199}$" },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" }
+      }
+    },
+    "result": {
+      "type": "object", "additionalProperties": false, "required": ["status"],
+      "properties": {
+        "status": { "enum": ["RECEIVED", "VALIDATED", "REJECTED", "QUEUED", "RUNNING", "SUCCEEDED", "FAILED", "CANCELLED", "TIMED_OUT", "EXPIRED"] },
+        "error_code": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{2,199}$" }
+      }
+    },
+    "correlation_id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{2,199}$" },
+    "idempotency_fingerprint": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$", "description": "Hash fingerprint only; never store the raw idempotency key." }
+  }
+}
