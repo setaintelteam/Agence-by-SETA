@@ -74,7 +74,7 @@
 - [ ] Adapter interface implementation and conformance test suite.
 - [ ] Model-provider adapter contract: request/response, tool calls, streaming, usage, timeout, errors, and fallback policy.
 - [ ] Tool-provider adapter contract: scopes, permissions, idempotency, rate limits, and side-effect classification.
-- [ ] Read-only reference adapter and end-to-end test.
+- [x] Local read-only reference adapter and conformance test source authored; test execution pending (`src/adapters/`, `tests/adapters/`).
 - [ ] Integration inventory showing configured, tested, inactive, and production status separately.
 
 **Acceptance:** every adapter declares supported operations, required capabilities, execution modes, schemas, idempotency, timeout/cancellation, health checks, and errors.
@@ -85,7 +85,8 @@
 - [ ] Data model, consistency guarantees, transaction boundaries, and conflict policy.
 - [ ] Retention, backup, restore, export, deletion, and disaster-recovery procedures.
 - [x] SF-001 persistence qualification plan — `specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md`.
-- [ ] Qualification suite proving write/read integrity, durability, recovery, concurrency, and auditability.
+- [x] In-memory reference qualification harness and test source authored for integrity, duplicate/conflict behavior, ordering, and snapshot/restore; execution pending (`src/sf-001/`, `tests/sf-001/`).
+- [ ] Qualification suite proving durability, recovery from real failures, concurrency, and auditability against a named backend.
 - [ ] Clear distinction between virtual storage model, local test fixtures, and a verified durable backend.
 
 **Acceptance:** persistence is called durable only after repeatable write/read/recovery tests pass against a named backend.
@@ -191,6 +192,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Fourteen semantic validator tests authored; execution from a clean checkout and hosted CI evidence remain open.
 - [x] Aggregate command `npm run validate:all` added for schema validation and the Node test suite.
 - [ ] Generate and commit a reproducible package lock; verify clean install.
+- [ ] Execute new adapter and in-memory SF-001 tests in a clean checkout and capture output.
 - [ ] Obtain successful hosted CI evidence for the aggregate suite.
 
 **Boundary:** semantic validation does not authenticate identities, verify signatures, establish grant/approval authority, check authoritative revocation, or provide durable audit. It is not a production authorization boundary.
