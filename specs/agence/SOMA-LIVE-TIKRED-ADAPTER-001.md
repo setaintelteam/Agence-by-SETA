@@ -91,7 +91,8 @@ Do not include usernames, account IDs, chat text, message contents, stream URLs,
 
 ## Research references
 
-- Tik.red official site and policies must be reviewed directly and their exact URLs/version dates recorded before any integration decision.
+- Tik.red official Terms (French-language page; reviewed 2026-12-10): https://fr.tik.red/terms . The published terms prohibit automated means including robots, crawlers, and data-mining tools to download, monitor, or use site data/content. They also describe live broadcasts, moderation, computer-vision alerts, and recommendation behavior. This is a direct platform restriction; no automated Tik.red collection is authorized by this project.
+- Tik.red official site and any additional policies must be reviewed directly and their exact URLs/version dates recorded before any integration decision.
 - For comparison only, TikTok's public developer guidelines describe app review for authorized API/SDK integrations; they do not grant Tik.red access or establish a Tik.red API: https://developers.tiktok.com/docs/en/our-guidelines-developer-guidelines
 - TikTok developer terms govern only TikTok developer services: https://www.tiktok.com/legal/page/global/tik-tok-developer-terms-of-service/en
 
