@@ -65,5 +65,6 @@ test("supports authenticated abandon without a resume plan", async () => {
     const result=await authorizeRecovery({...f,approval,task:task(),verifyApproval:async()=>true});
     assert.equal(result.decision,"abandon"); assert.equal(result.dispatch_authorized,false);
     assert.ok((await f.ledger.snapshot()).some((event)=>event.type==="recovery.abandoned"));
+    assert.deepEqual((await f.ledger.recoveryReport()).interrupted, []);
   } finally { await rm(f.directory,{recursive:true,force:true}); }
 });
