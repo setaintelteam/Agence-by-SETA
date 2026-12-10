@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { simulateDesktopSession } from "../../src/adapters/sreek-os/desktop-session.mjs";
 import { normalizeConversationRequest } from "../../src/adapters/sreek-chat/conversation.mjs";
+import { handleDesktopSessionWebhook } from "../../src/adapters/sreek-os/desktop-session-webhook.mjs";
 
 const sessionPayload = {
   session_id: "S-001",
@@ -60,6 +61,16 @@ test("desktop session simulator requires an idempotency key but does not claim d
   assert.equal(result.session_decision, "blocked_missing_idempotency_key");
   const accepted = simulateDesktopSession(sessionPayload);
   assert.equal(accepted.idempotency, "input_key_echo_only_no_durable_deduplication");
+});
+
+test("desktop session webhook contract maps Make response fields and does not claim to listen", () => {
+  const result = handleDesktopSessionWebhook(sessionPayload);
+  assert.equal(result.status, 200);
+  assert.equal(result.headers["content-type"], "application/json");
+  assert.equal(result.body.session_decision, "session_start_accepted_simulation");
+  assert.equal(result.body.allocated_vcpu, "2");
+  assert.equal(result.simulated, true);
+  assert.equal(result.network_listener, false);
 });
 
 test("conversation adapter normalizes a supported request without pretending to run a model", () => {
