@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:agent-context-packet:1.0.0",
+  "title": "Agence Agent Context Packet 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "packet_id", "task_id", "root_trace_id", "owner_agent_instance_id", "created_at", "expires_at", "classification", "items"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "packet_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "task_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "root_trace_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "owner_agent_instance_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "created_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "classification": {"enum": ["public", "internal", "confidential", "restricted"]},
+    "items": {
+      "type": "array", "maxItems": 256,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["item_id", "source_ref", "source_kind", "content_digest", "sensitivity", "trust", "retrieved_at", "redacted"],
+        "properties": {
+          "item_id": {"type": "string", "minLength": 1, "maxLength": 128},
+          "source_ref": {"type": "string", "minLength": 1, "maxLength": 512},
+          "source_kind": {"enum": ["user_input", "repository", "document", "tool_result", "agent_output", "public_source"]},
+          "content_digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+          "sensitivity": {"enum": ["public", "internal", "confidential", "restricted"]},
+          "trust": {"enum": ["untrusted", "reviewed", "verified_source"]},
+          "retrieved_at": {"type": "string", "format": "date-time"},
+          "redacted": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}
