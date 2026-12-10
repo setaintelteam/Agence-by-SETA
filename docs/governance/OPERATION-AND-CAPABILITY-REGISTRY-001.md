@@ -118,4 +118,5 @@ Until these decisions and tests are complete, existing Make scenarios remain unc
 
 - Draft 2020-12 entry schema: `schemas/operation-registry/1.0.0.schema.json`.
 - Proposed, non-enabled fixture: `examples/operation-registry/proposed-docs-task-validate.json`.
-- A lightweight structural check confirmed both files parse as JSON, the fixture contains the required fields, has no undeclared top-level fields, and satisfies the illustrative identifier/mode patterns. This is not full JSON Schema conformance; Ajv validation and negative fixtures remain open.
+- The schema includes an optional `legacy_mappings` array; each mapping requires a transport, field, value, mapping version, approver, approval timestamp, and evidence reference. This does not assign any current Make numeric code.
+- A lightweight structural check confirmed the schema and fixture parse as JSON, required fixture fields are present, reviewed mapping fields are declared, and the validator includes positive/negative mapping cases. This is not full JSON Schema conformance; Ajv execution and hosted CI remain open.
