@@ -1,7 +1,7 @@
 # SETA BUILD SPRINT 004 — Security and Contract Hardening
 
 **Proposed window:** 2026-12-10 through 2026-12-16  
-**Status:** In progress — S4-01/S4-02 dispatcher integration and S4-03 adapter contract/schema/fixtures committed; automated verification blocked  
+**Status:** In progress — S4-01/S4-02 and S4-03 descriptor/invocation/result dispatcher integration committed; automated verification blocked  
 **Base:** `sprint-003/native-agence-core-v2`  
 **Working branch:** `sprint-004/security-and-contract-hardening`  
 **Prerequisite:** Review and resolve Sprint 003 PR #3 before treating this increment as integrated.
@@ -33,6 +33,7 @@ Sprint 003 provides an in-memory dispatcher, explicit adapter registry, fail-clo
 ### S4-03 — Adapter contract and fixtures
 - [x] Define a versioned adapter descriptor, invocation, result, and error contract.
 - [x] Add strict executable validators, versioned JSON Schema, and positive/negative fixtures.
+- [x] Require validated descriptors at registration and normalize dispatcher invocations/results.
 - Declare supported modes, required capabilities, payload schema, timeout, cancellation, and idempotency expectations.
 - Add valid and invalid fixtures, including unknown adapter, unsupported mode, malformed payload, timeout, cancellation, duplicate request, and handler failure.
 - Keep adapters explicitly registered; do not enable write-capable integrations.
