@@ -94,3 +94,15 @@ A comparison against `main` shows this branch is 19 commits ahead and 1 commit b
 - ADR-010 records ATLAS scientific-model validation and provenance gates.
 - ADR-011 records SF-001 backend qualification requirements and prohibits durability claims from in-memory evidence.
 - No runtime, backend, language ABI, or scientific validation approach was selected by implication.
+
+
+## Sprint 004 kickoff — execution-class integrity
+
+- Sprint 004 plan: `docs/operations/SPRINT-004-PLAN.md`.
+- Initial contract: `schemas/execution-class/1.0.0.schema.json`.
+- Initial normalizer and mismatch guard: `src/execution/classification.mjs`.
+- Initial tests authored: `tests/execution/classification.test.mjs`.
+- Missing legacy classification normalizes to `unknown`; no inference is made from mode, device labels, workload, target FPS, or evidence references.
+- The physical class requires at least one evidence reference as a structural gate only. The reference is not authenticated proof and does not authorize execution.
+- Integration into task-envelope versions, resource records, and adapters remains pending. No tests are yet claimed as executed; clean-checkout validation and hosted CI remain pending.
+- Work remains on `sprint-003-next-wave`, which is still 24 commits ahead and 1 behind `main` at kickoff. Reconcile the main-only CI commit before integration; no merge or production activation occurred.
