@@ -1,7 +1,7 @@
 # SETA BUILD SPRINT 004 — Security and Contract Hardening
 
 **Proposed window:** 2026-12-10 through 2026-12-16  
-**Status:** Planned; execution not started  
+**Status:** In progress — S4-01 and S4-02 implementation increment committed; automated verification pending  
 **Base:** `sprint-003/native-agence-core-v2`  
 **Working branch:** `sprint-004/security-and-contract-hardening`  
 **Prerequisite:** Review and resolve Sprint 003 PR #3 before treating this increment as integrated.
