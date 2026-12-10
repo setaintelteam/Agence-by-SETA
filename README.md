@@ -105,3 +105,17 @@ A maturity claim must link to evidence (commit, test output, integration record,
 **Repository baseline:** initialized.  
 **Current maturity:** L1–L2 for this repository's initial project framing; individual systems have their own maturity and must be assessed separately.  
 **Production deployment:** not established by this README.
+
+
+## Native Agence Core — Sprint 003
+
+The first native dispatcher implementation is in review:
+
+- `src/agence/dispatcher.mjs`: in-memory task dispatch and explicit adapter registry.
+- `src/policy/evaluate.mjs`: fail-closed mode and capability evaluation.
+- `src/task-envelope/lifecycle.mjs`: existing lifecycle state machine integrated into dispatch results.
+- `tests/agence/dispatcher.test.mjs`: core dispatcher tests.
+
+Run `npm test` with Node.js 20 or later. Live execution is deliberately rejected. Adapter callbacks are trusted JavaScript and are not sandboxed; side-effect absence is not independently verified. Idempotency remains process-local and non-durable.
+
+See [Sprint 003 implementation notes](docs/operations/SPRINT-003-NATIVE-AGENCE-CORE.md) and [Make migration register](docs/migration/MAKE-TO-REPOSITORY-MIGRATION-AND-RETIREMENT.md).
