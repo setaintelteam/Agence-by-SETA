@@ -77,6 +77,19 @@ A maturity claim must link to evidence (commit, test output, integration record,
 5. Add machine-readable schemas, examples, and validation tests.
 6. Integrate Make only after the contracts are stable; keep scenarios inactive until test evidence is reviewed.
 
+
+## Current implementation snapshot
+
+| Component | Current maturity | Evidence / limitation |
+|---|---|---|
+| Task Envelope v1 specification | L2 | Versioned contract and JSON Schema committed. |
+| Task Envelope validator | L3 | Dependency-free Node.js implementation committed. |
+| Task Envelope tests | L3 | 11 test cases passed in a local Node.js v22.16.0 harness; GitHub Actions has not yet run. |
+| Agence reference architecture | L2 | Logical components and adapter contract documented. |
+| Make envelope adapter | L2 | Mapping documented; numeric operation/mode/permission and identity mappings remain unresolved. |
+| TRINE / TRIKA | L1–L2 | Baselines preserved; compilers/runtimes not claimed. |
+| SF-001 | L2 | Ledger and backend qualification requirements documented; durable persistence unverified. |
+
 ## Contribution and change control
 
 - Keep changes small, reviewable, and committed with descriptive messages.
