@@ -12,6 +12,9 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 003 execution log](operations/SPRINT-003-EXECUTION-LOG.md)
 - [Sprint 003 next-wave implementation record](operations/SPRINT-003-NEXT-WAVE-RECORD.md)
 - [Sprint 004 execution-class integrity plan](operations/SPRINT-004-PLAN.md)
+- [Sprint 005 expanded agent and swarm operating-fabric plan](operations/SPRINT-005-PLAN.md)
+- [Sprint 005 execution log](operations/SPRINT-005-EXECUTION-LOG.md)
+- [Agence Agent and Swarm contract](../specs/agence/AGENCE-AGENT-SWARM-001.md)
 
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md) — includes ADR-008 execution boundary and open ADR-009–011.
