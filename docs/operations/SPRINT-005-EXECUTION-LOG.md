@@ -54,3 +54,9 @@ No test pass or production readiness is claimed in this log.
 4. Add context packet provenance and sensitivity contract.
 5. Add simulated scheduler state machine and independent evaluation records.
 6. Add provider adapter contract and observability trace envelope.
+
+## Branch and hosted validation observation
+
+- Latest observed branch comparison during this build: 81 commits ahead of `main`, 1 commit behind; merge base remains `5a0b73aae4c228c0a91ec482e739d0e937fa7a88`. The main-only CI workflow commit remains unreconciled.
+- The latest observed push run before this log update was run `48487512121` against legacy workflow ID `447797433`, conclusion `startup_failure`. This is a workflow startup failure, not a test assertion result and not evidence that the new swarm tests passed or failed.
+- No merge, PR update, workflow activation, provider call, paid usage, or production dispatch was performed.
