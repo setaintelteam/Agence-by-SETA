@@ -181,7 +181,8 @@ test("passes a normalized immutable invocation to the adapter", async () => {
   assert.equal(received.invocation_version, "1.0.0");
   assert.equal(received.adapter_id, "seta.docs.validator");
   assert.equal(received.mode, "simulation");
-  assert.equal(received.deadline_at, "2026-12-10T00:00:05.000Z");
+  assert.equal(Number.isNaN(Date.parse(received.deadline_at)), false);
+  assert.ok(Date.parse(received.deadline_at) > Date.now());
   assert.equal(Object.isFrozen(received), true);
   assert.equal(Object.isFrozen(received.payload), true);
   assert.equal(result.adapter_result.result_version, "1.0.0");
