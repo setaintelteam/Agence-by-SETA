@@ -170,3 +170,6 @@
 - Events are metadata-only and allowlisted; raw credentials, tokens, task payloads, adapter outputs, free-text messages, names/emails, raw approval content, and raw idempotency keys are prohibited.
 - The event constructor validates/freezes in memory only. No durable store, append-only guarantee, cryptographic signature, tamper-evidence, retention policy, or dispatcher event emission is implemented.
 - Automated test execution remains unverified; no passing test suite is claimed.
+
+### CI check after increment 6
+- Push run for audit-contract commit `48219be7374294265d51d10d824c8353a24504c0`: GitHub Actions run `48455486534` completed with `startup_failure`; no successful test job evidence is available.
