@@ -34,7 +34,9 @@ function validTime(value) {
 
 export function evaluateTaskPolicy(envelope, context = {}, now = new Date()) {
   if (!isRecord(envelope) || !isRecord(envelope.actor) || !isRecord(envelope.authorization) ||
-      typeof envelope.task_id !== "string" || typeof envelope.task_type !== "string" ||
+      typeof envelope.task_id !== "string" || envelope.task_id.trim().length === 0 ||
+      typeof envelope.task_type !== "string" || envelope.task_type.trim().length === 0 ||
+      typeof envelope.actor.principal_id !== "string" || envelope.actor.principal_id.trim().length === 0 ||
       (envelope.requested_capabilities !== undefined &&
        (!Array.isArray(envelope.requested_capabilities) ||
         !envelope.requested_capabilities.every(item => typeof item === "string" && item.length > 0)))) {
@@ -49,6 +51,7 @@ export function evaluateTaskPolicy(envelope, context = {}, now = new Date()) {
 
   if (!isRecord(context.authenticatedActor) ||
       typeof context.authenticatedActor.principal_id !== "string" ||
+      context.authenticatedActor.principal_id.trim().length === 0 ||
       context.authenticatedActor.principal_id !== envelope.actor.principal_id) {
     return deny("ACTOR_NOT_AUTHENTICATED_OR_MISMATCHED", mode);
   }
@@ -81,7 +84,7 @@ export function evaluateTaskPolicy(envelope, context = {}, now = new Date()) {
   if (approval.task_id !== envelope.task_id || approval.task_type !== envelope.task_type) {
     return deny("APPROVAL_TASK_MISMATCH", mode);
   }
-  if (typeof approval.approver_id !== "string" || approval.approver_id.length === 0) {
+  if (typeof approval.approver_id !== "string" || approval.approver_id.trim().length === 0) {
     return deny("APPROVER_ID_REQUIRED", mode);
   }
 
