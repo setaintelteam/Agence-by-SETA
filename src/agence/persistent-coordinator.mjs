@@ -157,7 +157,8 @@ export function createPersistentTaskCoordinator({ auditStore, dispatcher, adapte
       } catch (error) {
         result = {
           task_id: envelope.task_id,
-          status: "FAILED",
+          status: "INDETERMINATE",
+          execution: "UNKNOWN",
           execution_mode: envelope.mode,
           simulated: true,
           side_effects_performed: "not_verified",
