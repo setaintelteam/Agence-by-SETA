@@ -166,7 +166,7 @@ An adapter is not a live connection; a role registry is not a deployed workforce
 - Added full-chain verification and fail-closed handling for altered records and truncated final lines.
 - Added recovery inspection for tasks with an assignment event but no terminal result. Recovery is manual-review-only; interrupted work is never automatically replayed.
 - Updated distributed execution to persist assignment, retry, provider-result, checker-result, cancellation, task-result, and run-reconciliation events.
-- Added a qualification contract for the SF-001 local file adapter and seven focused tests, including a four-swarm fake-provider end-to-end run.
+- Added a qualification contract for the SF-001 local file adapter and eight focused tests, including a four-swarm fake-provider end-to-end run.
 
 ### Qualification status and boundaries
 
