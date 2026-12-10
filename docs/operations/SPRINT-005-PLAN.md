@@ -147,3 +147,14 @@ At kickoff, this sprint is L1–L2: requirements and architecture baseline. No S
 - Cost/budget evidence:
 - Open decisions:
 - Release decision:
+
+
+## Wave B expansion — context, scheduling, and audit contracts
+
+The next large build adds three provider-neutral foundations while retaining a plan-only execution boundary:
+
+- **S5-F context packet:** `schemas/agent-context-packet/1.0.0.schema.json` and `src/agents/validate-context-packet.mjs` define task/root-trace ownership, bounded lifetime, sensitivity classification, source provenance, content digests, trust labels, and redaction requirements. Raw content and secret fields are rejected from packet items. A source marked `verified_source` is rejected unless a trusted upstream verifier explicitly enables that classification.
+- **S5-E deterministic scheduler simulation:** `src/agents/simulate-scheduler.mjs` validates unique tasks, dependencies, cycles, execution class, deadlines, task count, and aggregate budget. It returns a stable topological plan and never executes or dispatches tasks.
+- **S5-H audit event contract:** `schemas/agent-audit-event/1.0.0.schema.json` defines trace-linked decision events for proposals, planning, grant verification, delegation, context attachment, evaluation, rejection, and cancellation. The schema is a contract only; durable or tamper-evident storage is not implemented.
+
+The schema-validation script now compiles the context-packet and audit-event schemas in addition to the agent, swarm, delegation, and capability-grant schemas. Tests are authored but remain unexecuted until a clean runtime is available.
