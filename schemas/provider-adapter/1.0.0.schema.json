@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.example/schemas/provider-adapter/1.0.0.schema.json",
+  "title": "Agence Provider Adapter Contract 1.0.0",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/descriptor"
+    },
+    {
+      "$ref": "#/$defs/invocation"
+    },
+    {
+      "$ref": "#/$defs/result"
+    }
+  ],
+  "$defs": {
+    "descriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "adapter_id",
+        "adapter_version",
+        "provider_id",
+        "supported_operations",
+        "required_capabilities",
+        "supported_modes",
+        "input_schema_id",
+        "output_schema_id",
+        "side_effect_class",
+        "idempotency",
+        "timeout_ms",
+        "cancellation",
+        "health_check",
+        "error_codes"
+      ],
+      "properties": {
+        "kind": {
+          "const": "adapter_descriptor"
+        },
+        "adapter_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9.-]+$"
+        },
+        "adapter_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "provider_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supported_operations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]+$"
+          }
+        },
+        "required_capabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9.-]+$"
+          }
+        },
+        "supported_modes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "simulation",
+              "test",
+              "live"
+            ]
+          }
+        },
+        "input_schema_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "output_schema_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "side_effect_class": {
+          "enum": [
+            "read_only",
+            "reversible_write",
+            "irreversible_write"
+          ]
+        },
+        "idempotency": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "required",
+            "scope"
+          ],
+          "properties": {
+            "required": {
+              "type": "boolean"
+            },
+            "scope": {
+              "enum": [
+                "none",
+                "task",
+                "operation",
+                "resource"
+              ]
+            }
+          }
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300000
+        },
+        "cancellation": {
+          "type": "boolean"
+        },
+        "health_check": {
+          "enum": [
+            "local_static",
+            "provider_read_only",
+            "none"
+          ]
+        },
+        "error_codes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]+$"
+          }
+        }
+      }
+    },
+    "invocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "task_id",
+        "correlation_id",
+        "adapter_id",
+        "adapter_version",
+        "operation",
+        "mode",
+        "input",
+        "granted_capabilities",
+        "idempotency_key",
+        "deadline"
+      ],
+      "properties": {
+        "kind": {
+          "const": "adapter_invocation"
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "correlation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adapter_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adapter_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "operation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "enum": [
+            "simulation",
+            "test",
+            "live"
+          ]
+        },
+        "input": {
+          "type": "object"
+        },
+        "granted_capabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "idempotency_key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deadline": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "task_id",
+        "adapter_id",
+        "adapter_version",
+        "outcome",
+        "mode_used",
+        "started_at",
+        "completed_at",
+        "retryable",
+        "idempotency_disposition"
+      ],
+      "properties": {
+        "kind": {
+          "const": "adapter_result"
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adapter_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adapter_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "outcome": {
+          "enum": [
+            "succeeded",
+            "failed",
+            "partial",
+            "cancelled",
+            "rejected",
+            "timed_out",
+            "outcome_unknown"
+          ]
+        },
+        "mode_used": {
+          "enum": [
+            "simulation",
+            "test",
+            "live"
+          ]
+        },
+        "provider_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "output": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "error": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "idempotency_disposition": {
+          "enum": [
+            "not_applicable",
+            "new",
+            "duplicate",
+            "reconciled",
+            "unknown"
+          ]
+        }
+      }
+    }
+  }
+}
