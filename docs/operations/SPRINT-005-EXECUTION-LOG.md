@@ -67,7 +67,7 @@ No test pass or production readiness is claimed in this log.
 
 ## Branch and hosted validation observation
 
-- Latest observed branch comparison: 101 commits ahead of `main`, 15 behind; merge base `5a0b73aae4c228c0a91ec482e739d0e937fa7a88`. The branch remains diverged and must be reconciled before relying on hosted CI.
+- The working branch remains diverged from `main`; see the [live branch comparison](https://github.com/setaintelteam/Agence-by-SETA/compare/main...sprint-003-next-wave) before any merge or release.
 - The latest observed push run for the current branch head was run `48508584205` against legacy workflow ID `447797433`, conclusion `startup_failure`. This is a workflow startup failure, not a test assertion result and not evidence that the new tests passed or failed.
 - No merge, PR update, workflow activation, provider call, paid usage, or production dispatch was performed.
 
