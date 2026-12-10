@@ -133,7 +133,8 @@ export function deriveRecoveryState(events) {
   if (!Array.isArray(events)) fail('events must be an array');
   const operations = new Map();
   for (const event of events) {
-    const { eventType, operationId } = validateEventInput(event);
+    if (!event || typeof event !== 'object') fail('each lifecycle event must be an object');
+    const { eventType, operationId } = validateEventInput({ eventType: event.eventType, operationId: event.operationId, payload: event.payload });
     const current = operations.get(operationId) ?? { transaction: 'none', recovery: 'none' };
     if (eventType === 'transaction.prepared') {
       if (current.transaction !== 'none') fail('transaction cannot be prepared from state ' + current.transaction + ': ' + operationId);
