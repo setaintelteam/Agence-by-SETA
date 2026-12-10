@@ -59,3 +59,7 @@ Use L0–L6 maturity levels from the repository README and attach evidence to ev
 - [Sprint 007 plan](operations/SPRINT-007-PLAN.md) — signed evidence attestation, external trust verification, and qualification workstreams.
 - [Sprint 007 execution log](operations/SPRINT-007-EXECUTION-LOG.md) — implementation inventory, test status, trust boundaries, and carry-forward requirements.
 
+
+- [SF-001 Trust Root Pin 001](architecture/SF-001-TRUST-ROOT-PIN-001.md) — Ed25519 root-key fingerprint pinning with an independently authenticated comparison value.
+- [Sprint 008 plan](operations/SPRINT-008-PLAN.md) — root trust distribution, independent verification, integration, and qualification workstreams.
+- [Sprint 008 execution log](operations/SPRINT-008-EXECUTION-LOG.md) — implementation inventory, validation status, and remaining trust-distribution controls.
