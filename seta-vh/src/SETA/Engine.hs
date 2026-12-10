@@ -87,8 +87,13 @@ submitRequest callerNamespace actor timestamp request ledger = do
   validateAction actor timestamp
   checkNamespaceIsolation callerNamespace (requestNamespace request)
   checkNonNegativeResources (requestedResources request)
-  if null (requesterId request) || null (idempotencyKey request) ||
-     null (case requestId request of RequestId value -> value)
+  let requestIdentifier = case requestId request of RequestId value -> value
+      namespaceIdentifier = case requestNamespace request of Namespace value -> value
+      nonBlank value = any (not . isSpace) value
+  if not (nonBlank (requesterId request)) ||
+     not (nonBlank (idempotencyKey request)) ||
+     not (nonBlank requestIdentifier) ||
+     not (nonBlank namespaceIdentifier)
     then Left InvalidRequest
     else Right ()
   case lookupIdempotency (idempotencyKey request) (idempotencyRecords ledger) of
