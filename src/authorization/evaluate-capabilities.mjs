@@ -7,7 +7,7 @@ function isRecord(value) {
 
 function validTime(value) {
   if (typeof value !== "string") return false;
-  const match = /^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2}):(\\d{2})(?:\\.\\d+)?(Z|([+-])(\\d{2}):(\\d{2}))$/.exec(value);
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d+)?(Z|([+-])(\d{2}):(\d{2}))$/.exec(value);
   if (!match) return false;
   const year = Number(match[1]);
   const month = Number(match[2]);
@@ -43,17 +43,17 @@ export function evaluateCapabilityRequest(input) {
   if (!isRecord(principal) || !isRecord(operation) || !isRecord(resource) || !Array.isArray(grants) || !Array.isArray(trustedIssuers) || !validTime(now)) {
     return deny("invalid_request");
   }
-  if (typeof principal.principal_id !== "string" || principal.principal_id.length === 0 || principal.status !== "active" || principal.evidence_status !== "verified" || typeof principal.issuer !== "string" || !trustedIssuers.includes(principal.issuer)) {
+  if (typeof principal.principal_id !== "string" || principal.principal_id.trim().length === 0 || principal.status !== "active" || principal.evidence_status !== "verified" || typeof principal.issuer !== "string" || principal.issuer.trim().length === 0 || !trustedIssuers.includes(principal.issuer)) {
     return deny("principal_not_verified");
   }
-  if (operation.status !== "enabled" || typeof operation.operation_id !== "string" || !Array.isArray(operation.required_capabilities) || operation.required_capabilities.length === 0 || !Array.isArray(operation.allowed_modes)) {
+  if (operation.status !== "enabled" || typeof operation.operation_id !== "string" || operation.operation_id.trim().length === 0 || !Array.isArray(operation.required_capabilities) || operation.required_capabilities.length === 0 || !Array.isArray(operation.allowed_modes) || operation.allowed_modes.length === 0) {
     return deny("operation_not_enabled_or_invalid");
   }
-  if (!operation.allowed_modes.includes(mode)) return deny("mode_not_allowed");
-  if (typeof resource.resource_type !== "string" || typeof resource.resource_id !== "string" || !resource.resource_type || !resource.resource_id) {
+  if (!["simulation", "test", "live"].includes(mode) || !operation.allowed_modes.includes(mode)) return deny("mode_not_allowed");
+  if (typeof resource.resource_type !== "string" || typeof resource.resource_id !== "string" || resource.resource_type.trim().length === 0 || resource.resource_id.trim().length === 0) {
     return deny("invalid_resource_scope");
   }
-  if (operation.required_capabilities.some((capability) => typeof capability !== "string" || !capability)) {
+  if (operation.required_capabilities.some((capability) => typeof capability !== "string" || capability.trim().length === 0) || new Set(operation.required_capabilities).size !== operation.required_capabilities.length) {
     return deny("invalid_required_capability");
   }
 
