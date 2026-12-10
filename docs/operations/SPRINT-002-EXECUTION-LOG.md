@@ -84,6 +84,12 @@ Final policy hardening run:
 - JSON Schema Draft 2020-12 cases: 5 passed with format assertion enabled.
 - Node test suite: 26 passed, 0 failed.
 
+Final documentation/inventory run:
+- Run ID: 48452450371
+- Commit: 5aa85a083342c11ceb743764955ab7176ed8c7d5
+- JSON Schema Draft 2020-12 cases: 5 passed with format assertion enabled.
+- Node test suite: 26 passed, 0 failed.
+
 Earlier CI runs failed while the strict schema issue was present. Those failures were investigated and corrected; they remain in the Actions history.
 
 ## Known issues and limits
