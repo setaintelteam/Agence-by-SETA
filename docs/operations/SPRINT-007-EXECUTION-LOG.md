@@ -44,3 +44,4 @@ Nine Node test cases are authored. They have not yet been executed in a clean ch
 5. Conduct independent cryptographic review.
 
 Sprint 007 remains in progress.
+A retired key's successful signature check establishes cryptographic validity only. Because the Trust Authority resolver exposes current lifecycle state rather than a historical authorization timeline, it does not by itself prove that the key held this purpose authorization at the time of signing. Reviewers must obtain a separately trusted historical authorization snapshot before making that stronger claim.
