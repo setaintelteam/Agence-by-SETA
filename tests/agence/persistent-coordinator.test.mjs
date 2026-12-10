@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, rm, readFile } from "node:fs/promises";
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createAppendOnlyJsonlStore } from "../../src/ledger/append-only-jsonl-store.mjs";
@@ -163,5 +163,27 @@ test("coordinator refuses caller identity mismatch before writing events", async
     assert.equal(result.status, "REJECTED");
     assert.equal(result.error, "actor_authentication_mismatch");
     assert.equal((await store.list()).length, 0);
+  });
+});
+
+test("coordinator rejects adapter contract metadata that differs from dispatcher", async () => {
+  await harness(async ({ store, adapter }) => {
+    const dispatcher = createDispatcher({ adapters: [adapter] });
+    const registry = createAdapterContractRegistry();
+    registry.register({ ...adapter, requiredCapabilities: ["docs.publish"] });
+    const coordinator = createPersistentTaskCoordinator({ auditStore: store, dispatcher, adapterRegistry: registry });
+    const result = await coordinator.submit(fixture, {
+      authenticatedPrincipalId: "MEMBER-WAVE2-001", adapterVersion: "1.2.0"
+    });
+    assert.equal(result.status, "REJECTED");
+    assert.equal(result.error, "adapter_contract_metadata_mismatch");
+    assert.equal((await store.list()).length, 0);
+  });
+});
+
+test("contract registry resolves exact contract version only", async () => {
+  await harness(async ({ registry }) => {
+    assert.ok(registry.resolve({ taskType: "seta.docs.validate", version: "1.2.0", contractVersion: "1.0.0" }));
+    assert.equal(registry.resolve({ taskType: "seta.docs.validate", version: "1.2.0", contractVersion: "2.0.0" }), null);
   });
 });
