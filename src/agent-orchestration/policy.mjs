@@ -14,7 +14,7 @@ export function validateAgentTask(task) {
   if (!SWARMS.has(task.swarm_id)) errors.push("unknown_swarm");
   if (!MODES.has(task.execution_mode)) errors.push("execution_mode_denied");
   if (!Array.isArray(task.acceptance_criteria) || task.acceptance_criteria.length === 0) errors.push("acceptance_criteria_required");
-  if (!Array.isArray(task.requested_capabilities) || task.requested_capabilities.some((cap) => !CAPABILITIES.has(cap))) errors.push("capability_not_allowlisted");
+  if (!Array.isArray(task.requested_capabilities) || task.requested_capabilities.some((cap) => !CAPABILITIES.has(cap)) || new Set(task.requested_capabilities).size !== task.requested_capabilities.length) errors.push("capability_not_allowlisted");
   if (!task.budget || !Number.isInteger(task.budget.max_model_calls) || task.budget.max_model_calls < 0 ||
       !Number.isInteger(task.budget.max_tool_calls) || task.budget.max_tool_calls < 0 ||
       !Number.isInteger(task.budget.max_tokens) || task.budget.max_tokens < 1) errors.push("invalid_budget");
@@ -32,7 +32,7 @@ export function evaluateDelegation(parent, child) {
   if (!parentCheck.valid) return { allowed: false, reason: "parent_task_invalid", errors: parentCheck.errors };
   if (!childCheck.valid) return { allowed: false, reason: "child_task_invalid", errors: childCheck.errors };
   if (parent.delegation_depth >= 2 || parent.delegation_limit === 0) return { allowed: false, reason: "delegation_depth_or_limit_reached" };
-  if (child.parent_task_id !== parent.task_id) return { allowed: false, reason: "parent_reference_mismatch" };
+  if (child.parent_task_id !== parent.task_id) return { allowed: false, reason: "parent_reference_mismatch" };\n  if (child.correlation_id !== parent.correlation_id) return { allowed: false, reason: "correlation_mismatch" };
   if (child.delegation_depth !== parent.delegation_depth + 1) return { allowed: false, reason: "delegation_depth_mismatch" };
   if (child.delegation_limit > 3) return { allowed: false, reason: "child_fanout_exceeded" };
   const inherited = new Set(parent.requested_capabilities);
@@ -63,4 +63,32 @@ export function reconcileSwarmResults(results, checkerRole) {
     incomplete: incomplete.length,
     reason: status === "completed" ? "all_results_independently_checked" : "review_required"
   };
+}
+
+export function evaluateFanout(parent, children) {
+  if (!Array.isArray(children)) return { allowed: false, reason: "children_not_array" };
+  if (children.length > parent.delegation_limit || children.length > 3) {
+    return { allowed: false, reason: "fanout_limit_exceeded" };
+  }
+  const ids = children.map((child) => child?.task_id);
+  if (ids.some((id) => typeof id !== "string" || id.length === 0) || new Set(ids).size !== ids.length) {
+    return { allowed: false, reason: "duplicate_or_missing_child_id" };
+  }
+  const decisions = children.map((child) => evaluateDelegation(parent, child));
+  const rejected = decisions.find((decision) => !decision.allowed);
+  return rejected
+    ? { allowed: false, reason: "child_delegation_rejected", decisions }
+    : { allowed: true, reason: "fanout_within_parent_limits", decisions };
+}
+
+export function authorizeToolRequest(task, capability, operation) {
+  const validation = validateAgentTask(task);
+  if (!validation.valid) return { allowed: false, reason: "task_invalid", errors: validation.errors };
+  if (!task.requested_capabilities.includes(capability)) return { allowed: false, reason: "capability_not_granted" };
+  if (operation === "read" && capability === "read") return { allowed: true, reason: "scoped_read_allowed" };
+  if (operation === "propose" && capability === "propose") return { allowed: true, reason: "proposal_only_allowed" };
+  if (operation === "write_branch" || operation === "external_write" || operation === "production_dispatch" || operation === "make_activate" || operation === "paid_usage") {
+    return { allowed: false, reason: "side_effect_disabled_in_sprint_008" };
+  }
+  return { allowed: false, reason: "operation_not_allowlisted" };
 }
