@@ -133,8 +133,6 @@ export function createDispatcher({ adapters = [], identityBoundary, verifyApprov
         }
         advance("RUNNING", "simulation_started");
         const startedAt = clock(), controller = new AbortController();
-        const onCallerAbort = () => controller.abort("caller_cancelled");
-        callerSignal?.addEventListener("abort", onCallerAbort, { once: true });
         const invocation = Object.freeze({
           invocation_version: "1.0.0", task_id: envelope.task_id,
           adapter_id: adapter.descriptor.adapter_id, idempotency_key: envelope.idempotency_key,
@@ -144,7 +142,6 @@ export function createDispatcher({ adapters = [], identityBoundary, verifyApprov
         });
         const invocationCheck = validateAdapterInvocation(invocation);
         if (!invocationCheck.valid) {
-          callerSignal?.removeEventListener("abort", onCallerAbort);
           advance("FAILED", "adapter_invocation_invalid");
           return makeResult(envelope, "FAILED", task.events, {
             error: { code: "adapter_invocation_invalid", message: JSON.stringify(invocationCheck.errors) }
@@ -157,13 +154,16 @@ export function createDispatcher({ adapters = [], identityBoundary, verifyApprov
           .then(value => ({ kind: "completed", value }), error => ({ kind: "failed", error }));
         const timeoutOutcome = new Promise(resolve => {
           timer = setTimeout(() => {
-            controller.abort("adapter_timeout");
             resolve({ kind: "timed_out" });
+            controller.abort("adapter_timeout");
           }, adapter.descriptor.timeout_ms);
         });
         let removeCancelListener = () => {};
         const cancellationOutcome = callerSignal ? new Promise(resolve => {
-          const onCancel = () => resolve({ kind: "cancelled" });
+          const onCancel = () => {
+            resolve({ kind: "cancelled" });
+            controller.abort("caller_cancelled");
+          };
           if (callerSignal.aborted) onCancel();
           else callerSignal.addEventListener("abort", onCancel, { once: true });
           removeCancelListener = () => callerSignal.removeEventListener("abort", onCancel);
@@ -172,7 +172,6 @@ export function createDispatcher({ adapters = [], identityBoundary, verifyApprov
         try { outcome = await Promise.race([handlerOutcome, timeoutOutcome, cancellationOutcome]); }
         finally {
           clearTimeout(timer);
-          callerSignal?.removeEventListener("abort", onCallerAbort);
           removeCancelListener();
         }
         const duration = Math.max(0, clock().getTime() - startedAt.getTime());
