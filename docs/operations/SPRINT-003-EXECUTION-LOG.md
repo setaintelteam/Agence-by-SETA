@@ -2,18 +2,18 @@
 
 **Planning opened:** 2026-12-10 (America/New_York)  
 **Proposed execution window:** 2026-12-17 through 2027-01-06  
-**Status:** Planning committed; first S3-A implementation package started as pre-sprint preparation.
+**Status:** Planning and implementation preparation underway; no sprint completion or release claim.
 
 ## Sprint objective
 
-Authorization integrity, reproducible CI, read-only adapter conformance, SF-001 qualification, and cross-project traceability. See [Sprint 003 plan](SPRINT-003-PLAN.md) for workstream scope and acceptance criteria.
+Authorization integrity, reproducible CI, read-only adapter conformance, SF-001 qualification, and cross-project traceability. See [Sprint 003 plan](SPRINT-003-PLAN.md) and [next-wave implementation record](SPRINT-003-NEXT-WAVE-RECORD.md).
 
 ## Preparation baseline
 
 - Latest known repository head before Sprint 003 preparation: `04e5b09bda32f00626f45203151983bbc8cdd43b`.
 - Authorization decision-record schema and test fixture exist, but schema conformance has not been run from a clean checkout.
-- Decision-record validator has ten positive/negative Ajv cases authored; execution remains pending.
-- GitHub Actions lookups for recent pushes have shown startup failure for workflow ID `447797433`; the returned run does not establish a test failure or a successful run.
+- Decision-record validator has semantic tests authored; clean-checkout and hosted execution remain pending.
+- Prior Actions lookup showed a startup failure associated with retired workflow ID `447797433`; this does not establish a test failure or successful run for the active workflow.
 - No verified identity issuer, authoritative grant/approval source, revocation integration, or durable audit store exists.
 - No Make scenario was modified or activated.
 
@@ -29,18 +29,32 @@ Authorization integrity, reproducible CI, read-only adapter conformance, SF-001 
 
 **Implementation boundary:** canonical JSON v1 recursively sorts object keys, preserves array order, and computes SHA-256. The semantic validator checks request digest and exact operation/resource/mode scope, timestamp ordering, expiry, future-dated decisions, and live-mode deny-only. It does not verify signatures, identity issuers, grant/approval authority, revocation, or durable audit.
 
-**Test status:** 14 tests are authored but have not been executed in a clean checkout or hosted CI. No pass claim is made. This work is pre-sprint preparation, not formal Sprint 003 execution.
+**Test status:** 14 semantic validator tests are authored but have not been executed in a clean checkout or hosted CI. No pass claim is made.
+
+## Next-wave preparation — S3-C and S3-D
+
+Branch: `sprint-003-next-wave`, based on main at `5a0b73aae4c228c0a91ec482e739d0e937fa7a88`.
+
+**Implementation commits:**
+- `c17695ba06686e777f76e6886c5b93176af4a8f6` — deterministic local read-only reference adapter.
+- `49dbb09a8f1fbfd4daad023aa3eacb4f1776c356` — adapter conformance tests authored.
+- `517193c6e9704d816219062907eecef0cee21888` — explicitly in-memory SF-001 qualification harness.
+- `e4d9cc6e17dfb7761cc461675f20e9f0e78ee6a9` — in-memory harness tests authored.
+
+The adapter exposes one fixture-read operation, declares read-only side effects, supports simulation/test only, checks its capability declaration, and returns normalized results. It does not connect to a provider or use credentials. The SF-001 harness tests in-memory append/read, duplicate detection, conflicting request IDs, sequence ordering, snapshot validation, and restore into another in-memory instance. It does not prove disk persistence, crash durability, concurrency safety, or production storage.
+
+The Actions workflow was updated on this branch to include adapter/SF-001 test paths and run `npm run validate:all`. This is a proposed branch change; no hosted run or test pass has yet been verified.
 
 ## Weekly review records
 
 ### Week 1 — target Dec 17–23
-- Pending.
+- Pending formal sprint window.
 
 ### Week 2 — target Dec 24–30
-- Pending.
+- Pending formal sprint window.
 
 ### Week 3 — target Dec 31–Jan 6
-- Pending.
+- Pending formal sprint window.
 
 ## Sprint review
 
