@@ -92,3 +92,13 @@ A clean checkout could not be obtained because the execution environment could n
 
 - Added `.github/workflows/agent-swarm-validation.yml` on `sprint-003-next-wave` to install the pinned package dependencies, validate agent/swarm/delegation schemas, and run focused agent tests under Node 22.
 - No run was returned for the newest workflow commit at the time of this check. Await a GitHub Actions result before marking tests passed.
+
+
+## S5-B2 build record — signed capability grant verification
+
+- Added `schemas/agent-capability-grant/1.0.0.schema.json` for a closed Ed25519 grant envelope with explicit issuer, key, subject agent, task, capability, scope, execution class, and validity window.
+- Added `src/agents/verify-capability-grant.mjs`. It canonicalizes the signed payload and verifies Ed25519 signatures against an injected trusted issuer/key registry. It requires a fresh revocation snapshot and rejects unknown issuers/keys, invalid signatures, revoked grants, stale revocation data, expired/not-yet-valid grants, wildcard capabilities, and non-simulation execution.
+- Added ten focused tests using ephemeral Ed25519 keys; tests cover valid signature, missing trust registry, caller-supplied claims, payload tampering, unknown key, revocation, stale revocation, time validity, execution-class and wildcard denial, and malformed keys.
+- Extended the agent schema-validation script to compile the capability-grant schema. During inspection, the existing script was also found to contain duplicate imports and duplicate `const` declarations; this build removes those syntax errors and duplicate semantic checks.
+- The verifier reports `cryptographically_verified` only after signature validation and always reports `authorization_established: false`. No issuer enrollment, key storage, revocation network service, parent-chain authorization, provider calls, or dispatch runtime is included.
+- Source, schema, tests, and documentation are authored. Execution remains unverified until a clean checkout can run Node tests and AJV validation.
