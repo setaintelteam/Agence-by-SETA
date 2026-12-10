@@ -27,6 +27,9 @@ export async function authorizeRecovery({ ledger, approval, task, verifyApproval
   let trusted = false;
   try { trusted = await verifyApproval({ approval, ledger_head_hash: integrity.head_hash }) === true; } catch { trusted = false; }
   if (!trusted) return invalid("operator_approval_not_authenticated");
+  const recoveryKey = "recovery:" + approval.approval_id;
+  const claim = await ledger.claim(recoveryKey, task.task_id);
+  if (!claim.accepted) return invalid(claim.reason || "recovery_approval_already_used");
   if (approval.decision === "abandon") {
     await ledger.append({ type:"recovery.abandoned", approval_id:approval.approval_id, operator_id:approval.operator_id,
       task_id:approval.task_id, reviewed_head_hash:integrity.head_hash, reason:approval.reason });
@@ -37,9 +40,6 @@ export async function authorizeRecovery({ ledger, approval, task, verifyApproval
   if (!SAFE_MODES.has(task.execution_mode) || task.requested_capabilities.some((cap) => !SAFE_CAPABILITIES.has(cap))) {
     return invalid("recovery_task_exceeds_safe_execution_scope");
   }
-  const recoveryKey = "recovery:" + approval.approval_id;
-  const claim = await ledger.claim(recoveryKey, task.task_id);
-  if (!claim.accepted) return invalid(claim.reason || "recovery_approval_already_used");
   const plan = { type:"recovery.approved", approval_id:approval.approval_id, operator_id:approval.operator_id,
     task_id:task.task_id, original_idempotency_key:task.idempotency_key, recovery_idempotency_key:recoveryKey,
     reviewed_head_hash:integrity.head_hash, execution_mode:task.execution_mode,
