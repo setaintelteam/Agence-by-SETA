@@ -179,6 +179,12 @@ export function createFileBackedSharedLedger({
               state: event.status,
               last_sequence: record.sequence
             });
+          } else if (event.type === "recovery.abandoned") {
+            tasks.set(event.task_id, {
+              ...(tasks.get(event.task_id) ?? { task_id: event.task_id }),
+              state: "abandoned",
+              last_sequence: record.sequence
+            });
           }
         }
         const interrupted = [...tasks.values()].filter((item) =>
