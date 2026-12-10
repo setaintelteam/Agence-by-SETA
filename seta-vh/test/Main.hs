@@ -66,6 +66,8 @@ main = do
   destroyed <- rightOrFail (destroyAllocation namespaceA "SYSTEM" 109 (RequestId "REQ-001") releasedAgain)
   assertEqual "destroy follows release" (Just Destroyed)
     (allocationState <$> findAllocation (RequestId "REQ-001") destroyed)
+  assertEqual "audit sequence is append-only and ordered" [1..8]
+    (map eventSequence (auditEvents destroyed))
 
   duplicateSubmit <- rightOrFail (submitRequest namespaceA "MEMBER-A" 110 request submitted)
   assertEqual "same idempotency key and request does not duplicate allocation" submitted duplicateSubmit
