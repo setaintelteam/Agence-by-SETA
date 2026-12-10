@@ -156,3 +156,11 @@ The push associated with the latest documentation/package update produced run `4
 - Execute `npm run validate:all` in a functioning runner and attach output.
 - Review the delegation policy against the authorization trust model.
 - Add deterministic swarm state-machine tests for fan-out, join, timeout, cancellation, and partial failure.
+
+
+### Day 1 continued — swarm lifecycle slice
+
+- Added `src/agent-orchestration/swarm-state.mjs` with deterministic queued → assigned → running → collecting → checking → terminal transitions.
+- Added `tests/agent-orchestration/swarm-state.test.mjs` covering normal progression, independent-check/evidence requirements, collection gates, blocker/cancellation/failure records, partial outcomes, terminal-state behavior, and invalid transitions.
+- Total Sprint 008 orchestration test cases authored: 28 (19 delegation/reconciliation cases + 9 lifecycle cases). These remain **authored, not executed** until a working runner is available.
+- Latest source commit at this checkpoint: `f51a5dc9fd9b14fbeba72efc6b1a9418bbd40b87`.
