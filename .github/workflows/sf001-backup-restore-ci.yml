@@ -5,6 +5,7 @@ on:
     branches:
       - sprint-005/sf001-backup-restore
       - sprint-006/sf001-storage-restore-engine
+      - sprint-007/sf001-recovery-journal
   pull_request:
     branches:
       - main
