@@ -71,3 +71,8 @@ test("checked-in audit fixtures match the executable contract", () => {
   assert.equal(validateAuditEvent(validFixture).valid, true);
   assert.equal(validateAuditEvent(invalidFixture).valid, false);
 });
+
+test("rejects timestamps without timezone or with impossible calendar dates", () => {
+  assert.equal(validateAuditEvent({ ...valid, occurred_at: "2026-12-10T12:00:00" }).valid, false);
+  assert.equal(validateAuditEvent({ ...valid, occurred_at: "2026-02-31T12:00:00Z" }).valid, false);
+});
