@@ -84,7 +84,7 @@ main = do
   assertTrue "over-capacity reservation is rejected"
     (isLeft (reserveAllocation namespaceA "APPROVER-A" 114 (RequestId "REQ-LARGE") largeApproved))
 
-  negativeRequest <- pure request { requestedResources = ResourceVector (-1) 0 0 0 0 0 }
+  let negativeRequest = request { requestedResources = ResourceVector (-1) 0 0 0 0 0 }
   assertTrue "negative resources are rejected"
     (isLeft (submitRequest namespaceA "MEMBER-A" 115 negativeRequest emptyLedger))
 
