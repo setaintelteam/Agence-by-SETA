@@ -17,6 +17,9 @@ Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” T
 - [Sprint 003 execution log](docs/operations/SPRINT-003-EXECUTION-LOG.md)
 - [Sprint 003 architecture traceability crosswalk](docs/architecture/SETA-ARCHITECTURE-TRACEABILITY-001.md)
 - [Sprint 003 next-wave implementation record](docs/operations/SPRINT-003-NEXT-WAVE-RECORD.md)
+- [Sprint 005 plan — expanded agent and swarm operating fabric](docs/operations/SPRINT-005-PLAN.md)
+- [Sprint 005 execution log](docs/operations/SPRINT-005-EXECUTION-LOG.md)
+- [Agence Agent and Swarm contract](specs/agence/AGENCE-AGENT-SWARM-001.md)
 - [console.seta foundation](console/README.md)
 
 ## Current engineering posture
