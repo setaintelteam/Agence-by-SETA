@@ -3,7 +3,7 @@
 **Repository:** setaintelteam/Agence-by-SETA
 **Working branch:** sprint-002/active-execution
 **Base:** main at 43bc5314494553e5eb4417565b893e07763ac861
-**Status:** Active; partial execution record.
+**Status:** Active; Hours 1–5 substantially completed. Final review/handoff remains.
 
 ## Hour 1 — Repository inventory
 
@@ -29,6 +29,7 @@
 - Added src/task-envelope/policy.mjs as a deterministic policy evaluator.
 - Added tests/task-envelope/policy.test.mjs.
 - Evaluator uses trusted identity/capability context and requires a trusted approval record for live APPROVED requests.
+- Added malformed and ungranted capability-request rejection tests.
 - Evaluator makes decisions only; it does not dispatch or execute tasks.
 
 ## Hour 4 — SF-001 interface contract
@@ -38,6 +39,14 @@
 - Defined append, read, ordered pagination, ledger head, integrity verification, snapshots, backup, restore, idempotency, sequence concurrency, and namespace isolation.
 - No backend was selected or qualified. No durable persistence is claimed.
 
+## Hour 5 — Domain architecture baselines and repository index
+
+- Added specs/atlas/ATLAS-001-MULTISCALE-SIMULATION-ARCHITECTURE.md.
+- Added specs/sreek-os/SREEK-OS-001-VIRTUAL-DESKTOP-ARCHITECTURE.md.
+- Added specs/fvgpu/SETA-FVGPU-001-SIMULATION-CONTRACT.md.
+- Updated README.md to index the new architecture domains, policy layer, source, tests, and CI.
+- Kept scientific simulation, virtual desktop sessions, and virtual GPU accounting distinct from verified physical execution.
+
 ## Automated evidence
 
 Successful GitHub Actions run:
@@ -46,28 +55,45 @@ Successful GitHub Actions run:
 - JSON Schema cases: 5 passed.
 - Node test suite: 11 passed, 0 failed.
 
-A later run for the policy evaluator:
+Successful GitHub Actions run:
 - Run ID: 48451634182
 - Commit: 1f8e48f6aefef1ce5ba9f3764253a854e7652d00
 - JSON Schema cases: 5 passed.
 - Node test suite: 22 passed, 0 failed.
 
-Earlier CI runs failed while the strict schema issue was present. Those failures were investigated and corrected; they are retained in the Actions history.
+Successful GitHub Actions run:
+- Run ID: 48451978073
+- Commit: d96cd762d54a1b140a045f226edc059f22a90f05
+- JSON Schema cases: 5 passed.
+- Node test suite: 24 passed, 0 failed.
+
+Earlier CI runs failed while the strict schema issue was present. Those failures were investigated and corrected; they remain in the Actions history.
 
 ## Known issues and limits
 
-- CI installation emitted a moderate-severity npm audit warning. Dependency audit and remediation remain open; no automatic force-upgrade was applied.
-- Policy evaluator is a first pure-function boundary, not a complete production authorization service.
-- Approval revocation, cryptographic provenance, separation of duties, and resource-specific scope semantics remain future requirements.
+- CI dependency installation emitted a moderate-severity npm audit warning. The precise advisory and remediation remain open; no automatic force-upgrade was applied.
+- Policy evaluator is a pure-function boundary, not a complete production authorization service.
+- Approval revocation, cryptographic provenance, separation of duties, tenant boundaries, and resource-specific scope semantics remain future requirements.
 - SF-001 adapter is not implemented; persistence and recovery remain untested.
-- ATLAS, SREEK OS, and FVGPU-001 dedicated specifications remain outstanding.
+- ATLAS, SREEK OS, and FVGPU-001 files are architecture/specification baselines, not deployed systems.
 - No Make scenarios were edited or activated.
 - No production deployment, spending, VPS, or GPU provisioning occurred.
 
-## Next work
+## Hour 6 — Final review checklist
 
-1. Review and harden the task policy evaluator, including malformed optional capability input.
-2. Complete SF-001 storage requirements and choose no backend until capacity and constraints are known.
-3. Add ATLAS, SREEK OS, and FVGPU-001 architecture drafts.
-4. Review npm audit details and pin a reproducible dependency strategy.
-5. Update this log with subsequent test runs and final sprint handoff evidence.
+- [ ] Review all sprint diffs and ensure no unrelated changes.
+- [ ] Inspect the npm audit advisory and choose a pinned, reproducible dependency strategy.
+- [ ] Run final CI on the final sprint commit.
+- [ ] Verify all links and file paths in README.
+- [ ] Record final commit SHA, test output, known blockers, and handoff recommendation.
+- [ ] Keep branch unmerged pending owner review.
+
+## Next work after Sprint 002
+
+1. Implement SF-001 backend adapter in an isolated test namespace after backend selection.
+2. Integrate identity and approval services with the task policy layer.
+3. Build reproducible conformance tooling for TRINE and TRIKA.
+4. Implement ATLAS evidence/model registry foundations.
+5. Implement SREEK OS test-only session lifecycle.
+6. Implement FVGPU-001 deterministic quota/admission simulator.
+7. Integrate Make only after contract and test evidence is accepted.
