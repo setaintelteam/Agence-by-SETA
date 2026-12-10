@@ -22,16 +22,16 @@ Expand the previous three-hour sprint into twelve bounded engineering workstream
 | Hour | Workstream | Deliverable | Exit evidence |
 |---:|---|---|---|
 | 01 | Authorization parser and input boundary | RFC 3339 correction; blank/duplicate identity and capability rejection; adversarial tests | Node test output and reviewed diff |
-| 02 | Grant lifecycle semantics | Explicit expiry, revocation, precedence, and boundary-time test matrix | Deterministic test results |
-| 03 | Decision-record contract | Schema/evaluator alignment; stable reason-code mapping; no execution authorization | Schema and contract tests |
-| 04 | Principal trust boundary | Issuer and evidence provenance requirements; explicit non-cryptographic limitations | Threat-model update |
-| 05 | Operation registry hardening | Registry consistency, capability naming, mode and side-effect policy | Registry validation |
-| 06 | Task-envelope integration | Map task envelopes to authorization inputs without trusting caller-supplied authority | Integration tests |
-| 07 | Audit evidence contract | Correlation, request digest, decision provenance, replay-safe record shape | Schema tests and examples |
-| 08 | Idempotency and replay analysis | Specify request identity, duplicate handling, and replay limitations | Threat-model and test cases |
-| 09 | SF-001 ledger boundary | Define append-only decision/audit event interface without selecting a storage backend | Contract and invariant tests |
-| 10 | TRINE/TRIKA policy bridge | Specify typed policy values and isolation semantics; preserve language baselines | Cross-language interface spec |
-| 11 | SREEK OS / ATLAS simulation boundary | Ensure virtual resources and simulation claims cannot imply physical execution | Negative tests and evidence labels |
+| 02 | Hosted CI recovery | Isolated branch workflow, immutable action pins, and root-cause evidence for workflow startup failure | A workflow job starts and produces logs; otherwise a documented admin blocker |
+| 03 | Grant lifecycle semantics | Explicit expiry, revocation, precedence, and boundary-time test matrix | Deterministic test results |
+| 04 | Decision-record contract | Schema/evaluator alignment; stable reason-code mapping; no execution authorization | Schema and contract tests |
+| 05 | Principal trust boundary | Issuer and evidence provenance requirements; explicit non-cryptographic limitations | Threat-model update |
+| 06 | Operation registry hardening | Registry consistency, capability naming, mode and side-effect policy | Registry validation |
+| 07 | Task-envelope integration | Map task envelopes to authorization inputs without trusting caller-supplied authority | Integration tests |
+| 08 | Audit evidence contract | Correlation, request digest, decision provenance, replay-safe record shape | Schema tests and examples |
+| 09 | Idempotency and replay analysis | Specify request identity, duplicate handling, and replay limitations | Threat-model and test cases |
+| 10 | SF-001 ledger boundary | Define append-only decision/audit event interface without selecting a storage backend | Contract and invariant tests |
+| 11 | TRINE/TRIKA plus SREEK OS / ATLAS simulation boundary | Specify typed policy values and isolation; prevent simulation claims from implying physical execution | Interface spec and negative tests |
 | 12 | Release qualification | Reconcile tests, CI, docs, maturity claims, and review checklist | Reproducible green run or explicit blocker |
 
 ## Known blockers
