@@ -41,7 +41,8 @@
     "description": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 2000
+      "maxLength": 2000,
+      "pattern": "^\\S(?:.*\\S)?$"
     },
     "input_schema": {
       "type": "string",
@@ -66,7 +67,8 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "minLength": 1
+        "minLength": 1,
+        "pattern": "^\\S(?:.*\\S)?$"
       }
     },
     "allowed_modes": {
@@ -156,7 +158,8 @@
         "properties": {
           "adapter_id": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9.-]*$"
           },
           "minimum_version": {
             "type": "string",
@@ -176,7 +179,8 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "minLength": 1
+        "minLength": 1,
+        "pattern": "^[a-z][a-z0-9-]*$"
       }
     },
     "legacy_mappings": {
@@ -197,11 +201,13 @@
         "properties": {
           "transport": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]*$"
           },
           "field": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9_]*$"
           },
           "value": {
             "oneOf": [
@@ -210,7 +216,8 @@
                 "minLength": 1
               },
               {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0
               }
             ]
           },
@@ -220,7 +227,8 @@
           },
           "approved_by": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "^\\S(?:.*\\S)?$"
           },
           "approved_at": {
             "type": "string",
