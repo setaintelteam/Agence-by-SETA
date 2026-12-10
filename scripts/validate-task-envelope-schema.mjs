@@ -9,10 +9,28 @@ const ajv = new Ajv2020({ allErrors: true, strict: true, validateFormats: true }
 addFormats(ajv, { mode: "full" });
 const validate = ajv.compile(schema);
 
-if (!validate(fixture)) {
-  console.error("Task Envelope schema validation failed:");
-  console.error(JSON.stringify(validate.errors, null, 2));
+const cases = [
+  { name: "committed TEST_ONLY fixture", value: fixture, expectedValid: true },
+  { name: "TEST_ONLY cannot use live mode", value: { ...fixture, mode: "live" }, expectedValid: false },
+  { name: "DENY cannot use live mode", value: { ...fixture, mode: "live", authorization: { ...fixture.authorization, decision: "DENY" } }, expectedValid: false },
+  { name: "unknown top-level properties are rejected", value: { ...fixture, unexpected: true }, expectedValid: false },
+  { name: "impossible calendar dates are rejected", value: { ...fixture, created_at: "2026-02-30T20:00:00Z" }, expectedValid: false }
+];
+
+let failures = 0;
+for (const item of cases) {
+  const valid = validate(item.value);
+  if (valid !== item.expectedValid) {
+    failures += 1;
+    console.error(`FAIL: ${item.name}`);
+    console.error(JSON.stringify(validate.errors, null, 2));
+  } else {
+    console.log(`PASS: ${item.name}`);
+  }
+}
+if (failures > 0) {
+  console.error(`${failures} schema case(s) failed.`);
   process.exitCode = 1;
 } else {
-  console.log("Task Envelope 1.0.0 schema: PASS (Draft 2020-12; formats asserted).");
+  console.log(`All ${cases.length} Draft 2020-12 schema cases passed (format assertion enabled).`);
 }
