@@ -259,3 +259,14 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - Trust Authority root-signed events serve as execution records. Deterministic event IDs reconcile retries after a committed action.
 - Added `tests/persistence/sf001-recovery-execution-bridge.test.mjs` for suspension, revocation, operator denial, root replacement isolation, missing/expired decisions, and retry reconciliation. Tests are committed but unexecuted; no local or hosted pass is claimed.
 - Scope remains single-instance serialization only; no cross-process lock or atomic transaction spans the recovery and trust stores. The operator callback must be connected to a real authenticated approval channel before any deployment. No production activation, Make changes, or main-branch changes were made.
+
+
+## Sprint 005 initial build — SF-001 Recovery Audit & Continuity Authority 001 — 2026-12-10
+
+- Added `src/persistence/sf001-recovery-audit-continuity.mjs` to verify the Recovery Authority and Trust Authority audit status, reconcile authorized recovery proposals against deterministic Trust Authority execution events, and produce deterministic findings.
+- Added classifications for matching execution, pending approvals, expired unexecuted approvals, action/target/purpose mismatches, orphan recovery-prefixed trust events, and root-authority replacement requiring out-of-band handling.
+- Added an explicit continuity anchor contract that pins the recovery and trust sequence/hash heads in an injected store. Audits are read-only; anchor creation/update requires the explicit `recordAnchor()` call. Truncation/divergence and malformed/backward anchors are refused.
+- Added `tests/persistence/sf001-recovery-audit-continuity.test.mjs` with ten test cases covering anchor creation, pending/expired decisions, matching/mismatched execution, orphan events, root replacement, invalid source audit, truncation/divergence, and malformed/backward anchor refusal. Tests are committed but have not been executed.
+- Added the Sprint 005 plan, the dedicated continuity architecture specification, and links in the documentation index. This sprint is intentionally broader: evidence packaging, governance and threat review, Agence/SREEK OS integration contracts, reproducible validation, and hosted CI recovery remain planned workstreams.
+- The anchor's operational independence is a deployment responsibility and cannot be proven by an injected interface. No root replacement, trust-registry mutation, production activation, Make scenario change, or physical-resource claim was made.
+- All changes remain on `sprint-004/active-execution`; `main` was not modified. No local test run or successful hosted CI run is claimed.
