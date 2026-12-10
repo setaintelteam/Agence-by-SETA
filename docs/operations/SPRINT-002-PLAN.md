@@ -2,8 +2,8 @@
 
 **Sprint ID:** SPRINT-002  
 **Preparation opened:** 2026-12-09  
-**Execution window:** 2026-12-16 through 2026-12-23 (America/New_York)  
-**Status:** Planning baseline; preparation opened 2026-12-09; execution begins 2026-12-16  
+**Execution window:** 2026-12-09 through 2026-12-16 (America/New_York)  
+**Status:** Preparation underway; implementation evidence tracked per work item  
 **Primary objective:** Move Agence from its initial documentation baseline toward a reproducible, testable core with explicit trust, adapter, and persistence contracts.
 
 ## Sprint goal
@@ -84,14 +84,19 @@ Sprint 001 is not declared complete by opening Sprint 002. Carryover work must b
 
 | Date | Focus | Exit evidence |
 |---|---|---|
-| Dec 16 | Sprint kickoff and contract validation | Baseline test run and validator selected |
+| Dec 9 | Kickoff and contract validation implementation | Ajv validator, schema tests, CI install step committed |
+| Dec 10 | Run and diagnose hosted CI | Workflow result and fixes recorded |
+| Dec 11–12 | Architecture and identity trust model review | Reviewed decisions and threat boundaries |
+| Dec 13–14 | Adapter and persistence contract implementation | Interface fixtures and qualification matrix |
+| Dec 15 | Documentation and CI evidence integration | Linked checks and clean-checkout instructions |
+| Dec 16 | Sprint review | Accepted work, carryovers, risks, Sprint 003 proposal |
 | Dec 16 | Sprint kickoff and contract validation | Baseline test run and validator selected |
 | Dec 17–18 | Architecture and identity trust model | Reviewed decisions and threat boundaries |
 | Dec 19–20 | Adapter and persistence contracts | Interface and qualification matrices |
 | Dec 21–22 | Integration of documentation and CI evidence | Linked checks and clean-checkout instructions |
 | Dec 23 | Sprint review | Accepted work, carryovers, risks, Sprint 003 proposal |
 
-Dates are targets, not claims that work or tests have occurred. Preparation work performed before Dec 16 is tracked separately and does not count as sprint execution.
+Dates are targets, not claims that work or tests have occurred.
 
 ## Definition of done
 
@@ -127,7 +132,7 @@ At close, record commit SHAs, CI run URLs, test commands, observed outcomes, lim
 - [Identity and authorization trust model](../governance/IDENTITY-AUTHORIZATION-TRUST-MODEL-001.md)
 - [Provider adapter contract](../architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [SF-001 persistence qualification plan](../../specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md)
-- [Operation and capability registry contract](../governance/OPERATION-AND-CAPABILITY-REGISTRY-001.md)
+- [SF-001 qualification harness](../../specs/sf-001/SF-001-QUALIFICATION-HARNESS-001.md)
 
 
 ## GitHub tracking issues
