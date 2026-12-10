@@ -1,0 +1,34 @@
+{
+  "registry_version": "1.0.0",
+  "operation_id": "docs.task.validate",
+  "status": "proposed",
+  "description": "Validate a task envelope without dispatching or causing external side effects.",
+  "input_schema": "https://example.invalid/schemas/task-envelope/1.0.0.schema.json",
+  "output_schema": "https://example.invalid/schemas/task-validation-result/1.0.0.schema.json",
+  "required_capabilities": [
+    "docs.task.validate"
+  ],
+  "resource_scope": [
+    "task-envelope"
+  ],
+  "allowed_modes": [
+    "simulation",
+    "test"
+  ],
+  "side_effect_class": "read_only",
+  "idempotency": {
+    "required": true,
+    "key_scope": "task",
+    "duplicate_behavior": "return_prior_result"
+  },
+  "limits": {
+    "max_rate_per_minute": 30,
+    "max_payload_bytes": 1048576,
+    "max_duration_seconds": 30
+  },
+  "adapter_constraints": [],
+  "evidence_requirements": [
+    "schema-validation-result",
+    "audit-correlation-id"
+  ]
+}
