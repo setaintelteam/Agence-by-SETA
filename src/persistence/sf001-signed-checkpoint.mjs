@@ -112,7 +112,8 @@ export function createSf001SignedCheckpointService({
   ledger,
   checkpointStore,
   signingKey,
-  resolveVerificationKey
+  resolveVerificationKey,
+  authorizeSigner
 }) {
   if (!ledger || typeof ledger.verify !== "function" || typeof ledger.readAll !== "function") {
     throw new TypeError("ledger must implement verify() and readAll()");
@@ -127,6 +128,9 @@ export function createSf001SignedCheckpointService({
   if (typeof resolveVerificationKey !== "function") {
     throw new TypeError("resolveVerificationKey(keyId) is required");
   }
+  if (authorizeSigner !== undefined && typeof authorizeSigner !== "function") {
+    throw new TypeError("authorizeSigner(keyId, purpose) must be a function");
+  }
   let queue = Promise.resolve();
   const serialize = operation => {
     const result = queue.then(operation);
@@ -134,23 +138,18 @@ export function createSf001SignedCheckpointService({
     return result;
   };
 
-  function resolvePublicKey(keyId) {
-    const record = resolveVerificationKey(keyId);
-    if (!record) return null;
-    if (record.status === "revoked") return null;
-    if (record.status !== "active" && record.status !== "retired") return null;
-    return record.publicKey ?? null;
-  }
-
   async function inspectStoredEnvelope() {
     const stored = await checkpointStore.read();
     if (stored === null || stored === undefined) return { status: "missing" };
-    if (stored.key_id && resolveVerificationKey(stored.key_id)?.status === "revoked") {
+    const keyRecord = stored.key_id ? await resolveVerificationKey(stored.key_id) : null;
+    if (keyRecord?.status === "revoked") {
       return { status: "revoked_key", key_id: stored.key_id };
     }
     const signatureResult = verifySf001CheckpointSignature({
       signedCheckpoint: stored,
-      resolvePublicKey
+      resolvePublicKey: () => keyRecord &&
+        (keyRecord.status === "active" || keyRecord.status === "retired")
+        ? keyRecord.publicKey : null
     });
     if (signatureResult.status !== "valid") return signatureResult;
     return { status: "valid", signedCheckpoint: stored, signature: signatureResult };
@@ -184,6 +183,13 @@ export function createSf001SignedCheckpointService({
             throw new Error("signed checkpoint conflict at an existing sequence");
           }
         }
+        const signingRecord = await resolveVerificationKey(signingKey.keyId);
+        if (!signingRecord || signingRecord.status !== "active") {
+          throw new Error("signing key is not registered and active");
+        }
+        if (authorizeSigner && !(await authorizeSigner(signingKey.keyId, "sf001.checkpoint.sign"))) {
+          throw new Error("signing key is not authorized for sf001.checkpoint.sign");
+        }
         const signedCheckpoint = signSf001Checkpoint({
           checkpoint,
           keyId: signingKey.keyId,
@@ -216,11 +222,33 @@ export function createSf001SignedCheckpointService({
       return {
         status: "valid",
         key_id: stored.signedCheckpoint.key_id,
-        key_status: resolveVerificationKey(stored.signedCheckpoint.key_id).status,
+        key_status: (await resolveVerificationKey(stored.signedCheckpoint.key_id)).status,
         checkpoint_sequence: checkpoint.sequence,
         current_sequence: entries.length,
         checkpoint_is_current_head: entries.length === checkpoint.sequence
       };
     }
+  });
+}
+
+
+/** Builds a checkpoint service whose signer authorization is enforced by SF-001 Trust Authority. */
+export function createSf001GovernedCheckpointService({
+  ledger,
+  checkpointStore,
+  trustAuthority,
+  signingKey
+}) {
+  if (!trustAuthority ||
+      typeof trustAuthority.resolveVerificationKey !== "function" ||
+      typeof trustAuthority.isSignerAuthorized !== "function") {
+    throw new TypeError("trustAuthority must expose resolveVerificationKey() and isSignerAuthorized()");
+  }
+  return createSf001SignedCheckpointService({
+    ledger,
+    checkpointStore,
+    signingKey,
+    resolveVerificationKey: keyId => trustAuthority.resolveVerificationKey(keyId),
+    authorizeSigner: (keyId, purpose) => trustAuthority.isSignerAuthorized(keyId, purpose)
   });
 }
