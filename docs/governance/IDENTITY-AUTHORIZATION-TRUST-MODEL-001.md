@@ -97,3 +97,17 @@ Record policy version, trusted principal reference, task ID, action, resource, m
 ## Explicit non-goals
 
 This document does not select an identity provider, create user accounts, verify the user's membership, or grant anyone authority. Those require separate implementation and evidence.
+
+
+## Sprint 006 implementation boundary
+
+The current JavaScript capability evaluator is a pure policy function over pre-resolved evidence. It checks the supplied principal status, evidence-status marker, issuer allowlist, grant scope, mode, and validity interval. It does not validate a credential, signature, audience, key rotation, revocation endpoint, or membership source.
+
+The fields supplied to this function are trustworthy only if the caller obtained them from an independently authenticated and authoritative trust boundary. A caller-controlled role or boolean such as identity_verified=true is not evidence. Do not expose this evaluator directly as a network endpoint that accepts caller-constructed principal and grant objects. The caller must resolve and normalize evidence before invoking it.
+
+Current implementation status:
+- Pure policy evaluation: source exists; tests are committed, hosted execution remains blocked.
+- Credential authentication and signature verification: not implemented.
+- Authoritative membership and revocation lookup: not implemented.
+- Approval signature and exact-request binding: not implemented.
+- Execution authorization or dispatch: intentionally absent.
