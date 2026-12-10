@@ -1,4 +1,4 @@
-import { decodeBalancedTernary, encodeBalancedTernary, TAM_WORD_TRITS } from "./balanced-ternary.mjs";
+import { decodeBalancedTernary, TAM_WORD_TRITS } from "./balanced-ternary.mjs";
 
 const VALUE = new Map([["-", -1], ["0", 0], ["+", 1]]);
 const DIGIT = new Map([[-1, "-"], [0, "0"], [1, "+"]]);
@@ -48,25 +48,23 @@ export function addTritWords(left, right, { width = TAM_WORD_TRITS } = {}) {
   if (!Number.isInteger(width) || width < 1) throw new TypeError("width must be a positive integer");
   const leftDigits = decodeWord(left, "left operand", width);
   const rightDigits = decodeWord(right, "right operand", width);
-  const leftSign = leftDigits.at(-1) ?? 0;
-  const rightSign = rightDigits.at(-1) ?? 0;
+  const leftValue = decodeWordValue(left);
+  const rightValue = decodeWordValue(right);
+  const reference = leftValue + rightValue;
+  const maximum = (3n ** BigInt(width) - 1n) / 2n;
+  if (reference < -maximum || reference > maximum) {
+    fail("signed balanced-ternary word overflow", "TAM_WORD_OVERFLOW");
+  }
+
   let carry = 0;
   const output = [];
-
   for (let index = 0; index < width; index += 1) {
     const result = fullAdderTrit(leftDigits[index] ?? 0, rightDigits[index] ?? 0, carry);
     output.push(result.sumDigit);
     carry = result.carryOut;
   }
 
-  const fixedWidth = output.reverse().join("");
-  const canonical = fixedWidth.replace(/^0+(?=.)/, "");
-  const resultSign = VALUE.get(canonical[0]);
-  const signedOverflow = leftSign === rightSign && resultSign !== leftSign;
-  if (signedOverflow) fail("signed balanced-ternary word overflow", "TAM_WORD_OVERFLOW");
-
-  // Independently cross-check the bit-slice result against the BigInt reference.
-  const reference = decodeBalancedTernary(left) + decodeBalancedTernary(right);
+  const canonical = output.reverse().join("").replace(/^0+(?=.)/, "");
   if (decodeBalancedTernary(canonical) !== reference) {
     throw new Error("trit adder/reference mismatch");
   }
@@ -76,4 +74,21 @@ export function addTritWords(left, right, { width = TAM_WORD_TRITS } = {}) {
     signed_overflow: false,
     width_trits: width
   });
+}
+
+function decodeWordValue(word) {
+  let value = 0n;
+  for (const digit of word) value = value * 3n + BigInt(VALUE.get(digit));
+  return value;
+}
+
+export function negateTritWord(word, { width = TAM_WORD_TRITS } = {}) {
+  const digits = decodeWord(word, "operand", width);
+  const result = digits.map(digit => DIGIT.get(-digit)).reverse().join("").replace(/^0+(?=.)/, "");
+  return result;
+}
+
+export function subtractTritWords(left, right, { width = TAM_WORD_TRITS } = {}) {
+  const negatedRight = negateTritWord(right, { width });
+  return addTritWords(left, negatedRight, { width });
 }
