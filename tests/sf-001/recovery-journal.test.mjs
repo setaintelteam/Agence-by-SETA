@@ -6,6 +6,7 @@ import path from 'node:path';
 import {
   createRecoveryJournal,
   deriveRecoveryState,
+  reconcileRecoveryCheckpoint,
   verifyRecoveryJournalText
 } from '../../src/sf-001/recovery-journal.mjs';
 
@@ -92,4 +93,31 @@ test('append fails closed when journal already contains a partial record', async
   await fs.writeFile(journalPath, '{"partial":');
   const journal = createRecoveryJournal({ journalPath, clock: fixedClock });
   await assert.rejects(() => journal.append({ eventType: 'recovery.started', operationId: 'r-2' }), /incomplete final record/);
+});
+
+test('independent journal instances serialize cross-instance appends', async (t) => {
+  const journalPath = await temp(t);
+  const journals = Array.from({ length: 4 }, () => createRecoveryJournal({ journalPath, clock: fixedClock, lockTimeoutMs: 4000 }));
+  await Promise.all(journals.flatMap((journal, worker) => Array.from({ length: 5 }, (_, i) =>
+    journal.append({ eventType: 'recovery.started', operationId: 'worker-' + worker + '-' + i })
+  )));
+  const inspected = await journals[0].inspect();
+  assert.equal(inspected.eventCount, 20);
+  assert.deepEqual(inspected.events.map((event) => event.sequence), Array.from({ length: 20 }, (_, i) => i + 1));
+});
+test('lock timeout reports owner and never silently steals the lock', async (t) => {
+  const journalPath = await temp(t), lockPath = journalPath + '.lock';
+  await fs.mkdir(lockPath, { recursive: true });
+  await fs.writeFile(path.join(lockPath, 'owner.json'), JSON.stringify({ token: 'other', pid: 999, acquiredAt: fixedClock().toISOString() }));
+  const journal = createRecoveryJournal({ journalPath, clock: fixedClock, lockTimeoutMs: 30, lockPollMs: 5 });
+  await assert.rejects(() => journal.append({ eventType: 'recovery.started', operationId: 'blocked' }), /possible stale lock/);
+  assert.equal(JSON.parse(await fs.readFile(path.join(lockPath, 'owner.json'), 'utf8')).token, 'other');
+  assert.equal((await journal.inspectLock()).locked, true);
+});
+test('checkpoint reconciliation reports count and head mismatches', async (t) => {
+  const journal = createRecoveryJournal({ journalPath: await temp(t), clock: fixedClock });
+  await journal.append({ eventType: 'recovery.started', operationId: 'checkpoint-op' });
+  const inspected = await journal.inspect();
+  assert.equal(reconcileRecoveryCheckpoint({ journal: inspected, expectedEventCount: 1, expectedHeadHash: inspected.headHash }).consistent, true);
+  assert.deepEqual(reconcileRecoveryCheckpoint({ journal: inspected, expectedEventCount: 2, expectedHeadHash: 'f'.repeat(64) }).mismatches, ['event-count', 'head-hash']);
 });
