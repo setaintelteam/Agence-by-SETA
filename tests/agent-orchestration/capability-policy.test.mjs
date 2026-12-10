@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {evaluateCapability,listRegisteredOperations} from "../../src/agent-orchestration/capability-policy.mjs";
+const task=(extra={})=>({contract_version:"1.0.0",task_id:"t1",correlation_id:"c1",parent_task_id:null,agent_role:"planner",swarm_id:"engineering",objective:"Bounded work",acceptance_criteria:["evidence"],execution_mode:"simulation",budget:{max_model_calls:1,max_tool_calls:0,max_tokens:100},delegation_depth:0,delegation_limit:0,requested_capabilities:["read","propose"],evidence_required:true,idempotency_key:"idem-t1",...extra});
+test("allows scoped read when task and host grant agree",()=>assert.equal(evaluateCapability({task:task(),operation:"read",grants:["read"]}).allowed,true));
+test("denies when host grant is missing",()=>assert.equal(evaluateCapability({task:task(),operation:"read"}).code,"CAPABILITY_NOT_GRANTED"));
+test("denies unregistered operations",()=>assert.equal(evaluateCapability({task:task(),operation:"root_shell"}).code,"OPERATION_UNKNOWN"));
+test("denies production dispatch even if host environment toggles it",()=>assert.equal(evaluateCapability({task:task({requested_capabilities:["read","production_dispatch"]}),operation:"production_dispatch",grants:["production_dispatch"],environment:{production_dispatch:true}}).code,"MODE_DENIED"));
+test("keeps write operation release-gated",()=>assert.equal(evaluateCapability({task:task({requested_capabilities:["read","write_branch"]}),operation:"write_branch",grants:["write_branch"],environment:{write_branch:true}}).code,"MODE_DENIED"));
+test("operation registry is explicit",()=>assert.ok(listRegisteredOperations().some((item)=>item.id==="paid_usage")));
