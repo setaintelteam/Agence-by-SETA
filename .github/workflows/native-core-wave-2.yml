@@ -15,6 +15,7 @@ on:
       - "tests/agence/**"
       - "tests/ledger/**"
       - "tests/adapters/**"
+      - "scripts/**"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/native-core-wave-2.yml"
