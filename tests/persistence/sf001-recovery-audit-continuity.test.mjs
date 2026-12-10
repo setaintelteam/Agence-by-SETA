@@ -121,8 +121,14 @@ test("refuses malformed and backwards anchor replacement", async () => {
     recovery_sequence: 1, recovery_head_hash: hash(1),
     trust_sequence: 0, trust_head_hash: ZERO
   };
-  const f = fixture({ recovery: [decision(proposal("proposal-006"))], anchor: validPrior });
-  const result = await f.auditor.recordAnchor();
-  assert.equal(result.status, "anchored");
+  const backwards = fixture({ anchor: validPrior });
+  const result = await backwards.auditor.recordAnchor();
+  assert.equal(result.status, "anchor_write_refused");
+  assert.equal(result.reason, "anchor_rollback_or_divergence");
+  assert.equal(backwards.state.writes, 0);
+
+  const f = fixture({ recovery: [decision(proposal("proposal-006"))] });
+  const first = await f.auditor.recordAnchor();
+  assert.equal(first.status, "anchored");
   assert.equal(f.state.anchor.recovery_sequence, 1);
 });
