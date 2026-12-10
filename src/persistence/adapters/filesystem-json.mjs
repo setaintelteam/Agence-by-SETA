@@ -179,6 +179,44 @@ export function createFilesystemJsonAdapter(options = {}) {
             return { disposition: "accepted" };
           });
         },
+        async appendLogEntries(logId, batch) {
+          if (typeof logId !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._-]{2,79}$/.test(logId)) {
+            throw new TypeError("logId must be 3–80 safe identifier characters");
+          }
+          if (!Array.isArray(batch) || batch.length === 0) {
+            throw new TypeError("append-only log batch must be a non-empty array");
+          }
+          for (const entry of batch) {
+            if (!entry || typeof entry.event_id !== "string" || entry.event_id.length === 0 ||
+                !Number.isSafeInteger(entry.sequence) || entry.sequence < 1 ||
+                typeof entry.previous_hash !== "string" || typeof entry.hash !== "string") {
+              throw new TypeError("append-only log entry has an invalid envelope");
+            }
+          }
+          return enqueue(async () => {
+            const state = await loadState(statePath);
+            const existing = state.logs[logId] ?? [];
+            const seen = new Set(existing.map(item => item.event_id));
+            let expectedSequence = existing.length + 1;
+            let expectedPreviousHash = existing.at(-1)?.hash ?? "0".repeat(64);
+            const additions = [];
+            for (const entry of batch) {
+              if (seen.has(entry.event_id)) {
+                throw new Error("append-only log batch contains an existing or duplicate event_id");
+              }
+              if (entry.sequence !== expectedSequence || entry.previous_hash !== expectedPreviousHash) {
+                throw new Error("append-only log batch has a sequence or hash-head conflict");
+              }
+              seen.add(entry.event_id);
+              additions.push(structuredClone(entry));
+              expectedSequence += 1;
+              expectedPreviousHash = entry.hash;
+            }
+            state.logs[logId] = [...existing, ...additions];
+            await persist(state);
+            return { disposition: "accepted", appended: additions.length };
+          });
+        },
         async transact(operations) {
           if (!Array.isArray(operations) || operations.length === 0) throw new TypeError("transaction requires a non-empty operations array");
           for (const operation of operations) {
