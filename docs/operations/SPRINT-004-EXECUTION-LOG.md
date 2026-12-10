@@ -178,3 +178,17 @@
 - Additional commits: fixture test `6233ee239115cbc548bc1fbd80bb651b16439607`; strict timestamp validator `a6a8bf85b53a3a87816dff18e84c3c4634a85e3f`; strict timestamp tests `0cf4cb3d12889c04f9a961836fa6a1117bc3be4b`; regex escaping correction `6d0bd8f316f244a441c485cb7709557951365ef0`.
 
 - Latest push check for commit `6d0bd8f316f244a441c485cb7709557951365ef0`: GitHub Actions run `48455599356` completed with `startup_failure`; test jobs still did not start.
+
+
+## 2026-12-09 — S4-05 increment 1: CI workflow registration
+
+### Added
+- `.github/workflows/sprint-004-ci.yml` — Node.js 20 and 22 matrix running the repository's `npm test` command on Sprint 004 branch pushes and pull requests targeting `sprint-003/native-agence-core-v2`.
+- Workflow was committed to the Sprint 004 branch (`c17ec3dfc98bffda23a9bdb1c4ff8d5ae602d31e`) and registered on the repository default branch so GitHub Actions can discover and enable it (`ecbb879087812e7e6e4bd1733ae605adc5775993`).
+
+### Verification state
+- The branch workflow file was read back successfully.
+- The first branch-push query returned no workflow run; the workflow had not yet been registered on the default branch at that point.
+- A subsequent branch commit is being used to test whether registration enables the push trigger.
+- No test pass is claimed until a hosted run reports successful jobs.
+- No package lockfile is present on the Sprint 004 branch; this workflow therefore runs `npm test` directly and does not use `npm ci`.
