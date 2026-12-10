@@ -41,6 +41,7 @@
 - Added a GitHub Actions workflow for manual dispatch and pull-request validation. The workflow has not yet been run on GitHub.
 - A full JSON Schema Draft 2020-12 conformance run has not yet been performed.
 - The Haskell TRINE package has not been compiled because GHC and Cabal are not installed in the current environment; its test suite is committed but unexecuted.
+- An independent JavaScript check of the same balanced-ternary conversion algorithm passed 200,001 integer round trips (−100,000 through +100,000) and both 27-trit TAM bounds. This checks the arithmetic algorithm, not Haskell syntax or compilation.
 - The TRINE package license remains unassigned; no open-source license was selected on the user's behalf.
 - No production service has been deployed.
 
