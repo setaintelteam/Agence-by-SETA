@@ -9,7 +9,7 @@
 - `src/agence/adapter-contract.mjs`: immutable semantic-versioned adapter contracts and exact task/adapter/contract version registry.
 - `schemas/adapter-contract/1.0.0.schema.json` plus `scripts/validate-adapter-contract-schema.mjs`: machine-readable contract and seven positive/negative validation cases; `npm run validate:all` now includes this validator.
 - `src/agence/persistent-coordinator.mjs`: writes a persistent accepted event before dispatch and a terminal event after dispatch.
-- Coordinator checks caller-supplied principal consistency, exact adapter version, contract version, supported mode, and contract metadata parity with the registered dispatcher adapter.
+- Coordinator enforces `mode=test` and `authorization.decision=TEST_ONLY`, checks caller-supplied principal consistency, exact adapter version, contract version, supported mode, and contract metadata parity with the registered dispatcher adapter.
 - Request fingerprints use canonical key ordering and SHA-256 to bind an idempotency key to the full task request and adapter versions.
 - Terminal retries return the persisted result without invoking the adapter again.
 - Same idempotency key with changed request content returns CONFLICT.
@@ -37,7 +37,7 @@
 
 ## Tests committed
 
-`tests/agence/persistent-coordinator.test.mjs` covers accepted/terminal event ordering, terminal replay without repeat dispatch, changed-payload conflict, incomplete accepted claims, terminal write failure, exact adapter and contract versions, principal mismatch, contract metadata parity, orphaned terminal-event rejection, and unknown outcomes on dispatcher exceptions. The tests are committed but have not yet been executed in a successful CI run. A dedicated `.github/workflows/native-core-wave-2.yml` was added to run the complete schema and Node test suite on this branch.
+`tests/agence/persistent-coordinator.test.mjs` covers accepted/terminal event ordering, terminal replay without repeat dispatch, changed-payload conflict, incomplete accepted claims, terminal write failure, exact adapter and contract versions, principal mismatch, contract metadata parity, orphaned terminal-event rejection, and unknown outcomes on dispatcher exceptions, and rejection of simulation/APPROVED requests from the TEST_ONLY lane. The tests are committed but have not yet been executed in a successful CI run. A dedicated `.github/workflows/native-core-wave-2.yml` was added to run the complete schema and Node test suite on this branch.
 
 ## CI evidence
 
