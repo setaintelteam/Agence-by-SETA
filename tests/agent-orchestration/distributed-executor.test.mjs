@@ -74,6 +74,30 @@ test("cancels pending tasks when external signal is aborted", async () => {
   assert.equal(result.cancelled, 1);
 });
 
+test("interrupts an in-flight provider that ignores its abort signal", async () => {
+  const controller = new AbortController();
+  const pending = runDistributedSwarm({ tasks:[task("cancel-live")], ...deps(), provider:{run:()=>new Promise(()=>{})}, signal:controller.signal, timeoutMs:5000 });
+  setTimeout(() => controller.abort(), 5);
+  const result = await pending;
+  assert.equal(result.status, "cancelled");
+  assert.equal(result.cancelled, 1);
+});
+
+test("rejects a previously claimed idempotency key instead of executing it again", async () => {
+  const ledger = createInMemorySharedLedger();
+  await ledger.claim("same-key", "same-task");
+  let calls = 0;
+  const result = await runDistributedSwarm({ tasks:[task("same-task","engineering","lead",{idempotency_key:"same-key"})], ...deps(), ledger, provider:{run:async()=>{calls++;return {task_id:"same-task",status:"completed",output_text:"duplicate",evidence_refs:["e"]};}} });
+  assert.equal(result.status, "blocked");
+  assert.equal(result.results[0].error_code, "idempotency_already_claimed");
+  assert.equal(calls, 0);
+});
+
+test("rejects malformed task envelopes before claiming or dispatching", async () => {
+  const invalid = task("invalid", "engineering", "lead", { acceptance_criteria: [] });
+  await assert.rejects(runDistributedSwarm({ tasks:[invalid], ...deps() }), /task_invalid:invalid/);
+});
+
 test("rejects duplicate idempotency keys before dispatch", async () => {
   await assert.rejects(runDistributedSwarm({ tasks:[task("one"),task("two","systems","lead",{idempotency_key:"idem-one"})], ...deps() }), /duplicate_idempotency_key/);
 });
