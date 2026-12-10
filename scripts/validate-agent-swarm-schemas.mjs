@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { validateSwarmPlan } from "../src/agents/validate-swarm-plan.mjs";
+import { validateAgentDefinition } from "../src/agents/validate-agent-definition.mjs";
 
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), "utf8"));
 const [agentSchema, swarmSchema, agentFixture, swarmFixture, roleCatalogue] = await Promise.all([
@@ -33,6 +34,13 @@ if (new Set(roleIds).size !== roleIds.length || roleIds.length !== 12) {
   console.error("FAIL role catalogue must contain 12 unique agent_type_id values");
 } else {
   console.log("PASS role catalogue: 12 unique roles");
+}
+const agentSemantic = validateAgentDefinition(agentFixture);
+if (!agentSemantic.valid) {
+  failed = true;
+  console.error("FAIL agent definition semantic validation", agentSemantic.errors);
+} else {
+  console.log("PASS agent definition semantic validation");
 }
 const semantic = validateSwarmPlan(swarmFixture);
 if (!semantic.valid) {
