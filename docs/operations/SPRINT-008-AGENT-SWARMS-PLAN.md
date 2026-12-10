@@ -117,3 +117,42 @@ Day 1 begins with the role registry, agent contract, swarm map, and policy limit
 ## Closeout rule
 
 A role is not a running agent; a contract is not an integration; a simulation is not a deployed swarm. Every maturity claim must link to source, tests, integration evidence, or operational evidence.
+
+## Day 1 execution log — 2026-12-10
+
+### Committed artifacts
+
+- `specs/agence/SETA-AGENT-SUBAGENT-SWARM-001.md` — authority hierarchy, role catalogue, four-swarm protocol, tool mediation, provider boundary, and maturity rules.
+- `specs/agence/agent-registry-1.0.0.json` — machine-readable roster with 12 lead roles and 36 sub-agent roles; all are explicitly `not_instantiated`.
+- `schemas/agent-orchestration/1.0.0.schema.json` — bounded task envelope schema.
+- `src/agent-orchestration/policy.mjs` — deterministic task validation, parent-child delegation checks, fan-out limits, result reconciliation, and tool-request mediation.
+- `tests/agent-orchestration/policy.test.mjs` — 19 policy test cases authored.
+- `scripts/validate-agent-orchestration.mjs` — registry count, swarm membership, unique-role, and safety-default validator.
+- `package.json` — `validate:agents` added to `validate:all`.
+- README and documentation index updated with Sprint 008 references.
+
+### Structural checks performed
+
+- Agent registry JSON parsed successfully.
+- Agent task schema JSON parsed successfully.
+- Roster counts verified from the fetched registry: 4 swarms, 12 lead roles, 36 sub-agent roles.
+- All registered roles report `runtime_status: not_instantiated`.
+- Safety defaults verified in the registry: external writes, production dispatch, Make activation, paid usage, and physical-GPU claims are disabled.
+
+### CI and test execution status
+
+The push associated with the latest documentation/package update produced run `48471871658`, routed to deleted workflow ID `447797433`, with conclusion `startup_failure`. No job execution or test result is available. The 19 test cases and registry validator are committed but **not yet executed**. An authorized repository administrator must repair the stale Actions workflow registration/routing before hosted validation can be accepted.
+
+### Branch and safety snapshot
+
+- Latest known commit at this checkpoint: `4d368a26749e90dbb79027cea6502baa1c0ad8dd`.
+- Latest comparison against main: 46 commits ahead, 1 behind; main remains untouched.
+- Existing Make scenarios remain untouched and inactive.
+- No OpenAI API credentials or model calls were used.
+- No production dispatch, external write, paid usage, Make activation, deployment, or physical GPU provisioning occurred.
+
+### Day 1 remaining work
+
+- Execute `npm run validate:all` in a functioning runner and attach output.
+- Review the delegation policy against the authorization trust model.
+- Add deterministic swarm state-machine tests for fan-out, join, timeout, cancellation, and partial failure.
