@@ -1,0 +1,36 @@
+name: Registry and Authorization Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "src/authorization/**"
+      - "tests/authorization/**"
+      - "schemas/operation-registry/**"
+      - "examples/operation-registry/**"
+      - "scripts/validate-operation-registry-schema.mjs"
+      - "package.json"
+      - ".github/workflows/registry-authorization-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  registry-and-authorization:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned JSON Schema validator
+        run: npm install --no-save --no-package-lock ajv@8.17.1 ajv-formats@3.0.1
+      - name: Validate operation registry JSON Schema Draft 2020-12
+        run: npm run validate:registry
+      - name: Run unit and policy tests
+        run: npm test
