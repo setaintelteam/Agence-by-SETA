@@ -26,6 +26,11 @@ const validApproval = {
   expires_at: "2026-12-09T12:00:00Z"
 };
 
+test("denies malformed policy context", () => {
+  const result = evaluateTaskPolicy(fixture, null);
+  assert.equal(result.code, "POLICY_CONTEXT_INVALID");
+});
+
 test("denies when authenticated actor does not match envelope actor", () => {
   const result = evaluateTaskPolicy(fixture, {
     ...context,
@@ -106,6 +111,15 @@ test("denies approval that is not yet valid", () => {
     approvalRecord: validApproval
   }, new Date("2026-12-09T09:00:00Z"));
   assert.equal(result.code, "APPROVAL_NOT_YET_VALID");
+});
+
+test("denies impossible calendar dates in trusted approval records", () => {
+  const result = evaluateTaskPolicy(liveEnvelope, {
+    ...context,
+    grantedCapabilities: ["seta.records.read"],
+    approvalRecord: { ...validApproval, approved_at: "2026-02-30T10:00:00Z" }
+  }, new Date("2026-12-09T11:00:00Z"));
+  assert.equal(result.code, "APPROVAL_TIME_INVALID");
 });
 
 test("denies expired approval", () => {
