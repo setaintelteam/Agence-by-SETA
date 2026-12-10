@@ -6,6 +6,7 @@ on:
       - "sprint-006/**"
       - "sprint-007/**"
       - "sprint-008/**"
+      - "sprint-009/**"
     paths:
       - "src/**"
       - "tests/**"
