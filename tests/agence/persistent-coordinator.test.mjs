@@ -127,6 +127,7 @@ test("matching accepted event without terminal record returns indeterminate, not
     const interrupted = createPersistentTaskCoordinator({ auditStore: interruptedStore, dispatcher, adapterRegistry: contracts });
     const first = await interrupted.submit(fixture, { authenticatedPrincipalId: "MEMBER-WAVE2-001", adapterVersion: "1.2.0" });
     assert.equal(first.status, "INDETERMINATE");
+    assert.equal(first.execution, "UNKNOWN");
     assert.equal(calls, 1);
     const retry = await coordinator.submit(fixture, { authenticatedPrincipalId: "MEMBER-WAVE2-001", adapterVersion: "1.2.0" });
     assert.equal(retry.status, "INDETERMINATE");
@@ -140,6 +141,7 @@ test("terminal event persistence failure returns the dispatch result as indeterm
       authenticatedPrincipalId: "MEMBER-WAVE2-001", adapterVersion: "1.2.0"
     });
     assert.equal(result.status, "INDETERMINATE");
+    assert.equal(result.execution, "UNKNOWN");
     assert.equal(result.error, "terminal_event_write_failed_after_dispatch");
     assert.equal(result.dispatch_result.status, "SUCCEEDED");
   }, { terminalWriteFails: true });
