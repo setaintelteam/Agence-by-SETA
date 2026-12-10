@@ -133,3 +133,5 @@ A clean checkout could not be obtained because the execution environment could n
 - The scheduler returns `dispatch_authorized: false`; it does not execute, retry, call providers, or perform external side effects.
 - Audit schema defines event shape only. No immutable ledger, signing, retention engine, or SF-001 durable storage claim is made.
 - Context and scheduler test sources are authored but have not been run. Schema compilation additions are committed but have not been executed in a clean checkout.
+
+- Added `schemas/agent-schedule-plan/1.0.0.schema.json` to formalize scheduler output. It fixes simulation-only execution, planned task state, and dispatch false, with bounded task and budget fields.
