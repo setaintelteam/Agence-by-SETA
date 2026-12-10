@@ -1,3 +1,5 @@
+import { normalizeExecutionClassification, assertExecutionClassMatch } from "../execution/classification.mjs";
+
 const SECRET_KEY = /(secret|password|token|api[_-]?key|authorization|credential)/i;
 
 function isObject(value) {
@@ -12,18 +14,19 @@ function containsSecretKey(value) {
 
 export const READ_ONLY_REFERENCE_DESCRIPTOR = Object.freeze({
   adapter_id: "agence.reference.read-only",
-  adapter_version: "1.0.0",
+  adapter_version: "1.1.0",
   provider_id: "local-fixture",
   supported_operations: ["fixture.record.read"],
   required_capabilities: ["fixture.record.read"],
   supported_modes: ["simulation", "test"],
-  input_schema: "agence.reference.read-only.input/1.0.0",
-  output_schema: "agence.reference.read-only.output/1.0.0",
+  execution_classification: Object.freeze({ classification_version: "1.0.0", execution_class: "simulation" }),
+  input_schema: "agence.reference.read-only.input/1.1.0",
+  output_schema: "agence.reference.read-only.output/1.1.0",
   side_effect_class: "read_only",
   idempotency: { declared: true, key_scope: "invocation", duplicate_behavior: "same_result" },
   timeout_ms: 1000,
   cancellation: "not_applicable_local_fixture",
-  error_taxonomy: ["MODE_UNSUPPORTED", "OPERATION_UNSUPPORTED", "CAPABILITY_DENIED", "INPUT_INVALID", "DEADLINE_EXCEEDED"]
+  error_taxonomy: ["MODE_UNSUPPORTED", "OPERATION_UNSUPPORTED", "CAPABILITY_DENIED", "INPUT_INVALID", "DEADLINE_EXCEEDED", "EXECUTION_CLASS_MISMATCH"]
 });
 
 export function classifyAdapterFailure(code) {
@@ -45,6 +48,7 @@ export function createReadOnlyReferenceAdapter({ records = {} } = {}) {
         adapter_version: READ_ONLY_REFERENCE_DESCRIPTOR.adapter_version,
         outcome: "rejected",
         execution_mode: invocation?.mode ?? null,
+        execution_classification: normalizeExecutionClassification(invocation?.execution_classification).classification,
         error: classifyAdapterFailure(code),
         retryable: false
       });
@@ -62,6 +66,16 @@ export function createReadOnlyReferenceAdapter({ records = {} } = {}) {
       if (typeof invocation.deadline_at === "string" && Number.isFinite(Date.parse(invocation.deadline_at)) &&
           Date.parse(invocation.deadline_at) <= Date.now()) return rejected("DEADLINE_EXCEEDED");
 
+      const requested = normalizeExecutionClassification(invocation.execution_classification);
+      if (!requested.valid) return rejected("INPUT_INVALID");
+      if (requested.classification.execution_class !== "unknown") {
+        const match = assertExecutionClassMatch(
+          requested.classification.execution_class,
+          READ_ONLY_REFERENCE_DESCRIPTOR.execution_classification.execution_class
+        );
+        if (!match.valid) return rejected("EXECUTION_CLASS_MISMATCH");
+      }
+
       const value = records[invocation.input.record_id];
       if (value === undefined) {
         return {
@@ -70,6 +84,7 @@ export function createReadOnlyReferenceAdapter({ records = {} } = {}) {
           adapter_version: READ_ONLY_REFERENCE_DESCRIPTOR.adapter_version,
           outcome: "failed",
           execution_mode: invocation.mode,
+          execution_classification: requested.classification,
           error: { code: "RECORD_NOT_FOUND", retryable: false },
           retryable: false
         };
@@ -81,6 +96,7 @@ export function createReadOnlyReferenceAdapter({ records = {} } = {}) {
         adapter_version: READ_ONLY_REFERENCE_DESCRIPTOR.adapter_version,
         outcome: "succeeded",
         execution_mode: invocation.mode,
+        execution_classification: requested.classification,
         output: structuredClone(value),
         retryable: false,
         idempotency: { declared: true, key: invocation.idempotency_key ?? null, disposition: "read_only_repeat_safe" }
