@@ -19,7 +19,17 @@ Authorization integrity, reproducible CI, read-only adapter conformance, SF-001 
 
 ## Pre-sprint S3-A activity
 
-To be updated with commit SHAs and exact test outcomes as the semantic validator work is committed. This preparation activity does not count as formal Sprint 003 execution.
+**Preparation commits:**
+- `56de3a5d18f483f3a75ad161e2d31d31448e2963` — three-week Sprint 003 plan.
+- `07b1a01e832ae00780edc7c3c7e141a56d947e43` — Sprint 003 execution log.
+- `75ba948dd463f701d42b67867668aba129a8f0e1` — deterministic decision-record semantic validator.
+- `4ce95bdd4406302aa5ae57b20de965754a80a462` — 14 semantic validator tests authored.
+- `2f8990350ace532f59e8c3e18f189dd2045c85a1` — aggregate `npm run validate:all` command.
+- `60b3806341d938f155962be5bce18489a8ec1a28` — root README sprint links.
+
+**Implementation boundary:** canonical JSON v1 recursively sorts object keys, preserves array order, and computes SHA-256. The semantic validator checks request digest and exact operation/resource/mode scope, timestamp ordering, expiry, future-dated decisions, and live-mode deny-only. It does not verify signatures, identity issuers, grant/approval authority, revocation, or durable audit.
+
+**Test status:** 14 tests are authored but have not been executed in a clean checkout or hosted CI. No pass claim is made. This work is pre-sprint preparation, not formal Sprint 003 execution.
 
 ## Weekly review records
 
