@@ -1,0 +1,39 @@
+name: Task Envelope Tests
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+    paths:
+      - "src/task-envelope/**"
+      - "schemas/task-envelope/**"
+      - "examples/task-envelope/**"
+      - "tests/task-envelope/**"
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit
+      - name: Enforce dependency security audit
+        run: npm audit --audit-level=moderate
+      - name: Validate JSON Schema Draft 2020-12 fixture
+        run: node scripts/validate-task-envelope-schema.mjs
+      - name: Run Node test suite
+        run: npm test
