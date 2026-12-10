@@ -1,0 +1,58 @@
+name: SETA Core Validation
+
+on:
+  push:
+    branches:
+      - main
+      - "**"
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "schemas/**"
+      - "examples/**"
+      - "scripts/**"
+      - "specs/**"
+      - "console/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/**"
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "schemas/**"
+      - "examples/**"
+      - "scripts/**"
+      - "specs/**"
+      - "console/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seta-core-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validation:
+    name: Node 22 schema and test suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned schema validator dependencies
+        run: npm install --no-save --no-package-lock ajv@8.17.1 ajv-formats@3.0.1
+      - name: Validate Task Envelope schema
+        run: npm run validate:schema
+      - name: Validate operation registry and capability grant schemas
+        run: npm run validate:registry
+      - name: Run complete Node test suite
+        run: npm test
