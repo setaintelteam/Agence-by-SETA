@@ -1,0 +1,50 @@
+name: Sprint 009 Multi-Agent Runtime
+
+on:
+  push:
+    branches:
+      - "sprint-009/**"
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "schemas/**"
+      - "specs/**"
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/sprint-009-runtime.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "schemas/**"
+      - "specs/**"
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/sprint-009-runtime.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sprint-009-runtime-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Runtime and repository validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install manifest dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Run aggregate validation
+        run: npm run validate:all
