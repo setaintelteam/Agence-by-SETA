@@ -1,0 +1,95 @@
+module Main (main) where
+
+import Control.Monad (unless)
+import System.Exit (exitFailure)
+import SETA.Engine
+import SETA.Types
+
+assertEqual :: (Eq a, Show a) => String -> a -> a -> IO ()
+assertEqual label expected actual =
+  unless (expected == actual) $ do
+    putStrLn ("FAIL: " ++ label ++ " expected " ++ show expected ++ " but got " ++ show actual)
+    exitFailure
+
+assertTrue :: String -> Bool -> IO ()
+assertTrue label condition =
+  unless condition $ do
+    putStrLn ("FAIL: " ++ label)
+    exitFailure
+
+rightOrFail :: Show e => Either e a -> IO a
+rightOrFail (Right value) = pure value
+rightOrFail (Left err) = do
+  putStrLn ("Unexpected error: " ++ show err)
+  exitFailure
+
+namespaceA :: Namespace
+namespaceA = Namespace "member-A"
+
+capacity :: ResourceVector
+capacity = ResourceVector 8 16384 2 8192 100000 10000
+
+request :: AllocationRequest
+request = AllocationRequest
+  (RequestId "REQ-001")
+  "MEMBER-A"
+  namespaceA
+  "IDEMP-001"
+  (ResourceVector 2 2048 1 4096 10000 1000)
+
+main :: IO ()
+main = do
+  emptyLedger <- rightOrFail (newLedger capacity)
+  submitted <- rightOrFail (submitRequest namespaceA "MEMBER-A" 100 request emptyLedger)
+
+  assertEqual "request begins pending approval" (Just Requested)
+    (allocationState <$> findAllocation (RequestId "REQ-001") submitted)
+  assertTrue "reservation before approval is blocked"
+    (isLeft (reserveAllocation namespaceA "MEMBER-A" 101 (RequestId "REQ-001") submitted))
+
+  approved <- rightOrFail (approveRequest namespaceA "APPROVER-A" 102 (RequestId "REQ-001") submitted)
+  reserved <- rightOrFail (reserveAllocation namespaceA "APPROVER-A" 103 (RequestId "REQ-001") approved)
+  assertEqual "capacity committed after reservation"
+    (ResourceVector 2 2048 1 4096 10000 1000) (committedCapacity reserved)
+
+  allocated <- rightOrFail (allocateReservation namespaceA "SYSTEM" 104 (RequestId "REQ-001") reserved)
+  suspended <- rightOrFail (suspendAllocation namespaceA "SYSTEM" 105 (RequestId "REQ-001") allocated)
+  resumed <- rightOrFail (resumeAllocation namespaceA "SYSTEM" 106 (RequestId "REQ-001") suspended)
+  (released, firstRelease) <- rightOrFail (releaseAllocation namespaceA "SYSTEM" 107 (RequestId "REQ-001") resumed)
+  (releasedAgain, secondRelease) <- rightOrFail (releaseAllocation namespaceA "SYSTEM" 108 (RequestId "REQ-001") released)
+
+  assertEqual "first release applies capacity return" ReleasedNow firstRelease
+  assertEqual "duplicate release is idempotent" AlreadyReleased secondRelease
+  assertEqual "duplicate release does not change ledger" released releasedAgain
+  assertEqual "capacity fully restored" zeroResources (committedCapacity releasedAgain)
+
+  destroyed <- rightOrFail (destroyAllocation namespaceA "SYSTEM" 109 (RequestId "REQ-001") releasedAgain)
+  assertEqual "destroy follows release" (Just Destroyed)
+    (allocationState <$> findAllocation (RequestId "REQ-001") destroyed)
+
+  duplicateSubmit <- rightOrFail (submitRequest namespaceA "MEMBER-A" 110 request submitted)
+  assertEqual "same idempotency key and request does not duplicate allocation" submitted duplicateSubmit
+
+  assertTrue "namespace isolation rejects cross-member access"
+    (isLeft (approveRequest (Namespace "member-B") "APPROVER-B" 111 (RequestId "REQ-001") submitted))
+
+  oversized <- rightOrFail (newLedger capacity)
+  let largeRequest = request
+        { requestId = RequestId "REQ-LARGE"
+        , idempotencyKey = "IDEMP-LARGE"
+        , requestedResources = ResourceVector 9 0 0 0 0 0
+        }
+  largeSubmitted <- rightOrFail (submitRequest namespaceA "MEMBER-A" 112 largeRequest oversized)
+  largeApproved <- rightOrFail (approveRequest namespaceA "APPROVER-A" 113 (RequestId "REQ-LARGE") largeSubmitted)
+  assertTrue "over-capacity reservation is rejected"
+    (isLeft (reserveAllocation namespaceA "APPROVER-A" 114 (RequestId "REQ-LARGE") largeApproved))
+
+  negativeRequest <- pure request { requestedResources = ResourceVector (-1) 0 0 0 0 0 }
+  assertTrue "negative resources are rejected"
+    (isLeft (submitRequest namespaceA "MEMBER-A" 115 negativeRequest emptyLedger))
+
+  putStrLn "SETA-VH-001 acceptance tests passed."
+
+isLeft :: Either a b -> Bool
+isLeft (Left _) = True
+isLeft (Right _) = False
