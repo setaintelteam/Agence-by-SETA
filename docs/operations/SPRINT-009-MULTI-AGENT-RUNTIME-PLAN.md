@@ -141,12 +141,14 @@ An adapter is not a live connection; a role registry is not a deployed workforce
 ### Implemented slice
 
 - Added `distributed-executor.mjs` with real per-swarm worker pools (maximum three active tasks per swarm), cross-swarm task grouping, bounded retry (maximum two retries), task timeout, cancellation propagation, independent result checking, and run reconciliation.
-- Added a ledger adapter contract and deterministic in-memory ledger for idempotency claims and append-only event testing. This is a test implementation, not durable SF-001.
+- Added a ledger adapter contract and deterministic in-memory ledger for atomic-claim semantics and append-only event testing. This is a test implementation, not durable SF-001; production adapters must provide atomic claims across workers/processes.
 - Added bounded child-task dispatch using the Sprint 008 delegation policy, explicit cross-swarm handoff metadata, and independent evidence-backed disagreement adjudication.
-- Added deterministic tests for concurrency, retry exhaustion/recovery, timeout, cancellation, duplicate idempotency, delegation scope, handoff, and adjudication.
+- Added strict task-envelope validation at the distributed entry point, duplicate-claim rejection, in-flight cancellation races, bounded retry, timeout, and reconciliation.
+- Added deterministic tests for concurrency, retry exhaustion/recovery, timeout, cancellation, duplicate idempotency, malformed task envelopes, delegation scope, handoff, and adjudication.
 
 ### Qualification status
 
 - Tests are committed as source but have not yet been executed by a working runner.
+- A repeated idempotency claim is rejected rather than replayed because this in-memory ledger does not persist a prior result payload; safe replay of a completed result requires a qualified durable ledger implementation.
 - The in-memory ledger is not a production shared database. Multi-process atomic claims, durable replay protection, and distributed locking remain unqualified.
 - Provider execution remains injectable; the default test provider is fake. No OpenAI paid calls or production dispatch occur.
