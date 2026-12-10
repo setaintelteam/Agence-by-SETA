@@ -1,0 +1,7 @@
+{
+  "result_version": "1.0.0",
+  "status": "SUCCEEDED",
+  "output": { "validation": "SIMULATED" },
+  "duration_ms": 14,
+  "side_effects": "not_claimed"
+}
