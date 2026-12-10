@@ -1,24 +1,25 @@
 const MODES = new Set(["test", "simulation"]);
 const RESULT_STATUSES = new Set(["SUCCEEDED", "FAILED", "CANCELLED", "TIMED_OUT"]);
 const ID = /^[a-z0-9][a-z0-9._:-]{2,199}$/;
-const SHA = /^[a-f0-9]{64}$/;
 const errors = (items) => ({ valid: items.length === 0, errors: items });
 
 function record(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
+function onlyKeys(value, allowed, issues) {
+  for (const key of Object.keys(value)) {
+    if (!allowed.includes(key)) issues.push({ path: `$.${key}`, code: "additional_property" });
+  }
+}
 function string(value, pattern = null) {
   return typeof value === "string" && value.length > 0 && (!pattern || pattern.test(value));
-}
-function stringArray(value) {
-  return Array.isArray(value) && value.length > 0 &&
-    value.every(item => string(item)) && new Set(value).size === value.length;
 }
 
 /** Validate a declarative adapter descriptor. This validates shape, not safety of handler code. */
 export function validateAdapterDescriptor(input) {
   const issues = [];
   if (!record(input)) return errors([{ path: "$", code: "object_required" }]);
+  onlyKeys(input, ["contract_version", "adapter_id", "task_type", "version", "supported_modes", "required_capabilities", "payload_schema", "timeout_ms", "cancellation", "idempotency"], issues);
   const required = ["contract_version", "adapter_id", "task_type", "version",
     "supported_modes", "required_capabilities", "payload_schema", "timeout_ms",
     "cancellation", "idempotency"];
@@ -49,6 +50,7 @@ export function validateAdapterDescriptor(input) {
 export function validateAdapterInvocation(input) {
   const issues = [];
   if (!record(input)) return errors([{ path: "$", code: "object_required" }]);
+  onlyKeys(input, ["invocation_version", "task_id", "adapter_id", "idempotency_key", "mode", "payload", "deadline_at", "signal"], issues);
   if (input.invocation_version !== "1.0.0") issues.push({ path: "$.invocation_version", code: "unsupported_version" });
   for (const key of ["task_id", "adapter_id", "idempotency_key"]) {
     if (!string(input[key])) issues.push({ path: `$.${key}`, code: "required_string" });
@@ -69,6 +71,7 @@ export function validateAdapterInvocation(input) {
 export function validateAdapterResult(input) {
   const issues = [];
   if (!record(input)) return errors([{ path: "$", code: "object_required" }]);
+  onlyKeys(input, ["result_version", "status", "output", "error", "duration_ms", "side_effects"], issues);
   if (input.result_version !== "1.0.0") issues.push({ path: "$.result_version", code: "unsupported_version" });
   if (!RESULT_STATUSES.has(input.status)) issues.push({ path: "$.status", code: "invalid_status" });
   if (input.status === "SUCCEEDED" && !Object.hasOwn(input, "output")) {
