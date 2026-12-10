@@ -9,6 +9,23 @@ function fail(message, code) {
   throw error;
 }
 
+function decodeWord(word, name, width) {
+  if (typeof word !== "string" || word.length === 0 || !/^[+0-]+$/.test(word)) {
+    throw new TypeError(`${name} must be a non-empty balanced-ternary string`);
+  }
+  if (word.length > 1 && word[0] === "0") {
+    throw new RangeError(`${name} must be canonical (no leading zero)`);
+  }
+  if (word.length > width) fail(`${name} exceeds the ${width}-trit width`, "TRIT_WIDTH_OVERFLOW");
+  return word.split("").map(digit => VALUE.get(digit)).reverse();
+}
+
+function decodeWordValue(word) {
+  let value = 0n;
+  for (const digit of word) value = value * 3n + BigInt(VALUE.get(digit));
+  return value;
+}
+
 export function fullAdderTrit(a, b, carryIn = 0) {
   for (const [name, value] of [["a", a], ["b", b], ["carryIn", carryIn]]) {
     if (!Number.isInteger(value) || value < -1 || value > 1) {
@@ -33,24 +50,15 @@ export function fullAdderTable() {
   return Object.freeze(rows);
 }
 
-function decodeWord(word, name, width) {
-  if (typeof word !== "string" || word.length === 0 || !/^[+0-]+$/.test(word)) {
-    throw new TypeError(`${name} must be a non-empty balanced-ternary string`);
-  }
-  if (word.length > 1 && word[0] === "0") {
-    throw new RangeError(`${name} must be canonical (no leading zero)`);
-  }
-  if (word.length > width) fail(`${name} exceeds the ${width}-trit width`, "TRIT_WIDTH_OVERFLOW");
-  return word.split("").map(digit => VALUE.get(digit)).reverse();
+function assertWidth(width) {
+  if (!Number.isInteger(width) || width < 1) throw new TypeError("width must be a positive integer");
 }
 
 export function addTritWords(left, right, { width = TAM_WORD_TRITS } = {}) {
-  if (!Number.isInteger(width) || width < 1) throw new TypeError("width must be a positive integer");
+  assertWidth(width);
   const leftDigits = decodeWord(left, "left operand", width);
   const rightDigits = decodeWord(right, "right operand", width);
-  const leftValue = decodeWordValue(left);
-  const rightValue = decodeWordValue(right);
-  const reference = leftValue + rightValue;
+  const reference = decodeWordValue(left) + decodeWordValue(right);
   const maximum = (3n ** BigInt(width) - 1n) / 2n;
   if (reference < -maximum || reference > maximum) {
     fail("signed balanced-ternary word overflow", "TAM_WORD_OVERFLOW");
@@ -68,27 +76,41 @@ export function addTritWords(left, right, { width = TAM_WORD_TRITS } = {}) {
   if (decodeBalancedTernary(canonical) !== reference) {
     throw new Error("trit adder/reference mismatch");
   }
-  return Object.freeze({
-    result: canonical,
-    carry_out: carry,
-    signed_overflow: false,
-    width_trits: width
-  });
-}
-
-function decodeWordValue(word) {
-  let value = 0n;
-  for (const digit of word) value = value * 3n + BigInt(VALUE.get(digit));
-  return value;
+  return Object.freeze({ result: canonical, carry_out: carry, signed_overflow: false, width_trits: width });
 }
 
 export function negateTritWord(word, { width = TAM_WORD_TRITS } = {}) {
+  assertWidth(width);
   const digits = decodeWord(word, "operand", width);
-  const result = digits.map(digit => DIGIT.get(-digit)).reverse().join("").replace(/^0+(?=.)/, "");
-  return result;
+  return digits.map(digit => DIGIT.get(-digit)).reverse().join("").replace(/^0+(?=.)/, "");
 }
 
 export function subtractTritWords(left, right, { width = TAM_WORD_TRITS } = {}) {
   const negatedRight = negateTritWord(right, { width });
   return addTritWords(left, negatedRight, { width });
+}
+
+export function compareTritWords(left, right, { width = TAM_WORD_TRITS } = {}) {
+  assertWidth(width);
+  const leftDigits = decodeWord(left, "left operand", width).reverse();
+  const rightDigits = decodeWord(right, "right operand", width).reverse();
+  while (leftDigits.length < width) leftDigits.unshift(0);
+  while (rightDigits.length < width) rightDigits.unshift(0);
+
+  let relation = 0;
+  for (let index = 0; index < width; index += 1) {
+    if (leftDigits[index] !== rightDigits[index]) {
+      relation = Math.sign(leftDigits[index] - rightDigits[index]);
+      break;
+    }
+  }
+  const reference = decodeWordValue(left) - decodeWordValue(right);
+  if (Math.sign(reference) !== relation) throw new Error("trit comparator/reference mismatch");
+  return Object.freeze({
+    relation,
+    relation_digit: DIGIT.get(relation),
+    less_than: relation < 0,
+    equal_to: relation === 0,
+    greater_than: relation > 0
+  });
 }
