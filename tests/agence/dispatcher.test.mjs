@@ -144,3 +144,13 @@ test("does not execute the same actor/idempotency key twice in one process", asy
   assert.equal([first, second].filter(result => result.duplicate === true).length, 1);
   assert.equal(calls, 1);
 });
+
+test("normalizes adapter handler failures without claiming external effects", async () => {
+  const broken = { ...adapter, async simulate() { throw new Error("fixture handler failure"); } };
+  const dispatcher = createDispatcher({ adapters: [broken], ...testBoundaries() });
+  const result = await dispatcher.dispatch({ ...fixture, idempotency_key: "IDEMPOTENCY-FAILURE" }, credentials);
+  assert.equal(result.status, "FAILED");
+  assert.equal(result.error.code, "simulation_failed");
+  assert.equal(result.error.message, "fixture handler failure");
+  assert.equal(result.side_effects_performed, "not_verified");
+});
