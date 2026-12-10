@@ -27,6 +27,7 @@ Make simulation, virtual, physical, and unknown execution classes explicit and n
 
 ## S4-C artifacts
 
+- `schemas/resource-allocation/1.0.0.schema.json`: Draft 2020-12 resource-allocation record schema.
 - `src/execution/resource-allocation.mjs` and `tests/execution/resource-allocation.test.mjs`: versioned resource-allocation record helpers and tests.
 - `src/adapters/read-only-reference-adapter.mjs`: adapter descriptor version 1.1.0; explicit simulation-class fixture boundary; request/result class propagation; mismatch rejection.
 - `tests/adapters/read-only-reference-adapter.test.mjs`: legacy unknown preservation, simulation round-trip, and virtual/physical substitution tests.
