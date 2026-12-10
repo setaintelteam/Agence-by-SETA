@@ -27,7 +27,7 @@ Tests: tests/sf-001/backup-manifest.test.mjs
 - encodeBalancedTernary(sequence) encodes non-negative integer checkpoint sequence values using -, 0, +.
 - createBackupManifest(input) validates and creates the checksummed manifest.
 - verifyBackupManifest(manifest) validates the schema, sequence/trit agreement, paths, and manifest checksum.
-- verifyBackupBundle(manifest, readArtifact) reads each artifact through a caller-supplied byte reader and checks exact byte count and digest. It performs no writes.
+- verifyBackupBundle(manifest, readArtifact) reads every manifest-listed artifact through a caller-supplied byte reader and checks exact byte count and digest. It performs no writes. The reader must be backed by an immutable inventory; this function does not enumerate storage independently and cannot detect unlisted extra files.
 - createRestorePlan(...) validates target identity and restore mode, then returns a plan only. It does not execute the restore. The plan explicitly reports that artifact-byte verification is still required.
 
 ## 3. Restore safety
@@ -48,14 +48,15 @@ Two modes are defined.
 Before any backend restore is implemented, the operator workflow must:
 1. identify the source database and target database independently;
 2. verify manifest checksum and exact format version;
-3. verify every artifact byte count and digest;
-4. check checkpoint sequence and ledger head against backend-native evidence;
-5. produce a dry-run restore plan;
-6. require a separate approval for destructive replacement;
-7. restore into an isolated target first;
-8. run backend-native ledger, record-count, index, and application-level checks;
-9. compare restored state with the backup inventory;
-10. record the operator, approver, timestamps, target, result, and evidence references.
+3. verify every manifest-listed artifact byte count and digest;
+4. independently enumerate the artifact store and reject missing or unlisted files;
+5. check checkpoint sequence and ledger head against backend-native evidence;
+6. produce a dry-run restore plan;
+7. require a separate approval for destructive replacement;
+8. restore into an isolated target first;
+9. run backend-native ledger, record-count, index, and application-level checks;
+10. compare restored state with the backup inventory;
+11. record the operator, approver, timestamps, target, result, and evidence references.
 
 Never restore over the only known-good copy. Preserve the pre-restore target state or an independently verified backup before replacement.
 
@@ -79,7 +80,7 @@ A manifest checksum detects accidental or unsophisticated modification but is no
 | ID | Drill | Required evidence | Pass condition |
 |---|---|---|---|
 | SFQ-BR-001 | Manifest round trip | Canonical manifest and checksum | Re-created manifest verifies byte-for-byte |
-| SFQ-BR-002 | Artifact inventory | Artifact paths, lengths, SHA-256 | All artifacts match; missing/extra artifacts fail |
+| SFQ-BR-002 | Artifact inventory | Artifact paths, lengths, SHA-256, independent store listing | All listed artifacts match; missing or unlisted artifacts are rejected by the backend inventory check |
 | SFQ-BR-003 | Tamper detection | Modified manifest/artifact | Verification rejects changes |
 | SFQ-BR-004 | Path safety | Absolute/traversal/duplicate paths | Unsafe paths rejected before I/O |
 | SFQ-BR-005 | New-target dry run | Target identity and restore plan | Non-destructive plan only |
