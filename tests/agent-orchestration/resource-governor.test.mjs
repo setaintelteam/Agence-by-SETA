@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createResourceGovernor} from "../../src/agent-orchestration/resource-governor.mjs";
+const task=(id,budget={max_model_calls:2,max_tool_calls:1,max_tokens:100})=>({contract_version:"1.0.0",task_id:id,correlation_id:"c",parent_task_id:null,agent_role:"builder",swarm_id:"engineering",objective:"Build bounded output",acceptance_criteria:["result"],execution_mode:"simulation",budget,delegation_depth:0,delegation_limit:0,requested_capabilities:["read"],evidence_required:true,idempotency_key:"idem-"+id});
+test("reserves within global budget and releases once",()=>{const g=createResourceGovernor();assert.equal(g.reserve(task("a")).accepted,true);assert.equal(g.release("a").released,true);assert.equal(g.release("a").released,false);});
+test("rejects reservation beyond global budget",()=>{const g=createResourceGovernor({limits:{max_model_calls:2,max_tool_calls:2,max_tokens:100,max_concurrent_tasks:2}});assert.equal(g.reserve(task("a")).accepted,true);assert.equal(g.reserve(task("b")).code,"GLOBAL_BUDGET_EXCEEDED");});
+test("enforces per-task usage budget",()=>{const g=createResourceGovernor();g.reserve(task("a"));assert.equal(g.consume("a","model_calls",2).accepted,true);assert.equal(g.consume("a","model_calls",1).code,"TASK_BUDGET_EXCEEDED");});
+test("enforces global usage budget",()=>{const g=createResourceGovernor({limits:{max_model_calls:1,max_tool_calls:2,max_tokens:100,max_concurrent_tasks:2}});g.reserve(task("a",{max_model_calls:1,max_tool_calls:1,max_tokens:100}));assert.equal(g.consume("a","model_calls").accepted,true);assert.equal(g.snapshot().totals.model_calls,1);});
+test("rejects charges after release",()=>{const g=createResourceGovernor();g.reserve(task("a"));g.release("a");assert.equal(g.consume("a","tokens").code,"RESERVATION_NOT_ACTIVE");});
+test("rejects malformed task and invalid charges",()=>{const g=createResourceGovernor();assert.equal(g.reserve({}).accepted,false);assert.equal(g.consume("missing","tokens").accepted,false);});
