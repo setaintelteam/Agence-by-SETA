@@ -1,0 +1,9 @@
+{
+  "invocation_version": "1.0.0",
+  "task_id": "TASK-001",
+  "adapter_id": "seta.docs.validator",
+  "idempotency_key": "IDEMPOTENCY-001",
+  "mode": "simulation",
+  "payload": { "target": "docs" },
+  "deadline_at": "2099-01-01T00:00:00.000Z"
+}
