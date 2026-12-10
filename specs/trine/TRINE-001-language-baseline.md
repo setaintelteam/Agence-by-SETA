@@ -31,3 +31,7 @@
 ## Status boundary
 
 This document preserves the agreed baseline. It does not claim that a compiler, TAM runtime, or production arithmetic engine exists.
+
+## Initial implementation package
+
+A first Haskell reference arithmetic package is available under `/trine`. It includes balanced-ternary integer conversion and arithmetic, a bounded 27-trit TAM word type, overflow rejection, and a Cabal test suite. The package has not yet been compiled because GHC/Cabal are unavailable in the current environment. This is not a TRINE compiler or complete TAM runtime.
