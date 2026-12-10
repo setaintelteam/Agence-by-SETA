@@ -1,6 +1,6 @@
 # Sprint 004 — Execution-Class Integrity
 
-**Status:** Open; first implementation slice committed for review.  
+**Status:** Active; S4-A baseline and S4-B versioned envelope slice committed for review.  
 **Working branch:** `sprint-003-next-wave` (branch reconciliation is still required).  
 **Release status:** Not released. No production dispatch or physical execution is enabled.
 
@@ -31,11 +31,11 @@ Make simulation, virtual, physical, and unknown execution classes explicit and n
 - `src/execution/classification.mjs`
 - `tests/execution/classification.test.mjs`
 
-This slice defines the classification vocabulary, conservative normalization, physical-evidence-reference presence check, and mismatch rejection. It is not yet wired into task-envelope v1.0.0, adapters, resource contracts, or a trusted evidence verifier.
+This slice defines the classification vocabulary, conservative normalization, physical-evidence-reference presence check, and mismatch rejection. The classification is integrated into Task Envelope v1.1.0; v1.0.0 remains unchanged and supported. Adapter/resource propagation and trusted evidence verification remain pending. Tests are authored; execution and CI evidence are pending.
 
 ## Acceptance gates
 
-- [ ] Task-envelope versioned integration and legacy compatibility tests.
+- [x] Task-envelope v1.1 schema, validator integration, and explicit v1.0-to-v1.1 migration tests authored.
 - [ ] Resource/adapter round-trip propagation tests.
 - [ ] Negative tests for simulation↔virtual, simulation↔physical, and virtual↔physical substitution.
 - [ ] Schema and full repository tests pass in a clean checkout.
@@ -46,6 +46,6 @@ This slice defines the classification vocabulary, conservative normalization, ph
 ## Maturity
 
 Initial contract artifacts: L2 (documented/testable specification).  
-Integration: L0 pending.  
+Task-envelope v1.1 integration artifacts: L2 (testable contract; execution evidence pending).  
 Trusted physical evidence verification: L0 pending.  
 Production authorization/dispatch: disabled.
