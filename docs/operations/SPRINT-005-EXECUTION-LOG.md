@@ -102,3 +102,12 @@ A clean checkout could not be obtained because the execution environment could n
 - Extended the agent schema-validation script to compile the capability-grant schema. During inspection, the existing script was also found to contain duplicate imports and duplicate `const` declarations; this build removes those syntax errors and duplicate semantic checks.
 - The verifier reports `cryptographically_verified` only after signature validation and always reports `authorization_established: false`. No issuer enrollment, key storage, revocation network service, parent-chain authorization, provider calls, or dispatch runtime is included.
 - Source, schema, tests, and documentation are authored. Execution remains unverified until a clean checkout can run Node tests and AJV validation.
+
+
+## S5-B3 build record — parent-chain grant attenuation
+
+- Added `src/agents/verify-capability-grant-chain.mjs`, which verifies every signed grant independently against the injected trust registry and revocation snapshot, then checks root-to-leaf parent grant, parent agent, and parent task lineage.
+- Child grants must be strict agent-subject descendants and subsets of parent capability, operation, and resource scopes. Execution class must remain identical; child issuance cannot predate the parent; child expiry cannot exceed parent expiry.
+- Added parent grant/task references to the capability-grant schema and thirteen focused chain tests covering valid chains, missing/forged lineage, identity/task mismatch, capability and scope escalation, expiry and issue-time bounds, duplicate IDs, invalid signatures, revocation, and the non-authorization invariant.
+- This is grant-chain integrity and attenuation only. It does not prove human approval, authorize dispatch, establish that a particular task should run, or replace a separately authenticated runtime boundary. Simulation-only remains enforced.
+- Source and tests are authored; execution and schema validation remain pending in a clean checkout.
