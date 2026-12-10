@@ -102,7 +102,7 @@ A maturity claim must link to evidence (commit, test output, integration record,
 |---|---|---|
 | Task Envelope v1 specification | L2 | Versioned contract and JSON Schema committed. |
 | Task Envelope validator | L3 | Dependency-free Node.js implementation committed. |
-| Task Envelope tests | L3 | 14 envelope tests passed in a local Node.js v22.16.0 harness; GitHub Actions has not yet run. |
+| Task Envelope tests | L3 | 14 envelope tests passed in a local Node.js v22.16.0 harness; an Ajv Draft 2020-12 validation script is committed; hosted CI has not yet run. |
 | Task lifecycle state machine | L3 | Deterministic transition helper and 8 tests; all 22 repository tests passed in the local harness. |
 | Agence reference architecture | L2 | Logical components and adapter contract documented. |
 | console.seta local API | L4 (local development slice) | 32/32 repository Node.js tests passed in GitHub Actions; production identity, durable storage, UI, and dispatch remain unimplemented. |
