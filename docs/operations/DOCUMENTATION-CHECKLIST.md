@@ -42,7 +42,8 @@
 - [x] Local validator and lifecycle helper exist — `src/task-envelope/`.
 - [ ] OpenAPI/API surface specification for service endpoints and error responses.
 - [ ] Versioning, compatibility, deprecation, and migration policy for all public contracts.
-- [ ] Task-type registry, capability registry, and operation-code registry.
+- [x] Initial operation/capability registry contract — `docs/governance/OPERATION-AND-CAPABILITY-REGISTRY-001.md` (proposal only; no legacy numeric meanings assigned).
+- [ ] Approved task-type catalogue and reviewed numeric compatibility mappings.
 - [ ] Result/evidence envelope and canonical evidence-reference format.
 - [x] Standards-based Draft 2020-12 schema validation script exists — `scripts/validate-task-envelope-schema.mjs`; hosted execution and broader fuzz/property coverage remain open.
 
@@ -54,7 +55,8 @@
 - [x] Explicit distinction between TEST_ONLY, simulation, test, and live posture in current design records.
 - [x] Initial identity/authorization trust-model artifact — `docs/governance/IDENTITY-AUTHORIZATION-TRUST-MODEL-001.md` (requirements only; no issuer selected).
 - [ ] Identity issuer, principal lifecycle, verification, expiry, and revocation implementation/verification.
-- [ ] Permission/capability model and scope evaluation rules.
+- [x] Initial permission/capability contract — `docs/governance/OPERATION-AND-CAPABILITY-REGISTRY-001.md` (proposal only; no grants or numeric scale assigned).
+- [ ] Implemented permission/capability evaluation and scope rules.
 - [ ] Human approval workflow, approver authority, expiry, and revocation.
 - [ ] Threat model, abuse cases, data classification, privacy, and retention policy.
 - [ ] Audit event schema, integrity/provenance strategy, and access policy.
@@ -65,7 +67,8 @@
 ## E. Integrations and provider adapters
 
 - [x] Make mapping design and blockers — architecture mapping document.
-- [ ] Stable Make operation/mode/permission code registries.
+- [x] Initial operation/capability registry proposal — legacy Make numeric values remain unresolved.
+- [ ] Reviewed and approved Make operation/mode/permission numeric mappings.
 - [x] Initial provider adapter contract artifact — `docs/architecture/PROVIDER-ADAPTER-CONTRACT-001.md` (not yet certified).
 - [ ] Adapter interface implementation and conformance test suite.
 - [ ] Model-provider adapter contract: request/response, tool calls, streaming, usage, timeout, errors, and fallback policy.
