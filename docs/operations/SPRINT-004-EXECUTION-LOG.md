@@ -146,3 +146,27 @@
 ### Next actions
 1. Begin S4-04 audit-event schema, provenance fields, and redaction requirements.
 2. Restore CI and run the full test suite in a clean Node.js 20+ checkout.
+
+## 2026-12-10 — Implementation increment 6: audit-event contract and redaction
+
+### Added
+- `src/audit/event.mjs` — strict allowlist validator and frozen event constructor.
+- `schemas/audit/audit-event-1.0.0.schema.json` — versioned JSON Schema.
+- `tests/audit/event.test.mjs` — minimal/full event validation, strict sensitive-field rejection, pseudonymous actor references, policy decisions, fingerprints, and timestamp/event-type cases.
+- `examples/audit/` — valid event fixture and invalid sensitive-field fixture.
+- `docs/operations/SPRINT-004-AUDIT-EVENT.md` — provenance, minimization, redaction, and storage limitations.
+- Public exports added to `src/agence/index.mjs`.
+
+### Commits
+- Audit validator/constructor: `645ad4ce89b4edfbe1c836642b32cb9ed14c7fa3`
+- Audit JSON Schema: `26c11ea449a967de10d26a7c817be53eabcd7167`
+- Audit tests: `e6344c0d0a895e9115b449c9b08cd173ca87de59`
+- Valid fixture: `8240de59802c0b8fbfa46cddde583b5226ddb47c`
+- Negative sensitive-field fixture: `d0c6b3b7ddc05d832e12dd892c78f9c4d480b40c`
+- Public exports: `171292eacac2d4e61bb8f4e5256bd56241686a74`
+- Audit contract documentation: `061f5fee0569da94ba95f2a21e7d04b01a41b3fe`
+
+### Boundaries
+- Events are metadata-only and allowlisted; raw credentials, tokens, task payloads, adapter outputs, free-text messages, names/emails, raw approval content, and raw idempotency keys are prohibited.
+- The event constructor validates/freezes in memory only. No durable store, append-only guarantee, cryptographic signature, tamper-evidence, retention policy, or dispatcher event emission is implemented.
+- Automated test execution remains unverified; no passing test suite is claimed.
