@@ -12,3 +12,5 @@ export {
   negate,
   subtract
 } from "./balanced-ternary.mjs";
+
+export { addTritWords, fullAdderTable, fullAdderTrit } from "./alu.mjs";
