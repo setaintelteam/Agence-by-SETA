@@ -239,3 +239,13 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - Added `tests/persistence/sf001-trust-authority.test.mjs` covering registration/authorization, withdrawal, retirement, revocation, unknown/duplicate key rejection, audit tampering, and governed checkpoint signing.
 - Updated the SF-001 architecture specification and documentation index. Root authority key custody/pinning, quorum governance, independent registry administration, and distributed storage guarantees remain outside this implementation.
 - Tests are committed but unexecuted. No local test pass or hosted CI pass is claimed. All work remains on `sprint-004/active-execution`; `main` and production integrations remain untouched.
+
+
+## SF-001 Recovery Authority 001 — 2026-12-10
+
+- Added `src/persistence/sf001-recovery-authority.mjs` with a configurable application-layer quorum policy (minimum 2 approvers) using independent Ed25519 signatures over domain-separated recovery proposals.
+- Restricted proposals to signer suspension, signer revocation, or root-authority replacement intents. Each proposal binds a unique ID, target, reason, issue time, and expiry; duplicate approvers, unknown approvers, invalid signatures, and replayed proposals are rejected.
+- Added append-only recovery decision records with sequence/hash linkage and audit verification. Below-quorum and expired proposals are recorded as denied; only an unexpired proposal meeting quorum receives an `authorized` decision.
+- Added `tests/persistence/sf001-recovery-authority.test.mjs` for quorum, denial, expiry, replay, signature, and tamper cases. Tests are committed but unexecuted; no local or hosted pass is claimed.
+- Security boundary: this is application-layer multisignature policy, not threshold cryptography. It emits an authorization decision only; it does not change trust-registry state, replace a root key, or execute recovery. Root compromise/loss still requires independently held, out-of-band recovery anchors and a separately controlled operator procedure.
+- Updated the SF-001 architecture specification and documentation index. Work remains on `sprint-004/active-execution`; `main`, production services, and Make scenarios were not changed or activated.
