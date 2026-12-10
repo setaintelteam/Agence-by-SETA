@@ -20,12 +20,10 @@ jobs:
         with:
           node-version: "20"
       - name: Install pinned schema-validation tools
-        run: npm install --no-save --no-package-lock ajv@8.17.1 ajv-formats@3.0.1
+        run: npm install --ignore-scripts --no-audit
       - name: Capture dependency audit details
         continue-on-error: true
-        run: |
-          npm install --package-lock-only --ignore-scripts --no-audit --no-save ajv@8.17.1 ajv-formats@3.0.1
-          npm audit --json
+        run: npm audit --json
       - name: Validate JSON Schema Draft 2020-12 fixture
         run: node scripts/validate-task-envelope-schema.mjs
       - name: Run Node test suite
