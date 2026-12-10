@@ -1,0 +1,7 @@
+{
+  "result_version": "1.0.0",
+  "status": "TIMED_OUT",
+  "error": { "code": "adapter_timeout", "message": "Simulation exceeded its declared deadline." },
+  "duration_ms": 5000,
+  "side_effects": "not_claimed"
+}
