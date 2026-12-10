@@ -38,15 +38,15 @@
 
 - [x] Task Envelope v1 specification — `specs/agence/SETA-TASK-ENVELOPE-001.md`.
 - [x] Task Lifecycle v1 specification — `specs/agence/SETA-TASK-LIFECYCLE-001.md`.
-- [x] Task Envelope JSON Schema and test fixture — `schemas/task-envelope/` and `examples/task-envelope/`.
+- [x] Task Envelope JSON Schema v1.0.0 and v1.1.0 with versioned fixtures — `schemas/task-envelope/` and `examples/task-envelope/`.
 - [x] Local validator and lifecycle helper exist — `src/task-envelope/`.
 - [ ] OpenAPI/API surface specification for service endpoints and error responses.
-- [ ] Versioning, compatibility, deprecation, and migration policy for all public contracts.
+- [x] Task Envelope v1.0.0/v1.1.0 compatibility and explicit legacy migration behavior documented; broader public-contract deprecation policy remains open.
 - [x] Initial operation/capability registry contract — `docs/governance/OPERATION-AND-CAPABILITY-REGISTRY-001.md` (proposal only; no legacy numeric meanings assigned).
 - [x] Draft operation-registry JSON Schema and proposed fixture — `schemas/operation-registry/` and `examples/operation-registry/` (structural checks only; Ajv conformance and negative fixtures open).
 - [ ] Approved task-type catalogue and reviewed numeric compatibility mappings.
 - [ ] Result/evidence envelope and canonical evidence-reference format.
-- [x] Standards-based Draft 2020-12 schema validation script exists — `scripts/validate-task-envelope-schema.mjs`; hosted execution and broader fuzz/property coverage remain open.
+- [x] Standards-based Draft 2020-12 schema validation script covers Task Envelope v1.0.0 and v1.1.0 — `scripts/validate-task-envelope-schema.mjs`; execution/hosted CI and broader fuzz/property coverage remain open.
 
 **Acceptance:** all externally exchanged records are versioned, schema-validated, documented with examples, and covered by automated compatibility tests.
 
@@ -214,4 +214,4 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] ADR-010 records ATLAS scientific-model provenance, validation, and uncertainty gates.
 - [x] ADR-011 records SF-001 backend qualification and durability vocabulary.
 - [ ] Assign decision owners and review dates; resolve open ADRs only with evidence.
-- [ ] Implement and test explicit execution-class enforcement in versioned contracts.
+- [x] Task Envelope v1.1.0 requires explicit execution classification; v1.0.0 remains unchanged; explicit migration maps legacy records to `unknown` (tests authored, execution pending).
