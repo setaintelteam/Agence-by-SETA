@@ -163,7 +163,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 
 ## Capability evaluation work
 
-- [x] Pure fail-closed capability evaluator and 12 denial/allow test cases committed (`src/authorization/`, `tests/authorization/`).
+- [x] Pure fail-closed capability evaluator and 14 denial/allow test cases committed (`src/authorization/`, `tests/authorization/`).
 - [x] Trust-boundary and limitations documented (`docs/governance/CAPABILITY-EVALUATION-REFERENCE-001.md`).
-- [ ] Run the committed Node test suite from a clean repository checkout and capture CI evidence.
+- [ ] Run the committed Node test suite from a clean repository checkout and capture CI evidence. A temporary reconstructed Node 22.16.0 harness passed 14/14 cases; this is not a clean checkout.
 - [ ] Add cryptographic evidence verification, policy versioning, approval binding, durable audit, and revocation integration before production use.
