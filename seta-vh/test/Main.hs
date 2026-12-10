@@ -119,7 +119,24 @@ main = do
   assertTrue "negative resources are rejected"
     (isLeft (submitRequest namespaceA "MEMBER-A" 118 negativeRequest emptyLedger))
 
+  let unknownRequest = request
+        { requestId = RequestId "REQ-UNKNOWN"
+        , idempotencyKey = "IDEMP-UNKNOWN"
+        , requestedExecutionClassification = unknownExecutionClassification
+        }
+  unknownSubmitted <- rightOrFail (submitRequest namespaceA "MEMBER-A" 119 unknownRequest emptyLedger)
+  assertEqual "legacy unknown request remains unknown" (Just unknownExecutionClassification)
+    (requestedExecutionClassification . allocationRequest <$> findAllocation (RequestId "REQ-UNKNOWN") unknownSubmitted)
+  assertEqual "unknown request is not upgraded by virtual engine label" (Just unknownExecutionClassification)
+    (allocationObservedExecutionClassification <$> findAllocation (RequestId "REQ-UNKNOWN") unknownSubmitted)
+  assertEqual "unknown classification is preserved in audit" (Just unknownExecutionClassification)
+    (eventObservedExecutionClassification <$> safeLast (auditEvents unknownSubmitted))
+
   putStrLn "SETA-VH-001 execution-class acceptance tests passed."
+
+safeLast :: [a] -> Maybe a
+safeLast [] = Nothing
+safeLast values = Just (last values)
 
 isLeft :: Either a b -> Bool
 isLeft (Left _) = True
