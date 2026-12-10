@@ -1,0 +1,81 @@
+# SF-001 Qualification Harness 001
+
+**Status:** L2 implementation; backend qualification is not complete.  
+**Implementation branch:** `sprint-004/active-execution`  
+**Purpose:** Execute a repeatable, backend-independent subset of the SF-001 qualification matrix against an explicitly supplied adapter.
+
+## 1. Scope
+
+The harness verifies that an adapter can isolate a run namespace and meet four basic behavioral checks:
+
+- SFQ-001 — write/read semantic round trip.
+- SFQ-003 — 32 concurrent distinct writes followed by exact readback.
+- SFQ-005 — sequential append/read ordering for 16 events.
+- SFQ-008 — duplicate event replay is reported as duplicate and persists one event.
+
+The harness deliberately does not select or instantiate a database, remote storage service, cloud account, or physical infrastructure.
+
+## 2. Adapter interface
+
+The caller supplies an adapter object with:
+
+- `metadata.backend_id` and `metadata.backend_version`;
+- `capabilities`, an explicit object of boolean declarations;
+- `openQualificationNamespace(runId)`, returning a namespace with:
+  - `write(key, value)`;
+  - `read(key)`;
+  - `appendEvent(event)`, returning `{ disposition: "accepted" | "duplicate" }`;
+  - `readEvents()`;
+  - `cleanup(prefix)`.
+
+Each run uses a validated 3–80 character identifier and a namespaced key prefix. The adapter is responsible for isolating concurrent qualification runs and ensuring cleanup affects only the supplied prefix.
+
+## 3. Report semantics
+
+The report includes run ID, backend metadata, per-check status, timestamps, evidence, and a summary.
+
+- `passed`: the named operation met the harness assertion.
+- `failed`: the operation or assertion failed.
+- `skipped`: the required adapter-specific capability/plugin is not implemented.
+
+Overall status is `failed` if any check fails; otherwise it remains `incomplete` while qualification checks are skipped. The harness never labels a report `qualified`.
+
+## 4. Deferred qualification checks
+
+These remain skipped until dedicated adapter plugins and evidence exist:
+
+| ID | Qualification | Required implementation evidence |
+|---|---|---|
+| SFQ-002 | Process restart | Reopen/restart adapter and verify acknowledged records |
+| SFQ-004 | Atomic transaction | Transaction API plus injected-failure rollback evidence |
+| SFQ-006 | Backup/restore | Backup artifact, isolated restore, checksum comparison |
+| SFQ-007 | Interrupted write | Fault injection and outcome reconciliation |
+| SFQ-009 | Access control | Positive and negative principal/resource access tests |
+| SFQ-010 | Retention/deletion | Policy execution and deletion verification |
+| SFQ-011 | Export/import | Export artifact and semantic round-trip evidence |
+| SFQ-012 | Capacity/limits | Declared workload profile and measured limit behavior |
+
+The capability flags are declarations only; setting a flag to true does not cause an unimplemented test to pass. A dedicated plugin must supply the actual test.
+
+## 5. Local harness self-tests
+
+The test suite uses an in-memory fake adapter only to verify the harness itself. The self-tests cover:
+- honest `incomplete` status and skipped checks for memory-only storage;
+- detection of a corrupted round-trip value;
+- rejection of unsafe run identifiers;
+- rejection of incomplete adapter metadata;
+- detection of duplicate event persistence.
+
+The observed local Node.js 22.16.0 run passed 5/5 harness self-tests. This result does not qualify any persistence backend and is not a hosted CI result.
+
+## 6. Safety and evidence limits
+
+- No external provider or database is contacted by the harness.
+- No production data should be used; qualification runs must use disposable namespaces and synthetic data.
+- An in-memory adapter passing tests proves only harness behavior, not durability.
+- Process/host restart, network partition, storage outage, backup/restore, regional failure, retention, and access control are not established by the four base checks.
+- Do not describe SF-001 as durable, recoverable, immutable, or production-ready until a named backend passes its full declared failure model with retained evidence.
+
+## 7. Current status
+
+**SF-001 persistence design specified; durable backend not yet qualified.**
