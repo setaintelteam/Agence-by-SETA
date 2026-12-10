@@ -152,3 +152,7 @@ An adapter is not a live connection; a role registry is not a deployed workforce
 - A repeated idempotency claim is rejected rather than replayed because this in-memory ledger does not persist a prior result payload; safe replay of a completed result requires a qualified durable ledger implementation.
 - The in-memory ledger is not a production shared database. Multi-process atomic claims, durable replay protection, and distributed locking remain unqualified.
 - Provider execution remains injectable; the default test provider is fake. No OpenAI paid calls or production dispatch occur.
+
+- Wave 002 adds 14 deterministic test cases. Static source inspection confirms the intended validation, concurrency, cancellation-race, retry-cap, idempotency, delegation, and independent-check paths are present; this is not a substitute for executing the tests.
+- Push run `48473956726` (commit `00cbf1e6df4ef8a3c9cd29a4e1049d24e5a1e94f`) again ended in `startup_failure` against deleted workflow ID `447797433`; GitHub returned zero jobs. The dedicated workflow file is present on the branch, but the repository's Actions workflow registration remains an external blocker.
+
