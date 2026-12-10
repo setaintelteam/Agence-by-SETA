@@ -7,13 +7,20 @@ function deny(code, mode) {
 }
 
 function validTime(value) {
-  if (typeof value !== "string") return null;
+  if (typeof value !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value)) {
+    return null;
+  }
   const time = Date.parse(value);
   return Number.isFinite(time) ? time : null;
 }
 
 export function evaluateTaskPolicy(envelope, context = {}, now = new Date()) {
-  if (!isRecord(envelope) || !isRecord(envelope.actor) || !isRecord(envelope.authorization)) {
+  if (!isRecord(envelope) || !isRecord(envelope.actor) || !isRecord(envelope.authorization) ||
+      typeof envelope.task_id !== "string" || typeof envelope.task_type !== "string" ||
+      (envelope.requested_capabilities !== undefined &&
+       (!Array.isArray(envelope.requested_capabilities) ||
+        !envelope.requested_capabilities.every(item => typeof item === "string" && item.length > 0)))) {
     return deny("INVALID_ENVELOPE", envelope?.mode);
   }
 
@@ -34,8 +41,8 @@ export function evaluateTaskPolicy(envelope, context = {}, now = new Date()) {
   }
 
   const grants = new Set(context.grantedCapabilities);
-  const requiredCapabilities = [envelope.task_type, ...(Array.isArray(envelope.requested_capabilities) ? envelope.requested_capabilities : [])];
-  if (requiredCapabilities.some(capability => typeof capability !== "string" || !(grants.has("*") || grants.has(capability)))) {
+  const requiredCapabilities = [envelope.task_type, ...(envelope.requested_capabilities ?? [])];
+  if (requiredCapabilities.some(capability => !(grants.has("*") || grants.has(capability)))) {
     return deny("CAPABILITY_NOT_GRANTED", mode);
   }
 
