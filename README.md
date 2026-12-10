@@ -134,3 +134,6 @@ A maturity claim must link to evidence (commit, test output, integration record,
 **Repository baseline:** initialized.  
 **Current maturity:** L1–L2 for this repository's initial project framing; individual systems have their own maturity and must be assessed separately.  
 **Production deployment:** not established by this README.
+
+
+Sprint 009 resilience build: [Wave 003 plan](docs/operations/SPRINT-009-MULTI-AGENT-RUNTIME-PLAN.md) and [SF-001 file-ledger qualification contract](specs/sf001/SF-001-FILE-LEDGER-QUALIFICATION-001.md).
