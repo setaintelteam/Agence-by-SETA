@@ -63,3 +63,11 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 **Hosted CI:** GitHub Actions run #48 / run ID `48453507562` was observed queued for the workflow push. Final conclusion is pending; no passing result is claimed.
 
 **Current limitation:** this workflow uses exact direct dependency versions but the repository does not yet have a committed package lock. Lockfile generation and clean-install verification remain open.
+
+
+## CI diagnosis and schema correction
+
+- GitHub Actions run [#54](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/48453571676) failed during strict Ajv compilation before the test suite ran.
+- Root cause from the job log: conditional schema branches used nested `properties` without declaring the nested `authorization` value as an object; Ajv strictTypes rejected the schema.
+- Corrective commit: `fix: declare object types in conditional schema branches` (commit SHA recorded in repository history).
+- A new push will rerun the workflow. This correction is not considered verified until the new run completes successfully.
