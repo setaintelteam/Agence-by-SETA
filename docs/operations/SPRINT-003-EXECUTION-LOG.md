@@ -68,3 +68,14 @@ The Actions workflow was updated on this branch to include adapter/SF-001 test p
 ## Pull request and hosted validation gate
 
 A draft pull request was attempted for `sprint-003-next-wave` targeting `main`, but GitHub rejected PR creation with HTTP 403 because the connected GitHub account requires at least one verified email address. No pull request was created and no PR-triggered hosted workflow ran. The branch remains unmerged. After the account email is verified, retry draft PR creation and inspect the workflow run against the exact head SHA before claiming full-suite validation.
+
+
+## Next-wave preparation — S3-E architecture traceability
+
+- `d3df90dac97aeb141378690674482b87fbe8d713` — initial architecture/product traceability crosswalk created at `docs/architecture/SETA-ARCHITECTURE-TRACEABILITY-001.md`.
+- Crosswalk maps Agence Core, SREEK OS, TRINE, TRIKA, SF-001, ATLAS, FVGPU-001, and authorization governance to known repository evidence, maturity, boundaries, and next evidence.
+- Unknown canonical paths for TRIKA, ATLAS, and FVGPU-001 are explicitly marked for inventory confirmation rather than guessed.
+- Open decisions are recorded; no language, identity provider, persistence backend, runtime, or hardware selection was made.
+- Documentation index and root README now link the crosswalk.
+
+**S3-E status:** initial L2 documentation artifact exists; architecture owner review and canonical path inventory remain open. No integration, deployment, or physical execution is implied.
