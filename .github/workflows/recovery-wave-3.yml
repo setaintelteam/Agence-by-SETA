@@ -1,0 +1,48 @@
+name: Recovery and Reconciliation Wave 3
+
+on:
+  push:
+    branches:
+      - sprint-003/recovery-reconciliation-wave-3
+    paths:
+      - ".github/workflows/recovery-wave-3.yml"
+      - "src/agence/**"
+      - "src/ledger/**"
+      - "tests/agence/**"
+      - "tests/ledger/**"
+      - "schemas/**"
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "src/agence/**"
+      - "src/ledger/**"
+      - "tests/agence/**"
+      - "tests/ledger/**"
+      - "schemas/**"
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
+
+permissions:
+  contents: read
+
+jobs:
+  recovery-wave-3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Validate schemas and run tests
+        run: npm run validate:all
