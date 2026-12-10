@@ -55,6 +55,12 @@ test('export refuses duplicate, unsafe, reserved, and non-byte artifacts', async
     { path: 'manifest.json', bytes: bytesA }
   ] }), /reserved/);
   await assert.rejects(() => exportFilesystemBackup({ ...base, artifacts: [
+    { path: 'nested\\\\escape.bin', bytes: bytesA }
+  ] }), /unsafe artifact path/);
+  await assert.rejects(() => exportFilesystemBackup({ ...base, artifacts: [
+    { path: 'nested\\0escape.bin', bytes: bytesA }
+  ] }), /unsafe artifact path/);
+  await assert.rejects(() => exportFilesystemBackup({ ...base, artifacts: [
     { path: 'not-bytes.bin', bytes: 'text' }
   ] }), /Uint8Array/);
 });
