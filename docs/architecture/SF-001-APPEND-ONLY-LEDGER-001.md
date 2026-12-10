@@ -44,7 +44,7 @@ Object keys are recursively sorted before hashing. Non-finite numbers, undefined
 
 ## 5. Test coverage added
 
-`tests/persistence/sf001-ledger.test.mjs` covers:
+`tests/persistence/sf001-ledger.test.mjs` currently contains eleven test cases covering:
 
 1. Sequential hash-chain creation and head verification.
 2. Canonical key-order idempotency.
@@ -55,6 +55,8 @@ Object keys are recursively sorted before hashing. Non-finite numbers, undefined
 7. Export and import round-trip.
 8. Tampered export rejection before writes.
 9. Empty-target import requirement.
+10. Rejection of unexpected entry fields.
+11. Detection of a duplicate event ID even when the duplicate record is correctly hash-linked.
 
 The tests are committed; execution results must be recorded separately after a real test run.
 
