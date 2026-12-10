@@ -162,3 +162,12 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - This is a workflow/run association problem outside the test process; do not treat the startup-failure run as a test failure or a pass.
 - Local capability evaluator harness: Node v22.16.0, 14 tests passed. Harness was reconstructed from committed module/test content; no clean repository checkout was available.
 - Registry Ajv validator remains unrun locally because Ajv and ajv-formats are not installed in the container. Hosted validation is still pending.
+
+
+## Operation registry schema defect correction
+
+- Review found a contract mismatch: the registry specification described optional `legacy_mappings`, but the JSON Schema did not declare that property while also forbidding additional properties.
+- Corrected the Draft 2020-12 schema to define the optional mapping structure and require explicit approval identity, timestamp, and evidence reference for every mapping. No existing Make numeric value was assigned.
+- Added positive and negative Ajv cases for a reviewed mapping and missing approval evidence.
+- Added uniqueness enforcement for adapter constraints.
+- Structural checks passed for schema/fixture parsing, required fixture fields, legacy mapping property declaration, approval evidence requirements, and corresponding test cases. Full Ajv execution remains pending because the local container lacks Ajv dependencies and hosted test execution has not been observed.
