@@ -81,6 +81,7 @@ A maturity claim must link to evidence (commit, test output, integration record,
 │   ├── console/
 │   └── task-envelope/
 ├── trine/
+├── seta-vh/
 └── .github/workflows/
 ```
 
