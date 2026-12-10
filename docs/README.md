@@ -54,3 +54,8 @@ Use L0–L6 maturity levels from the repository README and attach evidence to ev
 - [SF-001 Evidence Bundle 001](architecture/SF-001-EVIDENCE-BUNDLE-001.md) — canonical, checksum-protected audit report packages with source provenance and explicit trust limitations.
 - [Sprint 006 plan](operations/SPRINT-006-PLAN.md) — evidence export, schema/fixture validation, privacy review, and independent reviewer workflow.
 - [Sprint 006 execution log](operations/SPRINT-006-EXECUTION-LOG.md) — implementation inventory, validation status, and remaining acceptance work.
+
+- [SF-001 Evidence Attestation 001](architecture/SF-001-EVIDENCE-ATTESTATION-001.md) — domain-separated Ed25519 signatures bound to evidence-bundle hashes and governed by a dedicated Trust Authority purpose.
+- [Sprint 007 plan](operations/SPRINT-007-PLAN.md) — signed evidence attestation, external trust verification, and qualification workstreams.
+- [Sprint 007 execution log](operations/SPRINT-007-EXECUTION-LOG.md) — implementation inventory, test status, trust boundaries, and carry-forward requirements.
+
