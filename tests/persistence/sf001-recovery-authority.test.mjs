@@ -89,3 +89,25 @@ test("detects audit record tampering", async () => {
   store.records[0].proposal.target_id = "sf001-attacker-target-001";
   assert.equal((await authority.verify()).status, "invalid");
 });
+
+test("future-issued proposal is denied until its validity window begins", async () => {
+  const pairs = ["alpha", "bravo"].map(() => generateKeyPairSync("ed25519"));
+  const records = [];
+  const authority = createSf001RecoveryAuthority({
+    store: {
+      async readRecords() { return structuredClone(records); },
+      async appendRecord(record) { records.push(structuredClone(record)); }
+    },
+    approvers: pairs.map((pair, i) => ({ approverId: ["recovery-alpha-001","recovery-bravo-001"][i], publicKey: pair.publicKey })),
+    threshold: 2,
+    clock: () => new Date("2026-12-10T10:00:00.000Z")
+  });
+  const p = proposal("recovery-proposal-future-001");
+  const result = await authority.evaluate({ proposal: p, approvals: [
+    approval(p, pairs[0], "recovery-alpha-001"),
+    approval(p, pairs[1], "recovery-bravo-001")
+  ] });
+  assert.equal(result.decision, "denied");
+  assert.equal(result.reason_code, "proposal_not_yet_valid");
+  assert.equal((await authority.verify()).status, "valid");
+});
