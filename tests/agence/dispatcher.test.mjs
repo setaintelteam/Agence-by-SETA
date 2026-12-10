@@ -6,13 +6,17 @@ import { createDispatcher } from "../../src/agence/index.mjs";
 const fixture = JSON.parse(
   readFileSync(new URL("../../examples/task-envelope/test-only-example.json", import.meta.url), "utf8")
 );
+const descriptor = {
+  contract_version: "1.0.0", adapter_id: "seta.docs.validator",
+  task_type: "seta.docs.validate", version: "1.0.0",
+  supported_modes: ["test", "simulation"], required_capabilities: ["docs.validate"],
+  payload_schema: { type: "object" }, timeout_ms: 5000,
+  cancellation: "cooperative", idempotency: "process-local"
+};
 const adapter = {
-  taskType: "seta.docs.validate",
-  version: "0.1.0",
-  requiredCapabilities: ["docs.validate"],
-  supportedModes: ["test", "simulation"],
-  async simulate(payload) {
-    return { accepted_target: payload.target, validation: "SIMULATED" };
+  descriptor,
+  async simulate(invocation) {
+    return { accepted_target: invocation.payload.target, validation: "SIMULATED" };
   }
 };
 const principal = {
@@ -53,8 +57,9 @@ const credentials = { credential: "trusted-test-credential" };
 test("registers and describes an adapter", () => {
   const dispatcher = makeDispatcher();
   assert.deepEqual(dispatcher.listAdapters(), [{
-    task_type: "seta.docs.validate", version: "0.1.0",
-    required_capabilities: ["docs.validate"], supported_modes: ["test", "simulation"]
+    adapter_id: "seta.docs.validator", task_type: "seta.docs.validate",
+    version: "1.0.0", required_capabilities: ["docs.validate"],
+    supported_modes: ["test", "simulation"], timeout_ms: 5000, contract_version: "1.0.0"
   }]);
 });
 
@@ -153,4 +158,32 @@ test("normalizes adapter handler failures without claiming external effects", as
   assert.equal(result.error.code, "simulation_failed");
   assert.equal(result.error.message, "fixture handler failure");
   assert.equal(result.side_effects_performed, "not_verified");
+});
+
+test("rejects adapters without valid versioned descriptors at registration", () => {
+  assert.throws(() => createDispatcher({
+    adapters: [{ ...adapter, descriptor: { ...descriptor, supported_modes: ["live"] } }]
+  }), /invalid_adapter_descriptor/);
+  assert.throws(() => createDispatcher({
+    adapters: [{ taskType: "legacy.adapter", simulate: async () => ({}) }]
+  }), /invalid_adapter_descriptor/);
+});
+
+test("passes a normalized immutable invocation to the adapter", async () => {
+  let received;
+  const observing = { ...adapter, async simulate(invocation) {
+    received = invocation;
+    return { mode: invocation.mode, task: invocation.task_id };
+  }};
+  const dispatcher = createDispatcher({ adapters: [observing], ...testBoundaries() });
+  const result = await dispatcher.dispatch({ ...fixture, idempotency_key: "IDEMPOTENCY-INVOCATION" }, credentials);
+  assert.equal(result.status, "SUCCEEDED");
+  assert.equal(received.invocation_version, "1.0.0");
+  assert.equal(received.adapter_id, "seta.docs.validator");
+  assert.equal(received.mode, "simulation");
+  assert.equal(received.deadline_at, "2026-12-10T00:00:05.000Z");
+  assert.equal(Object.isFrozen(received), true);
+  assert.equal(Object.isFrozen(received.payload), true);
+  assert.equal(result.adapter_result.result_version, "1.0.0");
+  assert.equal(result.adapter_result.side_effects, "not_claimed");
 });
