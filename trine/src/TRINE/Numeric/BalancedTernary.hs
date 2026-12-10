@@ -1,6 +1,8 @@
 module TRINE.Numeric.BalancedTernary
   ( Trit(..)
-  , BalancedTernary(..)
+  , BalancedTernary
+  , getTrits
+  , fromTrits
   , fromIntegerBalanced
   , toIntegerBalanced
   , normalize
@@ -28,6 +30,9 @@ normalize :: BalancedTernary -> BalancedTernary
 normalize (BalancedTernary xs) =
   let trimmed = reverse (dropWhile (== Zero) (reverse xs))
   in BalancedTernary (if null trimmed then [Zero] else trimmed)
+
+fromTrits :: [Trit] -> BalancedTernary
+fromTrits = normalize . BalancedTernary
 
 fromIntegerBalanced :: Integer -> BalancedTernary
 fromIntegerBalanced 0 = BalancedTernary [Zero]
