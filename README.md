@@ -6,6 +6,13 @@
 
 Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” This repository is the engineering record; connected automation platforms such as Make are downstream execution/orchestration systems, not substitutes for version-controlled source, schemas, tests, and evidence.
 
+## Project planning
+
+- [Documentation index](docs/README.md)
+- [Documentation completion checklist](docs/operations/DOCUMENTATION-CHECKLIST.md)
+- [Sprint 001 plan](docs/operations/SPRINT-001-PLAN.md)
+- [Sprint 001 execution log](docs/operations/SPRINT-001-EXECUTION-LOG.md)
+
 ## Current engineering posture
 
 This repository is being established incrementally. Do not infer that a documented component is implemented or deployed.
