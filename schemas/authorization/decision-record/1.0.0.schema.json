@@ -71,7 +71,14 @@
         "operation_not_enabled_or_invalid",
         "mode_not_allowed",
         "invalid_resource_scope",
-        "missing_or_out_of_scope_grant"
+        "missing_or_out_of_scope_grant",
+        "invalid_authorization_adapter_input",
+        "invalid_task_envelope",
+        "principal_binding_mismatch",
+        "operation_not_registered_or_enabled",
+        "requested_capability_not_registered",
+        "resource_scope_not_registered",
+        "envelope_explicitly_denied"
       ]
     },
     "principal_id": {
