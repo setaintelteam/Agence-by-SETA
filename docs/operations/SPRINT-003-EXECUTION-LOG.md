@@ -106,3 +106,18 @@ A comparison against `main` shows this branch is 19 commits ahead and 1 commit b
 - The physical class requires at least one evidence reference as a structural gate only. The reference is not authenticated proof and does not authorize execution.
 - Integration into task-envelope versions, resource records, and adapters remains pending. No tests are yet claimed as executed; clean-checkout validation and hosted CI remain pending.
 - Work remains on `sprint-003-next-wave`, which is still 24 commits ahead and 1 behind `main` at kickoff. Reconcile the main-only CI commit before integration; no merge or production activation occurred.
+
+
+## Sprint 004 — S4-B versioned task-envelope integration
+
+- `094203e96ec1d8dfa6416ab013c179959926d815` — Task Envelope JSON Schema 1.1.0 adds required `execution_classification`; v1.0.0 schema remains unchanged.
+- `df0ee3c98643cfa05240a6a0bd6419b1d4bed2a4` — semantic validator supports both versions and rejects classification in v1.0.0 or missing classification in v1.1.0.
+- `d8d2e5b67135cbb7cbd191657c43f03e5a4559c7` — v1.1.0 TEST_ONLY example with explicit simulation classification.
+- `e0850738e088d08321b4b709ebc616bc85adfc09` — migration and execution-classification tests authored.
+- `eee6c757494703977426cabdf6d924b39a4858a1` — schema validation script expanded to validate both versions.
+- `7ab139f63c6ca09592d5a7ee9ed07f814ab03708` — Draft 2020-12 schema tests expanded for v1.1.0.
+- `217e825e2def81bbbe8221bfd9705b8dece3434d` — canonical task-envelope spec documents versioning and migration.
+- `f589c28e306abbce4e7e72bceb560fbbfce77955` — Sprint 004 plan updated for S4-B artifacts.
+- Explicit migration maps valid v1.0.0 records to v1.1.0 with `execution_class: "unknown"`; it does not infer from mode, device labels, workload, FPS, payload, or evidence strings.
+- Physical classification requires a non-empty evidence reference structurally. The reference is not authenticated proof and does not authorize execution.
+- Tests have been authored but not executed in a clean checkout; Ajv dependencies are not installed in the current local runtime. Hosted CI and branch reconciliation remain pending. No merge, production dispatch, or physical execution occurred.
