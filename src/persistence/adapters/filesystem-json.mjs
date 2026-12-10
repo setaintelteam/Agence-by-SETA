@@ -75,7 +75,7 @@ export function createFilesystemJsonAdapter(options = {}) {
       backend_id: "local.filesystem-json",
       backend_version: "1.0.0",
       durability_claim: "local-filesystem-only",
-      concurrency_scope: "single-process-serialized-writes"
+      concurrency_scope: "single-namespace-instance-serialized-writes"
     },
     capabilities: {
       restart: true,
