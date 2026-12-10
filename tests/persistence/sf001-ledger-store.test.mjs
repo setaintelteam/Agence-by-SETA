@@ -103,3 +103,25 @@ test("separate log identifiers remain isolated", async () => withRoot(async root
   assert.equal((await ledgerA.verify()).entry_count, 1);
   assert.equal((await ledgerB.verify()).entry_count, 1);
 }));
+
+
+test("exports and imports a ledger through filesystem-backed stores", async () => withRoot(async rootDir => {
+  const adapter = createFilesystemJsonAdapter({ rootDir });
+  const sourceNamespace = await adapter.openQualificationNamespace("ledger-export-src-001");
+  const source = createSf001Ledger({
+    store: createFilesystemSf001LedgerStore({ namespace: sourceNamespace }),
+    clock: clock()
+  });
+  await source.append({ event_id: "fs-export-001", payload: { amount_minor: 1234 } });
+  await source.append({ event_id: "fs-export-002", payload: { amount_minor: 5678 } });
+
+  const targetNamespace = await adapter.openQualificationNamespace("ledger-export-dst-001");
+  const target = createSf001Ledger({
+    store: createFilesystemSf001LedgerStore({ namespace: targetNamespace }),
+    clock: clock()
+  });
+  const result = await target.importBundle(await source.exportBundle());
+  assert.equal(result.imported, 2);
+  assert.deepEqual(await target.readAll(), await source.readAll());
+  assert.equal((await target.verify()).status, "valid");
+}));
