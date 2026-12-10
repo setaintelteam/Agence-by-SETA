@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createAuditEvent, validateAuditEvent } from "../../src/audit/event.mjs";
 
 const valid = {
@@ -62,4 +63,11 @@ test("rejects invalid policy decisions, raw idempotency keys, and malformed resu
 test("rejects unknown event types and malformed timestamps", () => {
   assert.equal(validateAuditEvent({ ...valid, event_type: "CUSTOM_EVENT" }).valid, false);
   assert.equal(validateAuditEvent({ ...valid, occurred_at: "not-a-date" }).valid, false);
+});
+
+test("checked-in audit fixtures match the executable contract", () => {
+  const validFixture = JSON.parse(readFileSync(new URL("../../examples/audit/valid-audit-event-1.0.0.json", import.meta.url), "utf8"));
+  const invalidFixture = JSON.parse(readFileSync(new URL("../../examples/audit/invalid-sensitive-audit-event-1.0.0.json", import.meta.url), "utf8"));
+  assert.equal(validateAuditEvent(validFixture).valid, true);
+  assert.equal(validateAuditEvent(invalidFixture).valid, false);
 });
