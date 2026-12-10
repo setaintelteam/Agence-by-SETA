@@ -64,19 +64,26 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 
 **Current limitation:** this workflow uses exact direct dependency versions but the repository does not yet have a committed package lock. Lockfile generation and clean-install verification remain open.
 
+## 2026-12-09 — Sprint preparation implementation started
 
-## CI diagnosis and schema correction
+### S2-01 — Task Envelope schema validation
+- GitHub Actions run on the latest main commit exposed an Ajv 2020 strict-mode schema compilation failure: conditional subschemas used properties without explicit object types.
+- Updated the three conditional branches to declare object/string types and explicit required fields.
+- Expanded the schema validator from six checks to twelve positive/negative cases, including a structurally valid APPROVED/live envelope. This is a schema-structure test only; it does not authorize or execute live work.
+- Updated CI path filters to include Sprint 002 and SF-001 sources/specifications.
+- Hosted verification for this branch is pending.
 
-- GitHub Actions run [#54](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/48453571676) failed during strict Ajv compilation before the test suite ran.
-- Root cause from the job log: conditional schema branches used nested `properties` without declaring the nested `authorization` value as an object; Ajv strictTypes rejected the schema.
-- Corrective commit: `fix: declare object types in conditional schema branches` (commit SHA recorded in repository history).
-- A new push will rerun the workflow. This correction is not considered verified until the new run completes successfully.
+### S2-05 — SF-001 qualification harness
+- Added a backend-neutral qualification plan/report module with the twelve stable SFQ test identifiers.
+- Added report validation requiring backend provenance, observed results, and evidence references.
+- Missing tests default to NOT_RUN; PASS is impossible without evidence for all twelve tests; any FAIL makes the overall outcome FAIL.
+- Added unit tests for stable IDs, incomplete reports, evidence requirements, full-pass gating, failure handling, and duplicate/unknown IDs.
+- This harness records evidence; it is not a database and does not prove persistence, durability, recovery, or tenant isolation.
 
-
-## Follow-up after CI diagnosis
-
-- The Task Envelope schema now declares nested authorization objects explicitly in the conditional branches to satisfy Ajv strict type checks (commit `7130ae8a1d188f935983e4d1b5490bc689fee88d`).
-- The schema validation script now uses a clearly malformed date-time string for its portable format-negative test (commit `008e5bf8a66190df0024f8640b83cdffc25e0531`).
-- The Task Envelope workflow was touched to request a fresh run (commit `1431826ae017669e17f5549af5a27889174c68f5`).
-- The latest observed Task Envelope test workflow result is still a failure on a pre-correction commit. A successful post-fix Task Envelope workflow result has not yet been observed.
-- The repository currently has no committed package lock; clean-install reproducibility remains an open acceptance item.
+### Current sprint status
+- Work is underway during the planned preparation window (December 9–15).
+- No backend is selected; ADR-003 remains open.
+- No Make scenario was edited or activated.
+- No identity provider, external adapter, or production execution path was enabled.
+- No spending, hosted deployment, or physical hardware allocation was initiated.
+- Do not close issues #10 or #13 until hosted CI and review evidence are recorded.
