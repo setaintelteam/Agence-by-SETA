@@ -208,7 +208,16 @@ export function createSf001Ledger({ store, clock = () => new Date() }) {
       return serialize(async () => {
         const current = await loadAndVerify();
         if (current.length !== 0) throw new Error("bundle import requires an empty target ledger");
-        for (const entry of verified) await store.appendEntry(structuredClone(entry));
+        if (typeof store.appendEntries === "function") {
+          const result = await store.appendEntries(verified.map(entry => structuredClone(entry)));
+          if (!result || result.disposition !== "accepted" || result.appended !== verified.length) {
+            throw new Error("store returned an invalid atomic batch append result");
+          }
+        } else {
+          // Generic stores may implement only single-record append. Their
+          // import is validated before writes but is not all-or-nothing.
+          for (const entry of verified) await store.appendEntry(structuredClone(entry));
+        }
         return { imported: verified.length, head_hash: previousHash };
       });
     }
