@@ -24,3 +24,14 @@ The workflow file is committed. A run must be observed and its jobs inspected be
 ## Security boundary
 
 The workflow does not deploy, dispatch tasks, activate Make scenarios, access secrets, or provision infrastructure.
+
+
+## First-run investigation (2026-12-09)
+
+- Push commit 41ef145073f99cd1d0e1b0214566529f6c5c6d17 produced run 48455927194.
+- Push commit 7d5416e91e1a7ab2b58826a14f5c9dc3dbf0334d produced run 48455932921.
+- Both runs were attributed to deleted workflow ID 447797433 (path BuildFailed), concluded startup_failure, and did not create jobs. The jobs endpoint for run 48455932921 returned an empty list.
+- The repository also exposes the separate active workflow Registry and Authorization Tests, workflow ID 447804292. The new Sprint 006 workflow file is present on this branch, but the push runs are still not associated with it.
+- Therefore this is not a failing test assertion or a step-level problem. CI execution remains blocked before job creation; repository Actions workflow routing/administration must be repaired by an authorized repository administrator.
+
+No test suite pass is claimed.
