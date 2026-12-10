@@ -32,6 +32,7 @@ export function canonicalJson(value) {
       return '[' + parts.join(',') + ']';
     }
     if (isPlainObject(item)) {
+      if (Reflect.ownKeys(item).some((key) => typeof key === 'symbol')) fail(location + ' contains a symbol key');
       if (seen.has(item)) fail(location + ' contains a circular reference');
       seen.add(item);
       const parts = Object.keys(item).sort().map((key) => {
@@ -91,6 +92,7 @@ function normalizeArtifacts(artifacts) {
 function manifestBody(input) {
   if (!isPlainObject(input)) fail('manifest input must be a plain object');
   exactKeys(input, ['format', 'backupId', 'createdAt', 'source', 'checkpoint', 'artifacts', 'checksum'], 'manifest');
+  if (input.format !== undefined && input.format !== FORMAT) fail('unsupported format: ' + input.format);
   const source = input.source, checkpoint = input.checkpoint;
   if (!isPlainObject(source)) fail('source must be a plain object');
   if (!isPlainObject(checkpoint)) fail('checkpoint must be a plain object');
