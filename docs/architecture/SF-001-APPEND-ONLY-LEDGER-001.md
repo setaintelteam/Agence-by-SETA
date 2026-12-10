@@ -100,3 +100,17 @@ The trust authority uses format `SF-001-TRUST-AUTHORITY-001`, version 1. Each ev
 The recovery authority writes decisions to an injected append-only store using a SHA-256 sequence chain and verifies the embedded approvals when reading the audit log. The store must provide atomic append; the hash chain is not a substitute for an independently retained checkpoint or authenticated storage. The policy is application-layer multisignature, **not** cryptographic threshold signing. It produces an authorization decision only: it does not suspend/revoke a trust-registry key, replace a root key, rotate trust anchors, or execute a recovery action. A separate trusted operator must validate the decision and perform the corresponding trust-authority change through a controlled procedure. Root compromise/loss requires out-of-band recovery-anchor custody and pinning; the same compromised or lost root cannot authorize its own recovery.
 
 `tests/persistence/sf001-recovery-authority.test.mjs` covers quorum approval, below-quorum denial, duplicate/replayed proposal rejection, invalid signatures, expiry, and audit tampering. Tests are committed but not yet executed.
+
+
+## 11. Recovery execution bridge
+
+`src/persistence/sf001-recovery-execution-bridge.mjs` implements `SF-001-RECOVERY-EXECUTION-BRIDGE-001`. It verifies the recovery decision log, requires an `authorized` quorum decision, checks the proposal validity window again at execution time, and requires a separate operator callback to return the literal boolean `true` before applying a signer change. The Trust Authority's root-signed audit event is the execution record; deterministic event IDs allow a retry to reconcile an already-committed action without repeating it.
+
+Supported operations:
+- `suspend_signer`: withdraws only `sf001.checkpoint.sign` authorization. It does not disable other purposes or revoke the key.
+- `revoke_signer`: revokes the target key for all Trust Authority verification/signing uses.
+- `replace_root_authority`: returns `out_of_band_required` and never invokes the operator callback or mutates the registry.
+
+Missing, denied, expired, or tampered recovery decisions do not mutate the Trust Authority. The bridge serializes calls within one instance only; it does not provide cross-process coordination or an atomic transaction spanning the recovery and trust stores. The operator callback must be backed by a real authenticated approval channel in deployment; a test callback is not an identity system. The bridge does not hold private keys or activate itself in production.
+
+`tests/persistence/sf001-recovery-execution-bridge.test.mjs` covers suspension, revocation, operator denial, out-of-band root handling, missing/expired decisions, and deterministic retry reconciliation. Tests are committed but not yet executed.
