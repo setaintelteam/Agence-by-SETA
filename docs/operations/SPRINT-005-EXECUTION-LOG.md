@@ -111,3 +111,25 @@ A clean checkout could not be obtained because the execution environment could n
 - Added parent grant/task references to the capability-grant schema and thirteen focused chain tests covering valid chains, missing/forged lineage, identity/task mismatch, capability and scope escalation, expiry and issue-time bounds, duplicate IDs, invalid signatures, revocation, and the non-authorization invariant.
 - This is grant-chain integrity and attenuation only. It does not prove human approval, authorize dispatch, establish that a particular task should run, or replace a separately authenticated runtime boundary. Simulation-only remains enforced.
 - Source and tests are authored; execution and schema validation remain pending in a clean checkout.
+
+
+## Wave B expansion — S5-E / S5-F / S5-H
+
+| Artifact | Purpose | Status |
+|---|---|---|
+| `schemas/agent-context-packet/1.0.0.schema.json` | Closed provenance/sensitivity context envelope | Authored |
+| `src/agents/validate-context-packet.mjs` | Lifetime, provenance, sensitivity, redaction, digest, and content-exclusion checks | Authored |
+| `tests/agents/validate-context-packet.test.mjs` | Nine context boundary cases | Authored; execution pending |
+| `src/agents/simulate-scheduler.mjs` | Deterministic topological scheduler plan with bounded task/budget checks | Authored |
+| `tests/agents/simulate-scheduler.test.mjs` | Seven scheduler ordering, cycle, dependency, budget, and class cases | Authored; execution pending |
+| `schemas/agent-audit-event/1.0.0.schema.json` | Trace-linked event and decision envelope | Authored; schema compilation pending |
+
+### Wave B safety and implementation notes
+
+- Context packets carry references and SHA-256 digests, not raw source text or secrets.
+- Confidential/restricted items require redaction; item classification cannot exceed packet classification.
+- A `verified_source` trust label is not accepted by default; it requires an explicit trusted upstream policy switch.
+- Scheduler output is deterministic and sorted for simultaneously ready tasks. It rejects unknown dependencies, self-dependencies, cycles, malformed deadlines, task-limit overruns, aggregate-budget overruns, and non-simulation tasks.
+- The scheduler returns `dispatch_authorized: false`; it does not execute, retry, call providers, or perform external side effects.
+- Audit schema defines event shape only. No immutable ledger, signing, retention engine, or SF-001 durable storage claim is made.
+- Context and scheduler test sources are authored but have not been run. Schema compilation additions are committed but have not been executed in a clean checkout.
