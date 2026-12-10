@@ -127,3 +127,15 @@ test("rejects self-delegation", () => {
   );
   assert.ok(result.errors.includes("self_delegation_forbidden"));
 });
+
+test("rejects empty delegated scope", () => {
+  const child = { ...delegation, scope: { operation_ids: [], resource_ids: [] } };
+  const errors = validateDelegation(child, parent, role).errors;
+  assert.ok(errors.includes("invalid_scope_operation_ids"));
+  assert.ok(errors.includes("invalid_scope_resource_ids"));
+});
+
+test("rejects self task delegation", () => {
+  const child = { ...delegation, child_task_id: parent.task_id };
+  assert.ok(validateDelegation(child, parent, role).errors.includes("self_task_delegation_forbidden"));
+});
