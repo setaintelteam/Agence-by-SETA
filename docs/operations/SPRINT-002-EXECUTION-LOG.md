@@ -94,3 +94,31 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 
 - Added Draft 2020-12 operation-registry entry schema at `schemas/operation-registry/1.0.0.schema.json` and a proposed non-enabled fixture at `examples/operation-registry/proposed-docs-task-validate.json`.
 - A lightweight structural check passed JSON parsing, required-field presence, top-level field allowlisting, identifier patterns, and allowed-mode checks. This is not Ajv/JSON Schema conformance; full validator coverage remains open.
+
+## Sprint 002 kickoff — 2026-12-09
+
+**Status:** Active. Formal sprint window corrected to 2026-12-09 through 2026-12-16 (America/New_York).
+
+### S2-02 / S2-03 security review progress
+
+- Added `docs/governance/THREAT-MODEL-001.md` (commit `bcdaf071165fa824f501bd83bec3af5da00fc304`).
+- Threat model records eight trust boundaries, twelve threat scenarios, seven abuse cases, security invariants, and a verification backlog.
+- Indexed the threat model in `docs/README.md` (commit `575ca1344fb722354be89dbcfcd5fe00d77f676d`).
+- Updated Sprint 002 plan and cadence to the active Dec 9–16 window (commit `cba1fd8046ecb148eaf6eafaf878a07c871d904a`).
+- No identity provider selected, no risk accepted, no live permission granted, and no production control claimed.
+
+### S2-01 CI status
+
+- Reviewed hosted job logs. The observed failure was Ajv strictTypes rejecting nested `authorization.properties` without a declared object type on an earlier commit.
+- Schema correction is present in the current main-branch schema.
+- A successful hosted run against the corrected schema has not been observed. Newer pushes currently produce `startup_failure` runs for a deleted workflow path (`BuildFailed`), so they are not valid test evidence.
+- The existing Task Envelope Tests workflow is still present, but a fresh post-fix run remains an explicit blocker. No green CI claim is made.
+- Dependency versions are pinned in package.json; a committed lockfile is still absent.
+
+### Next actions
+
+1. Restore a valid trigger path for the Task Envelope Tests workflow and obtain a green post-fix run.
+2. Add executable tests for the threat-model invariants once the identity/policy module boundary is selected.
+3. Build provider adapter conformance fixtures with read-only fake adapters.
+4. Implement the SF-001 qualification harness without claiming physical durability.
+
