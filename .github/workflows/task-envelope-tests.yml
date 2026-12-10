@@ -1,33 +1,54 @@
-name: Task Envelope Tests
-# Sprint 002: standards-based Task Envelope schema validation and test suite
+name: Task Envelope and Core Tests
 
 on:
   push:
-    branches: [main, console-seta-foundation-001]
-  workflow_dispatch:
+    branches:
+      - main
+      - "**"
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "schemas/**"
+      - "examples/**"
+      - "scripts/**"
+      - "specs/**"
+      - "docs/architecture/**"
+      - "docs/governance/**"
+      - "docs/operations/**"
+      - "console/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/**"
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
-      - "src/task-envelope/**"
-      - "src/console/**"
-      - "console/**"
-      - "schemas/task-envelope/**"
-      - "schemas/operation-registry/**"
-      - "examples/task-envelope/**"
-      - "examples/operation-registry/**"
-      - "tests/task-envelope/**"
-      - "schemas/provider-adapter/**"
-      - "examples/provider-adapter/**"
-      - "tests/provider-adapter/**"
-      - "docs/architecture/PROVIDER-ADAPTER-CONTRACT-001.md"
+      - "src/**"
+      - "tests/**"
+      - "schemas/**"
+      - "examples/**"
       - "scripts/**"
-      - "tests/console/**"
+      - "specs/**"
+      - "docs/architecture/**"
+      - "docs/governance/**"
+      - "docs/operations/**"
+      - "console/**"
       - "package.json"
-      - ".github/workflows/task-envelope-tests.yml"
+      - "package-lock.json"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: core-tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   node-tests:
+    name: Node.js 22 schema and repository tests
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -41,5 +62,5 @@ jobs:
         run: npm run validate:schema
       - name: Validate operation registry JSON Schema Draft 2020-12
         run: npm run validate:registry
-      - name: Run task-envelope and lifecycle tests
+      - name: Run repository Node.js tests
         run: npm test
