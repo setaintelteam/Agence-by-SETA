@@ -19,6 +19,7 @@ const role = {
   denied_capabilities: ["secret.read", "production.dispatch"]
 };
 const delegation = {
+  schema_version: "1.0.0",
   delegation_id: "DELEGATION-TEST-001",
   parent_agent_instance_id: parent.agent_instance_id,
   child_agent_instance_id: "AGENT-RESEARCH-TEST-001",
@@ -99,4 +100,30 @@ test("rejects parent identity or task reference mismatch", () => {
 test("rejects a delegation that attempts to authorize dispatch", () => {
   const child = { ...delegation, dispatch_authorized: true };
   assert.ok(validateDelegation(child, parent, role).errors.includes("delegation_cannot_authorize_dispatch"));
+});
+
+test("rejects virtual, physical, and unknown execution classes", () => {
+  for (const execution_class of ["virtual", "physical", "unknown"]) {
+    const result = validateDelegation({ ...delegation, execution_class }, parent, role);
+    assert.ok(result.errors.includes("execution_class_not_enabled_for_agent_runtime"));
+  }
+});
+
+test("rejects expired delegation", () => {
+  const result = validateDelegation(
+    { ...delegation, expires_at: "2026-01-01T00:00:00Z" },
+    parent,
+    role,
+    { now: Date.parse("2026-12-10T00:00:00Z") }
+  );
+  assert.ok(result.errors.includes("delegation_or_parent_expired"));
+});
+
+test("rejects self-delegation", () => {
+  const result = validateDelegation(
+    { ...delegation, child_agent_instance_id: parent.agent_instance_id },
+    parent,
+    role
+  );
+  assert.ok(result.errors.includes("self_delegation_forbidden"));
 });
