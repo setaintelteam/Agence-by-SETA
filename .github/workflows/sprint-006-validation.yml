@@ -5,6 +5,7 @@ on:
     branches:
       - "sprint-006/**"
       - "sprint-007/**"
+      - "sprint-008/**"
     paths:
       - "src/**"
       - "tests/**"
