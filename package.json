@@ -7,7 +7,8 @@
   "scripts": {
     "test": "node --test",
     "console:dev": "node src/console/start.mjs",
-    "validate:schema": "node scripts/validate-task-envelope-schema.mjs"
+    "validate:schema": "node scripts/validate-task-envelope-schema.mjs",
+    "validate:registry": "node scripts/validate-operation-registry-schema.mjs"
   },
   "engines": {
     "node": ">=20"
