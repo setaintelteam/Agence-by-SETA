@@ -11,6 +11,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [SF-001 Build 006 execution log](operations/BUILD-006-SF001-BACKUP-RESTORE-LOG.md)
 - [SF-001 Build 007 execution log](operations/BUILD-007-SF001-FILESYSTEM-RESTORE-LOG.md)
 - [SF-001 Build 008 execution log](operations/BUILD-008-SF001-RECOVERY-JOURNAL-LOG.md)
+- [SF-001 Build 009 execution log](operations/BUILD-009-SF001-LOCKING-RECONCILIATION-LOG.md)
 
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
@@ -32,6 +33,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [SF-001 backup, restore, and integrity audit](../specs/sf-001/SF-001-BACKUP-RESTORE-AND-INTEGRITY-001.md)
 - [SF-001 filesystem backup adapter](../specs/sf-001/SF-001-FILESYSTEM-BACKUP-ADAPTER-001.md)
 - [SF-001 recovery journal and transaction integrity](../specs/sf-001/SF-001-RECOVERY-JOURNAL-AND-TRANSACTION-INTEGRITY-001.md)
+- [SF-001 cross-instance locking and checkpoint reconciliation](../specs/sf-001/SF-001-CROSS-INSTANCE-LOCKING-AND-CHECKPOINT-RECONCILIATION-001.md)
 - [SETA-VH-001 virtual allocation engine](../specs/sreek-os/SETA-VH-001.md)
 - TRINE and TRIKA language baselines are maintained under specs/.
 
