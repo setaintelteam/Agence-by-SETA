@@ -1,0 +1,30 @@
+cabal-version:      2.4
+name:               seta-vh
+version:            0.1.0.0
+synopsis:           Simulation-only virtual resource allocation engine
+description:        Deterministic virtual capacity ledger and hardware lifecycle state machine.
+build-type:         Simple
+
+library
+  hs-source-dirs:      src
+  exposed-modules:
+      SETA.Types
+      SETA.Engine
+      SETA.StateMachine
+      TRINE.Arithmetic
+      TRIKA.Policy
+  build-depends:
+      base >=4.14 && <5,
+      trine-arithmetic
+  default-language:    Haskell2010
+  ghc-options:         -Wall
+
+test-suite seta-vh-test
+  type:                exitcode-stdio-1.0
+  hs-source-dirs:      test
+  main-is:             Main.hs
+  build-depends:
+      base >=4.14 && <5,
+      seta-vh
+  default-language:    Haskell2010
+  ghc-options:         -Wall
