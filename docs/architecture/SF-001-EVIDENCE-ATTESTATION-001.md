@@ -57,3 +57,4 @@ The Trust Authority purpose authorization must be explicitly granted for `sf001.
 ## Maturity
 
 Implementation candidate. Clean-checkout tests, schema validation, hosted CI, independent cryptographic review, privacy policy, and external Trust Authority root verification remain required. No production activation is authorized by this module.
+A retired key's successful signature check establishes cryptographic validity only. Because the Trust Authority resolver exposes current lifecycle state rather than a historical authorization timeline, it does not by itself prove that the key held this purpose authorization at the time of signing. Reviewers must obtain a separately trusted historical authorization snapshot before making that stronger claim.
