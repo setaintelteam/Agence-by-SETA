@@ -1,4 +1,4 @@
-import { mkdir, open, readFile, rename, rm, readdir } from "node:fs/promises";
+import { mkdir, open, readFile, rename, rm } from "node:fs/promises";
 import { createHash, randomUUID } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
 
@@ -116,6 +116,15 @@ export function createFilesystemJsonAdapter(options = {}) {
           const state = await loadState(statePath);
           return Object.hasOwn(state.values, key) ? structuredClone(state.values[key]) : null;
         },
+        async reopen() {
+          await writeQueue;
+          return {
+            async read(key) {
+              const state = await loadState(statePath);
+              return Object.hasOwn(state.values, key) ? structuredClone(state.values[key]) : null;
+            }
+          };
+        },
         async appendEvent(event) {
           if (!event || typeof event.event_id !== "string" || event.event_id.length === 0) {
             throw new TypeError("event.event_id must be a non-empty string");
@@ -152,6 +161,7 @@ export function createFilesystemJsonAdapter(options = {}) {
         },
         async backup(destinationDir) {
           if (typeof destinationDir !== "string" || destinationDir.trim() === "") throw new TypeError("destinationDir must be a non-empty path");
+          await writeQueue;
           const bytes = await readFile(statePath).catch(error => {
             if (error?.code === "ENOENT") return Buffer.from(JSON.stringify(emptyState()), "utf8");
             throw error;
