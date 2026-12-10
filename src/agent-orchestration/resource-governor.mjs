@@ -14,10 +14,16 @@ export function createResourceGovernor({ limits = {} } = {}) {
   const totals = { model_calls:0, tool_calls:0, tokens:0 };
 
   function activeCount() { return [...reservations.values()].filter((item)=>!item.released).length; }
+  function reservedCapacity(resource) {
+    const budgetKey = RESOURCE_KEYS[["model_calls","tool_calls","tokens"].indexOf(resource)];
+    return [...reservations.values()].filter((item)=>!item.released)
+      .reduce((sum,item)=>sum + item.budget[budgetKey] - item.used[resource],0);
+  }
   function snapshot() {
     return Object.freeze({
       active_tasks:activeCount(),
       totals:{...totals},
+      reserved_capacity:{model_calls:reservedCapacity("model_calls"),tool_calls:reservedCapacity("tool_calls"),tokens:reservedCapacity("tokens")},
       limits:{...ceiling},
       reservations:[...reservations.values()].map((item)=>({
         task_id:item.task_id, used:{...item.used}, budget:{...item.budget}, released:item.released
@@ -32,7 +38,7 @@ export function createResourceGovernor({ limits = {} } = {}) {
     const requested = task.budget;
     const map = { max_model_calls:"model_calls", max_tool_calls:"tool_calls", max_tokens:"tokens" };
     for (const [budgetKey,totalKey] of Object.entries(map)) {
-      if (totals[totalKey] + requested[budgetKey] > ceiling[budgetKey]) {
+      if (totals[totalKey] + reservedCapacity(totalKey) + requested[budgetKey] > ceiling[budgetKey]) {
         return { accepted:false, code:"GLOBAL_BUDGET_EXCEEDED", resource:totalKey };
       }
     }
