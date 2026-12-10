@@ -23,7 +23,12 @@ This directory contains the operating documentation for Agence by SETA.
 - [Task Envelope 001](../specs/agence/SETA-TASK-ENVELOPE-001.md)
 - [Task Lifecycle 001](../specs/agence/SETA-TASK-LIFECYCLE-001.md)
 - [SF-001 persistence qualification plan](../specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md)
+- [SETA-VH-001 virtual allocation engine](../specs/sreek-os/SETA-VH-001.md)
 - TRINE and TRIKA language baselines are maintained under `specs/`.
+
+## Haskell packages
+- [TRINE arithmetic package](../trine/README.md) — balanced-ternary reference arithmetic and 27-trit TAM word.
+- [SETA-VH-001 package](../seta-vh/README.md) — simulation-only virtual resource allocation and lifecycle accounting.
 
 ## Status convention
 
