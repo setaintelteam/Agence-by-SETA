@@ -1,0 +1,117 @@
+const TOP_LEVEL_KEYS = new Set([
+  "envelope_version", "task_id", "task_type", "created_at", "actor", "mode",
+  "authorization", "idempotency_key", "payload", "deadline_at", "correlation_id",
+  "parent_task_id", "policy_version", "evidence_refs", "requested_capabilities"
+]);
+
+const ACTOR_KEYS = new Set(["principal_id", "principal_type"]);
+const AUTHORIZATION_KEYS = new Set([
+  "decision", "scope", "approver", "approved_at", "expires_at"
+]);
+const PRINCIPAL_TYPES = new Set(["human", "service", "agent", "system"]);
+const MODES = new Set(["simulation", "test", "live"]);
+const DECISIONS = new Set(["DENY", "TEST_ONLY", "APPROVED"]);
+const TASK_TYPE = /^[a-z0-9][a-z0-9._:-]*$/;
+const RFC3339 = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
+
+function isRecord(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function hasOnlyKeys(value, allowed, path, errors) {
+  for (const key of Object.keys(value)) {
+    if (!allowed.has(key)) errors.push({ path: `${path}.${key}`, code: "additional_property" });
+  }
+}
+
+function requireString(value, path, errors, { min = 1, max = 200, pattern } = {}) {
+  if (typeof value !== "string" || value.length < min || value.length > max) {
+    errors.push({ path, code: "invalid_string" });
+    return;
+  }
+  if (pattern && !pattern.test(value)) errors.push({ path, code: "invalid_format" });
+}
+
+function requireTimestamp(value, path, errors, optional = false) {
+  if (optional && value === undefined) return;
+  if (typeof value !== "string" || !RFC3339.test(value) || Number.isNaN(Date.parse(value))) {
+    errors.push({ path, code: "invalid_datetime" });
+  }
+}
+
+function requireStringArray(value, path, errors) {
+  if (!Array.isArray(value)) {
+    errors.push({ path, code: "invalid_array" });
+    return;
+  }
+  const seen = new Set();
+  value.forEach((item, index) => {
+    requireString(item, `${path}[${index}]`, errors, { max: 2000 });
+    if (typeof item === "string") {
+      if (seen.has(item)) errors.push({ path: `${path}[${index}]`, code: "duplicate_item" });
+      seen.add(item);
+    }
+  });
+}
+
+export function validateTaskEnvelope(input) {
+  const errors = [];
+  if (!isRecord(input)) return { valid: false, errors: [{ path: "$", code: "object_required" }] };
+
+  hasOnlyKeys(input, TOP_LEVEL_KEYS, "$", errors);
+
+  const required = [
+    "envelope_version", "task_id", "task_type", "created_at", "actor", "mode",
+    "authorization", "idempotency_key", "payload"
+  ];
+  for (const key of required) {
+    if (!Object.hasOwn(input, key)) errors.push({ path: `$.${key}`, code: "required" });
+  }
+
+  if (input.envelope_version !== "1.0.0") errors.push({ path: "$.envelope_version", code: "unsupported_version" });
+  requireString(input.task_id, "$.task_id", errors, { max: 200 });
+  requireString(input.task_type, "$.task_type", errors, { min: 3, max: 200, pattern: TASK_TYPE });
+  requireTimestamp(input.created_at, "$.created_at", errors);
+  requireString(input.idempotency_key, "$.idempotency_key", errors, { max: 200 });
+
+  if (!isRecord(input.actor)) {
+    errors.push({ path: "$.actor", code: "object_required" });
+  } else {
+    hasOnlyKeys(input.actor, ACTOR_KEYS, "$.actor", errors);
+    requireString(input.actor.principal_id, "$.actor.principal_id", errors, { max: 200 });
+    if (!PRINCIPAL_TYPES.has(input.actor.principal_type)) {
+      errors.push({ path: "$.actor.principal_type", code: "invalid_enum" });
+    }
+  }
+
+  if (!MODES.has(input.mode)) errors.push({ path: "$.mode", code: "invalid_enum" });
+
+  if (!isRecord(input.authorization)) {
+    errors.push({ path: "$.authorization", code: "object_required" });
+  } else {
+    const auth = input.authorization;
+    hasOnlyKeys(auth, AUTHORIZATION_KEYS, "$.authorization", errors);
+    if (!DECISIONS.has(auth.decision)) errors.push({ path: "$.authorization.decision", code: "invalid_enum" });
+    requireStringArray(auth.scope, "$.authorization.scope", errors);
+    for (const key of ["approver"]) {
+      if (auth[key] !== undefined) requireString(auth[key], `$.authorization.${key}`, errors, { max: 200 });
+    }
+    requireTimestamp(auth.approved_at, "$.authorization.approved_at", errors, true);
+    requireTimestamp(auth.expires_at, "$.authorization.expires_at", errors, true);
+    if ((auth.decision === "DENY" || auth.decision === "TEST_ONLY") && input.mode === "live") {
+      errors.push({ path: "$.mode", code: "live_mode_not_permitted_for_decision" });
+    }
+  }
+
+  if (!isRecord(input.payload)) errors.push({ path: "$.payload", code: "object_required" });
+
+  for (const key of ["deadline_at"]) requireTimestamp(input[key], `$.${key}`, errors, true);
+  for (const key of ["correlation_id", "parent_task_id", "policy_version"]) {
+    if (input[key] !== undefined) requireString(input[key], `$.${key}`, errors, { max: 200 });
+  }
+  for (const key of ["evidence_refs", "requested_capabilities"]) {
+    if (input[key] !== undefined) requireStringArray(input[key], `$.${key}`, errors);
+  }
+
+  return { valid: errors.length === 0, errors };
+}
