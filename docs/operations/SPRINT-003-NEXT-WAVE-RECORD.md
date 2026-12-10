@@ -2,7 +2,7 @@
 
 **Branch:** `sprint-003-next-wave`  
 **Base:** `main` at `5a0b73aae4c228c0a91ec482e739d0e937fa7a88`  
-**Status:** Implementation source and tests authored; execution not yet verified.
+**Status:** Implementation source and tests authored; isolated component harness 17/17 passed; clean-checkout and hosted CI remain unverified.
 
 ## S3-C — Local read-only adapter
 
@@ -26,7 +26,7 @@ The harness exercises JSON-value integrity, defensive copies, idempotent duplica
 
 ## Validation and CI
 
-The repository's aggregate command remains `npm run validate:all`. The branch workflow now includes the adapter and SF-001 source/test paths and invokes the aggregate command. The package lock is still absent. No clean-install result, local full-suite result, or successful hosted Actions run is claimed in this record.
+The repository's aggregate command remains `npm run validate:all`. The branch workflow now includes the adapter and SF-001 source/test paths and invokes the aggregate command. A temporary isolated Node.js v22.16.0 harness recreated from these four source/test files passed 17/17 tests. This is not a clean checkout and does not verify the S3-A validator or full repository suite. The package lock is still absent; no clean-install result or successful hosted Actions run is claimed.
 
 ## Next acceptance gates
 
