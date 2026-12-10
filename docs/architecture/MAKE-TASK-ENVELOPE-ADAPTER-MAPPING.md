@@ -44,6 +44,14 @@ The gate computes permission margin, operation-code validity, simulation/test-on
 | `payload` | `module`, `project`, operation-specific fields | Task-specific schema and allowlist required. |
 | `requested_capabilities` | Capability checks | Registry and policy required. |
 
+## Related identity and authorization components inspected
+
+- `7229953` — ATM-002 Agence Identity Registry currently returns `INTAKE_ONLY — NO PERSISTENT REGISTRY CONNECTED`, `NOT_GRANTED`, and `UNVERIFIED — EVIDENCE REVIEW REQUIRED`.
+- `7250500` — Identity Registry Gateway passes claims into ATM-002; it does not independently establish verified identity.
+- `7325527` — ATLAS Authorization Evidence Evaluator returns `CANDIDATE_ALLOW` or `DENY` from eight caller-supplied predicates. Its output explicitly warns that identity, membership, revocation, and durable audit sources are not verified.
+
+Therefore, these components cannot currently be treated as authoritative sources for `identity_verified_code`, `approval_granted_code`, or live authorization. Caller-supplied assertions must not be promoted into trusted identity or approval evidence.
+
 ## Required decisions before patching Make
 
 1. Publish a stable operation registry for numeric codes 1–9.
