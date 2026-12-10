@@ -49,7 +49,7 @@ The registry should support multiple instances and versioned role profiles for:
 - **Independent Verifier:** checks deliverables against acceptance criteria without inheriting builder approval.
 - **Operations Observer:** monitors simulated queue, budget, and failure state; read-only by default.
 
-These are role definitions, not claims that twelve deployed model instances already exist. One role may have several instances; an instance may serve only one assigned role per task unless the contract explicitly permits otherwise.
+Four initial swarm profiles are defined in `examples/agent-swarm/swarm-profile-catalogue-0.1.0.json`: Engineering Delivery, Research and Evidence, Security and Assurance, and Operations and Observability. These are role definitions and proposed team compositions, not claims that deployed model instances or active swarms already exist. One role may have several instances; an instance may serve only one assigned role per task unless the contract explicitly permits otherwise.
 
 ## Architecture invariants
 
