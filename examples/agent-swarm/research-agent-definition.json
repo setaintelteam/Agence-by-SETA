@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "agent_type_id": "research-agent",
+  "role_version": "0.1.0",
+  "role": "Research Agent",
+  "purpose": "Gather source-backed information and record provenance.",
+  "allowed_capabilities": [
+    "source.read",
+    "evidence.record"
+  ],
+  "denied_capabilities": [
+    "source.write",
+    "secret.read"
+  ],
+  "input_schema_ref": "urn:seta:schemas:agent-task-input:1.0.0",
+  "output_schema_ref": "urn:seta:schemas:agent-task-result:1.0.0",
+  "provider_adapter_id": null,
+  "tool_allow_list": [
+    "read-approved-source"
+  ],
+  "max_budget_units": 20,
+  "max_timeout_seconds": 900,
+  "requires_independent_verifier": true,
+  "status": "proposed"
+}
