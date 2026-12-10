@@ -43,7 +43,7 @@ Branch: `sprint-003-next-wave`, based on main at `5a0b73aae4c228c0a91ec482e739d0
 
 The adapter exposes one fixture-read operation, declares read-only side effects, supports simulation/test only, checks its capability declaration, and returns normalized results. It does not connect to a provider or use credentials. The SF-001 harness tests in-memory append/read, duplicate detection, conflicting request IDs, sequence ordering, snapshot validation, and restore into another in-memory instance. It does not prove disk persistence, crash durability, concurrency safety, or production storage.
 
-The Actions workflow was updated on this branch to include adapter/SF-001 test paths and run `npm run validate:all`. This is a proposed branch change; no hosted run or test pass has yet been verified.
+The Actions workflow was updated on this branch to include adapter/SF-001 test paths and run `npm run validate:all`. A temporary isolated Node.js v22.16.0 harness recreated from the new adapter and SF-001 source/test files completed 17/17 tests. This is useful component-level evidence only: it is not a clean repository checkout, does not include S3-A or the full project suite, and does not replace hosted CI. No hosted run has been verified.
 
 ## Weekly review records
 
