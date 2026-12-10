@@ -9,7 +9,8 @@
     "console:dev": "node src/console/start.mjs",
     "validate:schema": "node scripts/validate-task-envelope-schema.mjs",
     "validate:registry": "node scripts/validate-operation-registry-schema.mjs",
-    "validate:all": "npm run validate:schema && npm run validate:registry && npm test"
+    "validate:all": "npm run validate:schema && npm run validate:registry && npm run validate:agent-swarm && npm test",
+    "validate:agent-swarm": "node scripts/validate-agent-swarm-schemas.mjs"
   },
   "engines": {
     "node": ">=20"
