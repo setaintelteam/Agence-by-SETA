@@ -202,3 +202,12 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - Updated the architecture specification to describe the atomic-import capability and its single-instance scope.
 - Tests are committed but not executed. The latest observed push run for documentation commit 0928093abd9afce81fa467ec95cd48b88cc9ee0b ended in startup_failure under workflow ID 447797433, with zero jobs returned. This is not test evidence; no green hosted CI or local repository test run is claimed.
 - All work remains on sprint-004/active-execution; main and production integrations remain untouched.
+
+
+## SF-001 full-chain checkpoint verification — 2026-12-10
+
+- Updated checkpoint creation to run the ledger's complete chain verifier before recording a new independent head. Invalid ledgers are refused.
+- Updated checkpoint verification to validate the complete current ledger before evaluating the anchored sequence/hash. A corrupted current chain now returns ledger_invalid rather than a misleading valid checkpoint result.
+- Added two tests: refusal to checkpoint a corrupted ledger and detection of corruption elsewhere in the ledger while the previously anchored head remains present.
+- Updated the architecture specification to make this verification order explicit.
+- Changes are committed on sprint-004/active-execution. Tests remain unexecuted; no CI pass or local test result is claimed.
