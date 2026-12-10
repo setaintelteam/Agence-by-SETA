@@ -99,3 +99,38 @@ A fake provider is the default for tests and development. No model is selected o
 ## Completion rule
 
 An adapter is not a live connection; a role registry is not a deployed workforce; an in-memory ledger is not durable SF-001 storage. Maturity claims require reproducible tests and operational evidence.
+
+
+## Day 1 execution log — 2026-12-10
+
+### Implemented on this branch
+
+- Repaired the inherited Sprint 008 delegation-policy source defect (literal backslash-n in executable JavaScript).
+- Added `src/agent-orchestration/openai-responses-provider.mjs`: OpenAI Responses API adapter using injected runtime secret provider and fetch transport; disabled unless both `enabled=true` and `paidUsageApproved=true`; accepts only `propose` and `read_only` modes; sends minimized task fields; no tools are configured.
+- Added `src/agent-orchestration/fake-provider.mjs`: deterministic offline provider for test runs.
+- Added `src/agent-orchestration/coordinator.mjs`: four-swarm batch routing, task/idempotency uniqueness, per-swarm concurrency cap (maximum three), independent checker gate, and result reconciliation.
+- Added `src/agent-orchestration/audit-sink.mjs`: append-only in-memory audit sink for deterministic tests; this is not durable SF-001 storage.
+- Added coordinator and OpenAI adapter test suites.
+- Added `test:agent-runtime` and included it in `validate:all`.
+- Added a dedicated `.github/workflows/sprint-009-runtime.yml` workflow targeting Sprint 009 branches and pull requests to main.
+
+### Test and CI status
+
+- Test cases authored in Sprint 009: 15 (9 coordinator/audit tests and 6 OpenAI adapter tests), in addition to Sprint 008 tests.
+- No hosted test result is yet available. The latest push run reported `startup_failure` on deleted workflow ID `447797433` before job creation. The dedicated workflow file is committed, but its registration/execution has not yet been confirmed by a runner.
+- A draft pull request could not be opened: GitHub returned HTTP 403 because the connected GitHub account requires at least one verified email address. No PR was created.
+- OpenAI adapter tests use an injected fake transport; no live API call or paid usage has occurred.
+
+### Safety and branch status
+
+- Branch: `sprint-009/multi-agent-runtime`.
+- Sprint 009 branch comparison against Sprint 008: 11 commits ahead, 0 behind at the latest comparison.
+- Sprint 008 branch and `main` remain unchanged.
+- No credentials committed, no Make scenario activated, no external side effects enabled, no production dispatch, and no physical GPU execution claimed.
+
+### Day 1 remaining work
+
+- Confirm the dedicated Sprint 009 workflow is registered and executes; otherwise obtain authorized repository administration to repair Actions registration.
+- Run `npm run validate:all` and record the complete runner output.
+- Extend coordinator tests with timeout/cancellation and explicit partial-swarm scenarios.
+- Review task-envelope scope inheritance and idempotency semantics before any live provider test.
