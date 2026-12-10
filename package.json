@@ -8,7 +8,8 @@
     "test": "node --test",
     "console:dev": "node src/console/start.mjs",
     "validate:schema": "node scripts/validate-task-envelope-schema.mjs",
-    "validate:registry": "node scripts/validate-operation-registry-schema.mjs"
+    "validate:registry": "node scripts/validate-operation-registry-schema.mjs",
+    "validate:all": "npm run validate:schema && npm run validate:registry && npm test"
   },
   "engines": {
     "node": ">=20"
