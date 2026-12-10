@@ -80,9 +80,16 @@ Successful GitHub Actions run 48451634182:
 Successful GitHub Actions run 48451978073:
 - Commit: d96cd762d54a1b140a045f226edc059f22a90f05
 - Draft 2020-12 schema cases: 5 passed.
-- Node tests: 24 passed, 0 failed.
+- Node tests: 26 passed, 0 failed.
 
 Earlier CI runs failed while strict schema compilation exposed the conditional-branch issue. The failure was investigated, corrected, and followed by successful runs.
+
+Successful final policy-hardening run 48452274424:
+- Commit: d00c26df13e697d8404ad81ac4ff35b1b2b0e42f
+- Runtime: Node.js 20.20.2; npm 10.8.2.
+- Ajv 8.17.1 and ajv-formats 3.0.1.
+- Draft 2020-12 schema cases: 5 passed with format assertion.
+- Node tests: 26 passed, 0 failed.
 
 ## 5. Hour 1 exit status
 
