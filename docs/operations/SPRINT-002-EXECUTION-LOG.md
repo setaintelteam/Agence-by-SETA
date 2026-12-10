@@ -181,3 +181,13 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - Wildcard resource IDs are rejected. Revoked grants require a revocation evidence reference.
 - Expanded the Ajv validator to run positive/negative cases for both operation entries and capability grants, including approval evidence for any legacy mapping.
 - Schema/fixture structure checks are complete; Ajv execution remains pending because dependencies are not installed locally and no hosted test run has been confirmed.
+
+
+## Next package — authorization decision record 1.0.0
+
+- Added `schemas/authorization/decision-record/1.0.0.schema.json` and a non-authoritative deny fixture at `examples/authorization/decision-record-test.json`.
+- Added `docs/governance/AUTHORIZATION-DECISION-RECORD-001.md` describing exact binding across principal evidence, operation and registry version, policy version, resource, mode, grants, approval evidence, canonical-request digest, expiry, and audit correlation.
+- The schema fixes `execution_authorized` to `false`, limits status to proposed/test/superseded, rejects wildcard resources, and constrains live-mode records to deny-only.
+- Extended `scripts/validate-operation-registry-schema.mjs` with 10 positive/negative decision-record cases.
+- Schema tests have been authored but not executed locally or in hosted CI; Ajv dependencies are not installed in the local environment. No green CI claim is made.
+- No Make scenario or execution adapter was changed or activated. This contract is not an authorization token and does not establish verified identity, approval, or durable audit.
