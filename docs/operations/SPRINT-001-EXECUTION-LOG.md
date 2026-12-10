@@ -21,6 +21,7 @@
 - `docs/architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md` — logical architecture and adapter boundary.
 - `specs/trine/TRINE-001-language-baseline.md` — preserved TRINE baseline.
 - `specs/trika/TRIKA-001-language-baseline.md` — preserved TRIKA baseline.
+- `trine/` — first Haskell reference arithmetic package, including balanced-ternary conversion/arithmetic, TAM 27-trit bounds, and a Cabal test suite.
 - `specs/sf-001/SF-001-LEDGER-AND-PERSISTENCE-CONTRACT.md` — SF-001 ledger and storage qualification requirements.
 - `examples/task-envelope/test-only-example.json` — test-only envelope fixture.
 - `tests/task-envelope/VALIDATION-CASES.md` — positive, negative, and runtime test plan.
@@ -39,6 +40,7 @@
 - All 22 tests passed in a local Node.js v22.16.0 harness reconstructed from the committed source and fixture. The container could not clone GitHub due unavailable network DNS, so this was not a direct checkout test.
 - Added a GitHub Actions workflow for manual dispatch and pull-request validation. The workflow has not yet been run on GitHub.
 - A full JSON Schema Draft 2020-12 conformance run has not yet been performed.
+- The Haskell TRINE package has not been compiled because GHC and Cabal are not installed in the current environment; its test suite is committed but unexecuted.
 - No production service has been deployed.
 
 ## Make environment inspected
