@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:capability-grant:1.0.0",
+  "title": "SETA Capability Grant 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "grant_version",
+    "grant_id",
+    "principal_id",
+    "capability_id",
+    "resource_type",
+    "resource_id",
+    "mode",
+    "effect",
+    "status",
+    "issuer",
+    "issued_at",
+    "valid_from",
+    "expires_at",
+    "evidence_ref"
+  ],
+  "properties": {
+    "grant_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "grant_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "principal_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "capability_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){2,}$",
+      "maxLength": 160
+    },
+    "resource_type": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "resource_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "mode": {
+      "enum": [
+        "simulation",
+        "test",
+        "live"
+      ]
+    },
+    "effect": {
+      "enum": [
+        "allow",
+        "deny"
+      ]
+    },
+    "status": {
+      "enum": [
+        "active",
+        "revoked"
+      ]
+    },
+    "issuer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidence_ref": {
+      "type": "string",
+      "format": "uri"
+    },
+    "revocation_ref": {
+      "type": "string",
+      "format": "uri"
+    }
+  }
+}
