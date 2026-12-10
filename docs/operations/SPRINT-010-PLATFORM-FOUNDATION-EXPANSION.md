@@ -45,7 +45,7 @@
 
 ## Current verification record
 
-The branch is 31 commits ahead of Wave 004 with no divergence at the recorded comparison. GitHub still associates the observed push run with the prior deleted workflow registration and reports startup failure; the new Sprint 010 workflow file is committed, but a successful run has not yet been observed. Tests remain authored, not executed. Source and contracts are therefore L3 at most.
+The branch is ahead of Wave 004 with no divergence at the recorded comparison. GitHub still associates the observed push run with the prior deleted workflow registration and reports startup failure; the new Sprint 010 workflow file is committed, but a successful run has not yet been observed. Tests remain authored, not executed. Source and contracts are therefore L3 at most.
 
 ## Explicit exclusions
 
