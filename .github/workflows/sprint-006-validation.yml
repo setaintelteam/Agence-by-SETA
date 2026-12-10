@@ -44,7 +44,7 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"
-      - name: Install locked dependencies
+      - name: Install manifest dependencies
         run: npm install --ignore-scripts --no-audit --no-fund
       - name: Run aggregate schema and Node validation
         run: npm run validate:all
