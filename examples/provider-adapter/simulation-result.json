@@ -1,0 +1,17 @@
+{
+  "kind": "adapter_result",
+  "task_id": "TASK-ADAPTER-TEST-001",
+  "adapter_id": "fixture.directory-read",
+  "adapter_version": "1.0.0",
+  "outcome": "succeeded",
+  "mode_used": "simulation",
+  "provider_reference": null,
+  "output": {
+    "items": []
+  },
+  "error": null,
+  "started_at": "2026-12-10T17:59:00Z",
+  "completed_at": "2026-12-10T17:59:01Z",
+  "retryable": false,
+  "idempotency_disposition": "not_applicable"
+}
