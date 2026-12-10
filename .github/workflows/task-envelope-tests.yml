@@ -12,7 +12,9 @@ on:
       - "src/console/**"
       - "console/**"
       - "schemas/task-envelope/**"
+      - "schemas/operation-registry/**"
       - "examples/task-envelope/**"
+      - "examples/operation-registry/**"
       - "tests/task-envelope/**"
       - "scripts/**"
       - "tests/console/**"
@@ -33,5 +35,7 @@ jobs:
         run: npm install --no-save --no-package-lock ajv@8.17.1 ajv-formats@3.0.1
       - name: Validate Task Envelope JSON Schema Draft 2020-12
         run: npm run validate:schema
+      - name: Validate operation registry JSON Schema Draft 2020-12
+        run: npm run validate:registry
       - name: Run task-envelope and lifecycle tests
         run: npm test
