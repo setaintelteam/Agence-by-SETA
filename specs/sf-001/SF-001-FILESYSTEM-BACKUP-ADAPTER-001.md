@@ -35,7 +35,7 @@ Tests: `tests/sf-001/filesystem-backup-adapter.test.mjs`
   - verifies each artifact's exact byte count and digest.
 - `restoreFilesystemBackupToNewTarget({ bundlePath, targetPath, onArtifactWritten })`
   - fully inspects the source bundle before creating a target;
-  - refuses any target that already exists; replacement is deliberately unsupported;
+  - refuses any target that already exists and any target located inside the source backup bundle; replacement is deliberately unsupported;
   - writes to a sibling staging directory, verifies the staged artifact inventory and bytes, and renames the completed directory into place;
   - removes the staging directory after ordinary caught errors;
   - exposes an optional progress/fault-injection callback for deterministic interruption drills.
@@ -49,6 +49,7 @@ The restored directory contains the manifest-listed snapshot artifacts; the sour
 - The manifest is written after the artifact files and is required for a bundle to pass inspection.
 - Bundle inventory is compared against an independent recursive directory listing; unlisted extra files are not silently ignored.
 - No existing backup ID or restore target is intentionally overwritten.
+- A restore target cannot be placed inside the source backup bundle, preventing a restore from invalidating the source inventory.
 - A restore target becomes visible only after the staged copy has passed byte and inventory checks.
 - The adapter never performs destructive replacement.
 - A caller must provide a consistent snapshot. The adapter does not pause writers, establish a database transaction, or prove that the supplied artifacts belong to one logical checkpoint.
