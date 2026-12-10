@@ -46,11 +46,13 @@ export function evaluateCapabilityRequest(input) {
 
   if (!isRecord(principal) || !isRecord(operation) || !isRecord(resource) ||
       !Array.isArray(grants) || !Array.isArray(trustedIssuers) || !validTime(now) ||
-      typeof mode !== "string" || mode.trim().length === 0 ||
+      !["simulation", "test", "live"].includes(mode) ||
       trustedIssuers.length === 0 ||
       !trustedIssuers.every((issuer) => typeof issuer === "string" && issuer.trim().length > 0)) {
     return deny("invalid_request");
   }
+
+  if (mode === "live") return deny("live_mode_blocked");
 
   if (typeof principal.principal_id !== "string" || principal.principal_id.trim().length === 0 ||
       principal.status !== "active" || principal.evidence_status !== "verified" ||
