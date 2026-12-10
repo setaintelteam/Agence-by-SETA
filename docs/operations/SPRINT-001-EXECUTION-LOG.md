@@ -55,6 +55,9 @@
 - The Release Readiness Gate requires specification, build, tests, integration, security review, verified identity and approval, rollback readiness, no unresolved failures, no new spending, and an explicit production request outside test mode.
 - AG-001 currently records an intake receipt and calls an arithmetic registry; its description states that it does not yet execute or route tools.
 - The API Gateway Intake is webhook-triggered and explicitly test-only.
+- Identity Registry ATM-002 (`7229953`) currently reports intake-only, no persistent registry, no authority granted, and unverified identity pending evidence review.
+- Identity Registry Gateway (`7250500`) passes identity claims to ATM-002; it does not establish verified identity by itself.
+- Authorization Evidence Evaluator (`7325527`) produces only a candidate decision from caller-supplied assertions and explicitly warns that identity, membership, revocation, and durable audit sources are not verified.
 
 ## Actions not taken
 
