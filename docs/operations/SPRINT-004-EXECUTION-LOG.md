@@ -119,3 +119,30 @@
 2. Extend lifecycle states to represent timeout/cancellation correctly and test race conditions.
 3. Run the complete test suite after CI is restored.
 4. Continue S4-04 audit-event schema and redaction requirements.
+
+## 2026-12-10 — Implementation increment 5: cooperative timeout and cancellation
+
+### Changed
+- Added terminal `TIMED_OUT` lifecycle state reachable from `RUNNING`.
+- Dispatcher passes a runtime-only `AbortSignal` to adapter handlers.
+- Declared adapter timeout is enforced as a bounded wait. On expiry, the dispatcher aborts the signal and returns a normalized `TIMED_OUT` result.
+- `dispatch` accepts an optional caller AbortSignal. Cancellation aborts the adapter signal and returns `CANCELLED`; an already-aborted signal prevents handler start.
+- Timeout/cancellation outcomes are resolved before notifying abort listeners to avoid a completion race incorrectly winning the dispatcher result.
+- Added tests for timeout, caller cancellation, pre-cancelled requests, and the terminal lifecycle transition.
+
+### Commits
+- TIMED_OUT lifecycle: `6bf03c5d12d8c4af6550cffcb4df5aada5d6570c`
+- Cooperative timeout/cancellation: `a5ebae0f17f519a6ee55032dfc154f3874e2c5ed`
+- Timeout/cancellation tests: `8d153009f16858b0edea4f052954d99b59007759`
+- TIMED_OUT lifecycle test: `bead4e7fd755efe6e6b74d1ab359e39a3e0b578f`
+- Race-order hardening: `5ca8eac32568156616c4bb5b8df5b99074539ba3`
+
+### Runtime limits
+- Timeout and cancellation are cooperative. The dispatcher returns without waiting for a non-cooperative handler, but that handler may continue running in-process after the result is returned.
+- This is not a sandbox, worker/process kill, or guarantee that an adapter has no external side effects.
+- Idempotency remains process-local.
+- Test execution remains unverified; no passing suite is claimed.
+
+### Next actions
+1. Begin S4-04 audit-event schema, provenance fields, and redaction requirements.
+2. Restore CI and run the full test suite in a clean Node.js 20+ checkout.
