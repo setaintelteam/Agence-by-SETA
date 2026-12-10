@@ -122,3 +122,13 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 3. Build provider adapter conformance fixtures with read-only fake adapters.
 4. Implement the SF-001 qualification harness without claiming physical durability.
 
+
+## S2-05 SF-001 qualification harness — 2026-12-10
+
+- Added `src/persistence/qualification-harness.mjs` with a backend-independent runner for SFQ-001 round-trip integrity, SFQ-003 concurrent distinct writes, SFQ-005 event ordering, and SFQ-008 idempotent replay.
+- Added `tests/persistence/qualification-harness.test.mjs` with five tests covering honest incomplete status for an in-memory test double, corruption detection, unsafe run-ID rejection, incomplete adapter rejection, and duplicate replay detection.
+- Local Node.js 22.16.0 execution of the harness self-tests: 5 passed, 0 failed, 0 skipped. This was a local isolated harness check, not a clean repository checkout or hosted CI run.
+- Added `docs/architecture/SF-001-QUALIFICATION-HARNESS-001.md` and linked it from the qualification plan and documentation index.
+- Eight qualification areas remain explicitly skipped until dedicated adapter plugins exist: process restart, transactions, backup/restore, fault injection, access control, retention, export/import, and capacity.
+- Report status is deliberately `incomplete` unless checks fail; the harness never reports a backend as `qualified`. No durable backend has been selected or tested.
+- All changes are on `sprint-004/active-execution`; `main` was not modified by this work package.
