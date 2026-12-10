@@ -132,3 +132,12 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - Eight qualification areas remain explicitly skipped until dedicated adapter plugins exist: process restart, transactions, backup/restore, fault injection, access control, retention, export/import, and capacity.
 - Report status is deliberately `incomplete` unless checks fail; the harness never reports a backend as `qualified`. No durable backend has been selected or tested.
 - All changes are on `sprint-004/active-execution`; `main` was not modified by this work package.
+
+## CI trigger isolation follow-up — 2026-12-10
+
+- Added `.github/workflows/sprint-validation.yml` on `sprint-004/active-execution` with pinned checkout/setup-node actions, `npm ci`, dependency audit, Task Envelope schema validation, operation-registry validation, and the full Node test suite.
+- The commit creating this workflow (`e10e7698634afafa19c651c81421052430346211`) has no associated push workflow run in the observed GitHub Actions response.
+- The legacy `BuildFailed` workflow remains deleted and continues to produce `startup_failure` records; those records have no jobs and are not test evidence.
+- The active Task Envelope Tests workflow file exists on the branch, but no green hosted run has been observed. CI remains blocked/unverified.
+- Local validation performed for the SF-001 harness only: 5/5 harness self-tests passed under Node.js 22.16.0. This did not execute the full repository test suite.
+- GitHub issue #13 progress update was rejected because the connected account has no verified email address; issue remains open. The repository execution log is the current progress record.
