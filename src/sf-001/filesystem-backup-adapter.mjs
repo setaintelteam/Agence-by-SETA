@@ -199,7 +199,12 @@ export async function restoreFilesystemBackupToNewTarget({
 }) {
   requireText(targetPath, 'targetPath');
   const inspection = await inspectFilesystemBackup(bundlePath);
+  const bundleRoot = path.resolve(bundlePath);
   const target = path.resolve(targetPath);
+  const relativeTarget = path.relative(bundleRoot, target);
+  if (relativeTarget === '' || (!relativeTarget.startsWith('..' + path.sep) && relativeTarget !== '..' && !path.isAbsolute(relativeTarget))) {
+    fail('restore target must be outside the source backup bundle');
+  }
   try {
     await fs.lstat(target);
     fail('restore target already exists; this adapter never overwrites');
