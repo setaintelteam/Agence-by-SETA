@@ -50,6 +50,10 @@ export function createSf001IntegrityCheckpoint({ ledger, checkpointStore }) {
   return Object.freeze({
     record() {
       return serialize(async () => {
+        const ledgerResult = await ledger.verify();
+        if (!ledgerResult || ledgerResult.status !== "valid") {
+          throw new Error("refusing to checkpoint an invalid SF-001 ledger");
+        }
         const next = await currentCheckpoint();
         const prior = await checkpointStore.read();
         if (prior !== null && prior !== undefined) {
@@ -73,6 +77,14 @@ export function createSf001IntegrityCheckpoint({ ledger, checkpointStore }) {
       }
       if (!validCheckpoint(checkpoint)) {
         return { status: "invalid", reason: "checkpoint format or fields are invalid" };
+      }
+      const ledgerResult = await ledger.verify();
+      if (!ledgerResult || ledgerResult.status !== "valid") {
+        return {
+          status: "ledger_invalid",
+          reason: "current ledger failed its full-chain verification",
+          ledger_status: ledgerResult?.status ?? "unknown"
+        };
       }
       const entries = await ledger.readAll();
       const headHashAtCheckpoint = checkpoint.sequence === 0
