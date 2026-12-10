@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createReadOnlyReferenceAdapter, READ_ONLY_REFERENCE_DESCRIPTOR, classifyAdapterFailure } from "../../src/adapters/read-only-reference-adapter.mjs";
 
 const adapter = createReadOnlyReferenceAdapter({ records: { "REC-1": { label: "fixture", count: 3 } } });
+const classification = (execution_class) => ({ classification_version: "1.0.0", execution_class });
 const base = {
   task_id: "TASK-1",
   operation_id: "fixture.record.read",
@@ -12,18 +13,51 @@ const base = {
   idempotency_key: "read-REC-1"
 };
 
-test("publishes an explicit read-only descriptor with no live mode", () => {
+test("publishes a read-only local fixture descriptor with explicit simulation class and no live mode", () => {
   assert.equal(READ_ONLY_REFERENCE_DESCRIPTOR.side_effect_class, "read_only");
   assert.deepEqual(READ_ONLY_REFERENCE_DESCRIPTOR.supported_modes, ["simulation", "test"]);
+  assert.equal(READ_ONLY_REFERENCE_DESCRIPTOR.execution_classification.execution_class, "simulation");
   assert.equal(READ_ONLY_REFERENCE_DESCRIPTOR.idempotency.declared, true);
 });
 
-test("returns a normalized result bound to adapter and task identity", async () => {
-  const result = await adapter.invoke(base);
+test("returns a normalized result bound to adapter, task, and requested classification", async () => {
+  const result = await adapter.invoke({ ...base, execution_classification: classification("simulation") });
   assert.equal(result.outcome, "succeeded");
   assert.equal(result.task_id, "TASK-1");
   assert.equal(result.adapter_id, READ_ONLY_REFERENCE_DESCRIPTOR.adapter_id);
+  assert.deepEqual(result.execution_classification, classification("simulation"));
   assert.deepEqual(result.output, { label: "fixture", count: 3 });
+});
+
+test("legacy invocations preserve unknown rather than infer from test mode", async () => {
+  const result = await adapter.invoke(base);
+  assert.equal(result.outcome, "succeeded");
+  assert.equal(result.execution_classification.execution_class, "unknown");
+});
+
+test("rejects virtual class substitution", async () => {
+  const result = await adapter.invoke({ ...base, execution_classification: classification("virtual") });
+  assert.equal(result.outcome, "rejected");
+  assert.equal(result.error.code, "EXECUTION_CLASS_MISMATCH");
+});
+
+test("rejects physical class substitution", async () => {
+  const result = await adapter.invoke({
+    ...base,
+    execution_classification: {
+      classification_version: "1.0.0",
+      execution_class: "physical",
+      evidence_refs: ["evidence://unverified-pointer"]
+    }
+  });
+  assert.equal(result.outcome, "rejected");
+  assert.equal(result.error.code, "EXECUTION_CLASS_MISMATCH");
+});
+
+test("rejects malformed classification", async () => {
+  const result = await adapter.invoke({ ...base, execution_classification: { execution_class: "GPU-4090" } });
+  assert.equal(result.outcome, "rejected");
+  assert.equal(result.error.code, "INPUT_INVALID");
 });
 
 test("rejects live mode", async () => {
