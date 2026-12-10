@@ -1,0 +1,29 @@
+name: Agent Swarm Validation
+
+on:
+  push:
+    branches:
+      - sprint-003-next-wave
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  agent-swarm-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned package dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Validate agent, swarm, and delegation schemas
+        run: npm run validate:agent-swarm
+      - name: Run focused agent contract tests
+        run: node --test tests/agents/*.test.mjs
