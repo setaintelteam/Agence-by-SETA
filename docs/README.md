@@ -19,6 +19,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Identity and authorization trust model](governance/IDENTITY-AUTHORIZATION-TRUST-MODEL-001.md)
 - [Operation and capability registry contract](governance/OPERATION-AND-CAPABILITY-REGISTRY-001.md)
 - [Capability evaluation reference](governance/CAPABILITY-EVALUATION-REFERENCE-001.md)
+- [Authorization decision record 001](governance/AUTHORIZATION-DECISION-RECORD-001.md)
 - [Safe execution and maturity gates](governance/SAFE-EXECUTION-AND-MATURITY.md)
 
 ## Specifications
