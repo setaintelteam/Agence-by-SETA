@@ -4,6 +4,8 @@
 
 ## Contract
 
+The JSON Schema is `schemas/resource-allocation/1.0.0.schema.json`.
+
 Resource-allocation records carry two independent fields:
 - `requested_execution_classification`: the class requested by the caller.
 - `observed_execution_classification`: the class explicitly reported by the allocation boundary.
