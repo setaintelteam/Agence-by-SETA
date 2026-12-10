@@ -2,45 +2,26 @@ import { readFileSync } from "node:fs";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 
-const schema = JSON.parse(readFileSync(new URL("../schemas/operation-registry/1.0.0.schema.json", import.meta.url), "utf8"));
-const fixture = JSON.parse(readFileSync(new URL("../examples/operation-registry/proposed-docs-task-validate.json", import.meta.url), "utf8"));
+const registrySchema = JSON.parse(readFileSync(new URL("../schemas/operation-registry/1.0.0.schema.json", import.meta.url), "utf8"));
+const registryFixture = JSON.parse(readFileSync(new URL("../examples/operation-registry/proposed-docs-task-validate.json", import.meta.url), "utf8"));
+const grantSchema = JSON.parse(readFileSync(new URL("../schemas/authorization/capability-grant/1.0.0.schema.json", import.meta.url), "utf8"));
+const grantFixture = JSON.parse(readFileSync(new URL("../examples/authorization/capability-grant-test.json", import.meta.url), "utf8"));
+
 const ajv = new Ajv2020({ allErrors: true, strict: true });
 addFormats(ajv, { mode: "full" });
-const validate = ajv.compile(schema);
+const validateRegistry = ajv.compile(registrySchema);
+const validateGrant = ajv.compile(grantSchema);
 let failures = 0;
 
-function expectValid(name, value) {
-  if (!validate(value)) {
+function expect(validator, name, value, shouldBeValid) {
+  const valid = validator(value);
+  if (valid !== shouldBeValid) {
     failures += 1;
-    console.error(`FAIL: ${name}`, validate.errors);
-  } else console.log(`PASS: ${name}`);
+    console.error(`FAIL: ${name}`, shouldBeValid ? validator.errors : "unexpectedly validated");
+  } else {
+    console.log(`PASS: ${name}`);
+  }
 }
-
-function expectInvalid(name, value) {
-  if (validate(value)) {
-    failures += 1;
-    console.error(`FAIL: ${name} unexpectedly validated`);
-  } else console.log(`PASS: ${name}`);
-}
-
-expectValid("proposed read-only fixture", fixture);
-expectInvalid("unknown top-level property", { ...fixture, unexpected: true });
-expectInvalid("invalid operation identifier", { ...fixture, operation_id: "Docs.Validate" });
-expectInvalid("empty required capabilities", { ...fixture, required_capabilities: [] });
-expectInvalid("duplicate capabilities", { ...fixture, required_capabilities: ["docs.task.validate", "docs.task.validate"] });
-expectInvalid("unsupported mode", { ...fixture, allowed_modes: ["production"] });
-expectInvalid("empty resource scope", { ...fixture, resource_scope: [] });
-expectInvalid("invalid schema URI", { ...fixture, input_schema: "not a URI" });
-expectInvalid("negative payload limit", { ...fixture, limits: { ...fixture.limits, max_payload_bytes: -1 } });
-expectInvalid("unknown nested idempotency property", { ...fixture, idempotency: { ...fixture.idempotency, bypass: true } });
-expectInvalid("missing idempotency duplicate behavior", { ...fixture, idempotency: { required: true, key_scope: "task" } });
-expectInvalid("invalid side-effect class", { ...fixture, side_effect_class: "unknown" });
-expectInvalid("missing evidence requirements", { ...fixture, evidence_requirements: [] });
-
-if (failures > 0) {
-  console.error(`${failures} operation-registry schema test(s) failed.`);
-  process.exitCode = 1;
-} else console.log("All operation-registry schema tests passed.");
 
 const reviewedLegacyMapping = {
   transport: "make",
@@ -51,11 +32,38 @@ const reviewedLegacyMapping = {
   approved_at: "2026-12-09T20:00:00Z",
   evidence_ref: "https://example.invalid/evidence/mapping-review"
 };
-expectValid("explicitly reviewed legacy mapping shape", {
-  ...fixture,
-  legacy_mappings: [reviewedLegacyMapping]
-});
-expectInvalid("legacy mapping requires approval evidence", {
-  ...fixture,
-  legacy_mappings: [{ ...reviewedLegacyMapping, approved_by: undefined }]
-});
+
+expect(validateRegistry, "proposed read-only operation fixture", registryFixture, true);
+expect(validateRegistry, "unknown operation property", { ...registryFixture, unexpected: true }, false);
+expect(validateRegistry, "invalid operation identifier", { ...registryFixture, operation_id: "Docs.Validate" }, false);
+expect(validateRegistry, "empty required capabilities", { ...registryFixture, required_capabilities: [] }, false);
+expect(validateRegistry, "duplicate capabilities", { ...registryFixture, required_capabilities: ["docs.task.validate", "docs.task.validate"] }, false);
+expect(validateRegistry, "unsupported operation mode", { ...registryFixture, allowed_modes: ["production"] }, false);
+expect(validateRegistry, "empty resource scope", { ...registryFixture, resource_scope: [] }, false);
+expect(validateRegistry, "invalid schema URI", { ...registryFixture, input_schema: "not a URI" }, false);
+expect(validateRegistry, "negative payload limit", { ...registryFixture, limits: { ...registryFixture.limits, max_payload_bytes: -1 } }, false);
+expect(validateRegistry, "unknown nested idempotency property", { ...registryFixture, idempotency: { ...registryFixture.idempotency, bypass: true } }, false);
+expect(validateRegistry, "missing idempotency duplicate behavior", { ...registryFixture, idempotency: { required: true, key_scope: "task" } }, false);
+expect(validateRegistry, "invalid side-effect class", { ...registryFixture, side_effect_class: "unknown" }, false);
+expect(validateRegistry, "missing evidence requirements", { ...registryFixture, evidence_requirements: [] }, false);
+expect(validateRegistry, "explicitly reviewed legacy mapping shape", { ...registryFixture, legacy_mappings: [reviewedLegacyMapping] }, true);
+const mappingWithoutApproval = { ...reviewedLegacyMapping };
+delete mappingWithoutApproval.approved_by;
+expect(validateRegistry, "legacy mapping requires approval evidence", { ...registryFixture, legacy_mappings: [mappingWithoutApproval] }, false);
+
+expect(validateGrant, "non-authoritative scoped capability grant fixture", grantFixture, true);
+expect(validateGrant, "grant rejects unknown properties", { ...grantFixture, bypass: true }, false);
+expect(validateGrant, "grant requires principal identity", Object.fromEntries(Object.entries(grantFixture).filter(([key]) => key !== "principal_id")), false);
+expect(validateGrant, "grant rejects unsupported mode", { ...grantFixture, mode: "production" }, false);
+expect(validateGrant, "grant rejects wildcard resource identifier", { ...grantFixture, resource_id: "*" }, false);
+expect(validateGrant, "grant requires evidence reference", Object.fromEntries(Object.entries(grantFixture).filter(([key]) => key !== "evidence_ref")), false);
+expect(validateGrant, "revoked grant requires revocation evidence", { ...grantFixture, status: "revoked" }, false);
+expect(validateGrant, "revoked grant with evidence is valid", { ...grantFixture, status: "revoked", revocation_ref: "https://example.invalid/evidence/revocation-001" }, true);
+expect(validateGrant, "grant rejects malformed issue timestamp", { ...grantFixture, issued_at: "not-a-date" }, false);
+
+if (failures > 0) {
+  console.error(`${failures} schema validation case(s) failed.`);
+  process.exitCode = 1;
+} else {
+  console.log("All operation registry and capability grant schema cases passed.");
+}
