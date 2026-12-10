@@ -20,9 +20,9 @@ assertTrue label condition =
 main :: IO ()
 main = do
   mapM_ roundTrip [-10000 .. 10000]
-  assertEqual "zero canonical form" (BalancedTernary [Zero]) (fromIntegerBalanced 0)
-  assertEqual "negative one" (BalancedTernary [Minus]) (fromIntegerBalanced (-1))
-  assertEqual "positive one" (BalancedTernary [Plus]) (fromIntegerBalanced 1)
+  assertEqual "zero canonical form" [Zero] (getTrits (fromIntegerBalanced 0))
+  assertEqual "negative one" [Minus] (getTrits (fromIntegerBalanced (-1)))
+  assertEqual "positive one" [Plus] (getTrits (fromIntegerBalanced 1))
   assertEqual "balanced addition" 7
     (toIntegerBalanced (add (fromIntegerBalanced 4) (fromIntegerBalanced 3)))
   assertEqual "balanced subtraction" (-7)
