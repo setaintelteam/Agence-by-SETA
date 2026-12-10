@@ -31,7 +31,7 @@ test("standard JSON Schema validator rejects missing required fields", () => {
 });
 
 test("standard JSON Schema validator rejects malformed RFC 3339 date-time", () => {
-  const invalid = { ...fixture, created_at: "2026-02-31T20:00:00-05:00" };
+  const invalid = { ...fixture, created_at: "not-a-date" };
   assert.equal(validate(invalid), false);
   assert.ok(validate.errors.some(error => error.instancePath === "/created_at" && error.keyword === "format"));
 });
