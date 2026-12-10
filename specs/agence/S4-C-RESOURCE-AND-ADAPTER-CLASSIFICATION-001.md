@@ -22,7 +22,7 @@ The adapter performs no network calls, provider access, credential use, resource
 
 ## SETA-VH integration boundary
 
-The Haskell SETA-VH allocation engine remains a virtual resource accounting model. This slice introduces a versioned language-neutral resource-allocation record contract; it does not claim the Haskell engine provisions physical resources. Native Haskell type integration and Cabal acceptance tests remain a follow-on item because GHC/Cabal execution is not available in the current validation environment.
+The Haskell SETA-VH allocation engine remains a virtual resource accounting model. This slice introduces a versioned language-neutral resource-allocation record contract; it does not claim the Haskell engine provisions physical resources. Native Haskell types and acceptance-test source now carry the same contract in `seta-vh/src/SETA/Types.hs`, `seta-vh/src/SETA/Engine.hs`, and `seta-vh/test/Main.hs`. Compilation and Cabal acceptance execution remain pending because GHC/Cabal execution is not available in the current validation environment.
 
 ## Verification required
 
