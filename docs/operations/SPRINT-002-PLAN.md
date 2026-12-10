@@ -2,7 +2,7 @@
 
 **Sprint ID:** SPRINT-002  
 **Preparation opened:** 2026-12-09  
-**Execution window:** 2026-12-16 through 2026-12-23 (America/New_York)  
+**Execution window:** 2026-12-09 through 2026-12-16 (America/New_York)  
 **Status:** Open for planning; execution evidence tracked per work item  
 **Primary objective:** Move Agence from its initial documentation baseline toward a reproducible, testable core with explicit trust, adapter, and persistence contracts.
 
@@ -84,7 +84,12 @@ Sprint 001 is not declared complete by opening Sprint 002. Carryover work must b
 
 | Date | Focus | Exit evidence |
 |---|---|---|
-| Dec 9–15 | Preparation, carryover review, issue refinement | Sprint scope and work items committed |
+| Dec 9 | Kickoff and contract validation implementation | Ajv validator, schema tests, CI install step committed |
+| Dec 10 | Run and diagnose hosted CI | Workflow result and fixes recorded |
+| Dec 11–12 | Architecture and identity trust model review | Reviewed decisions and threat boundaries |
+| Dec 13–14 | Adapter and persistence contract implementation | Interface fixtures and qualification matrix |
+| Dec 15 | Documentation and CI evidence integration | Linked checks and clean-checkout instructions |
+| Dec 16 | Sprint review | Accepted work, carryovers, risks, Sprint 003 proposal |
 | Dec 16 | Sprint kickoff and contract validation | Baseline test run and validator selected |
 | Dec 17–18 | Architecture and identity trust model | Reviewed decisions and threat boundaries |
 | Dec 19–20 | Adapter and persistence contracts | Interface and qualification matrices |
