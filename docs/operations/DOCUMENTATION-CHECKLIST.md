@@ -215,3 +215,14 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] ADR-011 records SF-001 backend qualification and durability vocabulary.
 - [ ] Assign decision owners and review dates; resolve open ADRs only with evidence.
 - [x] Task Envelope v1.1.0 requires explicit execution classification; v1.0.0 remains unchanged; explicit migration maps legacy records to `unknown` (tests authored, execution pending).
+
+
+## Sprint 004 — S4-C additions
+
+- [x] Language-neutral resource-allocation classification record helper authored — `src/execution/resource-allocation.mjs`; test source added under `tests/execution/` (execution pending).
+- [x] Read-only reference adapter descriptor updated to v1.1.0 with explicit simulation boundary and classification propagation — `src/adapters/read-only-reference-adapter.mjs`; adapter tests expanded (execution pending).
+- [x] S4-C contract and limitations documented — `specs/agence/S4-C-RESOURCE-AND-ADAPTER-CLASSIFICATION-001.md`.
+- [ ] Add native Haskell SETA-VH classification fields and acceptance tests; compile/test with GHC/Cabal.
+- [ ] Execute clean-checkout Node/schema/full-suite tests and capture hosted CI evidence.
+
+**Boundary:** missing legacy classification remains unknown; labels, FPS, and resource quantities do not establish physical execution. Evidence references are pointers, not proof. No physical allocation or production dispatch is enabled.
