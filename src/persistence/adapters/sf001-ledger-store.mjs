@@ -31,6 +31,15 @@ export function createFilesystemSf001LedgerStore({ namespace, logId = "sf001-led
         }
       }
       return result;
-    }
+    },
+    ...(typeof namespace.appendLogEntries === "function" ? {
+      async appendEntries(entries) {
+        const result = await namespace.appendLogEntries(logId, entries);
+        if (!result || result.disposition !== "accepted" || result.appended !== entries.length) {
+          throw new Error("filesystem append-only log batch returned an invalid result");
+        }
+        return result;
+      }
+    } : {})
   });
 }
