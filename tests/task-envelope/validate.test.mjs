@@ -60,3 +60,32 @@ test("rejects non-object payloads", () => {
   assert.equal(result.valid, false);
   assert.ok(result.errors.some(error => error.path === "$.payload" && error.code === "object_required"));
 });
+
+
+test("accepts APPROVED live mode structurally", () => {
+  const result = validateTaskEnvelope({
+    ...fixture,
+    mode: "live",
+    authorization: { decision: "APPROVED", scope: ["docs.validate"] }
+  });
+  assert.deepEqual(result, { valid: true, errors: [] });
+});
+
+test("rejects DENY in live mode", () => {
+  const result = validateTaskEnvelope({
+    ...fixture,
+    mode: "live",
+    authorization: { decision: "DENY", scope: ["docs.validate"] }
+  });
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.code === "live_mode_not_permitted_for_decision"));
+});
+
+test("rejects unknown authorization properties", () => {
+  const result = validateTaskEnvelope({
+    ...fixture,
+    authorization: { ...fixture.authorization, bypass_policy: true }
+  });
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.path === "$.authorization.bypass_policy"));
+});
