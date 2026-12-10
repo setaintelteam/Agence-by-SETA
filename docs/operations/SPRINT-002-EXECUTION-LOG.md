@@ -171,3 +171,13 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - Added positive and negative Ajv cases for a reviewed mapping and missing approval evidence.
 - Added uniqueness enforcement for adapter constraints.
 - Structural checks passed for schema/fixture parsing, required fixture fields, legacy mapping property declaration, approval evidence requirements, and corresponding test cases. Full Ajv execution remains pending because the local container lacks Ajv dependencies and hosted test execution has not been observed.
+
+
+## Next work package — capability grant contract
+
+- Added Draft 2020-12 capability grant schema at `schemas/authorization/capability-grant/1.0.0.schema.json`.
+- Added a clearly non-authoritative test fixture at `examples/authorization/capability-grant-test.json`.
+- Grant records require principal, capability, exact resource scope, mode, effect, status, issuer, issue/validity times, and evidence reference.
+- Wildcard resource IDs are rejected. Revoked grants require a revocation evidence reference.
+- Expanded the Ajv validator to run positive/negative cases for both operation entries and capability grants, including approval evidence for any legacy mapping.
+- Schema/fixture structure checks are complete; Ajv execution remains pending because dependencies are not installed locally and no hosted test run has been confirmed.
