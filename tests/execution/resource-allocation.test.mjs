@@ -44,7 +44,7 @@ test("rejects simulation-to-physical substitution", () => {
   const result = createResourceAllocationRecord({
     allocation_id: "ALLOC-MISMATCH",
     requested_execution_classification: classification("simulation"),
-    observed_execution_classification: classification("physical"),
+    observed_execution_classification: { ...classification("physical"), evidence_refs: ["evidence://unverified-pointer"] }
   });
   assert.equal(result.valid, false);
   assert.ok(result.errors.includes("requested_physical_class_requires_evidence_reference") ||
@@ -78,4 +78,17 @@ test("unknown legacy classification is not silently upgraded by an observed labe
   });
   assert.equal(result.record.requested_execution_classification.execution_class, "unknown");
   assert.equal(result.record.observed_execution_classification.execution_class, "unknown");
+});
+
+test("rejects virtual-to-physical substitution when both declarations are structurally complete", () => {
+  const result = createResourceAllocationRecord({
+    allocation_id: "ALLOC-VIRTUAL-PHYSICAL",
+    requested_execution_classification: classification("virtual"),
+    observed_execution_classification: {
+      ...classification("physical"),
+      evidence_refs: ["evidence://unverified-pointer"]
+    }
+  });
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.includes("execution_class_mismatch"));
 });
