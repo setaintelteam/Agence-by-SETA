@@ -9,8 +9,9 @@ function digest(value) {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
 }
 
-function eventHash({ sequence, previous_hash, record }) {
-  return digest({ sequence, previous_hash, record });
+function eventHash(event) {
+  const { hash, ...unsigned } = event;
+  return digest(unsigned);
 }
 
 function duplicateError() {
@@ -48,6 +49,7 @@ export function createAppendOnlyJsonlStore({ filePath, clock = () => new Date() 
     const lines = source.trimEnd().split("\n");
     const events = [];
     let previousHash = GENESIS_HASH;
+    const idempotencyKeys = new Set();
 
     for (let index = 0; index < lines.length; index += 1) {
       let event;
@@ -67,6 +69,10 @@ export function createAppendOnlyJsonlStore({ filePath, clock = () => new Date() 
       if (typeof event.idempotency_key !== "string" || !event.idempotency_key) {
         throw new Error(`Ledger integrity failure: missing idempotency key at line ${expectedSequence}`);
       }
+      if (idempotencyKeys.has(event.idempotency_key)) {
+        throw new Error(`Ledger integrity failure: duplicate idempotency key at line ${expectedSequence}`);
+      }
+      idempotencyKeys.add(event.idempotency_key);
       previousHash = event.hash;
       events.push(event);
     }
