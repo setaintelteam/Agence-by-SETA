@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:seta:schemas:task-envelope:1.0.0",
   "title": "SETA Task Envelope 1.0.0",
-  "description": "Portable task request contract for Agence by SETA. Draft schema; replace the reserved example identifier before publication.",
+  "description": "Portable task request contract for Agence by SETA.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -66,12 +66,38 @@
   },
   "allOf": [
     {
-      "if": { "properties": { "authorization": { "properties": { "decision": { "const": "DENY" } } } } },
-      "then": { "properties": { "mode": { "enum": ["simulation", "test"] } } }
+      "if": {
+        "type": "object",
+        "required": ["authorization"],
+        "properties": {
+          "authorization": {
+            "type": "object",
+            "required": ["decision"],
+            "properties": { "decision": { "const": "DENY" } }
+          }
+        }
+      },
+      "then": {
+        "required": ["mode"],
+        "properties": { "mode": { "type": "string", "enum": ["simulation", "test"] } }
+      }
     },
     {
-      "if": { "properties": { "authorization": { "properties": { "decision": { "const": "TEST_ONLY" } } } } },
-      "then": { "properties": { "mode": { "enum": ["simulation", "test"] } } }
+      "if": {
+        "type": "object",
+        "required": ["authorization"],
+        "properties": {
+          "authorization": {
+            "type": "object",
+            "required": ["decision"],
+            "properties": { "decision": { "const": "TEST_ONLY" } }
+          }
+        }
+      },
+      "then": {
+        "required": ["mode"],
+        "properties": { "mode": { "type": "string", "enum": ["simulation", "test"] } }
+      }
     }
   ]
 }
