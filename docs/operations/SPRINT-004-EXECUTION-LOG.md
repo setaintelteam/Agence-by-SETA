@@ -57,3 +57,37 @@
 3. Review dispatcher API compatibility and the approval-verifier contract before integration into any service boundary.
 4. Continue S4-03 adapter contracts and fixtures.
 5. Continue S4-04 audit-event schema and redaction rules.
+
+## 2026-12-10 — Implementation increment 3: adapter contract
+
+### Added
+- `schemas/adapters/adapter-contract-1.0.0.schema.json` — versioned descriptor, invocation, and result schema definitions.
+- `src/adapters/contract.mjs` — strict executable validators for descriptor, invocation, and result shapes.
+- `tests/adapters/contract.test.mjs` — valid/invalid modes, timeout bounds, required error shapes, cancellation status, side-effect claim restrictions, strict fields, and checked-in fixture coverage.
+- `examples/adapters/` — positive and negative descriptor/invocation fixtures plus success and timeout result fixtures.
+- `docs/operations/SPRINT-004-ADAPTER-CONTRACT.md` — runtime semantics and limitations.
+- `src/agence/index.mjs` exports the validators; dispatcher tests also cover a handler failure result.
+
+### Commits
+- Validator: `bd2b5639e6969893b41b490b0d7f8d32258373eb`
+- JSON Schema: `cbd50daa5cf4db0729b3f1fbcfcc644a37f46eb1`
+- Initial tests: `e0ddbd48cc66db555cd39bcf05d42fe13d48fd64`
+- Descriptor fixtures: `a98d72d380f6c50ceb38c827126caaa707c761d1`, `1c9094ac4e3f92ce40d59d5b9f4218964d9f10dd`
+- Strict validator/schema alignment: `5a8bc9dc77d8edb591cb8f3bc9d61178a352e635`
+- Validator exports: `22a3b13d84af8c8a230340c25d52dd2f7c5c38a5`
+- Invocation/result fixtures: `25133bf23bad6312ab29d78d535dd2f3722815f5`, `711a0f57836d39539a43bc0209c5796e578c8c0f`, `24cbd379ee0275adad36fa18a85e397bb4870c43`, `5c5b3b5340d98791da8eba942ba71180b2304349`
+- Fixture and strict-field tests: `f70332d19daa2b353e79cc2594d2d0c33fdf8d41`
+- Contract documentation: `1b1ced0bf2ec50e362253c3f2dda60e36ca140df`
+- Dispatcher handler-failure test: `0c7f1ccbe627ab00f37ee91ef25edcd5292452b0`
+
+### Verification state
+- Adapter contract code, schema, fixtures, and tests are committed.
+- **No test pass is claimed.** Attempted a clean shallow clone to run `npm test`, but this execution environment could not resolve `github.com`; the repository could not be downloaded for local execution.
+- Hosted GitHub Actions remains in the previously recorded `startup_failure` / deleted-workflow state.
+- Timeout and cancellation are declared contract semantics only. This increment does not implement hard interruption, sandboxing, or dispatcher-enforced timeout behavior.
+
+### Next actions
+1. Restore CI and obtain clean Node.js 20+ test evidence.
+2. Integrate descriptor validation into adapter registration and define invocation/result normalization in the dispatcher.
+3. Decide and test cooperative cancellation and timeout behavior without claiming hard interruption of arbitrary JavaScript.
+4. Continue S4-04 audit-event schema and redaction rules.
