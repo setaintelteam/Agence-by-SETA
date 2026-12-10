@@ -10,7 +10,7 @@ const fixture = JSON.parse(
 );
 
 const ajv = new Ajv2020({ allErrors: true, strict: true });
-addFormats(ajv);
+addFormats(ajv, { mode: "full" });
 const validate = ajv.compile(schema);
 
 function expectValid(name, value) {
