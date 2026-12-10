@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:sf001:idempotency-audit-event:1.0.0",
+  "title": "SF-001 Idempotency Audit Event 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_version","event_id","event_type","namespace_id","idempotency_key_digest","request_fingerprint","transition","prior_state","state","audit_correlation_id","occurred_at","evidence_refs","execution_authorized"],
+  "properties": {
+    "event_version": {"const":"1.0.0"},
+    "event_id": {"type":"string","minLength":1,"maxLength":200},
+    "event_type": {"const":"idempotency_lifecycle_transition_recorded"},
+    "namespace_id": {"type":"string","minLength":1,"maxLength":200},
+    "idempotency_key_digest": {"type":"string","pattern":"^sha256:[a-f0-9]{64}$"},
+    "request_fingerprint": {"type":"string","pattern":"^sha256:[a-f0-9]{64}$"},
+    "transition": {"enum":["claim_created","claim_reused_in_progress","completed","outcome_unknown","reconciled_completed","reconciled_failed_retryable","manual_review"]},
+    "prior_state": {"enum":["unseen","in_progress","outcome_unknown","failed_retryable"]},
+    "state": {"enum":["in_progress","completed","outcome_unknown","failed_retryable","manual_review"]},
+    "audit_correlation_id": {"type":"string","minLength":1,"maxLength":200},
+    "occurred_at": {"type":"string","format":"date-time"},
+    "evidence_refs": {"type":"array","uniqueItems":true,"items":{"type":"string","format":"uri"}},
+    "execution_authorized": {"const":false}
+  },
+  "allOf":[
+    {"if":{"properties":{"transition":{"const":"claim_created"}},"required":["transition"]},"then":{"properties":{"prior_state":{"const":"unseen"},"state":{"const":"in_progress"}}}},
+    {"if":{"properties":{"transition":{"const":"claim_reused_in_progress"}},"required":["transition"]},"then":{"properties":{"prior_state":{"const":"in_progress"},"state":{"const":"in_progress"}}}},
+    {"if":{"properties":{"transition":{"const":"completed"}},"required":["transition"]},"then":{"properties":{"prior_state":{"const":"in_progress"},"state":{"const":"completed"}}}},
+    {"if":{"properties":{"transition":{"const":"outcome_unknown"}},"required":["transition"]},"then":{"properties":{"prior_state":{"const":"in_progress"},"state":{"const":"outcome_unknown"}}}},
+    {"if":{"properties":{"transition":{"const":"reconciled_completed"}},"required":["transition"]},"then":{"properties":{"prior_state":{"const":"outcome_unknown"},"state":{"const":"completed"}}}},
+    {"if":{"properties":{"transition":{"const":"reconciled_failed_retryable"}},"required":["transition"]},"then":{"properties":{"prior_state":{"const":"outcome_unknown"},"state":{"const":"failed_retryable"}}}},
+    {"if":{"properties":{"transition":{"const":"manual_review"}},"required":["transition"]},"then":{"properties":{"prior_state":{"const":"outcome_unknown"},"state":{"const":"manual_review"}}}}
+  ]
+}
