@@ -5,13 +5,14 @@ import { validateSwarmPlan } from "../src/agents/validate-swarm-plan.mjs";
 import { validateAgentDefinition } from "../src/agents/validate-agent-definition.mjs";
 
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), "utf8"));
-const [agentSchema, swarmSchema, delegationSchema, grantSchema, contextPacketSchema, auditEventSchema, agentFixture, swarmFixture, delegationFixture, roleCatalogue] = await Promise.all([
+const [agentSchema, swarmSchema, delegationSchema, grantSchema, contextPacketSchema, auditEventSchema, schedulePlanSchema, agentFixture, swarmFixture, delegationFixture, roleCatalogue] = await Promise.all([
   readJson("../schemas/agent-definition/1.0.0.schema.json"),
   readJson("../schemas/agent-swarm/1.0.0.schema.json"),
   readJson("../schemas/agent-delegation/1.0.0.schema.json"),
   readJson("../schemas/agent-capability-grant/1.0.0.schema.json"),
   readJson("../schemas/agent-context-packet/1.0.0.schema.json"),
   readJson("../schemas/agent-audit-event/1.0.0.schema.json"),
+  readJson("../schemas/agent-schedule-plan/1.0.0.schema.json"),
   readJson("../examples/agent-swarm/research-agent-definition.json"),
   readJson("../examples/agent-swarm/test-only-swarm-plan.json"),
   readJson("../examples/agent-swarm/test-only-delegation.json"),
@@ -25,6 +26,7 @@ const validateDelegation = ajv.compile(delegationSchema);
 ajv.compile(grantSchema);
 ajv.compile(contextPacketSchema);
 ajv.compile(auditEventSchema);
+ajv.compile(schedulePlanSchema);
 console.log("PASS capability grant, context packet, and audit event schema compilation");
 let failed = false;
 for (const [label, valid, errors] of [
