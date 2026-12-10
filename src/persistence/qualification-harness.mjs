@@ -1,3 +1,7 @@
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
 const REQUIRED_METHODS = ["write", "read", "appendEvent", "readEvents", "cleanup"];
 
 function isRecord(value) {
@@ -34,15 +38,13 @@ async function execute(checks, id, title, operation) {
   }
 }
 
-function skipped(checks, id, title, capability) {
-  checks.push({ id, title, status: "skipped", reason: `adapter does not declare capability: ${capability}` });
+function skipped(checks, id, title, reason) {
+  checks.push({ id, title, status: "skipped", reason });
 }
 
 /**
- * Run backend-independent qualification checks against a caller-supplied adapter.
- * The adapter must isolate each run in a unique namespace. Passing these checks
- * is evidence only for the operations actually exercised; it does not establish
- * process/host/provider durability or production readiness.
+ * Runs behavioral checks only when the supplied namespace implements the
+ * required operation. Capability declarations alone never produce a pass.
  */
 export async function runPersistenceQualification(adapter, options = {}) {
   assertAdapter(adapter);
@@ -55,6 +57,7 @@ export async function runPersistenceQualification(adapter, options = {}) {
   assertNamespace(namespace);
   const checks = [];
   const prefix = `qualification/${runId}/`;
+  let backupDir;
 
   try {
     await execute(checks, "SFQ-001", "Write/read round trip", async () => {
@@ -105,32 +108,74 @@ export async function runPersistenceQualification(adapter, options = {}) {
       return { first_disposition: first.disposition, replay_disposition: second.disposition, persisted_event_count: observed.length };
     });
 
-    const optional = [
-      ["SFQ-002", "Process restart", "restart"],
-      ["SFQ-004", "Atomic transaction", "transactions"],
-      ["SFQ-006", "Backup/restore", "backup_restore"],
-      ["SFQ-007", "Interrupted write recovery", "fault_injection"],
-      ["SFQ-009", "Access control", "access_control"],
-      ["SFQ-010", "Retention/deletion", "retention"],
-      ["SFQ-011", "Export/import", "export_import"],
-      ["SFQ-012", "Capacity/limits", "capacity"]
+    if (typeof namespace.reopen === "function") {
+      await execute(checks, "SFQ-002", "Namespace reopen", async () => {
+        const key = `${prefix}reopen-marker`;
+        const expected = { run_id: runId, marker: "acknowledged-before-reopen" };
+        await namespace.write(key, expected);
+        const reopened = await namespace.reopen();
+        const actual = await reopened.read(key);
+        if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error("acknowledged value was not visible after namespace reopen");
+        return { key, expected, observed: actual, scope: "adapter reopen; not host restart" };
+      });
+    } else skipped(checks, "SFQ-002", "Namespace reopen", "namespace.reopen() not implemented");
+
+    if (typeof namespace.transact === "function") {
+      await execute(checks, "SFQ-004", "Atomic batch transaction", async () => {
+        const beforeKey = `${prefix}transaction-before`;
+        const afterKey = `${prefix}transaction-after`;
+        await namespace.write(beforeKey, "stable");
+        await namespace.transact([{ type: "put", key: afterKey, value: "committed" }, { type: "delete", key: beforeKey }]);
+        const before = await namespace.read(beforeKey);
+        const after = await namespace.read(afterKey);
+        if (before !== null || after !== "committed") throw new Error("transaction result did not match expected committed state");
+        return { before_key_after_commit: before, after_key_after_commit: after };
+      });
+    } else skipped(checks, "SFQ-004", "Atomic batch transaction", "namespace.transact() not implemented");
+
+    if (typeof namespace.backup === "function" && typeof namespace.restore === "function") {
+      await execute(checks, "SFQ-006", "Backup/restore integrity", async () => {
+        backupDir = await mkdtemp(join(tmpdir(), "sf001-qualification-backup-"));
+        const key = `${prefix}backup-marker`;
+        await namespace.write(key, { value: "before-backup" });
+        const manifest = await namespace.backup(backupDir);
+        await namespace.write(key, { value: "after-backup" });
+        await namespace.restore(backupDir);
+        const restored = await namespace.read(key);
+        if (restored?.value !== "before-backup") throw new Error("restored value did not match backup snapshot");
+        return { manifest, restored };
+      });
+    } else skipped(checks, "SFQ-006", "Backup/restore integrity", "namespace.backup() and restore() not implemented");
+
+    if (typeof namespace.simulateInterruptedWrite === "function" && typeof namespace.reopen === "function") {
+      await execute(checks, "SFQ-007", "Interrupted temporary-write recovery", async () => {
+        const key = `${prefix}interruption-marker`;
+        await namespace.write(key, "last-committed-value");
+        const injection = await namespace.simulateInterruptedWrite();
+        const reopened = await namespace.reopen();
+        const actual = await reopened.read(key);
+        if (actual !== "last-committed-value") throw new Error("last committed value was not preserved after interrupted temporary write");
+        return { injection, preserved_value: actual, scope: "abandoned pre-rename temporary file" };
+      });
+    } else skipped(checks, "SFQ-007", "Interrupted temporary-write recovery", "simulateInterruptedWrite() and reopen() not implemented");
+
+    const deferred = [
+      ["SFQ-009", "Access control", "access-control test plugin not implemented"],
+      ["SFQ-010", "Retention/deletion", "retention test plugin not implemented"],
+      ["SFQ-011", "Export/import", "export/import test plugin not implemented"],
+      ["SFQ-012", "Capacity/limits", "capacity test plugin not implemented"]
     ];
-    for (const [id, title, capability] of optional) {
-      if (adapter.capabilities[capability] === true) {
-        skipped(checks, id, title, `${capability} (adapter-specific qualification plugin not yet registered)`);
-      } else {
-        skipped(checks, id, title, capability);
-      }
-    }
+    for (const [id, title, reason] of deferred) skipped(checks, id, title, reason);
   } finally {
-    await namespace.cleanup(prefix);
+    try { await namespace.cleanup(prefix); }
+    finally { if (backupDir) await rm(backupDir, { recursive: true, force: true }); }
   }
 
   const passed = checks.filter(check => check.status === "passed").length;
   const failed = checks.filter(check => check.status === "failed").length;
   const skippedCount = checks.filter(check => check.status === "skipped").length;
   return {
-    report_version: "1.0.0",
+    report_version: "1.1.0",
     run_id: runId,
     backend: adapter.metadata,
     status: failed > 0 ? "failed" : "incomplete",
@@ -138,8 +183,9 @@ export async function runPersistenceQualification(adapter, options = {}) {
     checks,
     limitations: [
       "No durability claim follows from this harness alone.",
-      "Process restart, host failure, network partition, backup/restore, access control, retention, export/import, and capacity remain unqualified unless a dedicated adapter plugin supplies evidence.",
-      "A passing in-memory or simulation adapter run is harness verification, not durable-backend qualification."
+      "Namespace reopen is not a host restart or power-loss test.",
+      "Local backup artifacts do not establish independent/offsite backup availability.",
+      "A passing local filesystem adapter run does not establish multi-process, multi-host, network, regional, encryption-at-rest, or production readiness."
     ]
   };
 }
