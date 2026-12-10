@@ -179,3 +179,37 @@ test("does not turn a policy allow into execution authorization", () => {
   assert.equal(result.decision, "ALLOW");
   assert.equal(Object.hasOwn(result, "execution_authorized"), false);
 });
+
+
+test("treats the grant valid_from instant as inclusive", () => {
+  const grant = { ...base.grants[0], valid_from: base.now };
+  assert.equal(evaluateCapabilityRequest({ ...base, grants: [grant] }).decision, "ALLOW");
+});
+
+test("treats the grant expires_at instant as exclusive", () => {
+  const grant = { ...base.grants[0], expires_at: base.now };
+  assert.equal(evaluateCapabilityRequest({ ...base, grants: [grant] }).decision, "DENY");
+});
+
+test("ignores an expired deny grant and preserves a valid allow grant", () => {
+  const expiredDeny = {
+    ...base.grants[0],
+    grant_id: "grant-expired-deny",
+    effect: "deny",
+    valid_from: "2026-12-01T00:00:00Z",
+    expires_at: "2026-12-09T19:59:59Z"
+  };
+  const result = evaluateCapabilityRequest({ ...base, grants: [...base.grants, expiredDeny] });
+  assert.equal(result.decision, "ALLOW");
+});
+
+test("ignores a revoked deny grant and preserves a valid allow grant", () => {
+  const revokedDeny = {
+    ...base.grants[0],
+    grant_id: "grant-revoked-deny",
+    effect: "deny",
+    status: "revoked"
+  };
+  const result = evaluateCapabilityRequest({ ...base, grants: [...base.grants, revokedDeny] });
+  assert.equal(result.decision, "ALLOW");
+});
