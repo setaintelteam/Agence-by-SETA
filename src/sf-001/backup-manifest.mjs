@@ -32,7 +32,12 @@ export function canonicalJson(value) {
       return '[' + parts.join(',') + ']';
     }
     if (isPlainObject(item)) {
-      if (Reflect.ownKeys(item).some((key) => typeof key === 'symbol')) fail(location + ' contains a symbol key');
+      const ownKeys = Reflect.ownKeys(item);
+      if (ownKeys.some((key) => typeof key === 'symbol')) fail(location + ' contains a symbol key');
+      for (const key of ownKeys) {
+        const descriptor = Object.getOwnPropertyDescriptor(item, key);
+        if (!descriptor.enumerable || !Object.hasOwn(descriptor, 'value')) fail(location + '.' + key + ' is not a plain data property');
+      }
       if (seen.has(item)) fail(location + ' contains a circular reference');
       seen.add(item);
       const parts = Object.keys(item).sort().map((key) => {
@@ -85,7 +90,7 @@ function normalizeArtifacts(artifacts) {
     if (!Number.isSafeInteger(artifact.sizeBytes) || artifact.sizeBytes < 0) fail('invalid sizeBytes for ' + path);
     if (typeof artifact.sha256 !== 'string' || !HEX_256.test(artifact.sha256)) fail('invalid SHA-256 for ' + path);
     return { path, sizeBytes: artifact.sizeBytes, sha256: artifact.sha256 };
-  }).sort((a, b) => a.path.localeCompare(b.path));
+  }).sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
   for (let i = 1; i < normalized.length; i += 1) if (normalized[i - 1].path === normalized[i].path) fail('duplicate artifact path: ' + normalized[i].path);
   return normalized;
 }
