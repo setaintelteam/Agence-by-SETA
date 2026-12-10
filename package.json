@@ -9,10 +9,12 @@
     "console:dev": "node src/console/start.mjs",
     "validate:schema": "node scripts/validate-task-envelope-schema.mjs",
     "validate:registry": "node scripts/validate-operation-registry-schema.mjs",
-    "validate:all": "npm run validate:schema && npm run validate:registry && npm run validate:platform && npm run validate:agents && npm run test:agent-runtime && npm test",
+    "validate:all": "npm run validate:schema && npm run validate:registry && npm run validate:platform && npm run test:sf001 && npm run qualify:sf001 && npm run validate:agents && npm run test:agent-runtime && npm test",
     "validate:agents": "node scripts/validate-agent-orchestration.mjs",
     "test:agent-runtime": "node --test tests/agent-orchestration/*.test.mjs",
-    "validate:platform": "node scripts/validate-platform-foundation.mjs"
+    "validate:platform": "node scripts/validate-platform-foundation.mjs",
+    "test:sf001": "node --test tests/agent-orchestration/sf001-recovery-qualification.test.mjs",
+    "qualify:sf001": "node scripts/qualify-sf001-ledger.mjs"
   },
   "engines": {
     "node": ">=20"
