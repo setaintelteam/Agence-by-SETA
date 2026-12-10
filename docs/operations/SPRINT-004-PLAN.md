@@ -1,6 +1,6 @@
 # Sprint 004 — Execution-Class Integrity
 
-**Status:** Active; S4-A and S4-B committed; S4-C resource-record and adapter propagation slice authored.  
+**Status:** Active; S4-A and S4-B committed; S4-C JavaScript and native Haskell propagation source/tests authored; verification pending.  
 **Working branch:** `sprint-003-next-wave` (branch reconciliation is still required).  
 **Release status:** Not released. No production dispatch or physical execution is enabled.
 
@@ -31,6 +31,8 @@ Make simulation, virtual, physical, and unknown execution classes explicit and n
 - `src/execution/resource-allocation.mjs` and `tests/execution/resource-allocation.test.mjs`: versioned resource-allocation record helpers and tests.
 - `src/adapters/read-only-reference-adapter.mjs`: adapter descriptor version 1.1.0; explicit simulation-class fixture boundary; request/result class propagation; mismatch rejection.
 - `tests/adapters/read-only-reference-adapter.test.mjs`: legacy unknown preservation, simulation round-trip, and virtual/physical substitution tests.
+- `seta-vh/src/SETA/Types.hs` and `seta-vh/src/SETA/Engine.hs`: typed requested/observed execution classifications, class-boundary enforcement, and audit-event propagation.
+- `seta-vh/test/Main.hs`: native acceptance cases for virtual preservation, simulation/physical substitution rejection, physical evidence structure, and legacy unknown preservation.
 - `specs/agence/S4-C-RESOURCE-AND-ADAPTER-CLASSIFICATION-001.md`: contract and integration boundaries.
 
 ## Acceptance gates
@@ -38,7 +40,7 @@ Make simulation, virtual, physical, and unknown execution classes explicit and n
 - [x] Task-envelope v1.1 schema, validator integration, and explicit v1.0-to-v1.1 migration tests authored.
 - [x] Resource-allocation record helpers and adapter propagation tests authored.
 - [x] Negative substitution cases authored; clean execution still pending.
-- [ ] Native Haskell SETA-VH allocation types and tests carry the same class contract.
+- [x] Native Haskell SETA-VH allocation types and acceptance-test source carry the class contract; GHC/Cabal execution remains pending.
 - [ ] Schema and full repository tests pass in a clean checkout.
 - [ ] Hosted CI is green for the exact reviewed commit.
 - [ ] Architecture/security review approves evidence and physical execution boundary.
@@ -47,6 +49,6 @@ Make simulation, virtual, physical, and unknown execution classes explicit and n
 ## Maturity
 
 Classification and task-envelope artifacts: L2 (documented/testable contract; execution evidence pending).  
-Resource-allocation and adapter artifacts: L2 (implementation/test source authored; execution evidence pending).  
+Resource-allocation, adapter, and native Haskell SETA-VH artifacts: L2 (implementation/test source authored; execution evidence pending).  
 Trusted physical evidence verification: L0 pending.  
 Production authorization/dispatch: disabled.
