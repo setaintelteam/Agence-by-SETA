@@ -12,7 +12,6 @@ on:
       - "examples/**"
       - "scripts/**"
       - "package.json"
-      - "package-lock.json"
       - ".github/workflows/sprint-006-validation.yml"
   pull_request:
     branches: [main]
@@ -23,7 +22,6 @@ on:
       - "examples/**"
       - "scripts/**"
       - "package.json"
-      - "package-lock.json"
       - ".github/workflows/sprint-006-validation.yml"
   workflow_dispatch:
 
@@ -47,6 +45,6 @@ jobs:
         with:
           node-version: "22"
       - name: Install locked dependencies
-        run: npm ci --ignore-scripts --no-audit --no-fund
+        run: npm install --ignore-scripts --no-audit --no-fund
       - name: Run aggregate schema and Node validation
         run: npm run validate:all
