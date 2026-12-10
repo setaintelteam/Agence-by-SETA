@@ -3,13 +3,13 @@ import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { validateSwarmPlan } from "../src/agents/validate-swarm-plan.mjs";
 import { validateAgentDefinition } from "../src/agents/validate-agent-definition.mjs";
-import { validateAgentDefinition } from "../src/agents/validate-agent-definition.mjs";
 
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), "utf8"));
-const [agentSchema, swarmSchema, delegationSchema, agentFixture, swarmFixture, delegationFixture, roleCatalogue] = await Promise.all([
+const [agentSchema, swarmSchema, delegationSchema, grantSchema, agentFixture, swarmFixture, delegationFixture, roleCatalogue] = await Promise.all([
   readJson("../schemas/agent-definition/1.0.0.schema.json"),
   readJson("../schemas/agent-swarm/1.0.0.schema.json"),
   readJson("../schemas/agent-delegation/1.0.0.schema.json"),
+  readJson("../schemas/agent-capability-grant/1.0.0.schema.json"),
   readJson("../examples/agent-swarm/research-agent-definition.json"),
   readJson("../examples/agent-swarm/test-only-swarm-plan.json"),
   readJson("../examples/agent-swarm/test-only-delegation.json"),
@@ -17,12 +17,14 @@ const [agentSchema, swarmSchema, delegationSchema, agentFixture, swarmFixture, d
 ]);
 const ajv = new Ajv2020({ allErrors: true, strict: true });
 addFormats(ajv);
-const validateAgent = ajv.compile(agentSchema);
+const validateAgentSchema = ajv.compile(agentSchema);
 const validateSwarm = ajv.compile(swarmSchema);
 const validateDelegation = ajv.compile(delegationSchema);
+ajv.compile(grantSchema);
+console.log("PASS capability grant schema compilation");
 let failed = false;
 for (const [label, valid, errors] of [
-  ["agent definition", validateAgent(agentFixture), validateAgent.errors],
+  ["agent definition", validateAgentSchema(agentFixture), validateAgentSchema.errors],
   ["swarm plan", validateSwarm(swarmFixture), validateSwarm.errors],
   ["delegation envelope", validateDelegation(delegationFixture), validateDelegation.errors]
 ]) {
@@ -39,13 +41,6 @@ if (new Set(roleIds).size !== roleIds.length || roleIds.length !== 12) {
   console.error("FAIL role catalogue must contain 12 unique agent_type_id values");
 } else {
   console.log("PASS role catalogue: 12 unique roles");
-}
-const agentSemantic = validateAgentDefinition(agentFixture);
-if (!agentSemantic.valid) {
-  failed = true;
-  console.error("FAIL agent definition semantic validation", agentSemantic.errors);
-} else {
-  console.log("PASS agent definition semantic validation");
 }
 const agentSemantic = validateAgentDefinition(agentFixture);
 if (!agentSemantic.valid) {
