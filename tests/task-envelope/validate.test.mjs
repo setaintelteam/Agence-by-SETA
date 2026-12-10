@@ -60,3 +60,21 @@ test("rejects non-object payloads", () => {
   assert.equal(result.valid, false);
   assert.ok(result.errors.some(error => error.path === "$.payload" && error.code === "object_required"));
 });
+
+test("rejects impossible calendar dates", () => {
+  const result = validateTaskEnvelope({ ...fixture, created_at: "2026-02-30T20:00:00Z" });
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.path === "$.created_at" && error.code === "invalid_datetime"));
+});
+
+test("matches the schema policy_version maximum length", () => {
+  const result = validateTaskEnvelope({ ...fixture, policy_version: "p".repeat(101) });
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.path === "$.policy_version" && error.code === "invalid_string"));
+});
+
+test("rejects invalid timezone offsets", () => {
+  const result = validateTaskEnvelope({ ...fixture, created_at: "2026-12-09T20:00:00+25:00" });
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.path === "$.created_at" && error.code === "invalid_datetime"));
+});
