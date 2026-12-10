@@ -27,3 +27,8 @@ export {
   THREE_TRIT_ALU_OPERATIONS,
   THREE_TRIT_WIDTH
 } from "./three-trit-unit.mjs";
+
+export {
+  createTAMRegisterFile,
+  TAM_REGISTER_WORD_BOUNDS
+} from "./register-file.mjs";
