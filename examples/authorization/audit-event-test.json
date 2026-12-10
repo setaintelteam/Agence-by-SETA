@@ -1,0 +1,22 @@
+{
+  "event_version": "1.0.0",
+  "event_id": "AUDIT-EVENT-TEST-001",
+  "event_type": "authorization_decision_recorded",
+  "decision_id": "DECISION-TEST-001",
+  "decision_status": "test",
+  "decision": "deny",
+  "reason_code": "missing_or_out_of_scope_grant",
+  "principal_id": "TEST-MEMBER-001",
+  "operation_id": "docs.task.validate",
+  "registry_version": "1.0.0",
+  "policy_version": "1.0.0",
+  "resource_type": "repository",
+  "resource_id": "REPOSITORY-TEST-001",
+  "mode": "test",
+  "grant_ids": [],
+  "approval_evidence_refs": ["https://example.invalid/evidence/authorization-test"],
+  "request_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "evaluated_at": "2026-12-09T20:00:00Z",
+  "audit_correlation_id": "CORRELATION-TEST-001",
+  "execution_authorized": false
+}
