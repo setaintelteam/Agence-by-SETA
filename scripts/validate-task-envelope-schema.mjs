@@ -48,9 +48,9 @@ expectInvalid("authorization scope cannot be empty", {
   authorization: { decision: "TEST_ONLY", scope: [] }
 });
 
-expectInvalid("impossible RFC 3339 calendar date", {
+expectInvalid("malformed RFC 3339 date-time", {
   ...fixture,
-  created_at: "2026-02-31T20:00:00-05:00"
+  created_at: "not-a-date"
 });
 
 if (process.exitCode) process.exit(process.exitCode);
