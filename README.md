@@ -13,6 +13,7 @@ Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” T
 - [Sprint 001 plan](docs/operations/SPRINT-001-PLAN.md)
 - [Sprint 001 execution log](docs/operations/SPRINT-001-EXECUTION-LOG.md)
 - [Sprint 002 plan](docs/operations/SPRINT-002-PLAN.md)
+- [Sprint 003 reconciliation plan](docs/operations/SPRINT-003-RECONCILIATION-PLAN.md)
 - [console.seta foundation](console/README.md)
 
 ## Current engineering posture
