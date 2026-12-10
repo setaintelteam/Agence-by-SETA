@@ -52,6 +52,12 @@ export function createPersistentTaskCoordinator({ auditStore, dispatcher, adapte
       if (!dispatcherAdapter || dispatcherAdapter.version !== contract.version) {
         return response("REJECTED", { error: "dispatcher_adapter_version_mismatch" });
       }
+      const sameSet = (left = [], right = []) =>
+        left.length === right.length && [...left].sort().every((item, index) => item === [...right].sort()[index]);
+      if (!sameSet(dispatcherAdapter.required_capabilities, contract.requiredCapabilities) ||
+          !sameSet(dispatcherAdapter.supported_modes, contract.supportedModes)) {
+        return response("REJECTED", { error: "adapter_contract_metadata_mismatch" });
+      }
       if (!contract.supportedModes.includes(envelope.mode)) {
         return response("REJECTED", { error: "adapter_contract_mode_not_supported" });
       }
