@@ -12,7 +12,7 @@ const PRINCIPAL_TYPES = new Set(["human", "service", "agent", "system"]);
 const MODES = new Set(["simulation", "test", "live"]);
 const DECISIONS = new Set(["DENY", "TEST_ONLY", "APPROVED"]);
 const TASK_TYPE = /^[a-z0-9][a-z0-9._:-]*$/;
-const RFC3339 = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
+const RFC3339 = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d+)?(Z|([+-])(\d{2}):(\d{2}))$/;
 
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -34,7 +34,31 @@ function requireString(value, path, errors, { min = 1, max = 200, pattern } = {}
 
 function requireTimestamp(value, path, errors, optional = false) {
   if (optional && value === undefined) return;
-  if (typeof value !== "string" || !RFC3339.test(value) || Number.isNaN(Date.parse(value))) {
+  if (typeof value !== "string") {
+    errors.push({ path, code: "invalid_datetime" });
+    return;
+  }
+  const match = RFC3339.exec(value);
+  if (!match) {
+    errors.push({ path, code: "invalid_datetime" });
+    return;
+  }
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const hour = Number(match[4]);
+  const minute = Number(match[5]);
+  const second = Number(match[6]);
+  const leapYear = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  const monthDays = [31, leapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const offsetHour = match[9] === undefined ? 0 : Number(match[9]);
+  const offsetMinute = match[10] === undefined ? 0 : Number(match[10]);
+  const calendarValid =
+    month >= 1 && month <= 12 &&
+    day >= 1 && day <= (monthDays[month - 1] ?? 0) &&
+    hour <= 23 && minute <= 59 && second <= 59 &&
+    offsetHour <= 23 && offsetMinute <= 59;
+  if (!calendarValid || Number.isNaN(Date.parse(value))) {
     errors.push({ path, code: "invalid_datetime" });
   }
 }
