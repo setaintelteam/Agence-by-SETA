@@ -51,3 +51,12 @@ test("rejects impossible event timestamps", () => {
 test("rejects unknown states", () => {
   assert.equal(transitionTaskState(task, "TELEPORTED", event).error, "unknown_next_state");
 });
+
+test("TIMED_OUT is a terminal state reachable from RUNNING", () => {
+  assert.equal(canTransition("RUNNING", "TIMED_OUT"), true);
+  assert.equal(canTransition("TIMED_OUT", "RUNNING"), false);
+  const running = { ...task, status: "RUNNING", events: [] };
+  const result = transitionTaskState(running, "TIMED_OUT", event);
+  assert.equal(result.ok, true);
+  assert.equal(result.task.status, "TIMED_OUT");
+});
