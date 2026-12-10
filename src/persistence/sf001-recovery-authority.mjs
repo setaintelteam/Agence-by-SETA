@@ -104,7 +104,7 @@ export function createSf001RecoveryAuthority({ store, approvers, threshold, cloc
         record.previous_hash !== previousHash || !HASH.test(record.hash) ||
         !Array.isArray(record.approvals) || record.threshold !== threshold ||
         !["authorized","denied"].includes(record.decision) ||
-        !["quorum_met","quorum_not_met","proposal_expired"].includes(record.reason_code)) {
+        !["quorum_met","quorum_not_met","proposal_expired","proposal_not_yet_valid"].includes(record.reason_code)) {
       throw new Error("invalid recovery audit record at sequence " + sequence);
     }
     proposalBody(record.proposal);
@@ -117,8 +117,13 @@ export function createSf001RecoveryAuthority({ store, approvers, threshold, cloc
     }
     const { hash, ...body } = record;
     if (digest(body) !== hash) throw new Error("recovery audit hash mismatch at sequence " + sequence);
-    const expected = record.reason_code === "quorum_met" &&
-      record.approvals.length >= threshold ? "authorized" : "denied";
+    if (record.reason_code === "quorum_met" && record.approvals.length < threshold) {
+      throw new Error("recovery quorum evidence is insufficient");
+    }
+    if (record.reason_code === "quorum_not_met" && record.approvals.length >= threshold) {
+      throw new Error("recovery quorum reason conflicts with approval evidence");
+    }
+    const expected = record.reason_code === "quorum_met" ? "authorized" : "denied";
     if (record.decision !== expected) throw new Error("recovery decision does not match quorum evidence");
   }
 
@@ -153,8 +158,10 @@ export function createSf001RecoveryAuthority({ store, approvers, threshold, cloc
         }
         const now = clock();
         if (!(now instanceof Date) || Number.isNaN(now.getTime())) throw new TypeError("clock must return a valid Date");
-        const expired = now.getTime() > Date.parse(proposal.expires_at);
-        const reasonCode = expired ? "proposal_expired" :
+        const issuedAt = Date.parse(proposal.issued_at);
+        const expiresAt = Date.parse(proposal.expires_at);
+        const reasonCode = now.getTime() < issuedAt ? "proposal_not_yet_valid" :
+          now.getTime() >= expiresAt ? "proposal_expired" :
           accepted.length >= threshold ? "quorum_met" : "quorum_not_met";
         const decision = reasonCode === "quorum_met" ? "authorized" : "denied";
         const recordBody = {
