@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "swarm_id": "SWARM-TEST-001",
+  "root_trace_id": "TRACE-TEST-001",
+  "execution_classification": {
+    "version": "1.0.0",
+    "class": "simulation",
+    "evidence_refs": []
+  },
+  "limits": {
+    "max_depth": 4,
+    "max_children_per_node": 8,
+    "max_nodes": 32,
+    "max_retries": 2,
+    "budget_units": 100
+  },
+  "nodes": [
+    {
+      "task_id": "TASK-ROOT-001",
+      "parent_task_id": null,
+      "agent_type_id": "agence-orchestrator",
+      "role_version": "0.1.0",
+      "depends_on": [],
+      "capability_refs": ["task.plan", "task.delegate"],
+      "acceptance_criteria": ["A finite plan is produced", "No dispatch is performed"],
+      "budget_units": 10
+    },
+    {
+      "task_id": "TASK-RESEARCH-001",
+      "parent_task_id": "TASK-ROOT-001",
+      "agent_type_id": "research-agent",
+      "role_version": "0.1.0",
+      "depends_on": [],
+      "capability_refs": ["source.read"],
+      "acceptance_criteria": ["Sources are recorded with provenance"],
+      "budget_units": 20
+    },
+    {
+      "task_id": "TASK-VERIFY-001",
+      "parent_task_id": "TASK-ROOT-001",
+      "agent_type_id": "independent-verifier",
+      "role_version": "0.1.0",
+      "depends_on": ["TASK-RESEARCH-001"],
+      "capability_refs": ["result.verify"],
+      "acceptance_criteria": ["Research result is checked independently"],
+      "budget_units": 10
+    }
+  ],
+  "dispatch_authorized": false
+}
