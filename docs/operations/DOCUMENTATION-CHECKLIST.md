@@ -43,6 +43,7 @@
 - [ ] OpenAPI/API surface specification for service endpoints and error responses.
 - [ ] Versioning, compatibility, deprecation, and migration policy for all public contracts.
 - [x] Initial operation/capability registry contract — `docs/governance/OPERATION-AND-CAPABILITY-REGISTRY-001.md` (proposal only; no legacy numeric meanings assigned).
+- [x] Draft operation-registry JSON Schema and proposed fixture — `schemas/operation-registry/` and `examples/operation-registry/` (structural checks only; Ajv conformance and negative fixtures open).
 - [ ] Approved task-type catalogue and reviewed numeric compatibility mappings.
 - [ ] Result/evidence envelope and canonical evidence-reference format.
 - [x] Standards-based Draft 2020-12 schema validation script exists — `scripts/validate-task-envelope-schema.mjs`; hosted execution and broader fuzz/property coverage remain open.
