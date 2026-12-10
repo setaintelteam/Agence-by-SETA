@@ -93,3 +93,18 @@ Adapter-specific tests are added at `tests/persistence/filesystem-json.test.mjs`
 - ignored abandoned temporary files after an interrupted pre-rename write.
 
 These tests are committed but have not yet been executed in hosted CI. The separate-process test is not a host-restart or power-loss test. The adapter is not selected as SF-001's production backend and does not establish multi-process or multi-host safety, encryption at rest, network partition tolerance, storage-service availability, regional recovery, or production readiness. Backup/restore currently validates a local artifact format, not an independently stored or offsite backup service.
+
+
+## 9. Harness integration — expanded behavioral checks
+
+The runner is now version 1.1.0 and executes optional checks when the namespace actually implements the required methods. A capability flag alone never causes a check to pass.
+
+The filesystem adapter exposes namespace reopen, batch transaction, backup/restore, and abandoned-temporary-write injection. The integrated runner exercises:
+- SFQ-002 — namespace reopen and visibility of an acknowledged value (not a host restart);
+- SFQ-004 — batch transaction state transition;
+- SFQ-006 — local backup, restore, and value comparison;
+- SFQ-007 — recovery of the last committed snapshot after an abandoned pre-rename temporary file.
+
+The integrated adapter test expects eight checks to pass and four to remain skipped (access control, retention, export/import, and capacity). This is an expected test assertion, not an observed test result. The new integration test has been committed but has not yet been executed.
+
+The adapter concurrency metadata was narrowed to `single-namespace-instance-serialized-writes`. Separate adapter instances and multiple processes are not protected by a shared lock and must not be treated as concurrency-qualified.
