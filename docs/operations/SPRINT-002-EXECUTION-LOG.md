@@ -220,3 +220,12 @@ Sprint 001 issues #4–#7 remain open until their acceptance criteria are met. T
 - Added tests for successful signing/verification, post-signing tampering, unknown-key handling, malformed checkpoint/envelope rejection, canonical Base64, and invalid key inputs.
 - Updated the SF-001 architecture specification and documentation index. Production key custody, public-key distribution, rotation, revocation, trusted time, and independent checkpoint-service qualification remain open.
 - Tests are committed but have not been executed. No local test pass or hosted CI pass is claimed. All work remains on sprint-004/active-execution; main and production services are untouched.
+
+
+## SF-001 integrated signed checkpoint service and key lifecycle — 2026-12-10
+
+- Added createSf001SignedCheckpointService() to integrate the Ed25519 envelope with the ledger and independently injected checkpoint store. Recording requires full-chain ledger verification; verification checks signature trust before validating the complete current ledger and anchored head.
+- The injected key resolver exposes active, retired, and revoked lifecycle states. Active keys verify and may be used for signing; retired keys remain valid for historical signatures; revoked keys are rejected. Rotation uses a new signing key while retaining the former public key as retired, then records a new checkpoint under the new key.
+- Added integration tests for ledger-backed signed checkpoint creation/verification, retired-key verification and rotation, revoked-key rejection, and refusal to sign a corrupted ledger.
+- Updated the architecture specification with the service contract and lifecycle policy. The key registry, secure key custody, revocation authority, and independent storage operations remain deployment responsibilities.
+- Tests are committed but unexecuted. No local test pass or hosted CI pass is claimed. All work remains on sprint-004/active-execution; main and production integrations remain untouched.
