@@ -18,7 +18,7 @@
 - Canonical JSON serialization with recursively sorted object keys.
 - SHA-256 bundle checksum.
 - Provenance binding for auditor format/version, source formats, source sequence numbers, and head hashes.
-- Strict top-level bundle structure and report/finding validation.
+- Strict top-level and nested report structure, finding/count validation, canonical ISO timestamp validation, and provenance/report consistency checks.
 - Checksum verification and provenance/report consistency checks.
 - Explicit caller-supplied, untrusted timestamp labeling.
 - Refusal to export an invalid source audit report.
