@@ -13,44 +13,51 @@ const ajv = new Ajv2020({ allErrors: true, strict: true });
 addFormats(ajv);
 const validate = ajv.compile(schema);
 
-function expectValid(name, value) {
-  if (!validate(value)) {
-    console.error(`FAIL: ${name}`, validate.errors);
-    process.exitCode = 1;
-  } else {
+const approvedLive = {
+  ...fixture,
+  task_id: "SETA-TASK-APPROVED-LIVE-SCHEMA-ONLY",
+  idempotency_key: "SETA-IDEMPOTENCY-APPROVED-LIVE-SCHEMA-ONLY",
+  mode: "live",
+  authorization: {
+    decision: "APPROVED",
+    scope: ["docs.validate"],
+    approver: "TEST-APPROVER",
+    approved_at: "2026-12-09T20:00:00Z",
+    expires_at: "2026-12-10T20:00:00Z"
+  }
+};
+
+const cases = [
+  ["valid TEST_ONLY fixture", fixture, true],
+  ["valid APPROVED live envelope structurally (not execution permission)", approvedLive, true],
+  ["reject missing task_id", without(fixture, "task_id"), false],
+  ["reject unknown top-level property", { ...fixture, surprise: true }, false],
+  ["reject invalid task type", { ...fixture, task_type: "Bad Task Type" }, false],
+  ["reject unsupported principal type", { ...fixture, actor: { ...fixture.actor, principal_type: "unknown" } }, false],
+  ["reject TEST_ONLY with live mode", { ...fixture, mode: "live" }, false],
+  ["reject DENY with live mode", { ...fixture, mode: "live", authorization: { ...fixture.authorization, decision: "DENY" } }, false],
+  ["reject empty authorization scope", { ...fixture, authorization: { ...fixture.authorization, scope: [] } }, false],
+  ["reject APPROVED without approver and time bounds", { ...fixture, authorization: { decision: "APPROVED", scope: ["docs.validate"] } }, false],
+  ["reject impossible RFC 3339 calendar date", { ...fixture, created_at: "2026-02-31T20:00:00-05:00" }, false],
+  ["reject duplicate capability entries", { ...fixture, requested_capabilities: ["docs.validate", "docs.validate"] }, false]
+];
+
+function without(value, key) {
+  const copy = { ...value };
+  delete copy[key];
+  return copy;
+}
+
+let failures = 0;
+for (const [name, value, expected] of cases) {
+  const valid = validate(value);
+  if (valid === expected) {
     console.log(`PASS: ${name}`);
+  } else {
+    failures += 1;
+    console.error(`FAIL: ${name}`, validate.errors ?? []);
   }
 }
 
-function expectInvalid(name, value) {
-  if (validate(value)) {
-    console.error(`FAIL: ${name} unexpectedly validated`);
-    process.exitCode = 1;
-  } else {
-    console.log(`PASS: ${name}`);
-  }
-}
-
-expectValid("TEST_ONLY fixture", fixture);
-expectInvalid("TEST_ONLY cannot use live mode", { ...fixture, mode: "live" });
-
-const missingTaskId = { ...fixture };
-delete missingTaskId.task_id;
-expectInvalid("required task_id", missingTaskId);
-
-expectInvalid("APPROVED requires approver and time bounds", {
-  ...fixture,
-  authorization: { decision: "APPROVED", scope: ["docs.validate"] }
-});
-
-expectInvalid("authorization scope cannot be empty", {
-  ...fixture,
-  authorization: { decision: "TEST_ONLY", scope: [] }
-});
-
-expectInvalid("impossible RFC 3339 calendar date", {
-  ...fixture,
-  created_at: "2026-02-31T20:00:00-05:00"
-});
-
-if (process.exitCode) process.exit(process.exitCode);
+console.log(`Schema validation: ${cases.length - failures}/${cases.length} cases passed.`);
+if (failures > 0) process.exitCode = 1;
