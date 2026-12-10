@@ -196,3 +196,12 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Obtain successful hosted CI evidence for the aggregate suite.
 
 **Boundary:** semantic validation does not authenticate identities, verify signatures, establish grant/approval authority, check authoritative revocation, or provide durable audit. It is not a production authorization boundary.
+
+
+## Sprint 003 S3-E traceability additions
+
+- [x] Initial Agence/SETA architecture and product traceability crosswalk authored — `docs/architecture/SETA-ARCHITECTURE-TRACEABILITY-001.md`.
+- [x] Agence Core, SREEK OS, TRINE, TRIKA, SF-001, ATLAS, FVGPU-001, and authorization governance included with conservative maturity and evidence boundaries.
+- [x] Unknown canonical specification paths and open architecture decisions explicitly marked for inventory/review.
+- [ ] Architecture owner review and canonical path inventory for TRIKA, ATLAS, and FVGPU-001.
+- [ ] Add decision owners, alternatives, dates, and evidence as open decisions are resolved.
