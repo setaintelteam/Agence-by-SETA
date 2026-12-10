@@ -27,6 +27,7 @@
 - [x] Control-plane/data-plane distinction and adapter boundary — reference architecture.
 - [x] Make adapter mapping and unresolved numeric mappings — `docs/architecture/MAKE-TASK-ENVELOPE-ADAPTER-MAPPING.md`.
 - [ ] Component-level diagrams and sequence diagrams for intake, validation, authorization, dispatch, execution, result, and audit.
+- [x] Initial architecture decision register artifact — `docs/architecture/DECISION-REGISTER-001.md` (decisions remain open).
 - [ ] Runtime/deployment decision record, including explicit alternatives and selection rationale.
 - [ ] Queue, retry, timeout, cancellation, concurrency, and idempotency architecture.
 - [ ] Failure-mode and dependency map.
@@ -51,7 +52,8 @@
 
 - [x] Safe execution modes and maturity gates — `docs/governance/SAFE-EXECUTION-AND-MATURITY.md`.
 - [x] Explicit distinction between TEST_ONLY, simulation, test, and live posture in current design records.
-- [ ] Identity issuer, principal lifecycle, verification, expiry, and revocation contract.
+- [x] Initial identity/authorization trust-model artifact — `docs/governance/IDENTITY-AUTHORIZATION-TRUST-MODEL-001.md` (requirements only; no issuer selected).
+- [ ] Identity issuer, principal lifecycle, verification, expiry, and revocation implementation/verification.
 - [ ] Permission/capability model and scope evaluation rules.
 - [ ] Human approval workflow, approver authority, expiry, and revocation.
 - [ ] Threat model, abuse cases, data classification, privacy, and retention policy.
@@ -64,7 +66,8 @@
 
 - [x] Make mapping design and blockers — architecture mapping document.
 - [ ] Stable Make operation/mode/permission code registries.
-- [ ] Adapter interface specification and conformance test suite.
+- [x] Initial provider adapter contract artifact — `docs/architecture/PROVIDER-ADAPTER-CONTRACT-001.md` (not yet certified).
+- [ ] Adapter interface implementation and conformance test suite.
 - [ ] Model-provider adapter contract: request/response, tool calls, streaming, usage, timeout, errors, and fallback policy.
 - [ ] Tool-provider adapter contract: scopes, permissions, idempotency, rate limits, and side-effect classification.
 - [ ] Read-only reference adapter and end-to-end test.
@@ -77,6 +80,7 @@
 - [x] SF-001 ledger and persistence contract exists — `specs/sf-001/`.
 - [ ] Data model, consistency guarantees, transaction boundaries, and conflict policy.
 - [ ] Retention, backup, restore, export, deletion, and disaster-recovery procedures.
+- [x] SF-001 persistence qualification plan — `specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md`.
 - [ ] Qualification suite proving write/read integrity, durability, recovery, concurrency, and auditability.
 - [ ] Clear distinction between virtual storage model, local test fixtures, and a verified durable backend.
 
@@ -135,3 +139,13 @@
 ## Change control
 
 Update this checklist in the same pull request as the deliverable it tracks. For every item closed, add the source path and, where applicable, a test/run/commit/evidence link. Keep unresolved decisions visible rather than silently choosing defaults.
+
+
+## Sprint 002 tracking
+
+- [x] Sprint 002 plan created — `docs/operations/SPRINT-002-PLAN.md`.
+- [x] Initial architecture decision register created — decisions remain open.
+- [x] Initial identity/authorization trust model created — requirements only.
+- [x] Initial provider adapter contract created — implementation and conformance remain open.
+- [x] SF-001 persistence qualification plan created — no backend is certified.
+- [ ] Sprint 002 acceptance criteria and carryover issues closed with evidence.
