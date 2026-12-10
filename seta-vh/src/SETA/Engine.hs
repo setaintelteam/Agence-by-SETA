@@ -13,6 +13,7 @@ module SETA.Engine
   , findAllocation
   ) where
 
+import Data.Char (isSpace)
 import SETA.Types
 import SETA.StateMachine (transition)
 import TRINE.Arithmetic
@@ -48,7 +49,7 @@ findAllocation wanted ledger =
 
 validateAction :: String -> Integer -> Either EngineError ()
 validateAction actor timestamp
-  | null actor = Left InvalidActor
+  | null actor || all isSpace actor = Left InvalidActor
   | timestamp < 0 = Left InvalidTimestamp
   | otherwise = Right ()
 
