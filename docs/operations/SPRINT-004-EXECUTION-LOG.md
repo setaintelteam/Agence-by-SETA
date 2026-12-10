@@ -91,3 +91,31 @@
 2. Integrate descriptor validation into adapter registration and define invocation/result normalization in the dispatcher.
 3. Decide and test cooperative cancellation and timeout behavior without claiming hard interruption of arbitrary JavaScript.
 4. Continue S4-04 audit-event schema and redaction rules.
+
+## 2026-12-10 — Implementation increment 4: dispatcher contract integration
+
+### Changed
+- Adapter registration now requires a valid versioned 1.0.0 descriptor; legacy unversioned registrations are rejected.
+- Adapter policy and capability evaluation now read required capabilities and supported modes from the validated immutable descriptor.
+- The dispatcher passes a frozen, normalized invocation containing contract version, task/adapter IDs, idempotency key, test/simulation mode, frozen payload, and declared deadline.
+- Handler output and errors are normalized into versioned result records and checked by the result validator before being returned.
+- Adapter listing now exposes the descriptor's stable metadata.
+- Dispatcher tests now cover invalid/legacy descriptors, normalized invocation immutability, deadline shape, and normalized result metadata.
+
+### Commit
+- Dispatcher integration: `e4ac5f059f0a8f4d43a72efa6e4a1062474c4794`
+- Dispatcher tests: `e31514291f4badf51c37f0ed32075ddc25a25d8d`
+- Wall-clock-independent deadline assertion: `387017deb6757ad02a2a0f9f546a3d39f286d69f`
+
+### Runtime limits
+- The dispatcher currently creates a deadline timestamp but does not enforce a timer or abort a running handler. `timeout_ms` is not yet an execution guarantee.
+- Cooperative cancellation is not yet wired to an AbortSignal.
+- Adapter handlers remain trusted in-process JavaScript and are not sandboxed.
+- No external side-effect proof is provided; normalized results use `side_effects: "not_claimed"`.
+- Test execution remains pending; this commit is not evidence of a passing test suite.
+
+### Next actions
+1. Add a cooperative AbortSignal and bounded execution behavior, documenting that arbitrary JavaScript cannot be forcibly stopped.
+2. Extend lifecycle states to represent timeout/cancellation correctly and test race conditions.
+3. Run the complete test suite after CI is restored.
+4. Continue S4-04 audit-event schema and redaction requirements.
