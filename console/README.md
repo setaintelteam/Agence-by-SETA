@@ -1,6 +1,6 @@
 # console.seta — Control Plane Foundation 001
 
-**Maturity:** L3 for the local development API and automated tests after CI verification; production control plane remains L1–L2.
+**Maturity:** L4 for the local development API and automated tests; production control plane remains L1–L2.
 **Purpose:** Provide one governed administrative interface for discovering SETA services, inspecting their declared maturity, and accepting validated test-only task envelopes.
 
 ## What is implemented in this branch
