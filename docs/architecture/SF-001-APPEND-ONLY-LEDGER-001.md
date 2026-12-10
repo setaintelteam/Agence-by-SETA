@@ -46,7 +46,7 @@ Object keys are recursively sorted before hashing. Non-finite numbers, undefined
 
 `createFilesystemSf001LedgerStore()` adapts the filesystem namespace's append-only log operations to the ledger store contract. The adapter persists logs separately from ordinary key/value data and exposes only append/read operations through this bridge. The filesystem adapter itself still supports generic state restore and cleanup; this is not tamper-proof immutability against a privileged local operator.
 
-`createSf001IntegrityCheckpoint()` records `{sequence, head_hash}` through an injected checkpoint store. The checkpoint store must be separately administered and retained from the ledger store. Verification detects truncation or replacement that no longer contains the anchored hash at the anchored sequence. The module cannot prove that two stores are operationally independent, prevent checkpoint-store rollback, or authenticate the checkpoint writer. A production deployment must select and qualify a genuinely independent checkpoint service and access policy.
+`createSf001IntegrityCheckpoint()` records `{sequence, head_hash}` through an injected checkpoint store. The checkpoint store must be separately administered and retained from the ledger store. Checkpoint creation first requires a successful full-chain ledger verification. Checkpoint verification also verifies the entire current ledger before comparing the anchored sequence/hash, returning `ledger_invalid` if any current record fails chain verification. After a healthy chain is established, verification detects truncation or replacement that no longer contains the anchored hash at the anchored sequence. The module cannot prove that two stores are operationally independent, prevent checkpoint-store rollback, or authenticate the checkpoint writer. A production deployment must select and qualify a genuinely independent checkpoint service and access policy.
 
 ## 6. Test coverage added
 
@@ -68,7 +68,7 @@ The tests are committed; execution results must be recorded separately after a r
 
 Additional committed integration coverage:
 - `tests/persistence/sf001-ledger-store.test.mjs`: namespace reopen, replay idempotency, stale-head rejection under concurrent ledger instances, and log isolation.
-- `tests/persistence/sf001-checkpoint.test.mjs`: checkpoint write/verify, truncation detection, monotonic checkpoint enforcement, and missing-checkpoint reporting.
+- `tests/persistence/sf001-checkpoint.test.mjs`: checkpoint write/verify, truncation detection, monotonic checkpoint enforcement, missing-checkpoint reporting, and malformed-checkpoint rejection.
 
 These tests are not yet executed; no pass claim is made.
 
