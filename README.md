@@ -70,10 +70,22 @@ A maturity claim must link to evidence (commit, test output, integration record,
 │   ├── governance/
 │   └── operations/
 ├── schemas/
+│   └── task-envelope/
 ├── specs/
+│   ├── agence/
+│   ├── trine/
+│   ├── trika/
+│   ├── sf-001/
+│   ├── sreek-os/
+│   ├── atlas/       # planned; Sprint 1 audit did not find expected architecture files
+│   └── fvgpu/
 ├── examples/
 ├── src/
+│   ├── console/
+│   └── task-envelope/
 ├── tests/
+│   ├── console/
+│   └── task-envelope/
 ├── trine/
 ├── seta-vh/
 └── .github/workflows/
