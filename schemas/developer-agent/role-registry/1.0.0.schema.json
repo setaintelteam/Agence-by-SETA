@@ -77,5 +77,119 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "properties": {
+        "roles": {
+          "contains": {
+            "properties": {
+              "role_id": {
+                "const": "lead_developer"
+              }
+            },
+            "required": [
+              "role_id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "roles": {
+          "contains": {
+            "properties": {
+              "role_id": {
+                "const": "architect"
+              }
+            },
+            "required": [
+              "role_id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "roles": {
+          "contains": {
+            "properties": {
+              "role_id": {
+                "const": "researcher"
+              }
+            },
+            "required": [
+              "role_id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "roles": {
+          "contains": {
+            "properties": {
+              "role_id": {
+                "const": "implementer"
+              }
+            },
+            "required": [
+              "role_id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "roles": {
+          "contains": {
+            "properties": {
+              "role_id": {
+                "const": "tester"
+              }
+            },
+            "required": [
+              "role_id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "roles": {
+          "contains": {
+            "properties": {
+              "role_id": {
+                "const": "security_reviewer"
+              }
+            },
+            "required": [
+              "role_id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "roles": {
+          "contains": {
+            "properties": {
+              "role_id": {
+                "const": "documentarian"
+              }
+            },
+            "required": [
+              "role_id"
+            ]
+          }
+        }
+      }
+    }
+  ]
 }
