@@ -60,7 +60,8 @@
           "type": "array",
           "items": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9]*(\\\\.[a-z][a-z0-9]*)+$"
           },
           "uniqueItems": true
         },
@@ -68,7 +69,8 @@
           "type": "array",
           "items": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9]*(\\\\.[a-z][a-z0-9]*)+$"
           },
           "uniqueItems": true
         },
