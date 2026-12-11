@@ -10,6 +10,9 @@ Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” T
 
 - [Documentation index](docs/README.md)
 - [Documentation completion checklist](docs/operations/DOCUMENTATION-CHECKLIST.md)
+- [Five-sprint programme plan — 40 planned hours](docs/operations/SETA-FIVE-SPRINT-PROGRAMME-005.md)
+- [Five-sprint programme execution log](docs/operations/SETA-FIVE-SPRINT-PROGRAMME-005-EXECUTION-LOG.md)
+- [SETA ecosystem architecture and evidence crosswalk](docs/architecture/SETA-ECOSYSTEM-CROSSWALK-001.md)
 - [Sprint 001 plan](docs/operations/SPRINT-001-PLAN.md)
 - [Sprint 001 execution log](docs/operations/SPRINT-001-EXECUTION-LOG.md)
 - [Sprint 002 plan](docs/operations/SPRINT-002-PLAN.md)
@@ -53,7 +56,7 @@ A maturity claim must link to evidence (commit, test output, integration record,
 - **TRIKA:** threefold language, isolation boundaries, and typed ownership model.
 - **SF-001:** arithmetic ledger and virtual storage contract; durable persistence remains unverified until a backend passes qualification tests.
 - **SREEK OS:** desktop/session architecture; existing test-only gateway is not a production desktop.
-- **ATLAS:** simulation and repository/workflow coordination; no physical-world or GPU capability is implied.
+- **ATLAS:** simulation and repository/workflow coordination; the README layout references `specs/atlas/`, but the Sprint 1 audit did not find the referenced ATLAS architecture files. A dedicated specification is a Sprint 3 priority.
 - **FVGPU-001:** virtual GPU request and allocation simulation only unless separately verified hardware integration is documented.
 
 ## Repository layout
@@ -67,22 +70,10 @@ A maturity claim must link to evidence (commit, test output, integration record,
 │   ├── governance/
 │   └── operations/
 ├── schemas/
-│   └── task-envelope/
 ├── specs/
-│   ├── agence/
-│   ├── trine/
-│   ├── trika/
-│   ├── sf-001/
-│   ├── sreek-os/
-│   ├── atlas/
-│   └── fvgpu/
 ├── examples/
 ├── src/
-│   ├── console/
-│   └── task-envelope/
 ├── tests/
-│   ├── console/
-│   └── task-envelope/
 ├── trine/
 ├── seta-vh/
 └── .github/workflows/
@@ -97,21 +88,22 @@ A maturity claim must link to evidence (commit, test output, integration record,
 5. Add machine-readable schemas, examples, and validation tests.
 6. Integrate Make only after the contracts are stable; keep scenarios inactive until test evidence is reviewed.
 
-
 ## Current implementation snapshot
 
 | Component | Current maturity | Evidence / limitation |
 |---|---|---|
 | Task Envelope v1 specification | L2 | Versioned contract and JSON Schema committed. |
 | Task Envelope validator | L3 | Dependency-free Node.js implementation committed. |
-| Task Envelope tests | L3 | 14 envelope tests passed in a local Node.js v22.16.0 harness; an Ajv Draft 2020-12 validation script is committed; hosted CI has not yet run. |
-| Task lifecycle state machine | L3 | Deterministic transition helper and 8 tests; all 22 repository tests passed in the local harness. |
+| Task Envelope tests | L3 | 14 envelope tests passed in a local Node.js v22.16.0 harness; hosted CI status must be checked against current commit. |
+| Task lifecycle state machine | L3 | Deterministic transition helper and 8 tests; prior local harness recorded 22 passing tests. |
 | Agence reference architecture | L2 | Logical components and adapter contract documented. |
-| console.seta local API | L4 (local development slice) | 32/32 repository Node.js tests passed in GitHub Actions; production identity, durable storage, UI, and dispatch remain unimplemented. |
+| console.seta local API | L4 (local development slice) | README records 32/32 repository Node.js tests passed in GitHub Actions; production identity, durable storage, UI, and dispatch remain unimplemented. |
 | Make envelope adapter | L2 | Mapping documented; numeric operation/mode/permission and identity mappings remain unresolved. |
-| TRINE / TRIKA | L1–L2 | Baselines preserved; a first Haskell balanced-ternary/TAM arithmetic package is committed but not yet compiled. No compiler/runtime is claimed. |
-| SETA-VH-001 | L3 source / unverified | Haskell virtual-resource ledger, lifecycle, TRINE arithmetic bridge, and TRIKA policy modules committed; GHC/Cabal compilation and acceptance tests remain unverified. Simulation-only; no physical hardware claims. |
+| TRINE / TRIKA | L1–L2 | Baselines preserved; first Haskell packages are not yet compiled/verified. |
+| SETA-VH-001 | L3 source / unverified | Simulation-only; GHC/Cabal compilation and acceptance tests remain unverified. |
 | SF-001 | L2 | Ledger and backend qualification requirements documented; durable persistence unverified. |
+| Developer-agent workforce | L2 | Role and orchestration architecture documented; no runtime is claimed. |
+| ATLAS | L0–L1 cross-project target | Dedicated architecture specification was not found at the README-referenced paths during Sprint 1 audit. |
 
 ## Contribution and change control
 
@@ -124,5 +116,5 @@ A maturity claim must link to evidence (commit, test output, integration record,
 ## Status
 
 **Repository baseline:** initialized.  
-**Current maturity:** L1–L2 for this repository's initial project framing; individual systems have their own maturity and must be assessed separately.  
+**Five-sprint programme:** Sprint 1 documentation kickoff started on branch `work/five-sprint-programme-2026-12-11`; no sprint completion is claimed.  
 **Production deployment:** not established by this README.
