@@ -4,15 +4,21 @@ This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
 - [Documentation completion checklist](operations/DOCUMENTATION-CHECKLIST.md)
+- [Five-sprint programme plan](operations/SETA-FIVE-SPRINT-PROGRAMME-005.md)
+- [Five-sprint programme execution log](operations/SETA-FIVE-SPRINT-PROGRAMME-005-EXECUTION-LOG.md)
+- [SETA ecosystem architecture and evidence crosswalk](architecture/SETA-ECOSYSTEM-CROSSWALK-001.md)
 - [Sprint 001 plan](operations/SPRINT-001-PLAN.md)
 - [Sprint 001 execution log](operations/SPRINT-001-EXECUTION-LOG.md)
 - [Sprint 002 plan](operations/SPRINT-002-PLAN.md)
 - [Sprint 002 execution log](operations/SPRINT-002-EXECUTION-LOG.md)
+- [Sprint 003 plan](operations/SPRINT-003-PLAN.md)
+- [Sprint 003 execution log](operations/SPRINT-003-EXECUTION-LOG.md)
 
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [Agence reference architecture 001](architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md)
+- [SETA ecosystem crosswalk](architecture/SETA-ECOSYSTEM-CROSSWALK-001.md)
 - [Developer-agent workforce 001](architecture/DEVELOPER-AGENT-WORKFORCE-001.md) — lead/specialist roles, task contracts, handoffs, budget routing, security and implementation gates
 - [Make task-envelope adapter mapping](architecture/MAKE-TASK-ENVELOPE-ADAPTER-MAPPING.md)
 
@@ -22,6 +28,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Capability evaluation reference](governance/CAPABILITY-EVALUATION-REFERENCE-001.md)
 - [Authorization decision record 001](governance/AUTHORIZATION-DECISION-RECORD-001.md)
 - [Safe execution and maturity gates](governance/SAFE-EXECUTION-AND-MATURITY.md)
+- [Agence Threat Model 001](governance/THREAT-MODEL-001.md)
 
 ## Developer-agent workforce
 - [Workforce architecture 001](architecture/DEVELOPER-AGENT-WORKFORCE-001.md)
@@ -43,7 +50,5 @@ This directory contains the operating documentation for Agence by SETA.
 ## Status convention
 
 Use L0–L6 maturity levels from the repository README and attach evidence to every implementation, test, integration, or release claim. A document existing does not mean the described capability is implemented.
-
-- [Agence Threat Model 001](governance/THREAT-MODEL-001.md) — trust boundaries, threat register, security invariants, and verification backlog.
 
 - [Provider Adapter Schema 1.0.0](../schemas/provider-adapter/1.0.0.schema.json) — versioned descriptor, invocation, and result contract.
