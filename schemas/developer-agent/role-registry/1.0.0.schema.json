@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:developer-agent-role-registry:1.0.0",
+  "title": "SETA Developer Agent Role Registry 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "registry_version",
+    "roles"
+  ],
+  "properties": {
+    "registry_version": {
+      "const": "1.0.0"
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "$ref": "#/$defs/role"
+      },
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role_id",
+        "display_name",
+        "purpose",
+        "allowed_tools",
+        "denied_actions",
+        "requires_independent_review"
+      ],
+      "properties": {
+        "role_id": {
+          "type": "string",
+          "enum": [
+            "lead_developer",
+            "architect",
+            "researcher",
+            "implementer",
+            "tester",
+            "security_reviewer",
+            "documentarian"
+          ]
+        },
+        "display_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "allowed_tools": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "denied_actions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "requires_independent_review": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
