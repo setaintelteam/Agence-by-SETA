@@ -30,9 +30,10 @@
 - [x] Programme execution log committed: `f60403e723b74e9b77857d9220c4c448c3d575de`.
 - [x] Ecosystem architecture/evidence crosswalk committed: `e88acfc237dc926b982bd064e062fff4e7b82782`.
 - [x] Documentation index updated: `424ef073ca2d55b90610285d2908995d3440c607`.
-- [x] Root README updated: `5dd79817cccbf50d88f00b8c64aef1b94b2cec7a`.
+- [x] Root README updated and repository layout retained: `5dd79817cccbf50d88f00b8c64aef1b94b2cec7a`; follow-up layout-preservation commit: `f2a5ae3f2f6b90ffc789ce39dac155a3aca63ff2`.
 - [ ] Four separate domain completion matrices reviewed and accepted.
 - [ ] Dependency and Make migration register independently reviewed.
+- [x] Draft review PR opened: [#15](https://github.com/setaintelteam/Agence-by-SETA/pull/15); branch head at PR creation was `4becc9a0b91ce8931cab954f9008964f07ee7398` and branch has since advanced to `f2a5ae3f2f6b90ffc789ce39dac155a3aca63ff2`.
 - [ ] Sprint 1 evidence review completed.
 
 ### Baseline findings
@@ -55,11 +56,11 @@
 - Repository and referenced documentation reads succeeded through the connected GitHub integration.
 - ATLAS path checks returned NOT_FOUND for the two expected files noted above.
 - No test suite was run during this documentation kickoff.
-- No hosted CI run was inspected or declared green.
+- No hosted CI run was inspected or declared green; combined status lookup for latest checked commit returned no status entries.
 - Branch files were fetched again after writes; the plan, crosswalk, docs index, and root README were confirmed present on the work branch.
 
 ### Next actions
 1. Review the four domain matrices and crosswalk for missing user requirements.
 2. Add the remaining Sprint 1 acceptance/traceability detail and update the documentation completion checklist.
-3. Inspect the branch diff and open a draft pull request for review.
+3. Continue reviewing PR #15's updated diff; the draft PR is open and unmerged.
 4. Do not begin Sprint 2 until Sprint 1 review is recorded; carry any blocked documentation forward explicitly.
