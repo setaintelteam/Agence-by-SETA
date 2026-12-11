@@ -14,8 +14,8 @@ test("rejects a registry missing the security reviewer", () => {
 test("rejects duplicate role identifiers", () => {
   assert.equal(validate({ ...fixture, roles: [...fixture.roles, fixture.roles[0]] }), false);
 });
-test("rejects unbounded or unknown permissions", () => {
+test("rejects wildcard permission grants", () => {
   const changed = structuredClone(fixture);
   changed.roles[0].allowed_tools.push("**");
-  assert.equal(validate(changed), true); // Schema validates shape; runtime policy must reject wildcard grants.
+  assert.equal(validate(changed), false);
 });
