@@ -23,6 +23,12 @@ This directory contains the operating documentation for Agence by SETA.
 - [Authorization decision record 001](governance/AUTHORIZATION-DECISION-RECORD-001.md)
 - [Safe execution and maturity gates](governance/SAFE-EXECUTION-AND-MATURITY.md)
 
+## Developer-agent workforce
+- [Workforce architecture 001](architecture/DEVELOPER-AGENT-WORKFORCE-001.md)
+- [Role registry schema 1.0.0](../schemas/developer-agent/role-registry/1.0.0.schema.json)
+- [Role registry fixture](../examples/developer-agent/role-registry-1.0.0.json)
+- Validate with `npm run validate:agent-registry`; included in `npm run validate:all`.
+
 ## Specifications
 - [Task Envelope 001](../specs/agence/SETA-TASK-ENVELOPE-001.md)
 - [Task Lifecycle 001](../specs/agence/SETA-TASK-LIFECYCLE-001.md)
