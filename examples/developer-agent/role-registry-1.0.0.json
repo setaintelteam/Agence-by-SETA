@@ -1,0 +1,120 @@
+{
+  "registry_version": "1.0.0",
+  "roles": [
+    {
+      "role_id": "lead_developer",
+      "display_name": "Lead Developer",
+      "purpose": "Decompose work, enforce policy and budgets, integrate reviewed outputs.",
+      "allowed_tools": [
+        "task.read",
+        "task.dispatch",
+        "artifact.read",
+        "report.write"
+      ],
+      "denied_actions": [
+        "approval.self",
+        "secret.read",
+        "production.deploy"
+      ],
+      "requires_independent_review": false
+    },
+    {
+      "role_id": "architect",
+      "display_name": "Architect",
+      "purpose": "Propose system boundaries, interfaces, ADRs and migration plans.",
+      "allowed_tools": [
+        "repository.read",
+        "artifact.read",
+        "research.read"
+      ],
+      "denied_actions": [
+        "repository.write",
+        "secret.read",
+        "production.deploy"
+      ],
+      "requires_independent_review": false
+    },
+    {
+      "role_id": "researcher",
+      "display_name": "Researcher",
+      "purpose": "Verify technical documentation, versions, licensing and pricing with dated evidence.",
+      "allowed_tools": [
+        "web.read",
+        "repository.read",
+        "artifact.write"
+      ],
+      "denied_actions": [
+        "account.write",
+        "secret.read",
+        "production.deploy"
+      ],
+      "requires_independent_review": false
+    },
+    {
+      "role_id": "implementer",
+      "display_name": "Implementer",
+      "purpose": "Make narrowly scoped changes in an isolated assigned workspace.",
+      "allowed_tools": [
+        "workspace.read",
+        "workspace.write",
+        "test.run"
+      ],
+      "denied_actions": [
+        "secret.read",
+        "production.deploy",
+        "approval.grant"
+      ],
+      "requires_independent_review": true
+    },
+    {
+      "role_id": "tester",
+      "display_name": "Tester",
+      "purpose": "Run deterministic tests and report reproducible failures without weakening assertions.",
+      "allowed_tools": [
+        "workspace.read",
+        "test.run",
+        "artifact.write"
+      ],
+      "denied_actions": [
+        "workspace.write",
+        "secret.read",
+        "production.deploy"
+      ],
+      "requires_independent_review": true
+    },
+    {
+      "role_id": "security_reviewer",
+      "display_name": "Security Reviewer",
+      "purpose": "Independently assess threats, permissions, dependency risk and remediation evidence.",
+      "allowed_tools": [
+        "repository.read",
+        "workspace.read",
+        "security.scan",
+        "artifact.write"
+      ],
+      "denied_actions": [
+        "workspace.write",
+        "secret.read",
+        "approval.self",
+        "production.deploy"
+      ],
+      "requires_independent_review": true
+    },
+    {
+      "role_id": "documentarian",
+      "display_name": "Documentarian",
+      "purpose": "Maintain specifications, runbooks and traceability against accepted implementation evidence.",
+      "allowed_tools": [
+        "repository.read",
+        "docs.workspace.write",
+        "artifact.read"
+      ],
+      "denied_actions": [
+        "secret.read",
+        "production.deploy",
+        "approval.grant"
+      ],
+      "requires_independent_review": false
+    }
+  ]
+}
