@@ -204,6 +204,9 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Skills Registry Contract 001 documented; ingestion, review tooling and sandbox remain open.
 - [x] Arithmetic Verification Contract 001 documented; executable conformance vectors remain open.
 - [x] SETA VERA Provenance and Preservation Contract 001 documented; live ledger integration remains open.
+- [x] Model Catalog 1.0.0 schema and metadata-only fixture added; live discovery remains open.
+- [x] Skill Registry 1.0.0 schema and quarantined fixture added; ingestion and sandbox execution remain open.
+- [x] Model/skill Ajv validator added to npm run validate:all; execution evidence remains open.
 - [x] Two Ajv strict-schema compile blockers diagnosed and patched; post-fix hosted run evidence remains open.
 - [x] Book Manifest 1.0.0 JSON Schema and valid fixture added.
 - [x] Book Manifest Ajv validator added and included in npm run validate:all.
