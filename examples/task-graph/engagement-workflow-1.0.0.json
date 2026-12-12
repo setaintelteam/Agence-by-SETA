@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "graph_id": "engagement-rate-two-step-001",
+  "tasks": [
+    {
+      "task_id": "task-first",
+      "idempotency_key": "idempotency-first-001",
+      "depends_on": [],
+      "worksheet": {
+        "schema_version": "1.0.0",
+        "worksheet_id": "social.engagement-rate",
+        "version": "1.0.0",
+        "title": "Social Engagement Rate",
+        "mode": "offline_deterministic",
+        "inputs": [
+          { "name": "impressions", "type": "number", "minimum": 1 },
+          { "name": "reactions", "type": "number", "minimum": 0 },
+          { "name": "comments", "type": "number", "minimum": 0 },
+          { "name": "shares", "type": "number", "minimum": 0 }
+        ],
+        "expression": { "op": "percent_of", "args": [{ "op": "add", "args": [{ "input": "reactions" }, { "input": "comments" }, { "input": "shares" }] }, { "input": "impressions" }] },
+        "output": { "name": "engagement_rate", "unit": "percent", "precision": 2 }
+      },
+      "inputs": { "impressions": 1000, "reactions": 80, "comments": 10, "shares": 10 },
+      "expected_output": { "output_name": "engagement_rate", "value": 10, "unit": "percent", "precision": 2 },
+      "resource_bounds": { "max_seconds": 5, "max_steps": 100 },
+      "provenance": { "created_at": "2026-12-12T18:00:00-05:00", "recorded_by": "Sprint 009 example" },
+      "limitations": ["Synthetic arithmetic demonstration; not a scientific or business forecast."]
+    },
+    {
+      "task_id": "task-second",
+      "idempotency_key": "idempotency-second-001",
+      "depends_on": ["task-first"],
+      "worksheet": {
+        "schema_version": "1.0.0",
+        "worksheet_id": "social.engagement-rate",
+        "version": "1.0.0",
+        "title": "Social Engagement Rate",
+        "mode": "offline_deterministic",
+        "inputs": [
+          { "name": "impressions", "type": "number", "minimum": 1 },
+          { "name": "reactions", "type": "number", "minimum": 0 },
+          { "name": "comments", "type": "number", "minimum": 0 },
+          { "name": "shares", "type": "number", "minimum": 0 }
+        ],
+        "expression": { "op": "percent_of", "args": [{ "op": "add", "args": [{ "input": "reactions" }, { "input": "comments" }, { "input": "shares" }] }, { "input": "impressions" }] },
+        "output": { "name": "engagement_rate", "unit": "percent", "precision": 2 }
+      },
+      "inputs": { "impressions": 100, "reactions": { "from_task": "task-first" }, "comments": 0, "shares": 0 },
+      "expected_output": { "output_name": "engagement_rate", "value": 10, "unit": "percent", "precision": 2 },
+      "resource_bounds": { "max_seconds": 5, "max_steps": 100 },
+      "provenance": { "created_at": "2026-12-12T18:00:00-05:00", "recorded_by": "Sprint 009 example" },
+      "limitations": ["Consumes the first task's output; this finite example does not establish a general theorem."]
+    }
+  ]
+}
