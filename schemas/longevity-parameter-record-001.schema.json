@@ -1,0 +1,401 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.invalid/schemas/longevity-parameter-record-001.schema.json",
+  "title": "SETA-1000 Empirical Parameter Record",
+  "description": "Provenance-first record for a biological parameter. No record is evidence of causality or clinical validity by itself.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "recordId",
+    "parameterName",
+    "valueClass",
+    "status",
+    "definition",
+    "unit",
+    "targetContext",
+    "source",
+    "extraction",
+    "uncertainty",
+    "review"
+  ],
+  "properties": {
+    "recordId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameterName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "valueClass": {
+      "enum": [
+        "empirical",
+        "synthetic_test_only",
+        "assumption",
+        "derived"
+      ]
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "screened",
+        "extracted",
+        "reviewed",
+        "validated",
+        "rejected",
+        "superseded"
+      ]
+    },
+    "definition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timeBasis": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "targetContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "species",
+        "population",
+        "tissueOrSystem",
+        "ageRange",
+        "geography"
+      ],
+      "properties": {
+        "species": {
+          "type": "string",
+          "minLength": 1
+        },
+        "population": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tissueOrSystem": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ageRange": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "geography": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sexOrGenderScope": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inclusionCriteria": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exclusionCriteria": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceType",
+        "title",
+        "creator",
+        "publicationDate",
+        "persistentIdentifier",
+        "url",
+        "accessDate",
+        "licenseOrTerms"
+      ],
+      "properties": {
+        "sourceType": {
+          "enum": [
+            "peer_reviewed_article",
+            "systematic_review",
+            "registry",
+            "cohort_dataset",
+            "trial_dataset",
+            "government_report",
+            "other"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "creator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publicationDate": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "persistentIdentifier": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "accessDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "licenseOrTerms": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "extraction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "locationInSource",
+        "extractor",
+        "extractionDate",
+        "transformation"
+      ],
+      "properties": {
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locationInSource": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "extractor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "extractionDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "transformation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rawValuePreserved": {
+          "type": "boolean"
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "lower",
+        "upper",
+        "confidenceOrCredibleLevel",
+        "notes"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "confidence_interval",
+            "credible_interval",
+            "standard_error",
+            "range",
+            "not_reported",
+            "not_applicable"
+          ]
+        },
+        "lower": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "upper": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "confidenceOrCredibleLevel": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "biasAndLimitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conflictsOfInterest": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewer",
+        "reviewDate",
+        "independentReview",
+        "decision",
+        "notes"
+      ],
+      "properties": {
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "independentReview": {
+          "type": "boolean"
+        },
+        "decision": {
+          "enum": [
+            "not_reviewed",
+            "accepted_for_research",
+            "accepted_for_calibration",
+            "rejected",
+            "needs_more_information"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "valueClass": {
+            "const": "synthetic_test_only"
+          }
+        },
+        "required": [
+          "valueClass"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "draft",
+              "screened",
+              "extracted",
+              "reviewed",
+              "rejected",
+              "superseded"
+            ]
+          },
+          "review": {
+            "properties": {
+              "decision": {
+                "not": {
+                  "const": "accepted_for_calibration"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "valueClass": {
+            "const": "empirical"
+          }
+        },
+        "required": [
+          "valueClass"
+        ]
+      },
+      "then": {
+        "properties": {
+          "source": {
+            "properties": {
+              "sourceType": {
+                "not": {
+                  "const": "other"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
