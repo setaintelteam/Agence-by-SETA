@@ -93,7 +93,8 @@
             "required": [
               "role_id"
             ]
-          }
+          },
+          "type": "array"
         }
       }
     },
@@ -109,7 +110,8 @@
             "required": [
               "role_id"
             ]
-          }
+          },
+          "type": "array"
         }
       }
     },
@@ -125,7 +127,8 @@
             "required": [
               "role_id"
             ]
-          }
+          },
+          "type": "array"
         }
       }
     },
@@ -141,7 +144,8 @@
             "required": [
               "role_id"
             ]
-          }
+          },
+          "type": "array"
         }
       }
     },
@@ -157,7 +161,8 @@
             "required": [
               "role_id"
             ]
-          }
+          },
+          "type": "array"
         }
       }
     },
@@ -173,7 +178,8 @@
             "required": [
               "role_id"
             ]
-          }
+          },
+          "type": "array"
         }
       }
     },
@@ -189,7 +195,8 @@
             "required": [
               "role_id"
             ]
-          }
+          },
+          "type": "array"
         }
       }
     }
