@@ -132,3 +132,13 @@ The successful run followed two corrective iterations: the package registry now 
 - Add calibrated uncertainty/model cards and synthetic-only longevity/cancer/peptide examples.
 - Add read-only Hugging Face metadata discovery with revision pinning and license review.
 - Keep sandboxed skill execution, SETA VERA live ledger, and production integrations gated pending independent trust/security review.
+
+
+## Balanced-ternary reference vectors — verified
+
+- [x] Added canonical balanced-ternary encode/decode functions using digits `-`, `0`, `+` and BigInt arithmetic.
+- [x] Added positive/negative vectors, large-value round trips, and malformed/noncanonical word rejection.
+- [x] GitHub Actions run 49001856806 (Book-OS Validation run 64) passed.
+- [x] GitHub Actions run 49001856843 (Task Envelope Tests run 335) passed with 127 tests, 0 failures.
+- [x] GitHub Actions run 49001856822 (Registry and Authorization Tests run 234) passed.
+- [ ] Define and test the exact 27-trit TAM signed range, fixed-point scale, overflow and serialization rules against the canonical TRINE specification before claiming TAM conformance.
