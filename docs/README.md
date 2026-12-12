@@ -61,12 +61,6 @@ This directory contains the operating documentation for Agence by SETA.
 
 ### A03 — Fractions, Decimals and Ratios
 - [English draft](../books/arithmetic/A03-fractions-decimals-ratios/en.md)
-- [A03 canonical test vectors](../tests/arithmetic/vectors/fractions-decimals-ratios-001.json)
-- [A03 executable arithmetic tests](../tests/arithmetic/fractions-decimals-ratios.test.mjs)
-
-
-### A03 — Fractions, Decimals and Ratios
-- [English draft](../books/arithmetic/A03-fractions-decimals-ratios/en.md)
 - [Canonical test vectors](../tests/arithmetic/vectors/fractions-decimals-ratios-001.json)
 - [Executable tests](../tests/arithmetic/fractions-decimals-ratios.test.mjs)
 
