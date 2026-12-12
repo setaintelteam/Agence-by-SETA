@@ -209,7 +209,9 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Model/skill Ajv validator added to npm run validate:all; execution evidence remains open.
 - [x] Ajv strict-schema blockers in capability-grant, task-envelope and developer-agent role-registry schemas diagnosed and patched; final hosted evidence remains open.
 - [x] Authorization timestamp regex escaping defect diagnosed and patched; final hosted test evidence remains open.
-- [ ] Confirm the follow-up hosted run completes with passing schema and unit-test jobs.
+- [x] Existing Task Envelope Tests and Registry/Authorization Tests passed on commit 99409166565307b2259c24dcecb033edf296674a (workflow runs 204 and 103).
+- [x] Added a dedicated Book-OS aggregate validation workflow; first hosted execution remains unverified.
+- [ ] Confirm the new Book-OS workflow validates Book Manifest, Model Catalog and Skill Registry schemas and aggregate tests.
 - [x] Book Manifest 1.0.0 JSON Schema and valid fixture added.
 - [x] Book Manifest Ajv validator added and included in npm run validate:all.
 - [ ] Run Book Manifest validator in a clean checkout and capture output.
