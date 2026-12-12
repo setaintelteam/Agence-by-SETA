@@ -20,3 +20,6 @@ test("rejects missing files",async t=>{const {root}=await fixture(t);await asser
 test("rejects symlink escape",async t=>{const {parent,root}=await fixture(t);const outside=path.join(parent,"outside.md");await writeFile(outside,"private");await symlink(outside,path.join(root,"escape.md"));await assert.rejects(readMarkdownExcerpt({root,relativePath:"escape.md"}),{code:"PATH_OUTSIDE_ROOT"});});
 test("enforces byte and line limits",async t=>{const {root}=await fixture(t);await writeFile(path.join(root,"book.md"),"1234567890\nsecond");await assert.rejects(readMarkdownExcerpt({root,relativePath:"book.md",maxBytes:5}),{code:"RESOURCE_TOO_LARGE"});await assert.rejects(readMarkdownExcerpt({root,relativePath:"book.md",maxLines:201}),{code:"INVALID_LIMIT"});});
 test("rejects invalid excerpt range",async t=>{const {root}=await fixture(t);await writeFile(path.join(root,"book.md"),"one\ntwo");await assert.rejects(readMarkdownExcerpt({root,relativePath:"book.md",startLine:3}),{code:"INVALID_RANGE"});});
+
+test("rejects Windows drive-relative paths",async t=>{const{root}=await fixture(t);await assert.rejects(readMarkdownExcerpt({root,relativePath:"C:book.md"}),{code:"ABSOLUTE_PATH"});});
+test("rejects dot path segments",async t=>{const{root}=await fixture(t);await assert.rejects(readMarkdownExcerpt({root,relativePath:"./book.md"}),{code:"INVALID_PATH"});});
