@@ -15,6 +15,7 @@ Extend Agence Book-OS into an interoperable arithmetic book system with typed PU
 - [x] Define twelve AAR book IDs and scopes.
 - [x] Define package requirements and evidence classifications.
 - [x] Add twelve machine-readable manifests and dependency links.
+- [x] Add manifest/catalogue/content-root validator and graph checks; hosted aggregate validation passed.
 - [x] Add manifest/catalogue/content-root validator with duplicate, unknown-reference and cycle checks.
 - [ ] Add canonical book index and broader catalogue tests.
 
@@ -22,7 +23,7 @@ Extend Agence Book-OS into an interoperable arithmetic book system with typed PU
 - [x] Specify PULL/PUSH/SYNC/EXECUTE.
 - [ ] Define JSON Schemas for requests, responses, pull queries, push intake and sync conflicts.
 - [ ] Add fixtures and policy-denial tests.
-- [ ] Implement offline reference resolver.
+- [x] Implement offline read-only local package resolver with path-containment checks; remote PULL/PUSH/SYNC remains open.
 
 ### S5-C — Workload scheduler (P0)
 - [x] Specify bounded lifecycle and manifest fields.
@@ -54,6 +55,11 @@ Extend Agence Book-OS into an interoperable arithmetic book system with typed PU
 - [ ] Add threat cases for prompt injection, model poisoning, leakage and resource exhaustion.
 - [ ] Add signed-package release and restore test plan.
 
+### S5-I — Exact arithmetic reference engine (P0)
+- [x] Implement bounded exact integer add/subtract/multiply/divide using BigInt and canonical decimal strings.
+- [x] Define explicit division semantics, operand/result size ceilings and failure behavior.
+- [ ] Extend reference vectors to balanced-ternary conversion and TRINE/TAM interoperability.
+
 ### S5-H — Integration and operations (P1)
 - [ ] Link deliverables from docs index and completion checklist.
 - [ ] Run offline validation from clean checkout.
@@ -80,6 +86,7 @@ No new spending, paid endpoints, rented compute or subscriptions. No production 
 - [ ] Interchange schemas and fixtures validate.
 - [ ] Workload schemas reject cycles and unbounded resource requests.
 - [ ] Local scheduler passes retry, checkpoint, cancellation and idempotency tests.
+- [ ] Exact integer engine tests pass in hosted CI.
 - [ ] Quantum classification and resource-estimator tests pass.
 - [ ] Longevity/cancer and peptide model cards distinguish hypothesis, simulation and empirical evidence.
 - [ ] Security/privacy tests pass.
