@@ -271,3 +271,11 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Add catalogue-to-Markdown retrieval integration tests — tests/ark-online/arithmetic-book-retrieval.test.mjs.
 - [ ] Execute the integration tests from a clean checkout and capture hosted CI evidence.
 - [ ] Expand edition states, reviewed-translation selection and publication approval before treating catalogue records as approved.
+
+
+### Sprint 004 — source and publication governance
+- [x] Book edition review and publication governance proposal added — docs/governance/BOOK-EDITION-REVIEW-AND-PUBLICATION-001.md.
+- [x] Source and rights register template added — books/templates/source-and-rights-register-template.md.
+- [ ] Populate source/rights registers for A01–A04 with verified edition-specific sources and rights decisions.
+- [ ] Implement review records and enforce independent approval/status transitions.
+- [ ] Obtain qualified mathematical, metrology, language, accessibility and domain reviews.
