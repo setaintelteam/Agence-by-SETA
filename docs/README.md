@@ -15,6 +15,8 @@ This directory contains the operating documentation for Agence by SETA.
 ## SETA Arithmetic, Vitalistics and ARK Online
 - [SETA Universal Arithmetic Library 001](architecture/SETA-UNIVERSAL-ARITHMETIC-LIBRARY-001.md)
 - [SETA Arithmetic Proof Record 001](architecture/SETA-ARITHMETIC-PROOF-RECORD-001.md)
+- [SETA Arithmetic Proof Record JSON Schema 1.0.0](../schemas/arithmetic-proof-record/1.0.0.schema.json)
+- [Integer addition proof-record example](../examples/arithmetic-proof-record/integer-addition-001.json)
 - [SETA Multilingual Arithmetic Books 001](../specs/arithmetic/SETA-MULTILINGUAL-ARITHMETIC-BOOKS-001.md)
 - [SETA Compository Arithmetic Books Index](../books/README.md)
 - [SETA Mechanical and Paper Calculator 001](../specs/arithmetic/SETA-MECHANICAL-CALCULATOR-001.md)
