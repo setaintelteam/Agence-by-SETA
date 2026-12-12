@@ -76,3 +76,9 @@ This directory contains the operating documentation for Agence by SETA.
 ### Practical-skills library
 - [Practical-skills volume template](../books/skills/templates/practical-skills-volume-template.md)
 - [Digital file organization pilot](../books/skills/digital-file-organization/en.md)
+
+
+### ARK arithmetic book registration
+- [A03 ARK book record](../examples/ark-online/a03-book-record-1.0.0.json)
+- [A04 ARK book record](../examples/ark-online/a04-book-record-1.0.0.json)
+- [A03/A04 catalogue-to-Markdown integration tests](../tests/ark-online/arithmetic-book-retrieval.test.mjs)
