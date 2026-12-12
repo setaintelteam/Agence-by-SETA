@@ -12,7 +12,7 @@ A directory or draft file is not proof of publication. Every volume carries a ve
 |---|---|---|---|
 | A01 | Counting, Place Value and Zero | Four language drafts; editorial review open | [A01](arithmetic/A01-counting-place-value-zero/) |
 | A02 | The Four Operations | Four language drafts; editorial review open | [A02](arithmetic/A02-four-operations/) |
-| A03 | Fractions, Decimals and Ratios | Planned | — |
+| A03 | Fractions, Decimals and Ratios | English draft authored; tests added; review and retrieval open | [A03](arithmetic/A03-fractions-decimals-ratios/en.md) |
 | A04 | Measurement and Unit Conversion | Planned | — |
 | A05 | Time, Calendars and Rates | Planned | — |
 | A06 | Geometry for Everyday Use | Planned | — |
@@ -47,3 +47,4 @@ These are backlog entries, not completed books. Each needs authored chapters, ex
 Reading and communication; mathematics and reasoning; computing/AI/cybersecurity; scientific method and laboratory safety; engineering and trades; agriculture and food preservation; cooking and household skills; first aid and emergency preparedness; finance and business; arts and design; history/geography/civics; animal welfare and care; environmental science and conservation.
 
 A skills volume must teach safe procedures and include assessment criteria. Reading a manual alone does not establish practical competence.
+\n\n### A03 — Fractions, Decimals and Ratios\nThe English 1.0.0-draft is authored at `arithmetic/A03-fractions-decimals-ratios/en.md`. Canonical exact-arithmetic vectors and a Node test suite are in `../tests/arithmetic/vectors/fractions-decimals-ratios-001.json` and `../tests/arithmetic/fractions-decimals-ratios.test.mjs`. Mathematical review, translations, ARK registration and hosted CI remain open.\n
