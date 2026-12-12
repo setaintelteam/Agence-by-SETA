@@ -20,6 +20,10 @@
 | SAI-B09 | TRINE/TRIKA Evidence Types | Three-valued evidence states, typed boundaries, reference vectors |
 | SAI-B10 | Artifact Casebooks | Reproducible case studies and negative examples |
 | SAI-B11 | Continuous Discovery Registry | New hypotheses, replication, correction and version history |
+| SAI-B12 | Human-Inspired Perception and Visual Cognition | Multi-scale seeing, grouping, attention, memory, expectation and uncertainty |
+| SAI-B13 | Vitalistics Perception Arithmetic | Ratios, geometry, contrast, signal/noise, scale and evidence accumulation |
+| SAI-B14 | Human-Inspired Learning Systems | Training curricula, feedback, benchmark design and observer comparison |
+| SAI-B15 | Artifact Perception Casebook | Natural lookalikes, ambiguous marks, negative examples and reviewed cases |
 
 ## Standard chapter contract
 
@@ -52,3 +56,13 @@ For a candidate sign sequence S and a corpus C, similarity is only a retrieval a
 ## Publication and maturity
 
 A book is not complete when its title or chapter headings exist. Each release must include a manifest, sources, examples, machine-readable tests where applicable, accessibility/readability review, license review, digest, and a change log. Record L1-L6 maturity using the parent repository's evidence convention.
+
+
+## Related perception engine
+
+The artifact books use the SETA Vitalistics Perception Engine (SVPE-001) as their human-inspired visual reasoning architecture:
+- [SVPE-001 programme index](../vitalistics-perception/SVPE-001-README.md)
+- [Perception architecture](../vitalistics-perception/SVPE-ARCH-001.md)
+- [Perception arithmetic](../vitalistics-perception/SVPE-ARITHMETIC-001.md)
+- [Learning and benchmark protocol](../vitalistics-perception/SVPE-LEARNING-001.md)
+- [Research references](../vitalistics-perception/SVPE-REFERENCES-001.md)

@@ -60,6 +60,13 @@ This directory contains the operating documentation for Agence by SETA.
 - [Role registry fixture](../examples/developer-agent/role-registry-1.0.0.json)
 - Validate with npm run validate:agent-registry; included in npm run validate:all.
 
+## Vitalistics perception and human-inspired visual intelligence
+- [SVPE-001 programme](../specs/vitalistics-perception/SVPE-001-README.md)
+- [Human-inspired perception architecture](../specs/vitalistics-perception/SVPE-ARCH-001.md)
+- [Vitalistics perception arithmetic](../specs/vitalistics-perception/SVPE-ARITHMETIC-001.md)
+- [Human-inspired learning protocol](../specs/vitalistics-perception/SVPE-LEARNING-001.md)
+- [Research references](../specs/vitalistics-perception/SVPE-REFERENCES-001.md)
+
 ## Artifact intelligence and reconstruction
 - [SETA Artifact Intelligence 001 index](../specs/artifact-intelligence/README.md)
 - [Artifact reading and reconstruction architecture](../specs/artifact-intelligence/SAI-ARCH-001.md)

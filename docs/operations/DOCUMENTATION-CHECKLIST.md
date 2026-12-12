@@ -327,3 +327,22 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Create the twelve book manifests and initial chapter manuscripts; catalogue presence is not manuscript completion.
 
 **Acceptance:** do not claim an operational artifact-reading or reconstruction engine until the validators, image pipeline, benchmark, calibration, independent review and reproducible CI evidence exist. Current deliverables are L1/L2 documentation and a preliminary case record only.
+
+
+## Sprint 012 — SETA Vitalistics Perception Engine
+
+- [x] SVPE-001 research programme and scope documented.
+- [x] Human-inspired perception architecture documented, including multi-scale processing, grouping, predictive hypotheses, attention, memory, decision and abstention.
+- [x] Vitalistics arithmetic book documents geometry, ratios, contrast, signal/noise, symmetry, evidence dependence and uncertainty.
+- [x] Human-inspired learning protocol defines curriculum, curated labels, hard negatives, review and benchmark metrics.
+- [x] Research reference register added with explicit limits on scientific interpretation.
+- [x] Artifact arithmetic book catalogue extended with perception and learning volumes.
+- [ ] Implement an offline multi-scale image-analysis prototype with deterministic tests.
+- [ ] Add image-quality gate and coordinate-preserving region annotation.
+- [ ] Add natural-pattern and non-linguistic hard-negative benchmark with documented data rights.
+- [ ] Measure false-positive inscription rate, calibration and abstention coverage on protected test data.
+- [ ] Add reviewer feedback and provenance-aware retrieval without training on unverified model outputs.
+- [ ] Validate with independent human observers and domain experts under a controlled protocol.
+- [ ] Integrate all tests into CI and record actual passing workflow evidence.
+
+**Maturity:** SVPE remains L2 documentation/architecture. No human-brain simulation, production visual cognition system or validated inscription-reading capability is claimed.
