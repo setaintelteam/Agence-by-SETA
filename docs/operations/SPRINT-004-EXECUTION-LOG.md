@@ -47,3 +47,28 @@ Pending. Record only work actually performed and evidence actually observed.
 ## Integrity boundary
 
 Sprint 004 is not complete. Repository changes are drafts and test assets; no online service, persistent ARK backend, reviewed publication, production release or new paid infrastructure is claimed.
+
+
+## Iteration 2 — ARK retrieval and practical-skills foundation
+
+| Deliverable | Path | Status |
+|---|---|---|
+| Bounded read-only Markdown retrieval prototype | src/ark-online/markdown-retrieval.mjs | Implemented locally in repository; execution/security review pending |
+| Markdown retrieval path and range tests | tests/ark-online/markdown-retrieval.test.mjs | Authored; execution pending |
+| Practical-skills volume template | books/skills/templates/practical-skills-volume-template.md | Drafted |
+| Digital file organization pilot | books/skills/digital-file-organization/en.md | Drafted; usability/accessibility review pending |
+| Book catalogue and docs index | books/README.md, docs/README.md | Updated |
+| Missing-work register and checklist | docs/architecture/SETA-UNIVERSAL-LIBRARY-MISSING-WORK-REGISTER-001.md, docs/operations/DOCUMENTATION-CHECKLIST.md | Updated |
+
+The retrieval prototype resolves a local Markdown path under a configured book root, rejects traversal/absolute paths and resolved symlink escapes, restricts extension to Markdown, and bounds file bytes and returned lines. It is a prototype: no authorization, persistence, race-resistant sandbox guarantee, multi-user isolation or production deployment is claimed.
+
+The A04 US liquid gallon test vector was normalized to a reduced exact rational. Independent metrology review remains required for all conversion definitions and temperature affine semantics.
+
+## Current remaining work
+
+1. Execute committed tests from a clean checkout and capture exact output.
+2. Obtain hosted CI evidence on the current PR head; the isolated ARK workflow may not run until its workflow definition is available from the base branch.
+3. Integrate book-record metadata with Markdown paths and explicit edition states.
+4. Add path-resolution tests for nested files, platform-specific paths, symlink races and resource limits; obtain security review.
+5. Build search, edition selection, review queue, approval, export/import and persistence workflows.
+6. Add source/rights metadata and qualified reviews for arithmetic and practical-skills volumes.
