@@ -2,10 +2,16 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { replayWorksheet } from "../src/books/computation-replay.mjs";
+import Ajv2020 from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
 
 const worksheet = JSON.parse(readFileSync(new URL("../examples/arithmetic-worksheets/engagement-rate-1.0.0.json", import.meta.url), "utf8"));
 const inputs = { impressions: 1000, reactions: 80, comments: 10, shares: 10 };
 const expectedOutput = { output_name: "engagement_rate", value: 10, unit: "percent", precision: 2 };
+const schema = JSON.parse(readFileSync(new URL("../schemas/computation-run/1.0.0.schema.json", import.meta.url), "utf8"));
+const ajv = new Ajv2020({ allErrors: true, strict: true });
+addFormats(ajv);
+const validateRecord = ajv.compile(schema);
 
 test("replays a pinned offline worksheet and matches expected output", () => {
   const record = replayWorksheet({ worksheet, inputs, expectedOutput });
@@ -49,4 +55,9 @@ test("rejects a missing expected output object", () => {
 
 test("rejects blank provenance actor", () => {
   assert.throws(() => replayWorksheet({ worksheet, inputs, expectedOutput, recordedBy: " " }), /recordedBy must be a non-empty string/);
+});
+
+test("emitted replay record conforms to the computation-run schema", () => {
+  const record = replayWorksheet({ worksheet, inputs, expectedOutput });
+  assert.equal(validateRecord(record), true, JSON.stringify(validateRecord.errors));
 });
