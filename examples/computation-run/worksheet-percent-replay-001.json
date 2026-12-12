@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "worksheet-percent-replay-001",
+  "status": "RECORDED",
+  "workload": {
+    "workload_id": "social-engagement-rate-001",
+    "version": "1.0.0",
+    "kind": "worksheet"
+  },
+  "engine": {
+    "name": "Agence Offline Worksheet Runtime",
+    "version": "1.0.0",
+    "runtime": "Node.js >=20",
+    "deterministic": true
+  },
+  "inputs": {
+    "reach": 1000,
+    "engagements": 75
+  },
+  "expected_output": {
+    "output_name": "engagement_rate",
+    "value": 7.5,
+    "unit": "percent",
+    "precision": 2
+  },
+  "actual_output": null,
+  "resource_bounds": {
+    "max_seconds": 5,
+    "max_steps": 1000,
+    "max_memory_mb": 64
+  },
+  "evidence": [
+    {
+      "evidence_id": "worksheet-input-test-001",
+      "kind": "test_vector",
+      "description": "Illustrative replay vector for the versioned engagement-rate worksheet."
+    }
+  ],
+  "provenance": {
+    "created_at": "2026-12-12T18:00:00-05:00",
+    "recorded_by": "Agence Sprint 008 fixture"
+  },
+  "limitations": [
+    "Fixture is a schema example, not evidence that replay was executed.",
+    "A matching computation is not a formal proof of a broader proposition."
+  ]
+}
