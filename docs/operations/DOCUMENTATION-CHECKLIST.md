@@ -235,7 +235,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Sprint 005 plan and execution log opened.
 - [ ] Add machine-readable manifests for all twelve books and validate dependency links.
 - [ ] Add interchange and workload JSON Schemas with positive/negative fixtures.
-- [ ] Implement offline validators and a bounded deterministic scheduler prototype.
+- [x] Implement offline read-only package resolver with schema and path-containment checks; bounded scheduler remains open.
 - [ ] Add model cards and synthetic-only longevity, cancer and peptide fixtures.
 - [ ] Capture clean-checkout validation and hosted CI evidence.
 
