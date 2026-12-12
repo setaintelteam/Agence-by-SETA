@@ -60,7 +60,7 @@ test("rejects missing dependencies and dependency cycles", () => {
 });
 
 test("loads the committed twelve-book series", () => {
-  const root = new URL("../../books/", import.meta.url);
+  const root = new URL("../../examples/arithmetic-books/books/", import.meta.url);
   const registry = createBookRegistry(root);
   assert.equal(registry.list().length, 12);
   assert.equal(registry.get("aar-010").manifest.title, "Human Healthspan and Lifespan Models");
@@ -68,7 +68,7 @@ test("loads the committed twelve-book series", () => {
 });
 
 test("PULL is denied by default and requires an explicit policy decision", () => {
-  const root = new URL("../../books/", import.meta.url);
+  const root = new URL("../../examples/arithmetic-books/books/", import.meta.url);
   const registry = createBookRegistry(root);
   assert.throws(() => registry.pull({ bookId: "aar-001" }), /denied/);
   const pulled = registry.pull({
@@ -81,7 +81,7 @@ test("PULL is denied by default and requires an explicit policy decision", () =>
 });
 
 test("PULL rejects path traversal and oversized reads", () => {
-  const root = new URL("../../books/", import.meta.url);
+  const root = new URL("../../examples/arithmetic-books/books/", import.meta.url);
   const registry = createBookRegistry(root);
   const authorize = () => true;
   assert.throws(() => registry.pull({ bookId: "aar-001", relativePath: "../manifest.json", authorize }), /Invalid book-relative path/);
