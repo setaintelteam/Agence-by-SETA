@@ -1,0 +1,77 @@
+{
+  "record_id": "SETA-ARITH-A03-BOOK-001",
+  "book_id": "SETA-ARITH-A03",
+  "record_type": "book",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-12-12T23:59:00Z",
+  "updated_at": "2026-12-12T23:59:00Z",
+  "author_ref": "SETA-ARITHMETIC-DOCS",
+  "content": {
+    "title": "Fractions, Decimals and Ratios",
+    "edition_set": [
+      "en"
+    ],
+    "editions": {
+      "en": "books/arithmetic/A03-fractions-decimals-ratios/en.md"
+    },
+    "canonical_test_vectors": "tests/arithmetic/vectors/fractions-decimals-ratios-001.json",
+    "topics": [
+      "fractions",
+      "equivalent-fractions",
+      "rational-arithmetic",
+      "finite-decimals",
+      "ratios",
+      "rates",
+      "percentages",
+      "rounding"
+    ],
+    "editorial_status": "English draft; independent mathematical and editorial review pending"
+  },
+  "provenance": {
+    "source_type": "human_authored",
+    "source_ids": [
+      "SETA-ARITHMETIC-A03"
+    ],
+    "evidence_grade": "E1",
+    "method": "Original instructional draft with deterministic exact-rational examples and language-neutral test vectors.",
+    "limitations": [
+      "This record registers repository content and does not imply print publication or hosted ARK deployment.",
+      "Clean-checkout and hosted CI evidence remain open.",
+      "Translation and independent mathematical review remain open."
+    ]
+  },
+  "access": {
+    "classification": "public",
+    "read_roles": [
+      "reader",
+      "learner",
+      "educator",
+      "reviewer"
+    ],
+    "write_roles": [
+      "editor",
+      "reviewer"
+    ]
+  },
+  "tags": [
+    "arithmetic",
+    "A03",
+    "fractions",
+    "decimals",
+    "ratios",
+    "draft"
+  ],
+  "links": [
+    "examples/ark-online/book-catalogue-1.0.0.json",
+    "tests/arithmetic/vectors/fractions-decimals-ratios-001.json"
+  ],
+  "uncertainty": {
+    "mathematical_review": "pending independent review",
+    "translation_review": "English only; other editions not authored",
+    "test_execution": "reconstructed local harness passed; clean checkout and hosted CI pending"
+  },
+  "units": {
+    "number_system": "base-10 exact rational"
+  }
+}
