@@ -9,7 +9,7 @@
       "title": "Universal Arithmetic Engine",
       "version": "0.1.0",
       "status": "scaffolded",
-      "scope": "Numeric conventions, units, precision and reference vectors",
+      "scope": "Numeric conventions, units, precision and reference vectors.",
       "dependencies": [],
       "evidence_class": "not_applicable",
       "execution_default": "read_only"
@@ -19,7 +19,7 @@
       "title": "Arithmetic Automation",
       "version": "0.1.0",
       "status": "scaffolded",
-      "scope": "Task definitions, dependencies, retries, checkpoints and scheduling",
+      "scope": "Task definitions, dependencies, retries, checkpoints and scheduling.",
       "dependencies": [
         "aar-001"
       ],
@@ -31,7 +31,7 @@
       "title": "Simulation Swarm Mathematics",
       "version": "0.1.0",
       "status": "scaffolded",
-      "scope": "Partitioning, aggregation, deterministic seeds and reconciliation",
+      "scope": "Partitioning, aggregation, deterministic seeds and reconciliation.",
       "dependencies": [
         "aar-001",
         "aar-002"
@@ -44,7 +44,7 @@
       "title": "Quantum Arithmetic",
       "version": "0.1.0",
       "status": "scaffolded",
-      "scope": "State vectors, operators, circuits, noise and classical simulation limits",
+      "scope": "State vectors, operators, circuits, noise and classical simulation limits.",
       "dependencies": [
         "aar-001",
         "aar-003"
@@ -57,7 +57,7 @@
       "title": "Molecular Vitalistics",
       "version": "0.1.0",
       "status": "scaffolded",
-      "scope": "Molecular data, structure provenance and computational biology",
+      "scope": "Molecular data, structure provenance and computational biology.",
       "dependencies": [
         "aar-001",
         "aar-011"
@@ -70,7 +70,7 @@
       "title": "Peptide Discovery Arithmetic",
       "version": "0.1.0",
       "status": "scaffolded",
-      "scope": "Sequence representation, descriptors and computational screening",
+      "scope": "Sequence representation, descriptors and computational screening.",
       "dependencies": [
         "aar-005",
         "aar-011"
@@ -83,7 +83,7 @@
       "title": "Protein Interaction Arithmetic",
       "version": "0.1.0",
       "status": "scaffolded",
-      "scope": "Binding hypotheses, interaction features and uncertainty",
+      "scope": "Binding hypotheses, interaction features and uncertainty.",
       "dependencies": [
         "aar-005",
         "aar-006"
@@ -96,7 +96,7 @@
       "title": "Cellular Longevity",
       "version": "0.1.0",
       "status": "scaffolded",
-      "scope": "Senescence, repair, metabolism and cell-state model interfaces",
+      "scope": "Senescence, repair, metabolism and cell-state model interfaces.",
       "dependencies": [
         "aar-005",
         "aar-011"
@@ -109,7 +109,7 @@
       "title": "Cancer Evolution and Resistance",
       "version": "0.1.0",
       "status": "scaffolded",
-      "scope": "Clonal evolution, heterogeneity and resistance hypotheses",
+      "scope": "Clonal evolution, heterogeneity and resistance hypotheses.",
       "dependencies": [
         "aar-008",
         "aar-011"
@@ -122,7 +122,7 @@
       "title": "Human Healthspan and Lifespan Models",
       "version": "0.1.0",
       "status": "scaffolded",
-      "scope": "Population, organism and healthspan model composition",
+      "scope": "Population, organism and healthspan model composition.",
       "dependencies": [
         "aar-008",
         "aar-009",
@@ -136,7 +136,7 @@
       "title": "Research Prediction and Validation",
       "version": "0.1.0",
       "status": "scaffolded",
-      "scope": "Calibration, uncertainty, baselines and falsification",
+      "scope": "Calibration, uncertainty, baselines and falsification.",
       "dependencies": [
         "aar-001"
       ],
@@ -148,7 +148,7 @@
       "title": "Book Interconnection Protocol",
       "version": "0.1.0",
       "status": "scaffolded",
-      "scope": "Search, pull, push, sync, access policy and provenance",
+      "scope": "Search, pull, push, sync, access policy and provenance.",
       "dependencies": [
         "aar-001",
         "aar-002",
