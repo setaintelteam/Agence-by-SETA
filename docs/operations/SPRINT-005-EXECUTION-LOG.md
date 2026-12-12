@@ -15,7 +15,9 @@
 
 ## Verification
 
-Pending clean-checkout execution and GitHub Actions. Do not treat authored tests as passed.
+- First CI run reached repository-wide validation and exposed a pre-existing Ajv strict-types error in the Task Envelope conditional authorization schema.
+- Corrected the conditional schema by explicitly declaring its authorization object type. This is a compatibility/schema correctness fix; runtime test status remains pending a new CI run.
+- The initial run did not reach Book Runtime tests, so it is not evidence of runtime test success.
 
 ## Known limitations
 
