@@ -26,6 +26,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Authorization decision record 001](governance/AUTHORIZATION-DECISION-RECORD-001.md)
 - [Safe execution and maturity gates](governance/SAFE-EXECUTION-AND-MATURITY.md)
 - [SAIDR animal welfare and participation protocol 001](governance/SAIDR-WELFARE-PROTOCOL-001.md)
+- [SAIDR/SADS requirements traceability matrix 001](governance/SAIDR-SADS-REQUIREMENTS-TRACEABILITY-001.md)
 
 ## Developer-agent workforce
 - [Workforce architecture 001](architecture/DEVELOPER-AGENT-WORKFORCE-001.md)
