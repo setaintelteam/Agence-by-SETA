@@ -82,6 +82,16 @@ A push-triggered GitHub Actions run was observed for commit 17e4131036bec7bc3f5d
 - [ ] Re-run/observe CI after the schema patches; no post-fix green status is claimed.
 - [ ] Investigate the moderate npm audit finding from the workflow install without force-upgrading dependencies.
 
+## Additional CI diagnosis — authorization and strict schemas
+
+A later hosted run for commit 52aed6be423fad65365c55da5b20da318f47d49f showed:
+- Operation registry / capability grant / decision-record schema validation passed.
+- The authorization unit suite had 21 failures. Inspection identified over-escaped digit classes in ISO timestamp regular expressions in the capability evaluator and decision-record validator; these were corrected in commits e2f09e55850a9f009e1822a0c7ab579ca29c8099 and 310b014e287c8649c9c9968347dc371573d4cf7c.
+- The task-envelope schema still had a strictRequired error for approver/approved_at/expires_at; the conditional now declares those property schemas.
+- The developer-agent role registry schema needed an explicit array type for each required-role contains condition; corrected in commit 429bd95c1b45b244482519c81bbfee35186d59a2.
+- Follow-up workflow run 49000037373 was observed queued/in progress at last check. Its final result is not yet known.
+- The 21 test failures are not claimed resolved until a completed run confirms it.
+
 ## Carryover
 
 Unfinished work is retained for the next continuation block and Sprint 005. Do not mark a workstream complete without a committed artifact and its acceptance evidence.
