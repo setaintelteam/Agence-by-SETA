@@ -271,3 +271,8 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Evidence-grounded longevity, cancer and peptide model cards with synthetic fixtures.
 
 **Acceptance:** local source implementation is not production readiness; record hosted CI evidence and retain unsigned packages as read-only until cryptographic trust and authorization are independently implemented.
+
+- [x] Sprint 006 hosted Agence Book-OS Validation run 49001684386 passed on commit fdea13fa6ee917da14941f5b1d4de66bfd9dd228.
+- [x] Sprint 006 hosted Registry and Authorization Tests run 49001684363 passed on the same commit.
+- [x] Sprint 006 hosted Task Envelope Tests run 49001684276 passed on the same commit.
+- [x] CI path filters include canonical books/** packages.
