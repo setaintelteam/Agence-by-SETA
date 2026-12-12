@@ -188,3 +188,35 @@ No merge, deployment, production activation, Make mutation, paid service, or ext
 3. Add counterexample, unknown-value, precision and unit-mismatch tests.
 4. Obtain current-head CI evidence and record exact tested SHA before claiming validation.
 5. Continue Make-to-GitHub mapping as documentation only.
+
+
+## Arithmetic proof schema and fixture — 2026-12-12
+
+### Increment completed
+- Added `schemas/arithmetic-proof-record/1.0.0.schema.json` using JSON Schema Draft 2020-12.
+- The schema constrains proof IDs, claim kinds, statuses, assumptions, exact typed input values, method steps, result exactness, verification state, counterexamples, uncertainty, provenance and review metadata.
+- Added `examples/arithmetic-proof-record/integer-addition-001.json`, a deliberately simple 2 + 3 = 5 fixture. It remains `DRAFT`; its verification state is `not_run`, and the checker is explicitly marked not implemented.
+- Linked the schema and fixture from `docs/README.md`.
+
+### Repository commits
+- Schema: `4b0ba1f3f82628eaf09c4bf27ae7ebd2a58130d8`.
+- Example fixture: `4d1f06b23fb520915f2841f5b63a1e46efaf0f46`.
+- Documentation index: `771eeeccacbaeae7efce75e4a00c524ad78e586e`.
+
+### Validation performed
+- Fetched the schema and fixture from the sprint branch and parsed both as JSON in the available execution environment.
+- Confirmed all 15 schema-required top-level fields are present in the fixture; no required fields are missing.
+- Confirmed fixture claim kind and status are members of the schema enums; fixture contains two inputs and one derivation step.
+- This was a lightweight structural sanity check, **not** a JSON Schema validator run. No Ajv or other schema validator was executed, and no repository test suite was run.
+- Fixture intentionally does not claim mathematical verification. No deterministic proof checker has been implemented.
+
+### Controls and limitations
+- All writes remained on `research/human-canine-vitalistics-ark-online-001` after fetching the current file contents and blob SHA before updates.
+- PR #17 remains draft/unmerged. No main-branch write, PR #15/#16 change, Make operation, paid API, deployment or production action was performed.
+- Current-head CI must be queried after the log commit; empty workflow/status responses mean no evidence, not a pass.
+
+### Next actions
+1. Run the repository's existing test suite in a clean environment and record exact runtime, command and result, if a supported execution path is available.
+2. Add a true Draft 2020-12 schema validation test using an already-approved repository dependency; do not introduce a new paid dependency or blindly upgrade packages.
+3. Implement a narrow integer/rational verifier and negative tests before adding more ambitious proof operations.
+4. Reconcile schema semantics for rational normalization, decimal scale, dimensional units and status transitions with the specification.
