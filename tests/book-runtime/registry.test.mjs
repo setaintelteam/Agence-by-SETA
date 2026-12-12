@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { createBookRegistry, loadBookPackage } from "../src/book-runtime/registry.mjs";
+import { createBookRegistry, loadBookPackage } from "../../src/book-runtime/registry.mjs";
 
 function fixture(root, id, dependencies = []) {
   const dir = path.join(root, id);
