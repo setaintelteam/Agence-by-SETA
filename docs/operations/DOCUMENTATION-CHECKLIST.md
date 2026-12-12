@@ -204,7 +204,10 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] SETA/Agence/ATLAS/SF-001 integration boundaries and proposed data envelopes documented — `docs/architecture/SAIDR-SADS-INTEGRATION-001.md`.
 - [x] Documentation-first R&D roadmap and gated release sequence documented — `docs/operations/SAIDR-SADS-R&D-ROADMAP-001.md`.
 - [ ] Independent veterinary/qualified behavior review of welfare and wearable requirements.
-- [ ] Observation, animal profile, session, welfare-event, and alert JSON Schemas plus synthetic positive/negative fixtures.
+- [x] Five versioned JSON Schemas authored for animal profile, research session, observation, welfare event, and defensive alert — `schemas/saidr/` and `schemas/sads/`.
+- [x] Five positive and five negative synthetic fixtures authored — `examples/saidrsads/`; no real animal or location data.
+- [x] Dedicated Ajv Draft 2020-12 validation script added — `scripts/validate-saidr-sads-schemas.mjs`; available as `npm run validate:saidrsads` and included in `npm run validate:all`.
+- [ ] Execute validator from a clean checkout and capture successful output/hosted CI evidence.
 - [ ] Local software-only prototype and deterministic tests.
 - [ ] Security/privacy review, including location access, retention, and agent scopes.
 - [ ] Manufacturer/device evaluation; no purchase or animal-worn test until separately approved.
