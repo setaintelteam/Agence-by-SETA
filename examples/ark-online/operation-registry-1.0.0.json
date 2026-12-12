@@ -1,0 +1,10 @@
+{
+  "registry_id": "ARK-OPS-001",
+  "version": 1,
+  "operations": [
+    {"operation_id":"ADD","version":1,"category":"arithmetic","description":"Add two finite numeric values.","inputs":[{"name":"a","type":"number","required":true,"unit_policy":"same_unit"},{"name":"b","type":"number","required":true,"unit_policy":"same_unit"}],"output":{"type":"number","unit_policy":"preserve"},"deterministic":true,"safety_class":"calculation_only","status":"implemented","limitations":["Requires compatible units when units are supplied."]},
+    {"operation_id":"DELTA","version":1,"category":"arithmetic","description":"Calculate current minus baseline.","inputs":[{"name":"current","type":"number","required":true,"unit_policy":"same_unit"},{"name":"baseline","type":"number","required":true,"unit_policy":"same_unit"}],"output":{"type":"number","unit_policy":"preserve"},"deterministic":true,"safety_class":"calculation_only","status":"implemented","limitations":["A change does not establish cause."]},
+    {"operation_id":"BALANCE","version":1,"category":"vitalistics","description":"Calculate start plus inflow minus outflow.","inputs":[{"name":"start","type":"number","required":true,"unit_policy":"same_unit"},{"name":"in","type":"number","required":true,"unit_policy":"same_unit"},{"name":"out","type":"number","required":true,"unit_policy":"same_unit"}],"output":{"type":"number","unit_policy":"preserve"},"deterministic":true,"safety_class":"calculation_only","status":"implemented","limitations":["Requires a defined system boundary and compatible units."]},
+    {"operation_id":"FIND","version":1,"category":"archive","description":"Search the authorized book catalogue.","inputs":[{"name":"query","type":"string","required":true}],"output":{"type":"record","unit_policy":"none"},"deterministic":true,"safety_class":"read_only","status":"specified","limitations":["Search results must respect record permissions."]}
+  ]
+}
