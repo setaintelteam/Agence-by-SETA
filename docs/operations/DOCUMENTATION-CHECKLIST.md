@@ -293,3 +293,17 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Exact decimal and unit-aware arithmetic.
 - [ ] Book signing, PUSH/SYNC and distributed workers.
 - [ ] Independent formal verifier and validated research model cards.
+
+## Sprint 010 — Persistent execution and recovery
+
+- [x] Local checkpoint envelope with graph binding, digest validation and bounded file size.
+- [x] Atomic same-directory checkpoint replacement and restrictive file permissions.
+- [x] Resume completed task records and persistent idempotency after process restart.
+- [x] Bounded 1–3 attempt retries for explicitly allowlisted transient adapter errors only.
+- [x] Persistence, integrity, graph mismatch and retry tests added.
+- [ ] Hosted targeted and aggregate CI verification for the exact Sprint 010 commit.
+- [ ] Cross-process locking, backup/restore, fsync and platform-specific crash qualification.
+- [ ] Durable database qualification; local JSON checkpoints are not an SF-001 durable backend.
+- [ ] Hard execution isolation, preemptive timeout, remote workers, queue fairness and tenant isolation.
+
+**Acceptance:** checkpoint/recovery is a local single-writer test capability only until crash, concurrency, backup and platform qualification passes.

@@ -1,0 +1,61 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { runTaskGraphPersistent, loadTaskCheckpoint } from "../src/books/task-engine-persistence.mjs";
+import { runTaskGraph } from "../src/books/task-engine.mjs";
+import { readFileSync as read } from "node:fs";
+
+const worksheet = JSON.parse(read(new URL("../examples/arithmetic-worksheets/engagement-rate-1.0.0.json", import.meta.url), "utf8"));
+const provenance = { created_at: "2026-12-12T18:00:00-05:00", recorded_by: "Sprint 010 persistence test" };
+const bounds = { max_seconds: 5, max_steps: 100 };
+const task = {
+  task_id: "task-persist", idempotency_key: "persist-key-001", depends_on: [], worksheet,
+  inputs: { impressions: 1000, reactions: 80, comments: 10, shares: 10 },
+  expected_output: { output_name: "engagement_rate", value: 10, unit: "percent", precision: 2 },
+  resource_bounds: bounds, provenance
+};
+
+test("persists completed task and resumes without re-executing it", () => {
+  const dir = mkdtempSync(join(tmpdir(), "agence-checkpoint-"));
+  const checkpointPath = join(dir, "run.json");
+  let executions = 0;
+  try {
+    const first = runTaskGraphPersistent([task], { checkpointPath, executeReplay: (request) => { executions++; return (awaitlessReplay)(request); } });
+    assert.equal(first.status, "completed");
+    assert.equal(executions, 1);
+    const resumed = runTaskGraphPersistent([task], { checkpointPath, executeReplay: () => { throw new Error("must not rerun"); } });
+    assert.equal(resumed.status, "completed");
+    assert.equal(resumed.completed_count, 1);
+    assert.equal(executions, 1);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("rejects checkpoint tampering and graph mismatch", () => {
+  const dir = mkdtempSync(join(tmpdir(), "agence-checkpoint-"));
+  const checkpointPath = join(dir, "run.json");
+  try {
+    runTaskGraphPersistent([task], { checkpointPath });
+    const parsed = JSON.parse(readFileSync(checkpointPath, "utf8"));
+    parsed.payload.completed = [];
+    writeFileSync(checkpointPath, JSON.stringify(parsed));
+    assert.throws(() => loadTaskCheckpoint(checkpointPath, [task]), (error) => error.code === "CHECKPOINT_INTEGRITY_ERROR");
+    assert.throws(() => loadTaskCheckpoint(checkpointPath, [{ ...task, task_id: "task-other" }]), /digest mismatch/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("retries only allowlisted transient errors and caps attempts", () => {
+  let attempts = 0;
+  const result = runTaskGraph([task], { maxAttempts: 3, executeReplay: (request) => {
+    attempts++;
+    if (attempts < 3) { const error = new Error("transient"); error.code = "TRANSIENT_EXECUTION_ERROR"; throw error; }
+    return awaitlessReplay(request);
+  } });
+  assert.equal(result.status, "completed");
+  assert.equal(attempts, 3);
+  assert.equal(result.results[0].attempts, 3);
+  assert.throws(() => runTaskGraph([task], { maxAttempts: 4 }), /1 to 3/);
+});
+
+import { executeWorksheetReplay as awaitlessReplay } from "../src/books/computation-replay.mjs";

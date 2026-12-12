@@ -2,6 +2,7 @@ import { executeWorksheetReplay, sha256 } from "./computation-replay.mjs";
 
 const TASK_ID = /^[a-z0-9][a-z0-9._-]{2,99}$/;
 const MAX_TASKS = 256;
+const RETRYABLE_CODES = new Set(["TRANSIENT_EXECUTION_ERROR", "WORKER_UNAVAILABLE"]);
 
 function fail(message, code = "INVALID_TASK_GRAPH") {
   const error = new Error(message);
@@ -38,24 +39,18 @@ function orderTasks(tasks) {
     ordered.push(byId.get(id));
     for (const dependent of dependents.get(id).sort()) {
       indegree.set(dependent, indegree.get(dependent) - 1);
-      if (indegree.get(dependent) === 0) {
-        ready.push(dependent);
-        ready.sort();
-      }
+      if (indegree.get(dependent) === 0) { ready.push(dependent); ready.sort(); }
     }
   }
   if (ordered.length !== tasks.length) fail("Task dependency cycle detected");
-  return { ordered, byId };
+  return { ordered };
 }
 
 function resolveInputs(task, results) {
   if (!task.inputs || typeof task.inputs !== "object" || Array.isArray(task.inputs)) fail(`Task ${task.task_id} inputs must be an object`);
   const resolved = {};
   for (const [name, value] of Object.entries(task.inputs)) {
-    if (typeof value === "number") {
-      resolved[name] = value;
-      continue;
-    }
+    if (typeof value === "number") { resolved[name] = value; continue; }
     if (value && typeof value === "object" && !Array.isArray(value)
       && Object.keys(value).length === 1 && typeof value.from_task === "string") {
       if (!task.depends_on.includes(value.from_task)) fail(`Input ${name} references a task that is not a direct dependency`);
@@ -69,27 +64,25 @@ function resolveInputs(task, results) {
   return resolved;
 }
 
-/**
- * Runs a bounded, deterministic, single-process DAG of declarative worksheets.
- * The idempotency store is intentionally in-memory; it is not durable storage.
- */
+/** Bounded, deterministic, single-process DAG. Persistence is provided by task-engine-persistence.mjs. */
 export function runTaskGraph(tasks, options = {}) {
   const { ordered } = orderTasks(tasks);
   const idempotencyStore = options.idempotencyStore ?? new Map();
-  if (!(idempotencyStore instanceof Map)) fail("idempotencyStore must be a Map");
+  const completedResults = options.completedResults ?? new Map();
+  if (!(idempotencyStore instanceof Map) || !(completedResults instanceof Map)) fail("Stores must be Maps");
   const cancelled = typeof options.isCancelled === "function" ? options.isCancelled : () => false;
-  const results = new Map();
-  const taskRecords = [];
+  const executeReplay = typeof options.executeReplay === "function" ? options.executeReplay : executeWorksheetReplay;
+  const maxAttempts = options.maxAttempts ?? 1;
+  if (!Number.isInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 3) fail("maxAttempts must be an integer from 1 to 3");
+  const results = new Map(completedResults);
+  const taskRecords = ordered.filter((task) => results.has(task.task_id)).map((task) => results.get(task.task_id));
+  for (const record of taskRecords) if (record.status !== "REPLAYED_MATCH") fail("Checkpoint contains a non-matching completed task");
   for (const task of ordered) {
-    if (cancelled()) {
-      return Object.freeze({
-        status: "cancelled",
-        deterministic: true,
-        completed_count: taskRecords.length,
-        results: taskRecords,
-        pending_task_ids: ordered.filter((item) => !results.has(item.task_id)).map((item) => item.task_id)
-      });
-    }
+    if (results.has(task.task_id)) continue;
+    if (cancelled()) return Object.freeze({
+      status: "cancelled", deterministic: true, completed_count: taskRecords.length,
+      results: taskRecords, pending_task_ids: ordered.filter((item) => !results.has(item.task_id)).map((item) => item.task_id)
+    });
     const inputs = resolveInputs(task, results);
     if (typeof task.idempotency_key !== "string" || task.idempotency_key.length < 8 || task.idempotency_key.length > 200) {
       fail(`Task ${task.task_id} requires an 8–200 character idempotency_key`);
@@ -97,33 +90,37 @@ export function runTaskGraph(tasks, options = {}) {
     const fingerprint = sha256({ worksheet: task.worksheet, inputs, expected_output: task.expected_output });
     const cached = idempotencyStore.get(task.idempotency_key);
     let replay;
+    let attempts = 0;
     if (cached) {
       if (cached.fingerprint !== fingerprint) fail(`Idempotency conflict for ${task.task_id}`, "IDEMPOTENCY_CONFLICT");
       replay = cached.replay;
     } else {
-      replay = executeWorksheetReplay({
-        run_id: task.task_id,
-        worksheet: task.worksheet,
-        inputs,
-        expected_output: task.expected_output,
-        resource_bounds: task.resource_bounds,
-        provenance: task.provenance,
-        limitations: task.limitations ?? ["Executed by bounded local task graph; not a formal proof."]
-      });
+      while (attempts < maxAttempts) {
+        attempts += 1;
+        try {
+          replay = executeReplay({
+            run_id: task.task_id, worksheet: task.worksheet, inputs, expected_output: task.expected_output,
+            resource_bounds: task.resource_bounds, provenance: task.provenance,
+            limitations: task.limitations ?? ["Executed by bounded local task graph; not a formal proof."]
+          });
+          break;
+        } catch (error) {
+          if (!RETRYABLE_CODES.has(error?.code) || attempts >= maxAttempts) throw error;
+        }
+      }
       idempotencyStore.set(task.idempotency_key, { fingerprint, replay });
     }
-    const taskResult = Object.freeze({ task_id: task.task_id, idempotency_key: task.idempotency_key, status: replay.status, actual_output: replay.actual_output, replay });
+    const taskResult = Object.freeze({
+      task_id: task.task_id, idempotency_key: task.idempotency_key,
+      status: replay.status, actual_output: replay.actual_output, replay, attempts
+    });
     results.set(task.task_id, taskResult);
     taskRecords.push(taskResult);
-    if (replay.status !== "REPLAYED_MATCH") {
-      return Object.freeze({
-        status: "replay_mismatch",
-        deterministic: true,
-        completed_count: taskRecords.length,
-        results: taskRecords,
-        pending_task_ids: ordered.filter((item) => !results.has(item.task_id)).map((item) => item.task_id)
-      });
-    }
+    if (typeof options.onTaskComplete === "function") options.onTaskComplete(taskResult, { results, idempotencyStore });
+    if (replay.status !== "REPLAYED_MATCH") return Object.freeze({
+      status: "replay_mismatch", deterministic: true, completed_count: taskRecords.length,
+      results: taskRecords, pending_task_ids: ordered.filter((item) => !results.has(item.task_id)).map((item) => item.task_id)
+    });
   }
   return Object.freeze({ status: "completed", deterministic: true, completed_count: taskRecords.length, results: taskRecords, pending_task_ids: [] });
 }

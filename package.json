@@ -19,7 +19,7 @@
     "validate:arithmetic-worksheets": "node scripts/validate-arithmetic-worksheets.mjs",
     "validate:computation-runs": "node scripts/validate-computation-runs.mjs && node --test tests/computation-replay.test.mjs",
     "validate:proof-and-replay": "npm run validate:proof-records && npm run validate:computation-runs",
-    "validate:task-graph": "node scripts/validate-task-graph.mjs"
+    "validate:task-graph": "node scripts/validate-task-graph.mjs && node --test tests/task-engine-persistence.test.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -28,4 +28,4 @@
     "ajv": "8.17.1",
     "ajv-formats": "3.0.1"
   }
-}
+}\n
