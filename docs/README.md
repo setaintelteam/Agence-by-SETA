@@ -58,3 +58,8 @@ Use L0–L6 maturity levels from the repository README and attach evidence to ev
 - [Provider Adapter Schema 1.0.0](../schemas/provider-adapter/1.0.0.schema.json)
 - [Book Manifest Schema 1.0.0](../schemas/book-manifest/1.0.0.schema.json) — validate with npm run validate:book-manifest
 - [Book Manifest Fixture](../examples/book-manifest/agence-book-os-core-1.0.0.json)
+- [Model Catalog Schema 1.0.0](../schemas/model-catalog/1.0.0.schema.json)
+- [Skill Registry Schema 1.0.0](../schemas/skill-registry/1.0.0.schema.json)
+- [Model Catalog Fixture](../examples/model-catalog/huggingface-metadata-only.json)
+- [Skill Registry Fixture](../examples/skill-registry/sample-reader.json)
+- Validate with npm run validate:model-skill-catalog; included in npm run validate:all.
