@@ -207,7 +207,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Five versioned JSON Schemas authored for animal profile, research session, observation, welfare event, and defensive alert — `schemas/saidr/` and `schemas/sads/`.
 - [x] Five positive and five negative synthetic fixtures authored — `examples/saidrsads/`; no real animal or location data.
 - [x] Dedicated Ajv Draft 2020-12 validation script added — `scripts/validate-saidr-sads-schemas.mjs`; available as `npm run validate:saidrsads` and included in `npm run validate:all`.
-- [ ] Execute validator from a clean checkout and capture successful output/hosted CI evidence.
+- [x] Dedicated validator executed successfully in GitHub Actions on commit `57de0cbf3afb47caead11e2f9226a9c0892913b0`: all five schemas and ten synthetic fixture checks passed.
 - [ ] Local software-only prototype and deterministic tests.
 - [ ] Security/privacy review, including location access, retention, and agent scopes.
 - [ ] Manufacturer/device evaluation; no purchase or animal-worn test until separately approved.
@@ -222,7 +222,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 
 - [x] Sprint 004 plan and execution log opened — formal window proposed for 2027-01-07 through 2027-01-20.
 - [ ] S4-A requirements traceability and welfare review accepted.
-- [ ] S4-B versioned schemas and synthetic fixtures pass validation.
+- [x] S4-B versioned schemas and synthetic fixtures pass validation — GitHub Actions evidence on commit `57de0cbf3afb47caead11e2f9226a9c0892913b0`.
 - [ ] S4-C local software-only observation prototype passes tests.
 - [ ] S4-D defensive alert and recovery scenarios pass deterministic tests.
 - [ ] S4-E read-only agent permissions and location privacy tests pass.
