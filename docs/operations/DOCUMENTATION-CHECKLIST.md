@@ -224,10 +224,40 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Formal arithmetic, TRINE/TRIKA conformance, evidence provenance, translation, accessibility, security, privacy and operational gaps documented.
 - [ ] Close A01/A02 clean-checkout and hosted CI verification.
 - [ ] Implement ARK Markdown resolution and bounded retrieval with tests.
-- [x] A03 English draft and canonical exact-arithmetic test vectors authored; 12-case local harness passes. Clean-checkout/hosted CI and review remain open.\n- [ ] Author A04 Measurement and Unit Conversion with canonical test vectors.
+- [x] A03 English draft and canonical exact-arithmetic test vectors authored; 12-case local harness passes. Clean-checkout/hosted CI and review remain open.
+- [ ] Author A04 Measurement and Unit Conversion with canonical test vectors.
 - [ ] Build and review reusable practical-skills book template and initial collection.
 - [ ] Complete source/rights registry and publication approval workflow.
 - [ ] Complete security, identity, privacy, persistence and operational qualification before production claims.
 
 **Acceptance:** the register is a tracked backlog. Its existence does not close the underlying implementation, authorship, review or deployment work.
-\n\n## Sprint 002 — A03 arithmetic volume\n\n- [x] A03 English draft authored with fractions, decimals, ratios, percentages, examples, practice and answer key — `books/arithmetic/A03-fractions-decimals-ratios/en.md`.\n- [x] A03 exact-arithmetic vector suite added — `tests/arithmetic/vectors/fractions-decimals-ratios-001.json`.\n- [x] A03 Node test suite added — `tests/arithmetic/fractions-decimals-ratios.test.mjs`.\n- [ ] Execute A01–A03 tests from a clean checkout and capture output.\n- [ ] Review A03 arithmetic conventions and test edge cases independently.\n- [ ] Add and review zh-Hans, ja and ko editions.\n- [ ] Register A03 in ARK and verify canonical Markdown retrieval.\n\n**Acceptance:** this volume remains a draft until the test suite runs from a clean checkout, mathematical/editorial review is recorded, and publication metadata and retrieval evidence are complete.\n
+
+
+## Sprint 002 — A03 arithmetic volume
+
+- [x] A03 English draft authored with fractions, decimals, ratios, percentages, examples, practice and answer key — `books/arithmetic/A03-fractions-decimals-ratios/en.md`.
+- [x] A03 exact-arithmetic vector suite added — `tests/arithmetic/vectors/fractions-decimals-ratios-001.json`.
+- [x] A03 Node test suite added — `tests/arithmetic/fractions-decimals-ratios.test.mjs`.
+- [ ] Execute A01–A03 tests from a clean checkout and capture output.
+- [ ] Review A03 arithmetic conventions and test edge cases independently.
+- [ ] Add and review zh-Hans, ja and ko editions.
+- [ ] Register A03 in ARK and verify canonical Markdown retrieval.
+
+**Acceptance:** this volume remains a draft until the test suite runs from a clean checkout, mathematical/editorial review is recorded, and publication metadata and retrieval evidence are complete.
+
+
+## L. Sprint 004 — Universal Arithmetic and ARK Retrieval
+
+- [x] Sprint 004 40-hour plan and execution log created — docs/operations/SPRINT-004-PLAN.md and docs/operations/SPRINT-004-EXECUTION-LOG.md.
+- [x] A03 test source formatting defect corrected — tests/arithmetic/fractions-decimals-ratios.test.mjs; clean-checkout run remains open.
+- [x] A04 English draft authored — books/arithmetic/A04-measurement-unit-conversion/en.md.
+- [x] A04 exact unit-conversion vectors and Node test source added — tests/arithmetic/vectors/measurement-conversion-001.json and tests/arithmetic/measurement-conversion.test.mjs.
+- [x] Bounded read-only Markdown retrieval prototype and security-boundary tests authored — src/ark-online/markdown-retrieval.mjs and tests/ark-online/markdown-retrieval.test.mjs; execution and security review remain open.
+- [x] Practical-skills template and digital-file-organization pilot drafted — books/skills/.
+- [ ] Execute A03, A04 and ARK retrieval tests from a clean checkout.
+- [ ] Obtain successful hosted CI evidence for the branch head.
+- [ ] Integrate Markdown retrieval with canonical ARK book records and edition selection.
+- [ ] Complete source/rights registry, translations and qualified technical reviews.
+- [ ] Complete ARK publishing, approval, persistence, backup and recovery workflows.
+
+**Acceptance:** all new files are drafts or implementation prototypes until executable tests, independent review and security checks are evidenced. The retrieval module is not a production sandbox, and the skills pilot does not confer professional competence.
