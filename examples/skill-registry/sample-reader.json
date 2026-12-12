@@ -1,0 +1,14 @@
+{
+  "record_version": "1.0.0",
+  "skill_id": "agence.sample.reader",
+  "version": "0.1.0",
+  "source": { "kind": "internal", "reference": "docs/examples/sample-reader", "revision": null },
+  "license": { "identifier": null, "review_status": "review_required" },
+  "requested_capabilities": ["book.read"],
+  "network_egress": [],
+  "data_classes": ["public"],
+  "side_effect_class": "read_only",
+  "sandbox": { "profile": "metadata_only", "network_default": "deny", "filesystem_default": "read_only", "max_runtime_seconds": 30 },
+  "lifecycle_state": "quarantined",
+  "test_evidence_ref": null
+}
