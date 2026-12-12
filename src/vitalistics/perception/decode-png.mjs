@@ -27,6 +27,7 @@ export function decodePng(buffer) {
       if(header||length!==13) throw new Error("Invalid PNG IHDR.");
       header={width:data.readUInt32BE(0),height:data.readUInt32BE(4),bitDepth:data[8],colorType:data[9],compression:data[10],filter:data[11],interlace:data[12]};
     } else if(type==="IDAT") idats.push(data);
+    else if(type==="tRNS") throw new Error("PNG transparency-key chunks are not yet supported by this decoder.");
     else if(type==="IEND"){ended=true;break;}
     else if(type[0]===type[0].toUpperCase() && !["PLTE","tRNS"].includes(type)) throw new Error(`Unsupported critical PNG chunk: ${type}`);
   }
