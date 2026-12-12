@@ -213,3 +213,17 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 **Acceptance:** documentation is reviewed; all data contracts are versioned and tested; welfare and privacy gates are satisfied; software agents remain read-only; physical evaluation is separately authorized. No hardware or field deployment is implied by the checked documentation items.
 
 **Mandatory boundary:** no autonomous animal dispatch, attack/pursuit/confrontation training, aversive stimulation, invasive interface, or unsupported interpretation of animal behavior. A welfare concern blocks testing regardless of technical progress.
+
+
+## Sprint 004 tracking — SAIDR/SADS software foundation
+
+- [x] Sprint 004 plan and execution log opened — formal window proposed for 2027-01-07 through 2027-01-20.
+- [ ] S4-A requirements traceability and welfare review accepted.
+- [ ] S4-B versioned schemas and synthetic fixtures pass validation.
+- [ ] S4-C local software-only observation prototype passes tests.
+- [ ] S4-D defensive alert and recovery scenarios pass deterministic tests.
+- [ ] S4-E read-only agent permissions and location privacy tests pass.
+- [ ] Independent welfare, security, and technical review findings recorded.
+- [ ] Sprint review and carryovers documented.
+
+**Boundary:** Sprint 004 is planned, not started. Preparation documents do not count as implementation evidence. No hardware purchase, animal-worn test, field trial, autonomous dispatch, or production integration is authorized.
