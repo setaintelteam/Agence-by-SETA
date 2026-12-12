@@ -225,6 +225,7 @@
       "then": {
         "properties": {
           "authorization": {
+            "type": "object",
             "required": [
               "approver",
               "approved_at",
