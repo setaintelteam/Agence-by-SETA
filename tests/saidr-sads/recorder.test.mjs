@@ -94,8 +94,10 @@ test("records defensive alerts without exposing an actuation interface", () => {
 
 test("rejects duplicate identifiers instead of overwriting source records", () => {
   const recorder = seededRecorder();
+  const observation = fixture("observation.valid.json");
+  recorder.recordObservation(observation);
   assert.throws(
-    () => recorder.recordObservation(fixture("observation.valid.json")),
+    () => recorder.recordObservation(observation),
     error => error instanceof ResearchRecordError && error.code === "duplicate_record"
   );
 });
