@@ -203,6 +203,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Animal welfare and voluntary participation policy drafted — `docs/governance/SAIDR-WELFARE-PROTOCOL-001.md`.
 - [x] SETA/Agence/ATLAS/SF-001 integration boundaries and proposed data envelopes documented — `docs/architecture/SAIDR-SADS-INTEGRATION-001.md`.
 - [x] Documentation-first R&D roadmap and gated release sequence documented — `docs/operations/SAIDR-SADS-R&D-ROADMAP-001.md`.
+- [x] Requirements traceability matrix drafted with unique IDs, source sections, verification methods, evidence, and independent-review questions — `docs/governance/SAIDR-SADS-REQUIREMENTS-TRACEABILITY-001.md`.
 - [ ] Independent veterinary/qualified behavior review of welfare and wearable requirements.
 - [x] Five versioned JSON Schemas authored for animal profile, research session, observation, welfare event, and defensive alert — `schemas/saidr/` and `schemas/sads/`.
 - [x] Five positive and five negative synthetic fixtures authored — `examples/saidrsads/`; no real animal or location data.
