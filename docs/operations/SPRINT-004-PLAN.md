@@ -92,6 +92,18 @@ Stop for explicit approval before new spending, production deployment, external 
 - No claim that SETA VERA, ARK hardware or durable SF-001 storage is operational without evidence.
 - No change to TRINE/TRIKA semantics or licensing without a reviewed decision.
 
+## Kickoff progress — 2026-12-12
+
+- [x] Gap review completed against the repository checklist and existing architecture.
+- [x] Book manifest schema, valid fixture and Ajv validator added.
+- [x] Aggregate validation command extended with book-manifest validation.
+- [x] Book Runtime Contract 001 added.
+- [x] Hugging Face Model Catalog Contract 001 added.
+- [x] Skills Registry Contract 001 added.
+- [x] Documentation index and completion checklist updated.
+- [ ] Execute validator from clean checkout; no pass claim until observed.
+- [ ] Add standalone negative fixtures and runtime implementation.
+
 ## Definition of done
 
 - [ ] Book manifest schema and fixtures committed and validated.
