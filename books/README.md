@@ -33,3 +33,17 @@ Each volume should include:
 ## Broader SETA collections
 
 The universal library architecture is defined in [SETA Universal Arithmetic Library 001](../docs/architecture/SETA-UNIVERSAL-ARITHMETIC-LIBRARY-001.md). Domain books and practical skill manuals are indexed in the documentation catalogue as they are authored and reviewed.
+
+## Missing volumes and practical-skills programme
+
+The actionable gaps, acceptance gates and execution order are tracked in [SETA Universal Library Missing Work Register 001](../docs/architecture/SETA-UNIVERSAL-LIBRARY-MISSING-WORK-REGISTER-001.md).
+
+### Arithmetic volumes still to author
+A03 Fractions, Decimals and Ratios; A04 Measurement and Unit Conversion; A05 Time, Calendars and Rates; A06 Geometry for Everyday Use; A07 Probability, Statistics and Uncertainty; A08 Mechanical Calculators and Paper Instruments; A09 Balanced Ternary and Alternative Number Systems; A10 Prediction Arithmetic and Forecast Evaluation.
+
+These are backlog entries, not completed books. Each needs authored chapters, exercises, answer keys, language-neutral test vectors, sources/rights metadata, review, and ARK catalogue registration.
+
+### Practical-skills collections
+Reading and communication; mathematics and reasoning; computing/AI/cybersecurity; scientific method and laboratory safety; engineering and trades; agriculture and food preservation; cooking and household skills; first aid and emergency preparedness; finance and business; arts and design; history/geography/civics; animal welfare and care; environmental science and conservation.
+
+A skills volume must teach safe procedures and include assessment criteria. Reading a manual alone does not establish practical competence.
