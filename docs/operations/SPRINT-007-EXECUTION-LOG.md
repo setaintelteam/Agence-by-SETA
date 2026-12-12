@@ -67,7 +67,9 @@ The source and workflow wiring have been committed. The new validator and tests 
 - [x] Corrected the conditional schema to declare `formal_system`.
 - [x] Follow-up run 49002719509 exposed a second Ajv strictTypes error: the conditional `verification` subschema used `required` without explicitly declaring `type: object`.
 - [x] Added `type: object` to that conditional verification subschema.
-- [ ] A completed post-correction workflow run has not yet been observed. The proof schema, validator and test suite therefore remain unverified at L3 pending CI evidence.
+- [x] Added `type: array` and item `type: object` declarations to conditional evidence checks.
+- [x] Added `type: array` to the conditional assumptions check.
+- [ ] A completed post-correction workflow run has not yet been observed. Latest runs for commit `80f6f7bd3a07fd6ef1d861f76c1480a8e6f4b558`: Book-OS Validation 49002952635, Registry and Authorization 49002952655, Task Envelope Tests 49002952660 (queued at last check). The proof schema, validator and test suite remain unverified pending completed CI evidence.
 - [ ] The earlier workflow attempts failed at schema compilation before the new proof-record test cases could execute; do not describe these as mathematical or arithmetic failures.
 
 ## Evidence policy
