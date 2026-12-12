@@ -53,3 +53,5 @@ This directory contains the operating documentation for Agence by SETA.
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
+
+- [SETA Universal Library Missing Work Register 001](architecture/SETA-UNIVERSAL-LIBRARY-MISSING-WORK-REGISTER-001.md)
