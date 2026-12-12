@@ -4,8 +4,8 @@
   "record_type": "book",
   "version": 1,
   "status": "draft",
-  "created_at": "2026-12-12T23:59:00Z",
-  "updated_at": "2026-12-12T23:59:00Z",
+  "created_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z",
   "author_ref": "SETA-ARITHMETIC-DOCS",
   "content": {
     "title": "Measurement and Unit Conversion",
