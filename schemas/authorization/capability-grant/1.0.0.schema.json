@@ -112,7 +112,13 @@
       "then": {
         "required": [
           "revocation_ref"
-        ]
+        ],
+        "properties": {
+          "revocation_ref": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
       }
     }
   ]

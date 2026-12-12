@@ -39,7 +39,7 @@ export async function verifyBookPackage(packageDirectory) {
       const full = path.join(directory, item.name);
       if (item.isSymbolicLink()) throw new Error("Symbolic links are not permitted in a package: " + rel);
       if (item.isDirectory()) await collectFiles(full, rel);
-      else if (item.isFile() && rel !== "package-index.json" && rel !== index.manifest_path) actualFiles.add(rel);
+      else if (item.isFile()) { if (rel !== "package-index.json" && rel !== index.manifest_path) actualFiles.add(rel); }
       else throw new Error("Unsupported package filesystem entry: " + rel);
     }
   }

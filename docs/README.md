@@ -20,6 +20,13 @@ This directory contains the operating documentation for Agence by SETA.
 - [Developer-agent workforce 001](architecture/DEVELOPER-AGENT-WORKFORCE-001.md)
 - [Make task-envelope adapter mapping](architecture/MAKE-TASK-ENVELOPE-ADAPTER-MAPPING.md)
 
+## Book Runtime
+- [Book Runtime architecture 001](architecture/BOOK-RUNTIME-001.md)
+- [Sprint 005 plan](operations/SPRINT-005-PLAN.md)
+- [Sprint 005 execution log](operations/SPRINT-005-EXECUTION-LOG.md)
+- Search the sample package with `npm run book:search -- examples/book-package/agence-book-os-core "read-only package"`.
+- Run Book-OS validation with `npm run validate:book-os`; run the focused runtime tests with `npm run test:book-runtime`.
+
 ## Book-OS contracts and validation
 - [Book Manifest schema 1.0.0](../schemas/book-manifest/1.0.0.schema.json)
 - [Book Package Integrity Index schema 1.0.0](../schemas/book-package-index/1.0.0.schema.json)

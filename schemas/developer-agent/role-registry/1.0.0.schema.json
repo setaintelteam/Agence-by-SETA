@@ -61,7 +61,7 @@
           "items": {
             "type": "string",
             "minLength": 1,
-            "pattern": "^[a-z][a-z0-9]*(\\\\.[a-z][a-z0-9]*)+$"
+            "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$"
           },
           "uniqueItems": true
         },
@@ -70,7 +70,7 @@
           "items": {
             "type": "string",
             "minLength": 1,
-            "pattern": "^[a-z][a-z0-9]*(\\\\.[a-z][a-z0-9]*)+$"
+            "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*)+$"
           },
           "uniqueItems": true
         },
@@ -92,8 +92,10 @@
             },
             "required": [
               "role_id"
-            ]
-          }
+            ],
+            "type": "object"
+          },
+          "type": "array"
         }
       }
     },
@@ -108,8 +110,10 @@
             },
             "required": [
               "role_id"
-            ]
-          }
+            ],
+            "type": "object"
+          },
+          "type": "array"
         }
       }
     },
@@ -124,8 +128,10 @@
             },
             "required": [
               "role_id"
-            ]
-          }
+            ],
+            "type": "object"
+          },
+          "type": "array"
         }
       }
     },
@@ -140,8 +146,10 @@
             },
             "required": [
               "role_id"
-            ]
-          }
+            ],
+            "type": "object"
+          },
+          "type": "array"
         }
       }
     },
@@ -156,8 +164,10 @@
             },
             "required": [
               "role_id"
-            ]
-          }
+            ],
+            "type": "object"
+          },
+          "type": "array"
         }
       }
     },
@@ -172,8 +182,10 @@
             },
             "required": [
               "role_id"
-            ]
-          }
+            ],
+            "type": "object"
+          },
+          "type": "array"
         }
       }
     },
@@ -188,8 +200,10 @@
             },
             "required": [
               "role_id"
-            ]
-          }
+            ],
+            "type": "object"
+          },
+          "type": "array"
         }
       }
     }
