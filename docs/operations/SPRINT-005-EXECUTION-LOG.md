@@ -112,3 +112,23 @@ No new spending, paid inference, rented compute, production deployment, unsandbo
 5. Add model cards and synthetic-only longevity/cancer/peptide fixtures with uncertainty and provenance.
 6. Add Hugging Face read-only metadata discovery and license/revision gating; no paid inference.
 7. Carry unresolved remote PULL/PUSH/SYNC, sandbox, SETA VERA and production trust work into Sprint 006 if not completed.
+
+
+## Final hosted verification — 2026-12-12
+
+For commit `94e8296237af42a46760f15310d0730bd8f9725a`, all three GitHub Actions workflows completed successfully:
+- Agence Book-OS Validation run 61 (`49001625567`): success; aggregate schema, catalogue, worksheet and book-manifest validators passed.
+- Task Envelope Tests run 326 (`49001625475`): success; Node test suite reported 124 passed, 0 failed.
+- Registry and Authorization Tests run 225 (`49001625607`): success.
+
+The successful run followed two corrective iterations: the package registry now resolves uppercase AAR package folders by their lowercase manifest IDs, and the manifest validator tolerates a terminal full stop in catalogue scope text while preserving semantic content comparison. The registry now loads and schema-validates canonical `book.manifest.json` packages and exercises local PULL with explicit policy approval, traversal rejection and read-size limits. The exact-integer reference engine tests were included in the 124 passing Node tests.
+
+## Sprint 005 next work
+
+- Implement PULL response schema and stable provenance/evidence envelopes.
+- Implement PUSH/SYNC conflict resolution with no external writes by default.
+- Extend arithmetic engine with balanced-ternary conversion and explicit TAM word/fixed-point boundaries.
+- Build bounded local scheduler with checkpoint/retry/cancel semantics.
+- Add calibrated uncertainty/model cards and synthetic-only longevity/cancer/peptide examples.
+- Add read-only Hugging Face metadata discovery with revision pinning and license review.
+- Keep sandboxed skill execution, SETA VERA live ledger, and production integrations gated pending independent trust/security review.
