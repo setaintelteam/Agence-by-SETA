@@ -39,6 +39,7 @@ function downsample(image) {
 }
 
 function analyzeLevel(image, level) {
+  const pixelStats=stats(image.pixels);
   const histogram=new Array(16).fill(0);
   for(const v of image.pixels) histogram[Math.min(15,Math.floor(v/16))]++;
   const orientationBins=new Array(8).fill(0);
