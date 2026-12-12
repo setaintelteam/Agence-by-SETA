@@ -58,6 +58,32 @@ test("rejects checkpoint tampering and graph mismatch", () => {
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+test("rejects checkpoint records and idempotency entries outside the graph", () => {
+  const dir = mkdtempSync(join(tmpdir(), "agence-checkpoint-"));
+  const checkpointPath = join(dir, "run.json");
+  try {
+    runTaskGraphPersistent([task], { checkpointPath });
+    const original = JSON.parse(readFileSync(checkpointPath, "utf8"));
+    const invalidRecord = structuredClone(original);
+    invalidRecord.payload.completed[0].idempotency_key = "different-key-001";
+    invalidRecord.payload_sha256 = sha256(invalidRecord.payload);
+    writeFileSync(checkpointPath, JSON.stringify(invalidRecord));
+    assert.throws(
+      () => loadTaskCheckpoint(checkpointPath, [task]),
+      /invalid, duplicate, unknown, or non-matching completed task/
+    );
+
+    const invalidKey = structuredClone(original);
+    invalidKey.payload.idempotency[0][0] = "unknown-key-001";
+    invalidKey.payload_sha256 = sha256(invalidKey.payload);
+    writeFileSync(checkpointPath, JSON.stringify(invalidKey));
+    assert.throws(
+      () => loadTaskCheckpoint(checkpointPath, [task]),
+      /malformed or duplicate idempotency entry/
+    );
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test("retries only allowlisted transient errors and caps attempts", () => {
   let attempts = 0;
   const result = runTaskGraph([task], { maxAttempts: 3, executeReplay: (request) => {
