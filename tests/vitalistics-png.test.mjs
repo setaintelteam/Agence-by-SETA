@@ -21,7 +21,7 @@ test("decodes grayscale PNG and preserves original digest",()=>{
 });
 test("converts RGB to grayscale using declared luminance weights",()=>{
  const out=decodePng(png(2,1,2,[[255,0,0,0,255,0]]));
- assert.equal(out.pixels.length,2);assert.ok(out.pixels[0]>out.pixels[1]);
+ assert.equal(out.pixels.length,2);assert.ok(out.pixels[1]>out.pixels[0]);
 });
 test("reconstructs Sub and Up filtered scanlines",()=>{
  const width=3,ihdr=Buffer.alloc(13);ihdr.writeUInt32BE(width,0);ihdr.writeUInt32BE(2,4);ihdr[8]=8;ihdr[9]=0;
