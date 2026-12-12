@@ -87,6 +87,12 @@ This directory contains the operating documentation for Agence by SETA.
 - The local read-only book registry and offline worksheet evaluator have source implementations. PUSH/SYNC, remote execution and provider integrations remain unimplemented.
 
 ## Vitalistics and continuity books
+- [VITALISTICS-001 portable manifest](../books/vitalistics/manifest.json)
+- [CONTINUITY-001 portable manifest](../books/continuity/manifest.json)
+- [Synthetic cohort proportion worksheet](../examples/arithmetic-worksheets/vitalistics-cohort-survival-1.0.0.json)
+- [Synthetic essential-function availability worksheet](../examples/arithmetic-worksheets/continuity-availability-1.0.0.json)
+- [Living-book package validator](../scripts/validate-living-book-packages.mjs)
+- Validate with npm run validate:living-books; included in npm run validate:book-os.
 - [VITALISTICS-001 — Arithmetic Book of Living Systems](../books/vitalistics/VITALISTICS-001.md)
 - [CONTINUITY-001 — Arithmetic Book of Persistence and Renewal](../books/continuity/CONTINUITY-001.md)
 - Both are L1/L2 documentation baselines. Machine-readable manifests, worksheet fixtures, validators, runtime integration and scientific/operational validation remain open.
