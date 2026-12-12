@@ -18,6 +18,9 @@ This directory contains the operating documentation for Agence by SETA.
 - [40-hour Vitalistics sprint plan](operations/SETA-VITALISTICS-40H-SPRINT-001.md)
 - [40-hour Vitalistics sprint execution log](operations/SETA-VITALISTICS-40H-SPRINT-001-EXECUTION-LOG.md)
 - [ARK Book Record schema 1.0.0](../schemas/ark-online/book-record/1.0.0.schema.json)
+- [ARK Book Catalogue schema 1.0.0](../schemas/ark-online/book-catalogue/1.0.0.schema.json)
+- [ARK Operation Registry schema 1.0.0](../schemas/ark-online/operation-registry/1.0.0.schema.json)
+- [ARK read-only book index](../src/ark-online/book-index.mjs)
 - [ARK command parser and arithmetic engine](../src/ark-online/command-engine.mjs)
 - [ARK command-engine tests](../tests/ark-online/command-engine.test.mjs)
 
