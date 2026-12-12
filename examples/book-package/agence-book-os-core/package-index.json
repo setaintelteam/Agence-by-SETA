@@ -1,0 +1,14 @@
+{
+  "index_version": "1.0.0",
+  "package_id": "agence.book-os.core",
+  "manifest_path": "book.json",
+  "digest_algorithm": "sha-256",
+  "files": [
+    {
+      "path": "chapters/intro.md",
+      "sha256": "ba8126d544444f05c8d23db7032d6b7453eb5814eef73dd11fe5a650f3a55f32",
+      "size_bytes": 75
+    }
+  ],
+  "package_digest": "58ee55144ff0194088867f5d4cbaaa6223adf7f687a4b9177cf4a720c53f6cd2"
+}
