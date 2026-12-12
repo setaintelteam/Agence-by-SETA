@@ -55,3 +55,4 @@ This directory contains the operating documentation for Agence by SETA.
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 
 - [SETA Universal Library Missing Work Register 001](architecture/SETA-UNIVERSAL-LIBRARY-MISSING-WORK-REGISTER-001.md)
+\n\n### A03 — Fractions, Decimals and Ratios\n- [English draft](../books/arithmetic/A03-fractions-decimals-ratios/en.md)\n- [A03 canonical test vectors](../tests/arithmetic/vectors/fractions-decimals-ratios-001.json)\n- [A03 executable arithmetic tests](../tests/arithmetic/fractions-decimals-ratios.test.mjs)\n
