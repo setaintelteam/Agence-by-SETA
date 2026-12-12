@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://seta.example/schemas/task-checkpoint/1.0.0.schema.json",
+  "$id": "urn:seta:schemas:task-checkpoint:1.0.0",
   "title": "Agence Task Checkpoint 1.0.0",
   "description": "Local single-writer task-engine recovery envelope. SHA-256 digests detect accidental or unauthorized payload changes only when the expected digest is trusted; they are not signatures.",
   "type": "object",
