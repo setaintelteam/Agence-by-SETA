@@ -27,8 +27,9 @@
 
 ## Verification status
 
-- No clean checkout has been run in this work session.
-- No hosted CI run is associated with the initial Sprint 004 commits at log creation.
+- A temporary Node.js v22.16.0 harness reconstructed from the committed A03/A04/ARK test and module contents completed **32/32 tests** after the unit-factor correction. This is not a clean repository checkout or hosted CI run.
+- The first harness run exposed a mile-to-kilometre vector inconsistency caused by expressing the mile factor in kilometres while the unit registry's length base is metres. The registry factor was corrected to 201168/125 metres; the rerun passed 32/32.
+- No hosted CI run is associated with the latest Sprint 004 commit; hosted evidence remains open.
 - The tests use exact rational arithmetic and deterministic synthetic vectors; they do not establish instrument calibration, measurement accuracy or legal metrology compliance.
 - A04's unit factors and source references require independent metrology review before approval.
 
@@ -72,3 +73,14 @@ The A04 US liquid gallon test vector was normalized to a reduced exact rational.
 4. Add path-resolution tests for nested files, platform-specific paths, symlink races and resource limits; obtain security review.
 5. Build search, edition selection, review queue, approval, export/import and persistence workflows.
 6. Add source/rights metadata and qualified reviews for arithmetic and practical-skills volumes.
+
+
+### Verification iteration — 2026-12-12
+
+- Temporary validation directory: /tmp/seta-sprint004-validation (outside the repository; no repository checkout or working-tree mutation).
+- Node.js: v22.16.0.
+- Suites exercised: A03 exact rational arithmetic (12 cases), A04 unit conversion/dimension rejection (12 cases), and ARK bounded Markdown retrieval/path controls (8 cases).
+- First result: 31 passed, 1 failed. MC-003 revealed that the mile factor used a kilometre base while the registry's other length units used metres.
+- Corrective change: the mile factor in the committed A04 vector registry is now 201168/125 metres; the kilometre factor remains 1000 metres.
+- Reconstructed rerun: **32 passed, 0 failed**.
+- Evidence limitation: the harness was reconstructed from the committed source/test content in a temporary directory. It is useful local evidence, but it does not replace running the repository from a clean checkout or a hosted GitHub Actions run.
