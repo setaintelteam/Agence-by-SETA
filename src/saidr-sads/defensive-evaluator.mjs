@@ -9,6 +9,14 @@ const ajv = new Ajv2020({ allErrors: true, strict: true });
 addFormats(ajv, { mode: "full" });
 const validateAlert = ajv.compile(schema);
 
+function deepFreeze(value) {
+  if (value && typeof value === "object" && !Object.isFrozen(value)) {
+    Object.freeze(value);
+    for (const child of Object.values(value)) deepFreeze(child);
+  }
+  return value;
+}
+
 export class DefensiveEvaluationError extends Error {
   constructor(code, message, details = []) {
     super(message);
@@ -76,6 +84,7 @@ export function evaluateSyntheticTelemetry(input, { maxAgeSeconds } = {}) {
     limitations: [
       "Synthetic telemetry-quality evaluation only.",
       "This alert does not establish that a hazard is present or absent.",
+      "Confidence describes the telemetry-quality classification only, not hazard likelihood.",
       "No environmental threshold or animal behavior inference is evaluated."
     ],
     recommended_handler_review: stale
@@ -90,10 +99,10 @@ export function evaluateSyntheticTelemetry(input, { maxAgeSeconds } = {}) {
     throw new DefensiveEvaluationError("alert_schema_invalid", "Generated alert failed its schema.", structuredClone(validateAlert.errors ?? []));
   }
 
-  return Object.freeze({
+  return deepFreeze({
     status: "attention_required",
     safety_assurance: false,
-    alert: Object.freeze(alert),
+    alert: deepFreeze(alert),
     note: "Human review is required; this evaluator does not take action."
   });
 }
