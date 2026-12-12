@@ -86,7 +86,7 @@ export function simulateCellClone({
     // A zero-event state is valid: altered cells simply persist.
   }
 
-  const random = createSeededRandom(seed);
+  if (steps * cellCapacity > 5_000_000) {\n    throw new RangeError("steps multiplied by cellCapacity must not exceed 5,000,000 work units");\n  }\n\n  const random = createSeededRandom(seed);
   let normal = initialNormalCells;
   let altered = initialAlteredCells;
   let malignant = initialMalignantCells;
