@@ -194,3 +194,22 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Obtain successful hosted CI evidence for the aggregate suite.
 
 **Boundary:** semantic validation does not authenticate identities, verify signatures, establish grant/approval authority, check authoritative revocation, or provide durable audit. It is not a production authorization boundary.
+
+
+## J. Universal arithmetic library and books — 2026-12-12
+
+- [x] Universal compository library architecture drafted — `docs/architecture/SETA-UNIVERSAL-ARITHMETIC-LIBRARY-001.md`.
+- [x] Book catalogue and edition-status rules added — `books/README.md`.
+- [x] A01 four-language content drafts exist — `books/arithmetic/A01-counting-place-value-zero/`; native-language review remains open.
+- [x] A01 printable place-value worksheet added — `books/arithmetic/A01-counting-place-value-zero/printable-worksheet.md`.
+- [x] A02 Four Operations drafted in en, zh-Hans, ja and ko — `books/arithmetic/A02-four-operations/`.
+- [x] A02 canonical test vectors and Node test file added — `tests/arithmetic/vectors/four-operations-001.json`, `tests/arithmetic/four-operations.test.mjs`.
+- [x] Documentation index updated — `docs/README.md`.
+- [ ] Run arithmetic tests from a clean checkout and capture actual output.
+- [ ] Confirm A02 test execution in hosted CI.
+- [ ] Obtain qualified native-language editorial review for all translated editions.
+- [ ] Complete source/rights metadata and technical review for book chapters.
+- [ ] Register A02 in ARK catalogue and test Markdown-backed retrieval.
+- [ ] Author A03–A10 volumes; their programme entries are not completed books.
+
+**Acceptance:** A book is not approved or published until mathematical verification, editorial review, translation review where applicable, accessibility/print review, provenance and version metadata are complete. Presence in the repository alone does not satisfy acceptance.
