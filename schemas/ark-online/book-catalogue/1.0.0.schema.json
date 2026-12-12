@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.invalid/schemas/ark-online/book-catalogue/1.0.0.schema.json",
+  "title": "ARK Book Catalogue 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["catalogue_id", "version", "books"],
+  "properties": {
+    "catalogue_id": {"type": "string", "minLength": 3},
+    "version": {"type": "integer", "minimum": 1},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "books": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["book_id", "title", "domain", "description", "visibility"],
+        "properties": {
+          "book_id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9._-]{2,127}$"},
+          "title": {"type": "string", "minLength": 1},
+          "domain": {"type": "string", "enum": ["universal", "human", "canine", "comparative", "research", "governance", "arithmetic"]},
+          "description": {"type": "string", "maxLength": 2000},
+          "sections": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "visibility": {"type": "string", "enum": ["public", "internal", "restricted"]},
+          "canonical_path": {"type": "string", "pattern": "^[a-zA-Z0-9._/-]+$"}
+        }
+      }
+    }
+  }
+}

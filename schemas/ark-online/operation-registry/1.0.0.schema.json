@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.invalid/schemas/ark-online/operation-registry/1.0.0.schema.json",
+  "title": "ARK Arithmetic Operation Registry 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["registry_id", "version", "operations"],
+  "properties": {
+    "registry_id": {"type": "string", "minLength": 3},
+    "version": {"type": "integer", "minimum": 1},
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["operation_id", "version", "category", "inputs", "output", "deterministic", "status"],
+        "properties": {
+          "operation_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9_-]{1,63}$"},
+          "version": {"type": "integer", "minimum": 1},
+          "category": {"type": "string", "enum": ["arithmetic", "unit", "statistics", "vitalistics", "evidence", "archive"]},
+          "description": {"type": "string", "maxLength": 2000},
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "type", "required"],
+              "properties": {
+                "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+                "type": {"type": "string", "enum": ["number", "string", "record_id", "unit", "boolean"]},
+                "required": {"type": "boolean"},
+                "unit_policy": {"type": "string", "enum": ["same_unit", "explicit_conversion", "dimensionless", "time"]},
+                "description": {"type": "string", "maxLength": 1000}
+              }
+            }
+          },
+          "output": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type"],
+            "properties": {
+              "type": {"type": "string", "enum": ["number", "record", "report", "boolean"]},
+              "unit_policy": {"type": "string", "enum": ["preserve", "derived", "none", "explicit"]}
+            }
+          },
+          "deterministic": {"type": "boolean"},
+          "safety_class": {"type": "string", "enum": ["read_only", "calculation_only", "draft_write", "restricted"]},
+          "status": {"type": "string", "enum": ["proposed", "specified", "implemented", "tested", "retired"]},
+          "limitations": {"type": "array", "items": {"type": "string"}},
+          "test_vectors": {"type": "array", "items": {"type": "object"}}
+        }
+      }
+    }
+  }
+}

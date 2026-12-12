@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.invalid/schemas/ark-online/book-record/1.0.0.schema.json",
+  "title": "ARK Online Book Record 1.0.0",
+  "description": "Versioned, provenance-aware record for the paper-first ARK online arithmetic book environment. The .invalid identifier is a placeholder, not a live schema URL.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record_id", "book_id", "record_type", "version", "status", "created_at", "content", "provenance", "access"],
+  "properties": {
+    "record_id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9._-]{2,127}$"},
+    "book_id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9._-]{2,127}$"},
+    "record_type": {"type": "string", "enum": ["book", "chapter", "equation", "observation", "calculation", "source", "hypothesis", "study", "review", "audit_event"]},
+    "version": {"type": "integer", "minimum": 1},
+    "status": {"type": "string", "enum": ["draft", "proposed", "reviewed", "accepted", "rejected", "superseded", "conflict", "archived"]},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "author_ref": {"type": "string", "maxLength": 128},
+    "parent_record_id": {"type": "string", "maxLength": 128},
+    "content": {"type": "object"},
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_type", "evidence_grade"],
+      "properties": {
+        "source_type": {"type": "string", "enum": ["primary_source", "secondary_source", "direct_observation", "calculation", "model_output", "human_authored", "synthetic_example", "unknown"]},
+        "source_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "evidence_grade": {"type": "string", "enum": ["E0", "E1", "E2", "E3", "E4", "E5", "UNKNOWN"]},
+        "method": {"type": "string", "maxLength": 2000},
+        "limitations": {"type": "array", "items": {"type": "string", "maxLength": 1000}}
+      }
+    },
+    "access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classification", "read_roles", "write_roles"],
+      "properties": {
+        "classification": {"type": "string", "enum": ["public", "internal", "restricted", "sensitive"]},
+        "read_roles": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "write_roles": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    },
+    "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "links": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "uncertainty": {"type": "object"},
+    "units": {"type": "object"},
+    "audit_ref": {"type": "string", "maxLength": 128}
+  }
+}

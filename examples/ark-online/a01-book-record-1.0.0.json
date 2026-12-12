@@ -1,0 +1,78 @@
+{
+  "record_id": "SETA-ARITH-A01-BOOK-001",
+  "book_id": "SETA-ARITH-A01",
+  "record_type": "book",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-12-12T23:00:00Z",
+  "updated_at": "2026-12-12T23:00:00Z",
+  "author_ref": "SETA-ARITHMETIC-DOCS",
+  "content": {
+    "title": "Counting, Place Value and Zero",
+    "edition_set": [
+      "en",
+      "zh-Hans",
+      "ja",
+      "ko"
+    ],
+    "editions": {
+      "en": "books/arithmetic/A01-counting-place-value-zero/en.md",
+      "zh-Hans": "books/arithmetic/A01-counting-place-value-zero/zh-Hans.md",
+      "ja": "books/arithmetic/A01-counting-place-value-zero/ja.md",
+      "ko": "books/arithmetic/A01-counting-place-value-zero/ko.md"
+    },
+    "canonical_test_vectors": "tests/arithmetic/vectors/basic-place-value-001.json",
+    "topics": [
+      "counting",
+      "digits",
+      "decimal-place-value",
+      "zero",
+      "comparison",
+      "rounding",
+      "practice"
+    ],
+    "editorial_status": "draft; native-language mathematics educator review pending"
+  },
+  "provenance": {
+    "source_type": "human_authored",
+    "source_ids": [
+      "SETA-MULTILINGUAL-ARITHMETIC-BOOKS-001"
+    ],
+    "evidence_grade": "E1",
+    "method": "Authored instructional text with language-neutral arithmetic examples and shared test vectors.",
+    "limitations": [
+      "Translations have not received independent native-language educator review.",
+      "This record registers repository content; it does not imply print publication or online deployment."
+    ]
+  },
+  "access": {
+    "classification": "public",
+    "read_roles": [
+      "reader",
+      "learner",
+      "educator",
+      "reviewer"
+    ],
+    "write_roles": [
+      "editor",
+      "reviewer"
+    ]
+  },
+  "tags": [
+    "arithmetic",
+    "A01",
+    "multilingual",
+    "draft"
+  ],
+  "links": [
+    "examples/ark-online/book-catalogue-1.0.0.json",
+    "tests/arithmetic/vectors/basic-place-value-001.json"
+  ],
+  "uncertainty": {
+    "translation_review": "pending",
+    "mathematical_review": "vector cases checked; full editorial review pending"
+  },
+  "units": {
+    "number_system": "base-10"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "suite_id": "SETA-ARITHMETIC-BASIC-PLACE-VALUE-001",
+  "book_id": "A01",
+  "edition_independent": true,
+  "number_system": {
+    "base": 10,
+    "digits": "0123456789",
+    "decimal_separator": ".",
+    "grouping_separator": ","
+  },
+  "cases": [
+    {
+      "id": "PV-001",
+      "skill": "expand",
+      "input": "3582",
+      "expected": [
+        "3000",
+        "500",
+        "80",
+        "2"
+      ],
+      "expected_sum": "3582"
+    },
+    {
+      "id": "PV-002",
+      "skill": "placeholder_zero",
+      "input": "405",
+      "expected": [
+        "400",
+        "0",
+        "5"
+      ],
+      "expected_sum": "405"
+    },
+    {
+      "id": "PV-003",
+      "skill": "digit_place_value",
+      "input": "7031",
+      "digit": "7",
+      "place": "thousands",
+      "expected": "7000"
+    },
+    {
+      "id": "PV-004",
+      "skill": "compare",
+      "left": "3099",
+      "operator": "<",
+      "right": "3100",
+      "expected": true
+    },
+    {
+      "id": "PV-005",
+      "skill": "round",
+      "input": "846",
+      "place": "tens",
+      "expected": "850",
+      "rule": "half_up"
+    },
+    {
+      "id": "PV-006",
+      "skill": "round",
+      "input": "6451",
+      "place": "hundreds",
+      "expected": "6500",
+      "rule": "half_up"
+    },
+    {
+      "id": "PV-007",
+      "skill": "successor",
+      "input": "199",
+      "expected": "200"
+    },
+    {
+      "id": "PV-008",
+      "skill": "expand",
+      "input": "5070",
+      "expected": [
+        "5000",
+        "0",
+        "70",
+        "0"
+      ],
+      "expected_sum": "5070"
+    }
+  ],
+  "notes": [
+    "Values are canonical decimal strings to avoid floating-point ambiguity.",
+    "Locale editions may change prose and digit grouping for display, but must preserve numeric values and operators.",
+    "Human review of each locale is required before publication."
+  ]
+}

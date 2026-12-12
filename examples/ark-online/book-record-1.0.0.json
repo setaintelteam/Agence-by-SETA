@@ -1,0 +1,37 @@
+{
+  "record_id": "DOG-OBS-SYNTHETIC-001",
+  "book_id": "DOG-BOOK-001",
+  "record_type": "observation",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-12-12T00:00:00Z",
+  "updated_at": "2026-12-12T00:00:00Z",
+  "author_ref": "SYNTHETIC-EXAMPLE",
+  "content": {
+    "observation": "A dog approached one of two familiar enrichment objects.",
+    "context": "Illustrative controlled choice session.",
+    "interpretation": "Preference is a hypothesis requiring repeated voluntary observations.",
+    "prediction": "The same choice may recur under comparable conditions.",
+    "result": "No real animal data; synthetic example only."
+  },
+  "provenance": {
+    "source_type": "synthetic_example",
+    "source_ids": [],
+    "evidence_grade": "E0",
+    "method": "Invented fixture to demonstrate record shape.",
+    "limitations": ["Not a real observation.", "Does not establish canine language, cognition or preference."]
+  },
+  "access": {
+    "classification": "internal",
+    "read_roles": ["researcher", "reviewer"],
+    "write_roles": ["researcher"]
+  },
+  "tags": ["canine", "observation", "synthetic"],
+  "links": [],
+  "uncertainty": {
+    "interpretation": "unknown",
+    "reason": "One observation is insufficient to infer a stable preference."
+  },
+  "units": {},
+  "audit_ref": "AUDIT-SYNTHETIC-001"
+}

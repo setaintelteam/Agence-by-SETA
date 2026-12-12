@@ -22,6 +22,13 @@ on:
       - "docs/architecture/PROVIDER-ADAPTER-CONTRACT-001.md"
       - "scripts/**"
       - "tests/console/**"
+      - "src/ark-online/**"
+      - "tests/ark-online/**"
+      - "schemas/ark-online/**"
+      - "examples/ark-online/**"
+      - "docs/architecture/ARK-ONLINE-001.md"
+      - "docs/governance/ARK-ONLINE-ACCESS-CONTROL-001.md"
+      - "specs/vitalistics/**"
       - "package.json"
       - ".github/workflows/task-envelope-tests.yml"
 
