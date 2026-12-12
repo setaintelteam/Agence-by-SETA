@@ -17,7 +17,8 @@
     "validate:agent-registry": "node scripts/validate-developer-agent-role-registry.mjs",
     "validate:arithmetic-books": "node scripts/validate-arithmetic-book-contracts.mjs && node scripts/validate-arithmetic-book-manifests.mjs",
     "validate:arithmetic-worksheets": "node scripts/validate-arithmetic-worksheets.mjs",
-    "validate:computation-runs": "node scripts/validate-computation-runs.mjs"
+    "validate:computation-runs": "node scripts/validate-computation-runs.mjs",
+    "validate:proof-and-replay": "npm run validate:proof-records && npm run validate:computation-runs"
   },
   "engines": {
     "node": ">=20"
