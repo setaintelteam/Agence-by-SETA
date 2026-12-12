@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:research-workload:1.0.0",
+  "title": "SETA Research Simulation Workload 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "workload_id",
+    "domain",
+    "research_question",
+    "evidence_class",
+    "backend_class",
+    "limits",
+    "reproducibility",
+    "tasks"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "workload_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9._-]{5,99}$"
+    },
+    "domain": {
+      "enum": [
+        "longevity",
+        "cancer_biology",
+        "peptide_research",
+        "protein_interactions",
+        "quantum_arithmetic",
+        "general_arithmetic"
+      ]
+    },
+    "research_question": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 4000
+    },
+    "evidence_class": {
+      "enum": [
+        "HYPOTHESIS",
+        "COMPUTATIONAL_RESULT",
+        "REPRODUCED_RESULT",
+        "EXPERIMENTAL_RESULT",
+        "CLINICAL_EVIDENCE",
+        "CONSENSUS_REFERENCE"
+      ]
+    },
+    "backend_class": {
+      "enum": [
+        "classical_exact",
+        "classical_numeric_simulation",
+        "classical_quantum_simulator",
+        "quantum_inspired",
+        "verified_quantum_hardware"
+      ]
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_tasks",
+        "max_fanout",
+        "max_depth",
+        "max_retries",
+        "max_wall_seconds",
+        "max_memory_mb",
+        "max_storage_mb"
+      ],
+      "properties": {
+        "max_tasks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "max_fanout": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "max_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "max_retries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "max_wall_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 604800
+        },
+        "max_memory_mb": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 1048576
+        },
+        "max_storage_mb": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "cost_ceiling_usd": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "reproducibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm_version",
+        "dataset_refs",
+        "parameters",
+        "seed_policy"
+      ],
+      "properties": {
+        "algorithm_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "dataset_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "model_revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 300
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "seed_policy": {
+          "enum": [
+            "fixed",
+            "derived_from_workload_id",
+            "not_applicable"
+          ]
+        },
+        "seed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task_id",
+          "operation",
+          "depends_on"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]{1,128}$"
+          },
+          "operation": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9._:-]{1,99}$"
+          },
+          "depends_on": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "parameters": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "owner_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 300
+    },
+    "authorization_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 300
+    }
+  }
+}
