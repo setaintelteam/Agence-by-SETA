@@ -32,7 +32,7 @@ export function decodePng(buffer) {
   }
   if(!header||!ended||idats.length===0) throw new Error("PNG is missing IHDR, IDAT or IEND.");
   const {width,height,bitDepth,colorType,compression,filter,interlace}=header;
-  if(!width||!height||width*height>100_000_000) throw new Error("PNG dimensions are invalid or exceed the 100-megapixel safety limit.");
+  if(!width||!height||width*height>12_000_000) throw new Error("PNG dimensions are invalid or exceed the 12-megapixel safety limit.");
   if(bitDepth!==8||![0,2,4,6].includes(colorType)||compression!==0||filter!==0||interlace!==0)
     throw new Error("Supported PNG subset: non-interlaced, 8-bit grayscale, RGB, grayscale-alpha or RGBA.");
   const channels=({0:1,2:3,4:2,6:4})[colorType],stride=width*channels,bpp=channels;
