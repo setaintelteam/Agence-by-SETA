@@ -49,6 +49,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Synthetic fixtures](../examples/saidrsads/) — positive and negative examples; all are explicitly synthetic.
 - Validate with `npm run validate:saidrsads`; included in `npm run validate:all`.
 - [Synthetic-only recorder prototype](../src/saidr-sads/recorder.mjs) with [12 recorder tests](../tests/saidr-sads/recorder.test.mjs); process-local only, no live-data or device interface.
+- [Synthetic telemetry-quality evaluator](../src/saidr-sads/defensive-evaluator.mjs) with [nine defensive evaluator tests](../tests/saidr-sads/defensive-evaluator.test.mjs); stale/unhealthy feed alerts only, no hazard determination or actuation.
 - TRINE and TRIKA language baselines are maintained under `specs/`.
 
 ## R&D roadmaps
