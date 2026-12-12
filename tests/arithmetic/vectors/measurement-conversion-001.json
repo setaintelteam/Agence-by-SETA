@@ -8,7 +8,7 @@
     {"id":"MC-002","value_num":"8","value_den":"1","from":"in","to":"mm","expected_num":"1016","expected_den":"5"},
     {"id":"MC-003","value_num":"1","value_den":"1","from":"mi","to":"km","expected_num":"25146","expected_den":"15625"},
     {"id":"MC-004","value_num":"2","value_den":"1","from":"lb","to":"kg","expected_num":"45359237","expected_den":"50000000"},
-    {"id":"MC-005","value_num":"2","value_den":"1","from":"US_gal","to":"L","expected_num":"946352946","expected_den":"125000000"},
+    {"id":"MC-005","value_num":"2","value_den":"1","from":"US_gal","to":"L","expected_num":"473176473","expected_den":"62500000"},
     {"id":"MC-006","value_num":"90","value_den":"1","from":"min","to":"s","expected_num":"5400","expected_den":"1"},
     {"id":"MC-007","value_num":"68","value_den":"1","from":"degF","to":"degC","expected_num":"20","expected_den":"1"},
     {"id":"MC-008","value_num":"25","value_den":"1","from":"degC","to":"K","expected_num":"5963","expected_den":"20"},
