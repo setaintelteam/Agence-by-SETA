@@ -18,13 +18,15 @@
 - [x] `tests/computation-run.test.mjs` — automated schema behavior tests.
 - [x] `package.json` — new validator included in Book-OS aggregate validation.
 - [x] `docs/README.md` — Sprint 008 and computation replay assets indexed.
+- [x] `src/books/computation-replay.mjs` — offline replay adapter committed on `sprint-008-replay-engine`.
+- [x] `tests/computation-replay.test.mjs` — match, mismatch, digest stability, invalid input and schema conformance tests committed on the sprint branch.
 
 ## Not yet complete
 - [x] Observe successful hosted CI for commit `ef99f3e38349a100eb7979f2c9d81db7a262ce08`.
-- [ ] Implement actual replay execution against a pinned worksheet/runtime revision.
-- [ ] Canonicalize and hash replay inputs and outputs.
-- [ ] Detect changed inputs, engine versions, worksheet revisions and output mismatches.
-- [ ] Add resource-limit enforcement and timeout results to the replay executor.
+- [x] Implement an offline worksheet replay adapter using the existing pinned worksheet contract/runtime version.
+- [x] Canonicalize inputs/outputs and SHA-256 hash worksheet source, inputs and outputs.
+- [x] Detect expected-versus-actual output mismatch and preserve both values without silent correction.
+- [x] Enforce the existing worksheet runtime's declared expression depth/node bounds (32/256); no wall-clock timeout is claimed.
 - [ ] Evaluate maintained proof assistants and select a first adapter after license/security review.
 - [ ] Execute a real proof artifact with a pinned verifier.
 - [ ] Implement a bounded conjecture queue and counterexample retention.
@@ -52,3 +54,13 @@ Commit: `ef99f3e38349a100eb7979f2c9d81db7a262ce08`
 
 **Verified maturity:** computation replay record schema and validator/test integration L4 for the cited commit. The example remains illustrative; no replay execution engine has been implemented. Formal verifier and conjecture discovery runtime remain outstanding.
 
+
+## Replay adapter implementation review
+
+- [x] Replay uses only declarative worksheet expressions and the existing allowlisted arithmetic runtime; no eval, dynamic code or network access.
+- [x] Output comparison uses canonical JSON so object key ordering does not alter equality or digests.
+- [x] Input, output and worksheet SHA-256 digests are retained as evidence fields.
+- [x] A mismatch is recorded as `REPLAY_MISMATCH` and retains both expected and actual outputs.
+- [x] The replay test suite includes a schema-conformance check for emitted records.
+- [ ] Hosted CI for the sprint branch / PR #25 remains pending; do not claim the new adapter tests have passed until the PR checks run.
+- [ ] Formal theorem prover selection and proof-artifact execution remain open.
