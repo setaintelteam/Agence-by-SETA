@@ -62,6 +62,8 @@ This directory contains the operating documentation for Agence by SETA.
 
 ## Vitalistics perception and human-inspired visual intelligence
 - [SVPE offline grayscale prototype](../specs/vitalistics-perception/SVPE-PROTOTYPE-001.md)
+- [PNG image intake and provenance](../specs/vitalistics-perception/SVPE-IMAGE-INTAKE-001.md)
+- [PNG decoder](../src/vitalistics/perception/decode-png.mjs) and [artifact-file analyzer](../src/vitalistics/perception/analyze-artifact-file.mjs); run `node src/vitalistics/perception/analyze-artifact-file.mjs image.png`.
 - [Executable grayscale analyzer](../src/vitalistics/perception/analyze-grayscale-image.mjs) and [tests](../tests/vitalistics-perception.test.mjs); run `npm run validate:svpe`, included in `validate:book-os` and `validate:all`.
 - [SVPE-001 programme](../specs/vitalistics-perception/SVPE-001-README.md)
 - [Human-inspired perception architecture](../specs/vitalistics-perception/SVPE-ARCH-001.md)
