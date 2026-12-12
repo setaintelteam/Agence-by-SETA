@@ -194,3 +194,24 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Obtain successful hosted CI evidence for the aggregate suite.
 
 **Boundary:** semantic validation does not authenticate identities, verify signatures, establish grant/approval authority, check authoritative revocation, or provide durable audit. It is not a production authorization boundary.
+
+
+## Sprint 004 — Book-OS and intelligence fabric
+
+- [x] BOOK-OS-001 architecture documented and indexed.
+- [x] Book Runtime Contract 001 documented; implementation remains open.
+- [x] Hugging Face Model Catalog Contract 001 documented; discovery adapter remains open.
+- [x] Skills Registry Contract 001 documented; ingestion, review tooling and sandbox remain open.
+- [x] Book Manifest 1.0.0 JSON Schema and valid fixture added.
+- [x] Book Manifest Ajv validator added and included in npm run validate:all.
+- [ ] Run Book Manifest validator in a clean checkout and capture output.
+- [ ] Add invalid manifest fixtures as standalone files and broader package-level tests.
+- [ ] Implement Book Runtime parser/indexer; no execution of book-provided code.
+- [ ] Implement arithmetic reference vectors and TRINE/TRIKA conformance tests.
+- [ ] Implement read-only Hugging Face catalog discovery; no paid inference.
+- [ ] Implement metadata-only skill discovery and quarantine workflow.
+- [ ] Define SETA VERA receipt, authority, signature/key custody and revocation contract.
+- [ ] Qualify ARK package export, backup, restore and independent verification.
+- [ ] Close Sprint 003 carryovers separately: lockfile/clean install, hosted CI evidence, adapter conformance and SF-001 qualification.
+
+**Acceptance:** close only with committed artifacts and reproducible evidence. Documentation presence is not runtime completion.
