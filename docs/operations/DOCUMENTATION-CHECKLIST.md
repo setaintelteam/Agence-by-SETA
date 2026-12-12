@@ -262,3 +262,11 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Complete ARK publishing, approval, persistence, backup and recovery workflows.
 
 **Acceptance:** all new files are drafts or implementation prototypes until executable tests, independent review and security checks are evidenced. The retrieval module is not a production sandbox, and the skills pilot does not confer professional competence.
+
+
+### Sprint 004 — ARK catalogue integration
+- [x] Add A03/A04 entries to the ARK book catalogue — examples/ark-online/book-catalogue-1.0.0.json.
+- [x] Add A03/A04 draft book records with edition paths and vector references — examples/ark-online/a03-book-record-1.0.0.json and a04-book-record-1.0.0.json.
+- [x] Add catalogue-to-Markdown retrieval integration tests — tests/ark-online/arithmetic-book-retrieval.test.mjs.
+- [ ] Execute the integration tests from a clean checkout and capture hosted CI evidence.
+- [ ] Expand edition states, reviewed-translation selection and publication approval before treating catalogue records as approved.
