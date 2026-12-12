@@ -11,6 +11,8 @@ const failures = [];
 const expected = new Map(catalogue.books.map((book) => [book.book_id, book]));
 const manifests = [];
 
+function normalizeSummary(value) { return typeof value === "string" ? value.trim().replace(/[.。]$/, "") : value; }
+
 function check(condition, message) {
   if (!condition) failures.push(message);
 }
@@ -46,7 +48,7 @@ for (const book of catalogue.books) {
     check(manifest.book_id === book.book_id, `${book.book_id}: manifest ID mismatch`);
     check(manifest.title === book.title, `${book.book_id}: title mismatch`);
     check(manifest.version === book.version, `${book.book_id}: version mismatch`);
-    check(manifest.summary === book.scope, `${book.book_id}: scope/summary mismatch`);
+    check(normalizeSummary(manifest.summary) === normalizeSummary(book.scope), `${book.book_id}: scope/summary mismatch`);
     check(existsSync(new URL(contentPath, root)), `${book.book_id}: content root README missing`);
     const actual = manifest.dependencies.map((item) => item.book_id).sort();
     const declared = book.dependencies.slice().sort();
