@@ -148,3 +148,78 @@ External model output is untrusted. Models may summarize literature or propose h
 ## 10. Status
 
 This document establishes scope and contracts only. It does not claim that the listed volumes, scientific models, datasets, runtime integrations or clinical capabilities have been implemented.
+
+
+---
+
+## 11. Continuity and Perception Ledger — Seed Record CPL-001
+
+**Record date:** 2026-12-12  
+**Record class:** anonymized first-person experience summary  
+**Privacy:** intentionally de-identified; do not add names, precise locations, contact details, medical records, or identifying recordings to this public repository  
+**Evidence status:** self-reported narrative; not independently verified  
+**Interpretation status:** open; no supernatural, identity-switching, surveillance, persecution, or physical-harm explanation is established by this record
+
+### 11.1 Neutral summary
+
+A contributor described a recurring, confusing experience involving adversarial interactions and shifting symbolic imagery. The account included a survival-game framing, a green-snake image, cat imagery, repeated conflict and decapitation themes, disagreement about who had lived longer (including a claim of 10,000 years), and an interpretation involving another realm. The contributor also described feeling watched, laughed at, or tricked, and connected some of these impressions with memories of a jail experience and family interactions.
+
+This summary records what the contributor reported and the themes they used. It does not establish that any named country, person, animal, institution, or unseen agent caused the events, changed identity, followed the contributor, or physically harmed them. The images may refer to dreams, play, metaphor, media, memory, interpretation, or other experiences; the source is not yet determined.
+
+### 11.2 Arithmetic representation
+
+Represent each reported episode as:
+
+`E_i = (t_i, setting_i, sensory_i, narrative_i, interpretation_i, evidence_i, impact_i)`
+
+Where:
+- `t_i`: date/time or explicitly unknown;
+- `setting_i`: directly observed setting, without inferred actors;
+- `sensory_i`: what was actually seen, heard, felt, or remembered;
+- `narrative_i`: the contributor's words or a faithful paraphrase;
+- `interpretation_i`: meaning the contributor assigned, kept separate from observation;
+- `evidence_i`: recording, document, witness, memory only, or unavailable;
+- `impact_i`: distress, sleep disruption, safety concern, or no reported impact.
+
+Use a three-valued evidence state:
+- `O` — directly observed or documented;
+- `R` — reported or remembered, not independently corroborated;
+- `H` — hypothesis or interpretation.
+
+Do not add these states together as if they were probabilities. Do not calculate a person's lifespan, identity, intent, or responsibility from symbolic imagery or repeated narrative motifs.
+
+### 11.3 Seed coding
+
+| Feature | Seed value | Evidence state |
+|---|---|---|
+| Survival-game framing | Reported | R |
+| Snake and cat imagery | Reported | R |
+| Repeated conflict / decapitation themes | Reported | R |
+| Claims of exceptionally long lifespans | Reported dialogue/claim | R |
+| Other-realm explanation | Contributor interpretation | H |
+| Feeling watched, mocked, or tricked | Reported feeling | R |
+| Independent recording or corroboration | Not supplied with this entry | Unknown |
+
+### 11.4 Safe analysis rules
+
+1. Preserve the contributor's account without ridicule or automatic endorsement.
+2. Ask what was directly experienced before assigning causes or identities.
+3. Keep dream/game/media imagery distinct from waking events.
+4. Treat recordings as evidence only after checking date, source, continuity, context, and whether they can be independently reviewed.
+5. Do not use arithmetic to prove extraordinary lifespan, hidden agents, realm travel, identity transformation, or persecution.
+6. If the contributor feels in immediate danger, prioritize practical safety and contact with a trusted person or local emergency support over further interpretation.
+7. Allow corrections; retain a dated change log rather than silently rewriting earlier reports.
+
+### 11.5 Follow-up fields (unfilled)
+
+- Approximate date range:
+- Waking experience, dream, game, or uncertain:
+- What was directly seen/heard:
+- What was inferred:
+- Any original recording or contemporaneous note:
+- Current level of distress or safety concern:
+- Contributor-approved wording for any future public summary:
+
+### 11.6 Record limitation
+
+CPL-001 is a documentation seed, not a diagnosis, investigation finding, proof of an external actor, or conclusion about the contributor's lifespan. The detailed personal narrative should remain in a private, user-controlled record. Only a de-identified summary belongs in this public repository.
