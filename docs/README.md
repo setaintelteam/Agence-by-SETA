@@ -6,6 +6,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Documentation completion checklist](operations/DOCUMENTATION-CHECKLIST.md)
 - [Sprint 007 plan — proof records and continuous discovery](operations/SPRINT-007-PLAN.md)
 - [Sprint 007 execution log](operations/SPRINT-007-EXECUTION-LOG.md)
+- [Sprint 008 plan — computation replay and proof execution](operations/SPRINT-008-PLAN.md)
 - [Sprint 006 plan — arithmetic worksheet and book runtime integration](operations/SPRINT-006-PLAN.md)
 - [Sprint 006 execution log — offline arithmetic worksheet and book runtime](operations/SPRINT-006-EXECUTION-LOG.md)
 - [Sprint 001 plan](operations/SPRINT-001-PLAN.md)
@@ -70,6 +71,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Arithmetic worksheet schema 1.0.0](../schemas/arithmetic-worksheet/1.0.0.schema.json)
 - [Offline arithmetic worksheet runtime](../src/books/arithmetic-runtime.mjs), [engagement-rate example](../examples/arithmetic-worksheets/engagement-rate-1.0.0.json), and [printable worksheet page](../books/arithmetic-worksheets/SOCIAL-ENGAGEMENT-RATE-001.md)
 - [Worksheet runtime tests](../tests/arithmetic-runtime.test.mjs) and [validator](../scripts/validate-arithmetic-worksheets.mjs); included in validate:book-os and validate:all.
+- [Computation replay schema 1.0.0](../schemas/computation-run/1.0.0.schema.json), [illustrative fixture](../examples/computation-run/worksheet-percent-replay-001.json), [validator](../scripts/validate-computation-runs.mjs) and [tests](../tests/computation-run.test.mjs). Run npm run validate:computation-runs; included in validate:book-os and validate:all. Replay records document computations; they do not prove broader claims.
 - [Proof record schema 1.0.0](../schemas/proof-record/1.0.0.schema.json), [conjecture fixture](../examples/proof-record/claim-prime-conjecture-1.0.0.json), [validator](../scripts/validate-proof-records.mjs) and [tests](../tests/proof-record.test.mjs). Run npm run validate:proof-records; included in validate:book-os and validate:all. Schema validation is not mathematical proof.
 - Twelve-book scope and evidence model: [Arithmetic Book Series 001](architecture/ARITHMETIC-BOOK-SERIES-001.md)
 - Reader exchange contract: [Book Interchange Protocol 001](architecture/BOOK-INTERCHANGE-PROTOCOL-001.md)
