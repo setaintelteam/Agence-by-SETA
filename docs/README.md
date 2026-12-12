@@ -17,6 +17,7 @@ This directory contains the operating documentation for Agence by SETA.
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
+- [Free and on-device model integration 001](architecture/FREE-AND-ON-DEVICE-MODEL-INTEGRATION-001.md) — ChatGPT Free, Claude Free, Apple Foundation Models, Siri/App Intents, optional metered API adapters, zero-spend routing and verification
 - [Agence reference architecture 001](architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md)
 - [Agence Book-OS 001](architecture/BOOK-OS-001.md)
 - [Arithmetic Social Book API 001](architecture/ARITHMETIC-SOCIAL-BOOK-API-001.md)
