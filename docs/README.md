@@ -11,7 +11,9 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 003 arithmetic addendum](operations/SPRINT-003-ARITHMETIC-ADDENDUM.md)
 
 ## SETA Arithmetic, Vitalistics and ARK Online
+- [SETA Universal Arithmetic Library 001](architecture/SETA-UNIVERSAL-ARITHMETIC-LIBRARY-001.md)
 - [SETA Multilingual Arithmetic Books 001](../specs/arithmetic/SETA-MULTILINGUAL-ARITHMETIC-BOOKS-001.md)
+- [SETA Compository Arithmetic Books Index](../books/README.md)
 - [SETA Mechanical and Paper Calculator 001](../specs/arithmetic/SETA-MECHANICAL-CALCULATOR-001.md)
 - [SETA Arithmetic Glossary 4LANG 001](../specs/arithmetic/SETA-ARITHMETIC-GLOSSARY-4LANG-001.md)
 - [SETA Predictive Arithmetic v1.0](../specs/prediction/SETA-PREDICTIVE-ARITHMETIC-001.md)
@@ -34,11 +36,19 @@ This directory contains the operating documentation for Agence by SETA.
 - [Simplified Chinese edition](../books/arithmetic/A01-counting-place-value-zero/zh-Hans.md)
 - [Japanese edition](../books/arithmetic/A01-counting-place-value-zero/ja.md)
 - [Korean edition](../books/arithmetic/A01-counting-place-value-zero/ko.md)
-- [Printable place-value board](../books/arithmetic/A01-counting-place-value-zero/printable-board.md)
+- [Printable place-value board and worksheet](../books/arithmetic/A01-counting-place-value-zero/printable-worksheet.md)
 - [A01 ARK catalogue fixture](../examples/ark-online/book-catalogue-1.0.0.json)
 - [A01 ARK book record](../examples/ark-online/a01-book-record-1.0.0.json)
 - [A01 ARK integration tests](../tests/ark-online/a01-catalogue.test.mjs)
 - [Language-neutral arithmetic test vectors](../tests/arithmetic/vectors/basic-place-value-001.json)
+
+### A02 — The Four Operations
+- [English edition](../books/arithmetic/A02-four-operations/en.md)
+- [Simplified Chinese edition](../books/arithmetic/A02-four-operations/zh-Hans.md)
+- [Japanese edition](../books/arithmetic/A02-four-operations/ja.md)
+- [Korean edition](../books/arithmetic/A02-four-operations/ko.md)
+- [A02 canonical test vectors](../tests/arithmetic/vectors/four-operations-001.json)
+- [A02 executable arithmetic tests](../tests/arithmetic/four-operations.test.mjs)
 
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
