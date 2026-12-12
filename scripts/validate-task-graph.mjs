@@ -1,0 +1,20 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import Ajv2020 from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
+import { runTaskGraph } from "../src/books/task-engine.mjs";
+
+const readJson = (url) => JSON.parse(readFileSync(new URL(url, import.meta.url), "utf8"));
+const schema = readJson("../schemas/task-graph/1.0.0.schema.json");
+const fixture = readJson("../examples/task-graph/engagement-workflow-1.0.0.json");
+const ajv = new Ajv2020({ allErrors: true, strict: true });
+addFormats(ajv);
+const validate = ajv.compile(schema);
+assert.equal(validate(fixture), true, JSON.stringify(validate.errors));
+const executed = runTaskGraph(fixture.tasks);
+assert.equal(executed.status, "completed");
+assert.equal(executed.completed_count, 2);
+assert.equal(executed.results[1].replay.inputs.reactions, 10);
+assert.equal(validate({ ...fixture, tasks: [] }), false);
+assert.equal(validate({ ...fixture, unsafe: true }), false);
+console.log("Task graph schema and deterministic execution validation passed.");
