@@ -254,6 +254,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] A04 exact unit-conversion vectors and Node test source added — tests/arithmetic/vectors/measurement-conversion-001.json and tests/arithmetic/measurement-conversion.test.mjs.
 - [x] Bounded read-only Markdown retrieval prototype and security-boundary tests authored — src/ark-online/markdown-retrieval.mjs and tests/ark-online/markdown-retrieval.test.mjs; execution and security review remain open.
 - [x] Practical-skills template and digital-file-organization pilot drafted — books/skills/.
+- [x] Reconstructed Node.js v22.16.0 focused harness passed 32/32 A03, A04 and ARK retrieval cases after correcting the mile base-unit factor; this is not a clean checkout.
 - [ ] Execute A03, A04 and ARK retrieval tests from a clean checkout.
 - [ ] Obtain successful hosted CI evidence for the branch head.
 - [ ] Integrate Markdown retrieval with canonical ARK book records and edition selection.
