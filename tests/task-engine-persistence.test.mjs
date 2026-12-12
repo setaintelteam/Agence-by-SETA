@@ -42,6 +42,7 @@ test("rejects checkpoint tampering and graph mismatch", () => {
     parsed.payload.completed = [];
     writeFileSync(checkpointPath, JSON.stringify(parsed));
     assert.throws(() => loadTaskCheckpoint(checkpointPath, [task]), (error) => error.code === "CHECKPOINT_INTEGRITY_ERROR");
+    rmSync(checkpointPath, { force: true });
     runTaskGraphPersistent([task], { checkpointPath });
     const otherGraph = [{ ...task, task_id: "task-other" }];
     const validOtherGraphEnvelope = JSON.parse(readFileSync(checkpointPath, "utf8"));
