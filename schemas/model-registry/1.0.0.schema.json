@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:model-registry:1.0.0",
+  "title": "Agence Model Registry Record 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["model_id", "source", "source_model_id", "revision", "modalities", "tasks", "license", "runtime_mode", "status", "evaluation"],
+  "properties": {
+    "model_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$" },
+    "source": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "source_model_id": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "revision": { "type": ["string", "null"], "maxLength": 200 },
+    "modalities": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["text", "image", "audio", "video", "multimodal", "embedding", "other"] } },
+    "tasks": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 120 } },
+    "license": { "type": ["string", "null"], "maxLength": 200 },
+    "license_review": { "enum": ["unreviewed", "review_required", "approved", "restricted", "rejected"] },
+    "runtime_mode": { "enum": ["hub_metadata_only", "hosted_inference", "dedicated_endpoint", "local_inference", "unknown"] },
+    "status": { "enum": ["discovered", "reviewed", "tested", "approved", "suspended", "retired"] },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["suite_id", "suite_version", "status"],
+      "properties": {
+        "suite_id": { "type": ["string", "null"] },
+        "suite_version": { "type": ["string", "null"] },
+        "status": { "enum": ["not_evaluated", "in_progress", "passed", "failed", "inconclusive"] },
+        "report_ref": { "type": ["string", "null"] }
+      }
+    },
+    "data_handling": { "enum": ["public_metadata_only", "approved_test_data_only", "restricted_data_prohibited", "review_required"] },
+    "discovered_at": { "type": "string", "format": "date-time" },
+    "reviewed_at": { "type": ["string", "null"], "format": "date-time" }
+  },
+  "allOf": [
+    { "if": { "properties": { "status": { "const": "approved" } }, "required": ["status"] }, "then": { "properties": { "license_review": { "const": "approved" }, "revision": { "type": "string", "minLength": 1 }, "evaluation": { "properties": { "status": { "const": "passed" } } } } } }
+  ]
+}
