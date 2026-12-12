@@ -17,6 +17,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [Agence reference architecture 001](architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md)
 - [Agence Book-OS 001](architecture/BOOK-OS-001.md)
+- [Arithmetic Social Book API 001](architecture/ARITHMETIC-SOCIAL-BOOK-API-001.md) — online/offline arithmetic worksheets, Agence Book API, Meta/Facebook, GPT and Grok adapters, authorized import and human-approved publishing
 - [Book Runtime Contract 001](architecture/BOOK-RUNTIME-CONTRACT-001.md)
 - [Arithmetic Verification Contract 001](architecture/ARITHMETIC-VERIFICATION-CONTRACT-001.md)
 - [Arithmetic Book Series 001](architecture/ARITHMETIC-BOOK-SERIES-001.md)
