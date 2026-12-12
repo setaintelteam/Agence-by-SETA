@@ -84,3 +84,15 @@ The A04 US liquid gallon test vector was normalized to a reduced exact rational.
 - Corrective change: the mile factor in the committed A04 vector registry is now 201168/125 metres; the kilometre factor remains 1000 metres.
 - Reconstructed rerun: **32 passed, 0 failed**.
 - Evidence limitation: the harness was reconstructed from the committed source/test content in a temporary directory. It is useful local evidence, but it does not replace running the repository from a clean checkout or a hosted GitHub Actions run.
+
+
+## Iteration 3 — ARK book registration
+
+| Deliverable | Path | Status |
+|---|---|---|
+| A03/A04 catalogue entries | examples/ark-online/book-catalogue-1.0.0.json | Added; public visibility labels are catalogue metadata, not a deployed service |
+| A03 draft book record | examples/ark-online/a03-book-record-1.0.0.json | Added; English edition and vector path recorded |
+| A04 draft book record | examples/ark-online/a04-book-record-1.0.0.json | Added; English edition and vector path recorded |
+| Catalogue-to-Markdown integration tests | tests/ark-online/arithmetic-book-retrieval.test.mjs | Authored; clean-checkout/hosted execution pending |
+
+The integration tests are included in the isolated ARK workflow's tests/ark-online glob. The workflow is still not confirmed on the base branch, so no hosted run is claimed. A03/A04 records remain status=draft pending mathematical/metrology review, source/rights review and publication approval.
