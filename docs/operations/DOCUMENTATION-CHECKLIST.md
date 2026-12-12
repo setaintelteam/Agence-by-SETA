@@ -237,7 +237,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Add interchange and workload JSON Schemas with positive/negative fixtures.
 - [x] Implement offline read-only package resolver with schema and path-containment checks; bounded scheduler remains open.
 - [ ] Add model cards and synthetic-only longevity, cancer and peptide fixtures.
-- [ ] Capture clean-checkout validation and hosted CI evidence.
+- [x] Hosted CI evidence captured: Book-OS run 49001625567, Task Envelope run 49001625475 (124 tests passed), Registry/Authorization run 49001625607. Separate clean-checkout evidence remains open.
 
 **Acceptance:** architecture documents are not evidence of an operational book runtime, distributed simulation fleet, clinical capability or quantum hardware integration.
 
