@@ -92,6 +92,16 @@ A later hosted run for commit 52aed6be423fad65365c55da5b20da318f47d49f showed:
 - Follow-up workflow run 49000037373 was observed queued/in progress at last check. Its final result is not yet known.
 - The 21 test failures are not claimed resolved until a completed run confirms it.
 
+## Verified CI results — 2026-12-12
+
+GitHub Actions completed successfully on commit 99409166565307b2259c24dcecb033edf296674a:
+- Task Envelope Tests run 204: success. Draft 2020-12 schema validation and task-envelope/lifecycle tests completed.
+- Registry and Authorization Tests run 103: success. Operation/capability/decision-record schema validation and Node unit/policy tests completed.
+- The earlier timestamp-validation defect and developer-agent role-registry schema defects were corrected before this successful commit.
+- These workflows do not yet establish that the new Book Manifest, Model Catalog and Skill Registry validators have run in hosted CI.
+- Added .github/workflows/book-os-validation.yml to run npm run validate:all for relevant pushes and pull requests. A run for the workflow-creation commit has not yet been observed.
+- The moderate npm audit finding remains under review; no forced dependency upgrade was applied.
+
 ## Carryover
 
 Unfinished work is retained for the next continuation block and Sprint 005. Do not mark a workstream complete without a committed artifact and its acceptance evidence.
