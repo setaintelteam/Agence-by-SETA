@@ -4,38 +4,181 @@
   "title": "Agence Skill Registry Record 1.0.0",
   "type": "object",
   "additionalProperties": false,
-  "required": ["skill_id", "version", "source", "license", "requested_capabilities", "risk_tier", "sandbox_profile", "status", "tests"],
+  "required": [
+    "skill_id",
+    "version",
+    "source",
+    "license",
+    "requested_capabilities",
+    "risk_tier",
+    "sandbox_profile",
+    "status",
+    "tests"
+  ],
   "properties": {
-    "skill_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$" },
-    "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
-    "source": { "type": "string", "minLength": 1, "maxLength": 500 },
-    "license": { "type": ["string", "null"], "maxLength": 200 },
-    "requested_capabilities": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9._:-]{1,99}$" } },
-    "risk_tier": { "enum": ["low", "moderate", "high", "critical", "unassessed"] },
-    "sandbox_profile": { "enum": ["metadata_only", "read_only", "restricted_compute", "network_restricted", "not_approved"] },
-    "status": { "enum": ["discovered", "review_required", "tested", "approved", "suspended", "retired", "rejected"] },
+    "skill_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "license": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200
+    },
+    "requested_capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9._:-]{1,99}$"
+      }
+    },
+    "risk_tier": {
+      "enum": [
+        "low",
+        "moderate",
+        "high",
+        "critical",
+        "unassessed"
+      ]
+    },
+    "sandbox_profile": {
+      "enum": [
+        "metadata_only",
+        "read_only",
+        "restricted_compute",
+        "network_restricted",
+        "not_approved"
+      ]
+    },
+    "status": {
+      "enum": [
+        "discovered",
+        "review_required",
+        "tested",
+        "approved",
+        "suspended",
+        "retired",
+        "rejected"
+      ]
+    },
     "tests": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["suite_id", "status"],
+      "required": [
+        "suite_id",
+        "status"
+      ],
       "properties": {
-        "suite_id": { "type": ["string", "null"] },
-        "status": { "enum": ["not_run", "in_progress", "passed", "failed", "inconclusive"] },
-        "report_ref": { "type": ["string", "null"] }
+        "suite_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "not_run",
+            "in_progress",
+            "passed",
+            "failed",
+            "inconclusive"
+          ]
+        },
+        "report_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     },
     "review": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["reviewer", "reviewed_at", "permission_grant_ref"],
+      "required": [
+        "reviewer",
+        "reviewed_at",
+        "permission_grant_ref"
+      ],
       "properties": {
-        "reviewer": { "type": ["string", "null"] },
-        "reviewed_at": { "type": ["string", "null"], "format": "date-time" },
-        "permission_grant_ref": { "type": ["string", "null"] }
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "permission_grant_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     }
   },
   "allOf": [
-    { "if": { "properties": { "status": { "const": "approved" } }, "required": ["status"] }, "then": { "properties": { "risk_tier": { "enum": ["low", "moderate"] }, "sandbox_profile": { "enum": ["read_only", "restricted_compute", "network_restricted"] }, "license": { "type": "string", "minLength": 1 }, "tests": { "properties": { "status": { "const": "passed" } } } }, "required": ["review"] } }
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "risk_tier": {
+            "enum": [
+              "low",
+              "moderate"
+            ]
+          },
+          "sandbox_profile": {
+            "enum": [
+              "read_only",
+              "restricted_compute",
+              "network_restricted"
+            ]
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tests": {
+            "properties": {
+              "status": {
+                "const": "passed"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "review"
+        ]
+      }
+    }
   ]
 }
