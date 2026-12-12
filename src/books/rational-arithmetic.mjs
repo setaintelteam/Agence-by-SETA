@@ -1,0 +1,88 @@
+const MAX_INPUT_DIGITS = 1000;
+const MAX_RESULT_DIGITS = 2000;
+const INTEGER = /^(?:0|-?[1-9][0-9]*)$/;
+const FRACTION = /^(-?(?:0|[1-9][0-9]*))\/([1-9][0-9]*)$/;
+
+function fail(message, code = "INVALID_RATIONAL") {
+  const error = new Error(message);
+  error.code = code;
+  throw error;
+}
+function parseInteger(value, label, maxDigits = MAX_INPUT_DIGITS) {
+  if (typeof value !== "string" || !INTEGER.test(value)) fail(`${label} must be a canonical base-10 integer string`);
+  if (value.replace("-", "").length > maxDigits) fail(`${label} exceeds ${maxDigits} digits`, "RESOURCE_LIMIT");
+  return BigInt(value);
+}
+function gcd(a, b) {
+  a = a < 0n ? -a : a; b = b < 0n ? -b : b;
+  while (b !== 0n) [a, b] = [b, a % b];
+  return a;
+}
+function resultInteger(value, label) {
+  const text = value.toString();
+  if (text.replace("-", "").length > MAX_RESULT_DIGITS) fail(`${label} exceeds ${MAX_RESULT_DIGITS} digits`, "RESOURCE_LIMIT");
+  return text;
+}
+function normalize(n, d) {
+  if (d === 0n) fail("denominator must not be zero", "DIVISION_BY_ZERO");
+  if (d < 0n) { n = -n; d = -d; }
+  const divisor = gcd(n, d); n /= divisor; d /= divisor;
+  return Object.freeze({ numerator: resultInteger(n, "numerator"), denominator: resultInteger(d, "denominator") });
+}
+export function createRational(numerator, denominator = "1") {
+  return normalize(parseInteger(numerator, "numerator"), parseInteger(denominator, "denominator"));
+}
+export function parseRational(value) {
+  if (typeof value === "string") {
+    const fraction = FRACTION.exec(value);
+    if (fraction) return createRational(fraction[1], fraction[2]);
+    return createRational(value, "1");
+  }
+  if (!value || typeof value !== "object" || Array.isArray(value)
+    || typeof value.numerator !== "string" || typeof value.denominator !== "string"
+    || Object.keys(value).some((key) => key !== "numerator" && key !== "denominator")) {
+    fail("rational must be an integer/fraction string or { numerator, denominator }");
+  }
+  return createRational(value.numerator, value.denominator);
+}
+function parts(value) {
+  const r = parseRational(value);
+  return [BigInt(r.numerator), BigInt(r.denominator)];
+}
+export function rationalAdd(left, right) {
+  const [a,b]=parts(left), [c,d]=parts(right); return normalize(a*d+c*b,b*d);
+}
+export function rationalSubtract(left, right) {
+  const [a,b]=parts(left), [c,d]=parts(right); return normalize(a*d-c*b,b*d);
+}
+export function rationalMultiply(left, right) {
+  const [a,b]=parts(left), [c,d]=parts(right); return normalize(a*c,b*d);
+}
+export function rationalDivide(left, right) {
+  const [a,b]=parts(left), [c,d]=parts(right);
+  if (c===0n) fail("cannot divide by zero","DIVISION_BY_ZERO");
+  return normalize(a*d,b*c);
+}
+export function rationalCompare(left, right) {
+  const [a,b]=parts(left), [c,d]=parts(right); const delta=a*d-c*b;
+  return delta<0n ? -1 : delta>0n ? 1 : 0;
+}
+export function rationalToString(value) {
+  const r=parseRational(value); return r.denominator==="1" ? r.numerator : `${r.numerator}/${r.denominator}`;
+}
+const UNIT=(dimension,numerator,denominator="1")=>Object.freeze({dimension,scale:createRational(numerator,denominator)});
+export const UNIT_REGISTRY_VERSION="1.0.0";
+export const UNIT_REGISTRY=Object.freeze({
+  m:UNIT("length","1"), cm:UNIT("length","1","100"), mm:UNIT("length","1","1000"), km:UNIT("length","1000"),
+  s:UNIT("time","1"), min:UNIT("time","60"), h:UNIT("time","3600"),
+  kg:UNIT("mass","1"), g:UNIT("mass","1","1000"), mg:UNIT("mass","1","1000000")
+});
+export function convertQuantity(quantity,targetUnit) {
+  if(!quantity||typeof quantity!=="object"||Array.isArray(quantity)) fail("quantity must be an object");
+  const source=Object.hasOwn(UNIT_REGISTRY,quantity.unit) ? UNIT_REGISTRY[quantity.unit] : null;
+  const target=Object.hasOwn(UNIT_REGISTRY,targetUnit) ? UNIT_REGISTRY[targetUnit] : null;
+  if(!source||!target) fail("unknown source or target unit","UNKNOWN_UNIT");
+  if(source.dimension!==target.dimension) fail("unit dimensions do not match","DIMENSION_MISMATCH");
+  const factor=rationalDivide(source.scale,target.scale);
+  return Object.freeze({value:rationalMultiply(parseRational(quantity.value),factor),unit:targetUnit,dimension:source.dimension,registry_version:UNIT_REGISTRY_VERSION});
+}
