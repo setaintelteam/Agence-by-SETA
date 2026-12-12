@@ -1,0 +1,472 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.invalid/schemas/arithmetic-proof-record/1.0.0",
+  "title": "SETA Arithmetic Proof Record 1.0.0",
+  "description": "A scoped, reproducible record for arithmetic claims. Validation of this envelope does not itself verify the mathematical claim.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proof_id",
+    "schema_version",
+    "claim",
+    "claim_kind",
+    "domain",
+    "status",
+    "assumptions",
+    "inputs",
+    "method",
+    "result",
+    "verification",
+    "counterexamples",
+    "uncertainty",
+    "provenance",
+    "review"
+  ],
+  "properties": {
+    "proof_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "claim": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "claim_kind": {
+      "enum": [
+        "arithmetic_identity",
+        "inequality",
+        "unit_relation",
+        "algorithm_property",
+        "model_conditional",
+        "empirical_hypothesis"
+      ]
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "SUPPORTED",
+        "VERIFIED",
+        "REFUTED",
+        "INCONCLUSIVE",
+        "REVIEW_REQUIRED"
+      ]
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "statement"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/input"
+      }
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule_set",
+        "rule_set_version",
+        "steps"
+      ],
+      "properties": {
+        "rule_set": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rule_set_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "algorithm": {
+          "type": "string"
+        },
+        "algorithm_version": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "step_id",
+              "rule",
+              "operands",
+              "output",
+              "justification"
+            ],
+            "properties": {
+              "step_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rule": {
+                "type": "string",
+                "minLength": 1
+              },
+              "operands": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "output": {
+                "type": "string"
+              },
+              "justification": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "conclusion",
+        "exactness"
+      ],
+      "properties": {
+        "conclusion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exactness": {
+          "enum": [
+            "exact",
+            "approximate",
+            "estimate",
+            "measurement",
+            "prediction",
+            "undetermined"
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/value"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "rounding": {
+          "type": "string"
+        },
+        "precision": {
+          "type": "string"
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "checker",
+        "checker_version",
+        "outcome"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "not_run",
+            "passed",
+            "failed",
+            "inconclusive"
+          ]
+        },
+        "checker": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checker_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "command": {
+          "type": "string"
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tested_bundle_digest": {
+          "type": "string"
+        },
+        "independent": {
+          "type": "boolean"
+        }
+      }
+    },
+    "counterexamples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "description"
+        ],
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "input_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expected": {
+            "type": "string"
+          },
+          "observed": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "description"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "unknown",
+              "measurement_error",
+              "model_limit",
+              "bounded_search",
+              "source_uncertainty",
+              "other"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "created_at",
+        "contributors",
+        "source_refs",
+        "content_digest",
+        "revision"
+      ],
+      "properties": {
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "contributors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "content_digest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "not_reviewed",
+            "in_review",
+            "approved",
+            "rejected"
+          ]
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string"
+        },
+        "independent_of_proposer": {
+          "type": "boolean"
+        }
+      }
+    },
+    "supersedes": {
+      "type": "string"
+    },
+    "reformulates": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "value": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "integer"
+          ],
+          "properties": {
+            "kind": {
+              "const": "integer"
+            },
+            "integer": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "numerator",
+            "denominator"
+          ],
+          "properties": {
+            "kind": {
+              "const": "rational"
+            },
+            "numerator": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)$"
+            },
+            "denominator": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "decimal",
+            "scale"
+          ],
+          "properties": {
+            "kind": {
+              "const": "decimal"
+            },
+            "decimal": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+            },
+            "scale": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_id",
+        "value",
+        "exactness"
+      ],
+      "properties": {
+        "input_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/value"
+        },
+        "exactness": {
+          "enum": [
+            "exact",
+            "approximate",
+            "measurement",
+            "estimate",
+            "unknown"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "dimension": {
+          "type": "string"
+        },
+        "source_ref": {
+          "type": "string"
+        },
+        "uncertainty_note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
