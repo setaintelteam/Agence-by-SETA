@@ -31,6 +31,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Integer Reference Engine 001](architecture/INTEGER-REFERENCE-ENGINE-001.md)
 - [Book Runtime Implementation 001](architecture/BOOK-RUNTIME-IMPLEMENTATION-001.md)
 - [Arithmetic Verification Contract 001](architecture/ARITHMETIC-VERIFICATION-CONTRACT-001.md)
+- [Formal Verifier Selection 001 — Lean 4 pilot](architecture/FORMAL-VERIFIER-SELECTION-001.md)
 - [Independent Proof Verifier Adapter 001](architecture/PROOF-VERIFIER-ADAPTER-001.md)
 - [Conjecture Discovery Lifecycle 001](architecture/CONJECTURE-DISCOVERY-LIFECYCLE-001.md)
 - [Arithmetic Book Series 001](architecture/ARITHMETIC-BOOK-SERIES-001.md)
@@ -91,6 +92,11 @@ This directory contains the operating documentation for Agence by SETA.
 - [Offline runtime tests](../tests/tik-red-offline-runtime.test.mjs)
 - [Synthetic source fixture](../examples/tik-red/source-authorization-synthetic-1.0.0.json)
 - [Synthetic observation fixture](../examples/tik-red/observation-synthetic-1.0.0.json)
+
+## Formal proof pilot
+- [Lean proof source](../proofs/lean/AgenceProofs.lean)
+- [Lean toolchain](../proofs/lean/lean-toolchain)
+- [Lean proof CI workflow](../.github/workflows/lean-proof-check.yml)
 
 ## Haskell packages
 - [TRINE arithmetic package](../trine/README.md)
