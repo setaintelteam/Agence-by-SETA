@@ -24,3 +24,12 @@ Implementation candidate only; hosted CI is pending. Unit registry is not comple
 
 ## Evidence discipline
 Passing arithmetic tests establishes only the tested software behavior. It does not validate biological models, peptide effects, quantum computation or longevity outcomes.
+
+## Baseline CI recovery evidence
+
+The upstream package-manifest repair and preflight validator were verified on main commit 6caaf9256e578f322d929988baae523417bf7205:
+- [x] Agence Book-OS Validation run 49010690906 — success; aggregate validation step completed.
+- [x] Registry and Authorization Tests run 49010690932 — success.
+- [x] Task Envelope Tests run 49010690873 — success.
+
+This confirms the previous EJSONPARSE blocker is repaired on main and that the Sprint 010 aggregate path completed on that tested main commit. It does not verify the new Sprint 011 rational arithmetic files. PR #29 remains a draft and its hosted checks are still pending.
