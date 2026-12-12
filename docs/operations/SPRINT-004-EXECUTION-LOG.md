@@ -21,6 +21,7 @@ Build a testable, software-only foundation for animal intelligence research and 
 - [x] Five versioned schemas authored for animal profile, research session, observation, welfare event, and defensive alert.
 - [x] Five positive and five negative synthetic fixtures authored; no real animal or location data.
 - [x] Ajv Draft 2020-12 validator added and wired into `npm run validate:all`.
+- [x] Requirements traceability matrix drafted; independent welfare/security review remains pending.
 - [x] GitHub Actions executed the dedicated validator on commit `57de0cbf3afb47caead11e2f9226a9c0892913b0`; all five schemas and ten positive/negative fixture checks passed.
 - [ ] Software-only prototype.
 - [ ] Defensive alert and recovery tests.
@@ -34,7 +35,7 @@ Preparation commits are recorded in the branch history. The branch now contains 
 
 | Workstream | Status | Evidence |
 |---|---|---|
-| S4-A Requirements/welfare review | Not started | Pending independent review |
+| S4-A Requirements/welfare review | Traceability drafted; independent review pending | Requirements IDs, source mapping, verification methods, and open qualified-review questions recorded |
 | S4-B Data contracts | Accepted | Five Draft 2020-12 schemas; ten synthetic fixtures; dedicated GitHub Actions validator passed 10/10 checks on commit `57de0cbf3afb47caead11e2f9226a9c0892913b0` |
 | S4-C Observation prototype | Not started | Software-only work pending |
 | S4-D Defensive logic | Not started | Synthetic tests pending |
