@@ -144,3 +144,9 @@ For each item report one of: `NOT_STARTED`, `DRAFTED`, `IMPLEMENTED_UNVERIFIED`,
 - ARK catalogue-to-Markdown record integration, edition selection, search, draft review/approval, export/import and persistence.
 - Source/rights registry, native-language translation review and publication workflow.
 - Independent mathematical, metrology, security and accessibility review.
+
+
+### ARK catalogue integration progress — 2026-12-12
+- A03 and A04 draft records now point to their canonical English Markdown editions and language-neutral vector suites.
+- The catalogue has corresponding entries and a local integration test that pulls each record and requests a bounded Markdown excerpt.
+- This is repository-local registration only. The tests have not yet been executed from a clean checkout or hosted CI; no deployed ARK service, authentication, durable storage or publication approval is implied.
