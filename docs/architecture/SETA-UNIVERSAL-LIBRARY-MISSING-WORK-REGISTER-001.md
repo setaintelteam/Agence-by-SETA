@@ -135,7 +135,7 @@ For each item report one of: `NOT_STARTED`, `DRAFTED`, `IMPLEMENTED_UNVERIFIED`,
 ### Authored or implemented as draft
 - A03 English draft and exact rational test source are present; the committed test source formatting defect was corrected. A reconstructed focused harness passed all 12 A03 cases; clean-checkout execution and independent review remain open.
 - A04 English measurement and unit-conversion draft, 12 exact conversion vectors and Node test source are present. A reconstructed focused harness passed all 12 A04 cases after correction of the mile-to-metre factor; clean-checkout/hosted CI and independent metrology review remain open.
-- A local read-only Markdown excerpt prototype was added. It checks relative paths, resolved paths, symlink escapes, file type, byte limits and line limits. Eight reconstructed local tests passed; this is not a production sandbox or a fully race-resistant security boundary, and clean-checkout execution/security review remain open.
+- A local read-only Markdown excerpt prototype was added. It checks relative paths, resolved paths, symlink escapes, file type, byte limits and line limits. Ten reconstructed local tests passed; this is not a production sandbox or a fully race-resistant security boundary, and clean-checkout execution/security review remain open.
 - A practical-skills volume template and a low-risk digital file-organization pilot were added. Both remain drafts.
 - Sprint 004 plan and execution log were created as a 40-hour, five-block plan; no continuous background execution is implied.
 
@@ -150,3 +150,6 @@ For each item report one of: `NOT_STARTED`, `DRAFTED`, `IMPLEMENTED_UNVERIFIED`,
 - A03 and A04 draft records now point to their canonical English Markdown editions and language-neutral vector suites.
 - The catalogue has corresponding entries and a local integration test that pulls each record and requests a bounded Markdown excerpt.
 - This is repository-local registration only. The tests have not yet been executed from a clean checkout or hosted CI; no deployed ARK service, authentication, durable storage or publication approval is implied.
+
+
+The bounded Markdown reader was hardened to reject Windows drive-relative and dot-segment paths, use a bounded file-handle read and apply O_NOFOLLOW where supported. Ten focused retrieval tests passed in the reconstructed Node harness. This does not replace clean-checkout testing or independent security review; a complete race-resistant sandbox is not claimed.
