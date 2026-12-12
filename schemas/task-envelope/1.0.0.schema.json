@@ -230,7 +230,22 @@
               "approved_at",
               "expires_at"
             ],
-            "type": "object"
+            "type": "object",
+            "properties": {
+              "approver": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "approved_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "expires_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
           }
         }
       }
