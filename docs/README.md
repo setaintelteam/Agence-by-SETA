@@ -4,6 +4,8 @@ This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
 - [Documentation completion checklist](operations/DOCUMENTATION-CHECKLIST.md)
+- [Sprint 007 plan — proof records and continuous discovery](operations/SPRINT-007-PLAN.md)
+- [Sprint 007 execution log](operations/SPRINT-007-EXECUTION-LOG.md)
 - [Sprint 006 plan — arithmetic worksheet and book runtime integration](operations/SPRINT-006-PLAN.md)
 - [Sprint 006 execution log — offline arithmetic worksheet and book runtime](operations/SPRINT-006-EXECUTION-LOG.md)
 - [Sprint 001 plan](operations/SPRINT-001-PLAN.md)
@@ -17,15 +19,17 @@ This directory contains the operating documentation for Agence by SETA.
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
-- [Free and on-device model integration 001](architecture/FREE-AND-ON-DEVICE-MODEL-INTEGRATION-001.md) — ChatGPT Free, Claude Free, Apple Foundation Models, Siri/App Intents, optional metered API adapters, zero-spend routing and verification
+- [Free and on-device model integration 001](architecture/FREE-AND-ON-DEVICE-MODEL-INTEGRATION-001.md) — zero-spend routing and verification
 - [Agence reference architecture 001](architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md)
 - [Agence Book-OS 001](architecture/BOOK-OS-001.md)
 - [Arithmetic Social Book API 001](architecture/ARITHMETIC-SOCIAL-BOOK-API-001.md)
-- [Book Calculator Internet Runtime 001](architecture/BOOK-CALCULATOR-INTERNET-RUNTIME-001.md) — book-first calculators for offline arithmetic and authorized online Google, GitHub, Meta and AI-provider workflows — online/offline arithmetic worksheets, Agence Book API, Meta/Facebook, GPT and Grok adapters, authorized import and human-approved publishing
+- [Book Calculator Internet Runtime 001](architecture/BOOK-CALCULATOR-INTERNET-RUNTIME-001.md)
 - [Book Runtime Contract 001](architecture/BOOK-RUNTIME-CONTRACT-001.md)
 - [Integer Reference Engine 001](architecture/INTEGER-REFERENCE-ENGINE-001.md)
 - [Book Runtime Implementation 001](architecture/BOOK-RUNTIME-IMPLEMENTATION-001.md)
 - [Arithmetic Verification Contract 001](architecture/ARITHMETIC-VERIFICATION-CONTRACT-001.md)
+- [Independent Proof Verifier Adapter 001](architecture/PROOF-VERIFIER-ADAPTER-001.md)
+- [Conjecture Discovery Lifecycle 001](architecture/CONJECTURE-DISCOVERY-LIFECYCLE-001.md)
 - [Arithmetic Book Series 001](architecture/ARITHMETIC-BOOK-SERIES-001.md)
 - [Book Interchange Protocol 001](architecture/BOOK-INTERCHANGE-PROTOCOL-001.md)
 - [Research Simulation Workloads 001](architecture/RESEARCH-SIMULATION-WORKLOADS-001.md)
@@ -59,18 +63,18 @@ This directory contains the operating documentation for Agence by SETA.
 - TRINE and TRIKA language baselines are maintained under specs/.
 
 ## Arithmetic book series
-
 - [Book interchange envelope schema 1.0.0](../schemas/book-interchange/1.0.0.schema.json)
 - [Research workload schema 1.0.0](../schemas/research-workload/1.0.0.schema.json)
 - [Twelve-book catalogue fixture](../examples/arithmetic-books/catalogue-1.0.0.json)
 - [Arithmetic book contract validator](../scripts/validate-arithmetic-book-contracts.mjs) — run with npm run validate:arithmetic-books; included in npm run validate:book-os and validate:all.
 - [Arithmetic worksheet schema 1.0.0](../schemas/arithmetic-worksheet/1.0.0.schema.json)
 - [Offline arithmetic worksheet runtime](../src/books/arithmetic-runtime.mjs), [engagement-rate example](../examples/arithmetic-worksheets/engagement-rate-1.0.0.json), and [printable worksheet page](../books/arithmetic-worksheets/SOCIAL-ENGAGEMENT-RATE-001.md)
-- [Worksheet runtime tests](../tests/arithmetic-runtime.test.mjs) and [validator](../scripts/validate-arithmetic-worksheets.mjs); run with npm run validate:arithmetic-worksheets, included in npm run validate:book-os and validate:all.
+- [Worksheet runtime tests](../tests/arithmetic-runtime.test.mjs) and [validator](../scripts/validate-arithmetic-worksheets.mjs); run with npm run validate:arithmetic-worksheets, included in validate:book-os and validate:all.
+- [Proof record schema 1.0.0](../schemas/proof-record/1.0.0.schema.json) and [conjecture fixture](../examples/proof-record/claim-prime-conjecture-1.0.0.json). Schema validation is not mathematical proof.
 - Twelve-book scope and evidence model: [Arithmetic Book Series 001](architecture/ARITHMETIC-BOOK-SERIES-001.md)
 - Reader exchange contract: [Book Interchange Protocol 001](architecture/BOOK-INTERCHANGE-PROTOCOL-001.md)
 - Workload and scientific reproducibility: [Research Simulation Workloads 001](architecture/RESEARCH-SIMULATION-WORKLOADS-001.md)
-- The local read-only book registry and offline worksheet evaluator have source implementations; hosted verification remains pending. PUSH/SYNC, remote execution and provider integrations remain unimplemented.
+- The local read-only book registry and offline worksheet evaluator have source implementations. PUSH/SYNC, remote execution and provider integrations remain unimplemented.
 
 ## Haskell packages
 - [TRINE arithmetic package](../trine/README.md)
@@ -78,7 +82,7 @@ This directory contains the operating documentation for Agence by SETA.
 
 ## Status convention
 
-Use L0–L6 maturity levels from the repository README and attach evidence to every implementation, test, integration, or release claim. A document existing does not mean the described capability is implemented.
+Use L0–L6 maturity levels from the repository README and attach evidence to every implementation, test, integration or release claim. A document existing does not mean the described capability is implemented.
 
 - [Provider Adapter Schema 1.0.0](../schemas/provider-adapter/1.0.0.schema.json)
 - [Book Manifest Schema 1.0.0](../schemas/book-manifest/1.0.0.schema.json)
