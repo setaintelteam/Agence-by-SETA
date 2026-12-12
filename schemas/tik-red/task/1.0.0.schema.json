@@ -1,0 +1,23 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:seta:tik-red:task:1.0.0",
+  "title":"Tik.red Nonsexual Work Task 1.0.0",
+  "type":"object","additionalProperties":false,
+  "required":["schema_version","task_id","category","description","status","gross_compensation_minor","currency","platform_fee_minor","participant_net_minor","estimated_minutes","compensation_disclosed","human_review_required"],
+  "properties":{
+    "schema_version":{"const":"1.0.0"},
+    "task_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]{2,99}$"},
+    "category":{"enum":["caption_correction","accessibility_review","nonidentifying_event_tagging","equipment_status_annotation","environmental_research_annotation"]},
+    "description":{"type":"string","minLength":1,"maxLength":1000},
+    "status":{"enum":["draft","review_required","published","accepted","completed","disputed","cancelled"]},
+    "gross_compensation_minor":{"type":"integer","minimum":0,"maximum":100000000},
+    "currency":{"type":"string","pattern":"^[A-Z]{3}$"},
+    "platform_fee_minor":{"type":"integer","minimum":0,"maximum":100000000},
+    "participant_net_minor":{"type":"integer","minimum":0,"maximum":100000000},
+    "estimated_minutes":{"type":"integer","minimum":1,"maximum":10080},
+    "compensation_disclosed":{"const":true},
+    "human_review_required":{"const":true},
+    "seta_vera_allocation_minor":{"type":"integer","minimum":0,"maximum":100000000},
+    "allocation_disclosed":{"type":"boolean"}
+  }
+}
