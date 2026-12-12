@@ -64,7 +64,7 @@ test("loads the committed twelve-book series", () => {
   const registry = createBookRegistry(root);
   assert.equal(registry.list().length, 12);
   assert.equal(registry.get("aar-010").manifest.title, "Human Healthspan and Lifespan Models");
-  assert.deepEqual(registry.search("peptide").map((item) => item.book_id), ["aar-006"]);
+  assert.deepEqual(registry.search("Sequence representation").map((item) => item.book_id), ["aar-006"]);
 });
 
 test("PULL is denied by default and requires an explicit policy decision", () => {
