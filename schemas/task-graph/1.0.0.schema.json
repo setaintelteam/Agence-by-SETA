@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:task-graph:1.0.0",
+  "title": "SETA Bounded Worksheet Task Graph 1.0.0",
+  "description": "A bounded declarative DAG of offline worksheet tasks. Task definitions are data, never executable source.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "graph_id", "tasks"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "graph_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$" },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": { "$ref": "#/$defs/task" }
+    }
+  },
+  "$defs": {
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_id", "idempotency_key", "depends_on", "worksheet", "inputs", "expected_output", "resource_bounds", "provenance"],
+      "properties": {
+        "task_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$" },
+        "idempotency_key": { "type": "string", "minLength": 8, "maxLength": 200 },
+        "depends_on": { "type": "array", "uniqueItems": true, "maxItems": 256, "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$" } },
+        "worksheet": { "type": "object" },
+        "inputs": {
+          "type": "object",
+          "maxProperties": 64,
+          "additionalProperties": {
+            "anyOf": [
+              { "type": "number" },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["from_task"],
+                "properties": { "from_task": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$" } }
+              }
+            ]
+          }
+        },
+        "expected_output": { "type": "object" },
+        "resource_bounds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["max_seconds", "max_steps"],
+          "properties": {
+            "max_seconds": { "type": "number", "exclusiveMinimum": 0, "maximum": 86400 },
+            "max_steps": { "type": "integer", "minimum": 1, "maximum": 100000000 }
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["created_at", "recorded_by"],
+          "properties": {
+            "created_at": { "type": "string", "format": "date-time" },
+            "recorded_by": { "type": "string", "minLength": 1, "maxLength": 200 }
+          }
+        },
+        "limitations": { "type": "array", "maxItems": 100, "items": { "type": "string", "minLength": 1, "maxLength": 2000 } }
+      }
+    }
+  }
+}
