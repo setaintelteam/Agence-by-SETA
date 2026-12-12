@@ -10,6 +10,7 @@ test("canonicalizes and reduces rationals", () => {
   assert.deepEqual(createRational("2", "-4"), { numerator: "-1", denominator: "2" });
   assert.deepEqual(createRational("0", "99"), { numerator: "0", denominator: "1" });
   assert.equal(rationalToString("7"), "7");
+  assert.equal(rationalToString("10/20"), "1/2");
   assert.equal(rationalToString({ numerator: "3", denominator: "4" }), "3/4");
 });
 
@@ -38,6 +39,7 @@ test("compares signed rational values without floating point", () => {
 test("supports large exact values and rejects oversized inputs", () => {
   const huge = "9".repeat(1000);
   assert.equal(rationalAdd(huge, "1").numerator.length, 1001);
+  assert.equal(rationalMultiply(huge, huge).numerator.length, 2000);
   assert.throws(() => createRational("9".repeat(1001)), { code: "RESOURCE_LIMIT" });
 });
 
