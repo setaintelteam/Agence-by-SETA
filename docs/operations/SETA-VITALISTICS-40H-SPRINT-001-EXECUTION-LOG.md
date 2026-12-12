@@ -89,3 +89,32 @@ This continuation adds repository documentation and draft book content only. It 
 
 Added `docs/architecture/SETA-UNIVERSAL-LIBRARY-MISSING-WORK-REGISTER-001.md` as the consolidated backlog for remaining arithmetic books, practical-skills encyclopedias, ARK retrieval/publishing, formal arithmetic and TRINE/TRIKA conformance, evidence and rights, multilingual accessibility, security/privacy, persistence and operations. The register defines acceptance evidence and a recommended dependency order. It is a planning artifact; underlying work remains open.
 \n\n## Sprint 002 — execution entry\n\n| Deliverable | Repository path | Status |\n|---|---|---|\n| A03 Fractions, Decimals and Ratios — English | `books/arithmetic/A03-fractions-decimals-ratios/en.md` | Authored draft; review pending |\n| A03 canonical exact-arithmetic vectors | `tests/arithmetic/vectors/fractions-decimals-ratios-001.json` | Added; execution pending |\n| A03 rational arithmetic tests | `tests/arithmetic/fractions-decimals-ratios.test.mjs` | Added; execution pending |\n| Book catalogue and documentation indexes | `books/README.md`, `docs/README.md` | Updated |\n\nThe A03 draft covers normalized rational values, comparison, fraction operations, exact finite-decimal conversion, ratios, rates and percentages. Its test suite uses integer arithmetic (`BigInt`) and exact rational normalization; it does not use binary floating-point arithmetic. The vectors are synthetic deterministic examples. No clean-checkout or hosted CI pass is claimed yet.\n
+
+## Agence 40-hour sprint continuation — 2026-12-12
+
+The user requested a broader Agence-by-SETA 40-hour sprint with automated continuation. The existing **SETA Vitalistics Sprint** automation was reused (no duplicate task created), renamed **Agence 40-Hour Sprint**, and its prompt expanded to cover the full Agence platform while retaining the original timebox ending **2026-12-14T06:57:33Z**. The task was also invoked immediately in the current conversation. Scheduled continuations remain bounded; this is not a continuous background worker.
+
+### Repository audit
+
+- PR #17 remains open, draft and unmerged; base branch: `main`; work branch: `research/human-canine-vitalistics-ark-online-001`.
+- Before the schema correction, PR head was `b7cc4ad3eb82552c9162b0bfa4eb21db13d43c34`.
+- PR #17 contained 64 changed files and 129 commits at inspection. PR #15 and PR #16 were not modified.
+- GitHub Actions run [48998582222](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/48998582222) failed in `Validate Task Envelope JSON Schema Draft 2020-12` before the remaining validation/test steps. The exact Ajv strict-mode error was: missing type `object` for keyword `required` at `authorization` in `allOf/2/then/properties`.
+- GitHub Actions run [48998582226](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/48998582226) completed successfully for the ARK Online Command Tests workflow. Its scope is the ARK command/index/schema test job, not the full repository suite.
+
+### Corrective change
+
+- Updated `schemas/task-envelope/1.0.0.schema.json` to declare `"type": "object"` on the conditional `then.properties.authorization` schema before its required approver/time fields.
+- Commit created on the sprint branch: `40256ab947ace63bf61fd93bac120da1d0495c45`.
+- Post-fix hosted workflow evidence is not yet available: no GitHub Actions run was returned for this commit at the time of this log entry. Do not mark the Task Envelope validation fixed until a run on the corrected commit passes.
+
+### Next actions
+
+1. Obtain a hosted Task Envelope workflow run for commit `40256ab947ace63bf61fd93bac120da1d0495c45` and inspect every job/step.
+2. Run the complete repository test suite from a clean checkout; do not substitute reconstructed temporary harness results.
+3. Resolve any further schema/test failures without changing main or merging PR #17.
+4. Continue the highest-value ARK Book OS increments: record/catalogue consistency, bounded read-only retrieval, source/rights provenance and draft-only push governance.
+5. Record the Make-to-GitHub scenario inventory and mappings without touching Make.
+6. Keep TRINE/TRIKA, SF-001, provider adapters, developer-agent workforce, ATLAS, SETA VERA, SETA HOST and console.seta as explicit specification/test backlog unless a bounded, reviewable increment fits the sprint.
+
+No merge, deployment, production activation, Make mutation, paid service, or external live action was performed.
