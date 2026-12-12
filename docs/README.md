@@ -66,6 +66,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [Arithmetic and Vitalistics artifact book catalogue](../specs/artifact-intelligence/SAI-BOOKS-001.md)
 - [Initial burned-wood photograph case](../specs/artifact-intelligence/cases/SAI-CASE-0001-burned-wood-photo.md)
 - [Artifact observation JSON Schema](../schemas/artifact-intelligence/artifact-observation.schema.json)
+- [Valid observation fixture](../examples/artifact-intelligence/observation-0001.json)
+- [Schema validator](../scripts/validate-artifact-observations.mjs) and [tests](../tests/artifact-observation.test.mjs); run `npm run validate:artifact-observations`, included in `validate:book-os` and `validate:all`.
 
 ## Specifications
 - [Task Envelope 001](../specs/agence/SETA-TASK-ENVELOPE-001.md)
