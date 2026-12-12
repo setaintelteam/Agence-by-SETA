@@ -17,11 +17,14 @@ function validateEnvelope(value, expectedGraphDigest, tasks) {
   if (sha256(value.payload) !== value.payload_sha256) fail("Checkpoint digest mismatch", "CHECKPOINT_INTEGRITY_ERROR");
   if (value.payload.graph_sha256 !== expectedGraphDigest) fail("Checkpoint belongs to a different task graph", "CHECKPOINT_GRAPH_MISMATCH");
   if (!Array.isArray(value.payload.completed) || !Array.isArray(value.payload.idempotency)) fail("Checkpoint collections are malformed");
-  const taskIds = new Set(tasks.map((task) => task?.task_id));
+  const taskById = new Map(tasks.map((task) => [task?.task_id, task]));
+  const taskIds = new Set(taskById.keys());
+  const allowedIdempotencyKeys = new Set(tasks.map((task) => task?.idempotency_key));
   const completedIds = new Set();
   for (const record of value.payload.completed) {
     if (!record || typeof record !== "object" || typeof record.task_id !== "string"
       || !taskIds.has(record.task_id) || completedIds.has(record.task_id)
+      || record.idempotency_key !== taskById.get(record.task_id)?.idempotency_key
       || record.status !== "REPLAYED_MATCH") {
       fail("Checkpoint contains an invalid, duplicate, unknown, or non-matching completed task");
     }
@@ -30,7 +33,7 @@ function validateEnvelope(value, expectedGraphDigest, tasks) {
   const idempotencyKeys = new Set();
   for (const entry of value.payload.idempotency) {
     if (!Array.isArray(entry) || entry.length !== 2 || typeof entry[0] !== "string"
-      || entry[0].length < 8 || entry[0].length > 200 || idempotencyKeys.has(entry[0])
+      || entry[0].length < 8 || entry[0].length > 200 || !allowedIdempotencyKeys.has(entry[0]) || idempotencyKeys.has(entry[0])
       || !entry[1] || typeof entry[1] !== "object"
       || typeof entry[1].fingerprint !== "string" || !/^[a-f0-9]{64}$/.test(entry[1].fingerprint)
       || !entry[1].replay || typeof entry[1].replay !== "object") {
