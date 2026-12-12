@@ -9,6 +9,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 002 plan](operations/SPRINT-002-PLAN.md)
 - [Sprint 002 execution log](operations/SPRINT-002-EXECUTION-LOG.md)
 - [Sprint 003 arithmetic addendum](operations/SPRINT-003-ARITHMETIC-ADDENDUM.md)
+- [Sprint 004 plan — Universal Arithmetic and ARK Retrieval](operations/SPRINT-004-PLAN.md)
+- [Sprint 004 execution log](operations/SPRINT-004-EXECUTION-LOG.md)
 
 ## SETA Arithmetic, Vitalistics and ARK Online
 - [SETA Universal Arithmetic Library 001](architecture/SETA-UNIVERSAL-ARITHMETIC-LIBRARY-001.md)
@@ -55,4 +57,28 @@ This directory contains the operating documentation for Agence by SETA.
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 
 - [SETA Universal Library Missing Work Register 001](architecture/SETA-UNIVERSAL-LIBRARY-MISSING-WORK-REGISTER-001.md)
-\n\n### A03 — Fractions, Decimals and Ratios\n- [English draft](../books/arithmetic/A03-fractions-decimals-ratios/en.md)\n- [A03 canonical test vectors](../tests/arithmetic/vectors/fractions-decimals-ratios-001.json)\n- [A03 executable arithmetic tests](../tests/arithmetic/fractions-decimals-ratios.test.mjs)\n
+
+
+### A03 — Fractions, Decimals and Ratios
+- [English draft](../books/arithmetic/A03-fractions-decimals-ratios/en.md)
+- [A03 canonical test vectors](../tests/arithmetic/vectors/fractions-decimals-ratios-001.json)
+- [A03 executable arithmetic tests](../tests/arithmetic/fractions-decimals-ratios.test.mjs)
+
+
+### A03 — Fractions, Decimals and Ratios
+- [English draft](../books/arithmetic/A03-fractions-decimals-ratios/en.md)
+- [Canonical test vectors](../tests/arithmetic/vectors/fractions-decimals-ratios-001.json)
+- [Executable tests](../tests/arithmetic/fractions-decimals-ratios.test.mjs)
+
+### A04 — Measurement and Unit Conversion
+- [English draft](../books/arithmetic/A04-measurement-unit-conversion/en.md)
+- [Exact conversion vectors](../tests/arithmetic/vectors/measurement-conversion-001.json)
+- [Executable conversion tests](../tests/arithmetic/measurement-conversion.test.mjs)
+
+### ARK Markdown retrieval prototype
+- [Bounded read-only Markdown retrieval module](../src/ark-online/markdown-retrieval.mjs)
+- [Path-boundary and excerpt tests](../tests/ark-online/markdown-retrieval.test.mjs)
+
+### Practical-skills library
+- [Practical-skills volume template](../books/skills/templates/practical-skills-volume-template.md)
+- [Digital file organization pilot](../books/skills/digital-file-organization/en.md)
