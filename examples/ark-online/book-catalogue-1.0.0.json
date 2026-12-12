@@ -1,0 +1,11 @@
+{
+  "catalogue_id": "ARK-CATALOGUE-001",
+  "version": 1,
+  "books": [
+    {"book_id":"ARK-BOOK-000","title":"Constitution and Evidence Rules","domain":"governance","description":"Units, evidence, uncertainty, privacy, safety and audit rules.","sections":["Evidence grades","Units","Safety","Privacy","Maturity"],"tags":["constitution","evidence","governance"],"visibility":"public","canonical_path":"docs/architecture/ARK-ONLINE-001.md"},
+    {"book_id":"ARK-BOOK-001","title":"Universal Arithmetic","domain":"arithmetic","description":"Number systems, calculations, statistics and verification.","sections":["Basic arithmetic","Advanced arithmetic","Uncertainty","Validation"],"tags":["arithmetic","calculator"],"visibility":"public","canonical_path":"docs/architecture/ARK-ONLINE-001.md"},
+    {"book_id":"HUMAN-BOOK-001","title":"Human Vitalistics","domain":"human","description":"Human aging, organ function, healthspan and research.","sections":["Human systems","Cellular integrity","Proteostasis","Mitochondria","Neural systems","Survival and healthspan"],"tags":["human","healthspan","longevity"],"visibility":"internal","canonical_path":"specs/vitalistics/SETA-HUMAN-VITALISTICS-001.md"},
+    {"book_id":"DOG-BOOK-001","title":"Canine Vitalistics","domain":"canine","description":"Canine behavior, sensory information, welfare, aging and healthspan.","sections":["Canine communication","Sensory learning","Behavior","Welfare","Aging and healthspan"],"tags":["dog","canine","welfare","longevity"],"visibility":"internal","canonical_path":"specs/vitalistics/SETA-CANINE-VITALISTICS-001.md"},
+    {"book_id":"COMP-BOOK-001","title":"Comparative Vitalistics","domain":"comparative","description":"Cross-species aging comparisons and translation safeguards.","sections":["Comparison records","Scaling","Confounding","Translation gates"],"tags":["comparative","species","aging"],"visibility":"internal","canonical_path":"specs/vitalistics/SETA-COMPARATIVE-VITALISTICS-001.md"}
+  ]
+}
