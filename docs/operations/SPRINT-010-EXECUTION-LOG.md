@@ -2,7 +2,7 @@
 
 **Opened:** 2026-12-12  
 **Posture:** no new spending; offline/local; test-only  
-**Status:** Code and documentation committed; hosted verification pending.
+**Status:** Implemented and hosted-verified on 2026-12-12; Sprint 011 strengthened checkpoint validation and CI coverage.
 
 ## Baseline
 
@@ -19,9 +19,9 @@ Sprint 009 provided deterministic local worksheet replay and a sequential DAG sc
 
 ## Verification
 
-- [ ] Targeted tests pass in hosted CI.
-- [ ] Full aggregate validation passes in hosted CI.
-- [ ] Record exact commit and run IDs after completion.
+- [x] Targeted persistence tests pass in hosted CI (commit `b42c5dcf4568c902d7572f0ae7fa421d94f08969`).
+- [x] Full aggregate validation passes in hosted CI (Book-OS run `49013302239`).
+- [x] Registry/authorization tests pass (run `49013302236`); Task Envelope tests pass (run `49013302244`).
 
 ## Limitations
 
