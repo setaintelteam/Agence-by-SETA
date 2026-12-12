@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.example/schemas/task-checkpoint/1.0.0.schema.json",
+  "title": "Agence Task Checkpoint 1.0.0",
+  "description": "Local single-writer task-engine recovery envelope. SHA-256 digests detect accidental or unauthorized payload changes only when the expected digest is trusted; they are not signatures.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "payload",
+    "payload_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "payload_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "graph_sha256",
+        "completed",
+        "idempotency"
+      ],
+      "properties": {
+        "graph_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "completed": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "type": "object",
+            "required": [
+              "task_id",
+              "idempotency_key",
+              "status",
+              "actual_output",
+              "replay",
+              "attempts"
+            ],
+            "properties": {
+              "task_id": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$"
+              },
+              "idempotency_key": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 200
+              },
+              "status": {
+                "const": "REPLAYED_MATCH"
+              },
+              "actual_output": {
+                "type": "object"
+              },
+              "replay": {
+                "type": "object"
+              },
+              "attempts": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "idempotency": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 200
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "fingerprint",
+                  "replay"
+                ],
+                "properties": {
+                  "fingerprint": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "replay": {
+                    "type": "object"
+                  }
+                }
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    }
+  }
+}
