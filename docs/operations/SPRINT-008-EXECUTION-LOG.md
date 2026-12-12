@@ -66,3 +66,15 @@ Commit: `9d78210425397995e5ae4992316e57b7fc9d1f33`
 - [x] Aggregate Node suite: 146 passed, 0 failed.
 
 **Verified maturity:** offline worksheet replay adapter, schema validation and tests L4 for the cited commit. This is limited to the existing declarative worksheet language; it is not a theorem prover and does not prove arbitrary propositions.
+
+## Formal proof pilot kickoff
+
+- [x] Evaluated Lean 4, Rocq Prover and Isabelle at architecture level; selection recorded in `docs/architecture/FORMAL-VERIFIER-SELECTION-001.md`.
+- [x] Added Lean 4.36.0 toolchain pin and a dependency-light core arithmetic proof package under `proofs/lean/`.
+- [x] Added a GitHub Actions workflow using the official Lean action pinned to commit `ba3fdfe5c4476c925da13bf11a005ddb47e47aee`.
+- [x] Configured build, nanoda independent checking, and axiom audit with `sorry` disallowed.
+- [ ] Hosted Lean proof workflow must complete successfully before this pilot is marked verified.
+- [ ] Audit bundled toolchain notices and confirm the proof adapter's accepted axiom policy.
+- [ ] Bind Lean proof artifacts and checker evidence to proof-record status promotion rules.
+
+Lean is the first pilot candidate because its project source is Apache-2.0 and its documentation describes a small core kernel plus independent kernel implementations. The distribution includes third-party components with separate licenses, so redistribution requires a full notice audit. Rocq and Isabelle remain alternatives, not excluded systems.
