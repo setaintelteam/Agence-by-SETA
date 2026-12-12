@@ -1,0 +1,12 @@
+{
+  "skill_id": "agence.example.lookup",
+  "version": "1.0.0",
+  "source": "https://example.invalid/agence/example-lookup",
+  "license": null,
+  "requested_capabilities": ["knowledge.read"],
+  "risk_tier": "unassessed",
+  "sandbox_profile": "metadata_only",
+  "status": "discovered",
+  "tests": { "suite_id": null, "status": "not_run", "report_ref": null },
+  "review": { "reviewer": null, "reviewed_at": null, "permission_grant_ref": null }
+}
