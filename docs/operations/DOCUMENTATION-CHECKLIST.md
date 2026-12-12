@@ -213,3 +213,20 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Author A03–A10 volumes; their programme entries are not completed books.
 
 **Acceptance:** A book is not approved or published until mathematical verification, editorial review, translation review where applicable, accessibility/print review, provenance and version metadata are complete. Presence in the repository alone does not satisfy acceptance.
+
+
+## K. Universal library missing-work register — 2026-12-12
+
+- [x] Consolidated missing-work register created — `docs/architecture/SETA-UNIVERSAL-LIBRARY-MISSING-WORK-REGISTER-001.md`.
+- [x] Arithmetic volume backlog A03–A10 and acceptance criteria documented.
+- [x] Practical-skills encyclopedia collections and competence-assessment requirements documented.
+- [x] ARK retrieval, draft push/review, versioning, export/import, sync and recovery gaps documented.
+- [x] Formal arithmetic, TRINE/TRIKA conformance, evidence provenance, translation, accessibility, security, privacy and operational gaps documented.
+- [ ] Close A01/A02 clean-checkout and hosted CI verification.
+- [ ] Implement ARK Markdown resolution and bounded retrieval with tests.
+- [ ] Author A03/A04 complete English editions and canonical test vectors.
+- [ ] Build and review reusable practical-skills book template and initial collection.
+- [ ] Complete source/rights registry and publication approval workflow.
+- [ ] Complete security, identity, privacy, persistence and operational qualification before production claims.
+
+**Acceptance:** the register is a tracked backlog. Its existence does not close the underlying implementation, authorship, review or deployment work.
