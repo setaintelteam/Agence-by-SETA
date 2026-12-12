@@ -3,11 +3,11 @@ import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 
 const SCHEMAS = {
-  animalProfile: "../schemas/saidr/animal-profile/1.0.0.schema.json",
-  researchSession: "../schemas/saidr/research-session/1.0.0.schema.json",
-  observation: "../schemas/saidr/observation/1.0.0.schema.json",
-  welfareEvent: "../schemas/saidr/welfare-event/1.0.0.schema.json",
-  defensiveAlert: "../schemas/sads/defensive-alert/1.0.0.schema.json"
+  animalProfile: "../../schemas/saidr/animal-profile/1.0.0.schema.json",
+  researchSession: "../../schemas/saidr/research-session/1.0.0.schema.json",
+  observation: "../../schemas/saidr/observation/1.0.0.schema.json",
+  welfareEvent: "../../schemas/saidr/welfare-event/1.0.0.schema.json",
+  defensiveAlert: "../../schemas/sads/defensive-alert/1.0.0.schema.json"
 };
 
 const IDS = {
