@@ -1,60 +1,37 @@
 # Sprint 004 — Execution Log
 
-**Opened:** 2026-12-12 (America/New_York)  
-**Initial block:** six-hour plan  
-**Status:** Active; no completion claim.
+**Branch:** sprint-004-bookos-foundation  
+**Status:** Active; partial deliverables committed, tests not yet executed in a clean checkout.
 
-## Baseline and gaps identified
+## Baseline review
 
-The repository contains Agence core task-envelope/lifecycle specifications, local Node validators and tests, a provider adapter contract, authorization/capability proposals, TRINE/TRIKA specifications and BOOK-OS-001 architecture.
+- Confirmed existing BOOK-OS-001 architecture.
+- Confirmed existing Book Manifest 1.0.0 schema, sample manifest, and schema validator.
+- Reused the existing manifest contract; no duplicate manifest schema was created.
+- Identified missing package-payload integrity verification, model/skill registry schemas, and integrated validation commands.
 
-Not established as implemented or operational:
-- Book package schema, package registry and Book Runtime.
-- Arithmetic execution/verification runtime and TRINE/TRIKA conformance evidence.
-- Hugging Face catalog/discovery and inference adapter.
-- Universal skill registry, permission enforcement and sandboxed runner.
-- Complete identity issuer, cryptographic authorization evidence, revocation and durable audit.
-- SETA VERA live provenance integration and key/authority model.
-- ARK physical preservation artifact or qualified durable storage.
-- Production Agence orchestration and multi-model swarm execution.
-- Complete multilingual publishing pipeline.
-- Clean-install/hosted CI evidence for all recent changes.
+## Delivered in this continuation
 
-Sprint 003 remains open with its authorization-integrity, lockfile/CI, adapter conformance and SF-001 qualification carryovers.
+- [x] Package integrity index schema 1.0.0.
+- [x] Minimal read-only sample book package.
+- [x] Offline SHA-256 verifier with schema validation, path containment, regular-file and symlink checks, manifest identity matching, and explicit unauthenticated / not-authorized result.
+- [x] Positive and negative Node tests for valid package, payload tampering, path traversal, and manifest identity mismatch.
+- [x] Model Registry schema 1.0.0 and metadata-only Hugging Face example.
+- [x] Skill Registry schema 1.0.0 and unapproved read-only example.
+- [x] Model/skill schema validator with negative cases.
+- [x] npm scripts for package, manifest, model/skill validation; validate:all includes them.
+- [x] Documentation index links to Sprint 004 and new Book-OS contracts.
 
-## Execution record
+## Verification status
 
-### Initial kickoff
-- [x] Located canonical repository setaintelteam/Agence-by-SETA.
-- [x] Added docs/architecture/BOOK-OS-001.md.
-- [x] Added BOOK-OS-001 to docs/README.md.
-- [x] Created Sprint 004 scope, workstreams, gates and auto-continue sequence.
-- [ ] Machine-readable book manifest schema and fixtures.
-- [ ] Runtime contract and arithmetic test vectors.
-- [ ] Hugging Face model and skill manifest schemas.
-- [ ] Security/provenance/ARK interface contracts.
-- [ ] Clean-install validation and hosted CI evidence.
+Source changes are committed to this branch. A passing test result has not yet been observed. Run `npm ci`, `npm run validate:all`, and record the exact output and hosted CI run before claiming L4.
 
-## Hourly review
+## Limitations and next work
 
-| Block | Status | Evidence / notes |
-|---|---|---|
-| Hour 1 — gap reconciliation | In progress | Initial gaps recorded above; traceability matrix remains open. |
-| Hour 2 — package contract | Pending | |
-| Hour 3 — runtime/arithmetic | Pending | |
-| Hour 4 — models/skills | Pending | |
-| Hour 5 — security/SETA VERA | Pending | |
-| Hour 6 — integration/review | Pending | |
-
-## Blockers and approvals
-
-- No new spending authorized.
-- No Hugging Face paid inference or endpoint creation.
-- No production deployment or live external side effects.
-- No unsandboxed skill execution.
-- SETA VERA authority, signing-key custody and receipt semantics remain unresolved.
-- Hosted CI status must be observed; never infer success from a commit.
-
-## Carryover
-
-Unfinished work is retained for the next continuation block and Sprint 005. Do not mark a workstream complete without a committed artifact and its acceptance evidence.
+- SHA-256 checks establish consistency against the supplied index, not signer identity or authenticity.
+- Detached signature verification and key custody are not implemented.
+- The verifier does not yet reject unlisted extra files.
+- Model and skill schemas are metadata contracts only; no live Hub discovery, model invocation, skill execution, or sandbox runner exists.
+- No Book Runtime, catalogue API, permission-aware retrieval, or console.seta integration is claimed.
+- Sprint 003 authorization, CI, adapter conformance and SF-001 carryovers remain open.
+- No production actions, paid endpoints, purchases, or deployment were performed.
