@@ -238,3 +238,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Capture clean-checkout validation and hosted CI evidence.
 
 **Acceptance:** architecture documents are not evidence of an operational book runtime, distributed simulation fleet, clinical capability or quantum hardware integration.
+
+- [x] Book interchange request envelope schema 1.0.0 added; validator/fixtures remain open.
+- [x] Research simulation workload manifest schema 1.0.0 added; semantic DAG validation/fixtures remain open.
+- [x] Twelve-book arithmetic catalogue fixture added; individual book packages/manifests remain open.
