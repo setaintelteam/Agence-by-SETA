@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://seta.invalid/schemas/artifact-intelligence/artifact-observation.schema.json",
+  "$id": "urn:seta:schema:artifact-observation:1.0.0",
   "title": "SETA Artifact Observation",
   "description": "Evidence-first observation record. This schema does not authenticate artifacts or establish inscription readings.",
   "type": "object",
