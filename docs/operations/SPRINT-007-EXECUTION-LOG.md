@@ -61,6 +61,15 @@ The repository already contains a twelve-book arithmetic series, a local read-on
 
 The source and workflow wiring have been committed. The new validator and tests have not yet been executed in this session. Do not claim L4 or a passing CI run until the new workflow result is observed.
 
+## CI diagnosis and corrections
+
+- [x] First Book-OS validation run 49002557321 exposed an Ajv strictRequired error: the conditional PROVEN branch required `formal_system` without redeclaring it in that conditional schema. The first test run also failed while compiling the same schema.
+- [x] Corrected the conditional schema to declare `formal_system`.
+- [x] Follow-up run 49002719509 exposed a second Ajv strictTypes error: the conditional `verification` subschema used `required` without explicitly declaring `type: object`.
+- [x] Added `type: object` to that conditional verification subschema.
+- [ ] A completed post-correction workflow run has not yet been observed. The proof schema, validator and test suite therefore remain unverified at L3 pending CI evidence.
+- [ ] The earlier workflow attempts failed at schema compilation before the new proof-record test cases could execute; do not describe these as mathematical or arithmetic failures.
+
 ## Evidence policy
 
 A commit proves only that source was committed. A successful schema validation proves only that a record conforms to the schema. A successful finite computation proves only the stated bounded computation. Only an independently checked formal derivation in a declared formal system can be labeled PROVEN within that system and its assumptions.
