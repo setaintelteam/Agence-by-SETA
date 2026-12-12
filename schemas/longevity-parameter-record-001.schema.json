@@ -74,7 +74,8 @@
         "population",
         "tissueOrSystem",
         "ageRange",
-        "geography"
+        "geography",
+        "endpoint"
       ],
       "properties": {
         "species": {
@@ -118,6 +119,11 @@
             "string",
             "null"
           ]
+        },
+        "endpoint": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Measured or modeled endpoint; must not be conflated with other endpoints."
         }
       }
     },
