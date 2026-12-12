@@ -100,6 +100,10 @@ Stop for explicit approval before new spending, production deployment, external 
 - [x] Book Runtime Contract 001 added.
 - [x] Hugging Face Model Catalog Contract 001 added.
 - [x] Skills Registry Contract 001 added.
+- [x] Arithmetic Verification Contract 001 added.
+- [x] SETA VERA Provenance and Preservation Contract 001 added.
+- [x] Two pre-existing Ajv strict-schema compile blockers diagnosed and patched.
+- [ ] Verify post-fix GitHub Actions and investigate the moderate npm audit finding.
 - [x] Documentation index and completion checklist updated.
 - [ ] Execute validator from clean checkout; no pass claim until observed.
 - [ ] Add standalone negative fixtures and runtime implementation.
