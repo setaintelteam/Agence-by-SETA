@@ -27,5 +27,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Run ARK command and arithmetic tests
-        run: node --test tests/ark-online/command-engine.test.mjs
+      - name: Install pinned JSON Schema validator
+        run: npm install --no-save --no-package-lock ajv@8.17.1 ajv-formats@3.0.1
+      - name: Run ARK command, index and schema tests
+        run: node --test tests/ark-online/*.test.mjs
