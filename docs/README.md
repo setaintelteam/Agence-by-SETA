@@ -61,6 +61,8 @@ This directory contains the operating documentation for Agence by SETA.
 - Validate with npm run validate:agent-registry; included in npm run validate:all.
 
 ## Vitalistics perception and human-inspired visual intelligence
+- [SVPE offline grayscale prototype](../specs/vitalistics-perception/SVPE-PROTOTYPE-001.md)
+- [Executable grayscale analyzer](../src/vitalistics/perception/analyze-grayscale-image.mjs) and [tests](../tests/vitalistics-perception.test.mjs); run `npm run validate:svpe`, included in `validate:book-os` and `validate:all`.
 - [SVPE-001 programme](../specs/vitalistics-perception/SVPE-001-README.md)
 - [Human-inspired perception architecture](../specs/vitalistics-perception/SVPE-ARCH-001.md)
 - [Vitalistics perception arithmetic](../specs/vitalistics-perception/SVPE-ARITHMETIC-001.md)
