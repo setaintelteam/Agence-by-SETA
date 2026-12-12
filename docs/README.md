@@ -51,6 +51,9 @@ This directory contains the operating documentation for Agence by SETA.
 - [TRINE arithmetic package](../trine/README.md)
 - [SETA-VH-001 package](../seta-vh/README.md)
 
+## Health and longevity
+- [SETA-1000 research library](health-longevity/README.md) — cancer, aging, regeneration, brain and organ preservation, environment, and evidence standards.
+
 ## Status convention
 
 Use L0–L6 maturity levels from the repository README and attach evidence to every implementation, test, integration, or release claim. A document existing does not mean the described capability is implemented.
