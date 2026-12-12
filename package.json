@@ -15,7 +15,8 @@
     "validate:model-skill": "node scripts/validate-model-skill-registry.mjs",
     "validate:book-manifest": "node scripts/validate-book-manifest.mjs",
     "book:search": "node scripts/search-book.mjs",
-    "test:book-runtime": "node --test tests/book-runtime/*.test.mjs"
+    "test:book-runtime": "node --test tests/book-runtime/*.test.mjs",
+    "validate:book-os": "npm run validate:schema && npm run validate:registry && npm run validate:agent-registry && npm run validate:book-package && npm run validate:book-manifest && npm run validate:model-skill && npm run test:book-runtime"
   },
   "engines": {
     "node": ">=20"
