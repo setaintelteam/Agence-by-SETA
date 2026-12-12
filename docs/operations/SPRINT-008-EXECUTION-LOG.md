@@ -2,7 +2,7 @@
 
 **Opened:** 2026-12-12  
 **Posture:** zero new spending; offline/test-only; no production execution  
-**Status:** Active; initial schema validation and hosted CI passed for the cited commit.
+**Status:** Active; offline worksheet replay adapter implemented and hosted CI passed for commit `9d78210425397995e5ae4992316e57b7fc9d1f33`.
 
 ## Baseline gaps
 - No executable formal proof checker is integrated.
@@ -14,17 +14,19 @@
 - [x] `docs/operations/SPRINT-008-PLAN.md` — objectives and acceptance criteria.
 - [x] `schemas/computation-run/1.0.0.schema.json` — strict computation replay record schema.
 - [x] `examples/computation-run/worksheet-percent-replay-001.json` — explicitly illustrative record; not executed evidence.
-- [x] `scripts/validate-computation-runs.mjs` — Ajv strict-mode schema validation and negative cases.
+- [x] `scripts/validate-computation-runs.mjs` — Ajv strict-mode schema validation, actual replay execution and mismatch cases.
+- [x] `src/books/computation-replay.mjs` — offline deterministic worksheet replay implementation.
+- [x] `tests/computation-replay.test.mjs` — canonicalization, replay match, mismatch, resource limits, input size, provenance and source-digest tests.
 - [x] `tests/computation-run.test.mjs` — automated schema behavior tests.
 - [x] `package.json` — new validator included in Book-OS aggregate validation.
 - [x] `docs/README.md` — Sprint 008 and computation replay assets indexed.
 
 ## Not yet complete
 - [x] Observe successful hosted CI for commit `ef99f3e38349a100eb7979f2c9d81db7a262ce08`.
-- [ ] Implement actual replay execution against a pinned worksheet/runtime revision.
-- [ ] Canonicalize and hash replay inputs and outputs.
-- [ ] Detect changed inputs, engine versions, worksheet revisions and output mismatches.
-- [ ] Add resource-limit enforcement and timeout results to the replay executor.
+- [x] Implement actual replay execution against the existing offline worksheet runtime.
+- [x] Canonicalize and hash worksheet source, inputs and outputs with SHA-256.
+- [x] Detect expected-versus-actual output mismatch and preserve both values.
+- [x] Enforce input-size and expression-step limits; record elapsed-time overrun. Synchronous evaluation cannot be preempted, so this is not a hard wall-clock timeout.
 - [ ] Evaluate maintained proof assistants and select a first adapter after license/security review.
 - [ ] Execute a real proof artifact with a pinned verifier.
 - [ ] Implement a bounded conjecture queue and counterexample retention.
@@ -50,5 +52,17 @@ Commit: `ef99f3e38349a100eb7979f2c9d81db7a262ce08`
 - [x] Book-OS log confirms proof-record validator passed and computation replay validator passed all seven positive/negative checks.
 - [x] Aggregate Node test suite: 139 passed, 0 failed.
 
-**Verified maturity:** computation replay record schema and validator/test integration L4 for the cited commit. The example remains illustrative; no replay execution engine has been implemented. Formal verifier and conjecture discovery runtime remain outstanding.
+**Verified maturity:** computation replay record schema and validator/test integration L4 for the cited commit. The example remains illustrative, while the replay adapter now executes the existing worksheet runtime and emits schema-valid records. Formal verifier and conjecture discovery runtime remain outstanding.
 
+
+## Replay engine CI evidence — 2026-12-12
+
+Commit: `9d78210425397995e5ae4992316e57b7fc9d1f33`
+
+- [x] Agence Book-OS Validation run 49004947884 — success.
+- [x] Registry and Authorization Tests run 49004948129 — success.
+- [x] Task Envelope Tests run 49004947906 — success.
+- [x] Book-OS log confirms actual deterministic worksheet replay and mismatch recording both passed schema validation.
+- [x] Aggregate Node suite: 146 passed, 0 failed.
+
+**Verified maturity:** offline worksheet replay adapter, schema validation and tests L4 for the cited commit. This is limited to the existing declarative worksheet language; it is not a theorem prover and does not prove arbitrary propositions.
