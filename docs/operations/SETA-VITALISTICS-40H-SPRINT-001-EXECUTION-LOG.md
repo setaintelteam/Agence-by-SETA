@@ -220,3 +220,44 @@ No merge, deployment, production activation, Make mutation, paid service, or ext
 2. Add a true Draft 2020-12 schema validation test using an already-approved repository dependency; do not introduce a new paid dependency or blindly upgrade packages.
 3. Implement a narrow integer/rational verifier and negative tests before adding more ambitious proof operations.
 4. Reconcile schema semantics for rational normalization, decimal scale, dimensional units and status transitions with the specification.
+
+
+## Large sprint increment — bounded arithmetic proof verifier — 2026-12-12
+
+### Repository audit
+- PR #17 was inspected before changes. It remains open, draft and unmerged, targeting `main` from `research/human-canine-vitalistics-ark-online-001`.
+- The inspected starting head was `9e701b8a150ccd478176243168a1222a9a3d33a2`.
+- Current-head GitHub Actions returned no workflow runs and the combined commit status returned no status entries. This is **not run / unverified**, not a pass.
+- The existing `package.json` declares Ajv 8.17.1 and ajv-formats 3.0.1. No package lock file was found at the repository root. No dependency was installed or upgraded.
+
+### Increment completed
+- Added `scripts/verify-integer-proof-record.mjs`, a deterministic verifier limited to exact, unitless, two-input integer identities using addition, subtraction or multiplication.
+- The verifier uses JavaScript `BigInt`, checks canonical base-10 integer strings, validates ordered operand references, compares both derivation output and claimed result, and rejects unsupported claim kinds/rules, measurements, units, multi-step derivations, counterexample-bearing records and status changes.
+- The verifier returns a scoped result and explicitly does not validate premises, empirical truth, provenance, authorship, units or independent review. It does not promote `DRAFT` to `VERIFIED`.
+- Added 14 Node test cases covering the positive fixture, subtraction, multiplication, large integers beyond Number's safe range, false output, unsupported claim/input/rule, malformed integers, units, mismatched references, counterexamples, status transition and multi-step rejection.
+- Added `scripts/validate-arithmetic-proof-record-schema.mjs` using the repository-declared Ajv 2020 and format packages. It includes positive and negative schema cases.
+- Added package scripts `validate:proof-record` and `verify:proof-record`, and wired proof-record schema validation into `validate:all`.
+- Updated `docs/README.md` with verifier, schema validator and test links.
+
+### Commits
+- Verifier: `4010dcc5ae257fd1d579df36cfdf420525e98f2c`.
+- Verifier tests: `569ab0d079746cab95276c6d3a2282db61ade548`.
+- Schema validator: `aac7ad0d88de2151488ba9230be76337488e159e`.
+- Package scripts: `870c6f967b8007fdf8da1a0687ab614ae068e3ce`.
+- Documentation index: `0a1a59af089b6f4d322b11958efee3b325b030e0`.
+
+### Validation state and limitations
+- Repository writes were made only on the authorized sprint branch after fetching each target file and its current blob SHA.
+- The verifier and tests are **implemented in the repository but not yet executed** in a clean checkout or hosted CI during this increment. No test pass is claimed.
+- The schema validation script is implemented but not yet executed. Ajv availability in an actual checkout remains to be confirmed; the missing root lockfile is an open reproducibility issue.
+- The 14 test cases are authored test coverage, not evidence of passing tests.
+- The verifier is a narrow arithmetic consistency checker, not a general theorem prover and not a validator of empirical, health, longevity, cancer or peptide claims.
+- No merge, deployment, Make mutation, paid API call, new infrastructure, human intervention or animal trial was performed.
+
+### Next actions
+1. Run `npm test`, `npm run validate:proof-record` and `npm run verify:proof-record -- examples/arithmetic-proof-record/integer-addition-001.json` in a reproducible checkout with the declared dependencies present; capture runtime versions and exact output.
+2. Add rational verification only after defining canonical normalization, sign and denominator rules and negative tests.
+3. Add explicit status-transition governance and independent-review semantics; keep automated checker output separate from record status.
+4. Add verifier workflow coverage and confirm it runs on the current PR head.
+5. Continue ARK catalogue/retrieval provenance and Book OS acceptance tests; keep push draft-only.
+6. Inspect SF-001 persistence and Make-to-GitHub mappings as documentation-only work, without touching Make.
