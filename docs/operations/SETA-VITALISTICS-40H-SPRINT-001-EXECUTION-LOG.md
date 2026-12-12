@@ -83,3 +83,8 @@ No new spending, paid services, hardware, animal field trials, human interventio
 ### Boundaries retained
 
 This continuation adds repository documentation and draft book content only. It does not publish reviewed translations, manufacture a mechanical calculator, deploy an online service, create a durable backend, or establish universal prediction accuracy. Existing PR #15 and PR #16 remain untouched; PR #17 remains a draft and is not merged.
+
+
+## Universal library gap register — 2026-12-12
+
+Added `docs/architecture/SETA-UNIVERSAL-LIBRARY-MISSING-WORK-REGISTER-001.md` as the consolidated backlog for remaining arithmetic books, practical-skills encyclopedias, ARK retrieval/publishing, formal arithmetic and TRINE/TRIKA conformance, evidence and rights, multilingual accessibility, security/privacy, persistence and operations. The register defines acceptance evidence and a recommended dependency order. It is a planning artifact; underlying work remains open.
