@@ -37,11 +37,29 @@ The repository already contains a twelve-book arithmetic series, a local read-on
 - [x] Existing Sprint 004/006 documentation and implementation reviewed.
 - [x] Sprint 007 scope established to avoid duplicating existing book/runtime components.
 - [x] Sprint 007 plan committed.
-- [ ] Proof record schema and fixtures.
-- [ ] Independent verifier contract.
-- [ ] Conjecture lifecycle specification.
-- [ ] Replay record specification.
-- [ ] Validator, tests and hosted CI evidence.
+- [x] Proof record schema 1.0.0 and explicitly unproven conjecture fixture committed.
+- [x] Independent proof verifier adapter contract committed (L2 specification only).
+- [x] Bounded conjecture discovery lifecycle contract committed (L2 specification only).
+- [x] Proof-record validator and tests added; wired into validate:book-os and validate:all.
+- [ ] Computation replay record specification.
+- [ ] Execute validator and tests in a clean checkout; no pass claim until observed.
+- [ ] Observe hosted CI after latest changes and record run evidence.
+
+## Files committed during kickoff
+
+- `docs/operations/SPRINT-007-PLAN.md`
+- `schemas/proof-record/1.0.0.schema.json`
+- `examples/proof-record/claim-prime-conjecture-1.0.0.json`
+- `scripts/validate-proof-records.mjs`
+- `tests/proof-record.test.mjs`
+- `docs/architecture/PROOF-VERIFIER-ADAPTER-001.md`
+- `docs/architecture/CONJECTURE-DISCOVERY-LIFECYCLE-001.md`
+- `docs/README.md` updated with sprint, contract, schema, fixture, validator and test links.
+- `package.json` updated so proof-record validation is part of `npm run validate:book-os` and `npm run validate:all`.
+
+## Verification status
+
+The source and workflow wiring have been committed. The new validator and tests have not yet been executed in this session. Do not claim L4 or a passing CI run until the new workflow result is observed.
 
 ## Evidence policy
 
