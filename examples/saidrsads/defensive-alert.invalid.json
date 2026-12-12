@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "alert_id": "ALERT-SYNTH-001",
+  "created_at": "2026-12-12T12:09:00Z",
+  "source": {
+    "source_type": "sensor",
+    "source_ref": "SENSOR-SYNTH-001",
+    "health_status": "healthy"
+  },
+  "alert_type": "equipment_status",
+  "severity": "warning",
+  "confidence": 0.92,
+  "data_age_seconds": 4,
+  "limitations": [
+    "Synthetic test value; not a real-world hazard determination."
+  ],
+  "recommended_handler_review": "Review the device battery indicator and decide whether to stop using the device.",
+  "acknowledgement_state": "pending",
+  "human_confirmation_required": false,
+  "synthetic_data": true,
+  "animal_command": "move to target"
+}
