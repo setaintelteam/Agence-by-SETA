@@ -58,7 +58,8 @@ Extend Agence Book-OS into an interoperable arithmetic book system with typed PU
 ### S5-I — Exact arithmetic reference engine (P0)
 - [x] Implement bounded exact integer add/subtract/multiply/divide using BigInt and canonical decimal strings.
 - [x] Define explicit division semantics, operand/result size ceilings and failure behavior.
-- [ ] Extend reference vectors to balanced-ternary conversion and TRINE/TAM interoperability.
+- [x] Add balanced-ternary encode/decode reference vectors with large positive/negative round trips.
+- [ ] Define exact 27-trit TAM range, fixed-point scale, overflow and serialization against the canonical TRINE specification.
 
 ### S5-I — Exact arithmetic reference engine (P0)
 - [x] Implement bounded exact integer add/subtract/multiply/divide using BigInt and canonical decimal strings.
@@ -91,7 +92,7 @@ No new spending, paid endpoints, rented compute or subscriptions. No production 
 - [ ] Interchange schemas and fixtures validate.
 - [ ] Workload schemas reject cycles and unbounded resource requests.
 - [ ] Local scheduler passes retry, checkpoint, cancellation and idempotency tests.
-- [x] Exact integer engine and Book Runtime tests pass in hosted CI (124 Node tests; Book-OS aggregate workflow run 61).
+- [x] Exact integer and balanced-ternary engine plus Book Runtime tests pass in hosted CI (127 Node tests; Book-OS aggregate workflow run 64).
 - [ ] Quantum classification and resource-estimator tests pass.
 - [ ] Longevity/cancer and peptide model cards distinguish hypothesis, simulation and empirical evidence.
 - [ ] Security/privacy tests pass.
