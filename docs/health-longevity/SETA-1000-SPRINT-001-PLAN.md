@@ -57,7 +57,7 @@ The 1,000-year objective is a hypothesis and stress-test horizon. No model may b
 1. Add a versioned parameter schema and synthetic fixture clearly segregated from empirical inputs.
 2. Add age-varying hazard interfaces without inventing age-specific human parameters.
 3. Add cancer incidence as a separate endpoint from cancer mortality.
-4. Define tissue-level clonal-state transition contract and test invariants.
+4. Define tissue-level clonal-state transition contract and test invariants. (A synthetic, non-clinical toy implementation now exists; it does not represent validated tissue biology.)
 5. Add immune surveillance/escape trade-off specification.
 6. Add regeneration/stem-cell reserve trade-off specification.
 7. Add calibration and validation report templates.
@@ -78,5 +78,5 @@ Stop before paid datasets, paid model inference, clinical recommendations, human
 - [ ] Hosted CI run linked and passing.
 - [ ] Empirical parameter registry and provenance complete.
 - [ ] Cancer incidence model calibrated and externally validated.
-- [ ] Cell-level clonal evolution model independently reviewed.
+- [x] Synthetic cell-state transition toy module and tests authored; biological validation and independent review remain open.
 - [ ] Regeneration, immune, organ, brain, and environment modules validated.
