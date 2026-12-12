@@ -267,7 +267,8 @@
             },
             "required": [
               "result"
-            ]
+            ],
+            "type": "object"
           },
           "evidence": {
             "contains": {
