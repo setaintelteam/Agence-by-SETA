@@ -17,6 +17,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Agence reference architecture 001](architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md)
 - [Agence Book-OS 001](architecture/BOOK-OS-001.md) — arithmetic-native book packages, Hugging Face model interoperability, skills discovery, security and SETA VERA preservation architecture
 - [Book Runtime Contract 001](architecture/BOOK-RUNTIME-CONTRACT-001.md)
+- [Arithmetic Verification Contract 001](architecture/ARITHMETIC-VERIFICATION-CONTRACT-001.md)
 - [Hugging Face Model Catalog Contract 001](architecture/HUGGING-FACE-MODEL-CATALOG-001.md)
 - [SETA ARK-001 Agence integration](architecture/ARK-AGENCE-INTEGRATION-001.md)
 - [Developer-agent workforce 001](architecture/DEVELOPER-AGENT-WORKFORCE-001.md)
@@ -29,6 +30,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Authorization decision record 001](governance/AUTHORIZATION-DECISION-RECORD-001.md)
 - [Safe execution and maturity gates](governance/SAFE-EXECUTION-AND-MATURITY.md)
 - [Skills Registry Contract 001](governance/SKILLS-REGISTRY-CONTRACT-001.md)
+- [SETA VERA Provenance and Preservation Contract 001](governance/SETA-VERA-PROVENANCE-CONTRACT-001.md)
 - [Agence Threat Model 001](governance/THREAT-MODEL-001.md)
 
 ## Developer-agent workforce
