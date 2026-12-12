@@ -34,6 +34,10 @@ This directory contains the operating documentation for Agence by SETA.
 - [Simplified Chinese edition](../books/arithmetic/A01-counting-place-value-zero/zh-Hans.md)
 - [Japanese edition](../books/arithmetic/A01-counting-place-value-zero/ja.md)
 - [Korean edition](../books/arithmetic/A01-counting-place-value-zero/ko.md)
+- [Printable place-value board](../books/arithmetic/A01-counting-place-value-zero/printable-board.md)
+- [A01 ARK catalogue fixture](../examples/ark-online/book-catalogue-1.0.0.json)
+- [A01 ARK book record](../examples/ark-online/a01-book-record-1.0.0.json)
+- [A01 ARK integration tests](../tests/ark-online/a01-catalogue.test.mjs)
 - [Language-neutral arithmetic test vectors](../tests/arithmetic/vectors/basic-place-value-001.json)
 
 ## Architecture
