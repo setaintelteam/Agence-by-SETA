@@ -8,12 +8,16 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 001 execution log](operations/SPRINT-001-EXECUTION-LOG.md)
 - [Sprint 002 plan](operations/SPRINT-002-PLAN.md)
 - [Sprint 002 execution log](operations/SPRINT-002-EXECUTION-LOG.md)
+- [Sprint 004 plan](operations/SPRINT-004-PLAN.md)
+- [Sprint 004 execution log](operations/SPRINT-004-EXECUTION-LOG.md)
 
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [Agence reference architecture 001](architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md)
 - [Agence Book-OS 001](architecture/BOOK-OS-001.md) — arithmetic-native book packages, Hugging Face model interoperability, skills discovery, security and SETA VERA preservation architecture
+- [Book Runtime Contract 001](architecture/BOOK-RUNTIME-CONTRACT-001.md)
+- [Hugging Face Model Catalog Contract 001](architecture/HUGGING-FACE-MODEL-CATALOG-001.md)
 - [SETA ARK-001 Agence integration](architecture/ARK-AGENCE-INTEGRATION-001.md)
 - [Developer-agent workforce 001](architecture/DEVELOPER-AGENT-WORKFORCE-001.md)
 - [Make task-envelope adapter mapping](architecture/MAKE-TASK-ENVELOPE-ADAPTER-MAPPING.md)
@@ -24,6 +28,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Capability evaluation reference](governance/CAPABILITY-EVALUATION-REFERENCE-001.md)
 - [Authorization decision record 001](governance/AUTHORIZATION-DECISION-RECORD-001.md)
 - [Safe execution and maturity gates](governance/SAFE-EXECUTION-AND-MATURITY.md)
+- [Skills Registry Contract 001](governance/SKILLS-REGISTRY-CONTRACT-001.md)
 - [Agence Threat Model 001](governance/THREAT-MODEL-001.md)
 
 ## Developer-agent workforce
@@ -49,3 +54,5 @@ This directory contains the operating documentation for Agence by SETA.
 Use L0–L6 maturity levels from the repository README and attach evidence to every implementation, test, integration, or release claim. A document existing does not mean the described capability is implemented.
 
 - [Provider Adapter Schema 1.0.0](../schemas/provider-adapter/1.0.0.schema.json)
+- [Book Manifest Schema 1.0.0](../schemas/book-manifest/1.0.0.schema.json) — validate with npm run validate:book-manifest
+- [Book Manifest Fixture](../examples/book-manifest/agence-book-os-core-1.0.0.json)
