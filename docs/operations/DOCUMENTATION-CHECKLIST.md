@@ -316,8 +316,8 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] SAI-BOOKS-001 registers twelve arithmetic/vitalistics artifact books.
 - [x] SAI-CASE-0001 records the submitted burned-wood photograph without claiming an inscription or translation.
 - [x] Artifact observation JSON Schema 1.0.0 added.
-- [ ] Add valid and invalid observation fixtures and a dedicated schema validator.
-- [ ] Integrate the schema and tests into npm run validate:all.
+- [x] Add a valid observation fixture, dedicated schema validator and positive/negative tests.
+- [x] Integrate artifact observation validation into `npm run validate:book-os` and `npm run validate:all` through the existing aggregate script.
 - [ ] Implement immutable image intake, digest recording and provenance metadata.
 - [ ] Implement reproducible image-quality assessment and region annotation.
 - [ ] Build a labeled, rights-cleared benchmark covering natural patterns, tool marks, known inscriptions and deceptive lookalikes.
