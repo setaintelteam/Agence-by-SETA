@@ -223,3 +223,18 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Close Sprint 003 carryovers separately: lockfile/clean install, hosted CI evidence, adapter conformance and SF-001 qualification.
 
 **Acceptance:** close only with committed artifacts and reproducible evidence. Documentation presence is not runtime completion.
+
+
+## Sprint 005 — Arithmetic books and research automation
+
+- [x] Arithmetic Book Series 001 defines twelve book IDs, package requirements and evidence classes.
+- [x] Book Interchange Protocol 001 specifies PULL/PUSH/SYNC/EXECUTE semantics and trust boundaries.
+- [x] Research Simulation Workloads 001 defines bounded workload lifecycle, reproducibility and domain safeguards.
+- [x] Sprint 005 plan and execution log opened.
+- [ ] Add machine-readable manifests for all twelve books and validate dependency links.
+- [ ] Add interchange and workload JSON Schemas with positive/negative fixtures.
+- [ ] Implement offline validators and a bounded deterministic scheduler prototype.
+- [ ] Add model cards and synthetic-only longevity, cancer and peptide fixtures.
+- [ ] Capture clean-checkout validation and hosted CI evidence.
+
+**Acceptance:** architecture documents are not evidence of an operational book runtime, distributed simulation fleet, clinical capability or quantum hardware integration.
