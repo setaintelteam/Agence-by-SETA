@@ -9,6 +9,17 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 002 plan](operations/SPRINT-002-PLAN.md)
 - [Sprint 002 execution log](operations/SPRINT-002-EXECUTION-LOG.md)
 
+## SETA Vitalistics and ARK Online
+- [ARK-ONLINE-001 — Online Arithmetic Book Environment](architecture/ARK-ONLINE-001.md)
+- [ARK-ONLINE-ACCESS-CONTROL-001 — Pull, Push and Book Governance](governance/ARK-ONLINE-ACCESS-CONTROL-001.md)
+- [SETA-HUMAN-VITALISTICS-001](../specs/vitalistics/SETA-HUMAN-VITALISTICS-001.md)
+- [SETA-CANINE-VITALISTICS-001](../specs/vitalistics/SETA-CANINE-VITALISTICS-001.md)
+- [SETA-COMPARATIVE-VITALISTICS-001](../specs/vitalistics/SETA-COMPARATIVE-VITALISTICS-001.md)
+- [40-hour Vitalistics sprint plan](operations/SETA-VITALISTICS-40H-SPRINT-001.md)
+- [ARK Book Record schema 1.0.0](../schemas/ark-online/book-record/1.0.0.schema.json)
+- [ARK command parser and arithmetic engine](../src/ark-online/command-engine.mjs)
+- [ARK command-engine tests](../tests/ark-online/command-engine.test.mjs)
+
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
