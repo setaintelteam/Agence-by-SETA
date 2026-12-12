@@ -8,6 +8,10 @@ Provide a dependency-free Node.js baseline for deterministic grayscale image-spa
 
 ## Input contract
 
+The grayscale JSON interface remains available for synthetic fixtures. A first photograph-file path is now available through the separate PNG intake adapter; see [SVPE-IMAGE-INTAKE-001](SVPE-IMAGE-INTAKE-001.md). It accepts a bounded subset of PNG and emits the same grayscale feature report with source SHA-256 provenance. JPEG and HEIC are not yet supported.
+
+
+
 A JSON object with integer width and height (each at least 3), and a row-major array of exactly width × height integer grayscale values in [0,255]. This deliberately narrow contract permits offline tests without adding dependencies. It does not decode ordinary JPEG or PNG photographs.
 
 ## Implemented features
