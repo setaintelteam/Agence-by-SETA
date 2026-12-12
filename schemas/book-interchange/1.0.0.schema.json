@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:book-interchange-envelope:1.0.0",
+  "title": "SETA Book Interchange Envelope 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "request_id",
+    "operation",
+    "caller_ref",
+    "target_book_id",
+    "requested_capability",
+    "created_at",
+    "payload"
+  ],
+  "properties": {
+    "protocol_version": {
+      "const": "1.0.0"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "operation": {
+      "enum": [
+        "PULL",
+        "PUSH",
+        "SYNC",
+        "EXECUTE"
+      ]
+    },
+    "caller_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "target_book_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9._-]{2,99}$"
+    },
+    "target_book_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 100
+    },
+    "requested_capability": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._:-]{1,99}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "idempotency_key": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 8,
+      "maxLength": 200
+    },
+    "payload": {
+      "type": "object"
+    },
+    "policy_context_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 300
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "PUSH"
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 8
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "EXECUTE"
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "then": {
+        "properties": {
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 8
+          },
+          "target_book_version": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "idempotency_key",
+          "target_book_version"
+        ]
+      }
+    }
+  ]
+}
