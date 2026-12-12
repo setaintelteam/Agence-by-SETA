@@ -2,7 +2,7 @@
 
 **Opened:** 2026-12-12  
 **Posture:** zero new spending; offline/test-only; no production execution  
-**Status:** Active; replay executor implemented on a working branch; hosted verification pending.
+**Status:** Active; replay executor implementation and hosted Book-OS validation passed for the cited branch commit.
 
 ## Baseline gaps
 - No executable formal proof checker is integrated.
@@ -36,12 +36,13 @@ Working branch: sprint-008-replay-executor
 - docs/architecture/COMPUTATION-REPLAY-EXECUTOR-001.md
 
 ## Verification status
-- [ ] Run new executor tests in a clean checkout.
-- [ ] Run full npm test and npm run validate:all.
-- [ ] Observe hosted CI and record exact run IDs and head commit.
+- [x] New executor tests ran in hosted CI on a clean GitHub Actions checkout.
+- [x] Full npm run validate:all completed successfully; aggregate Node test suite: 161 passed, 0 failed.
+- [x] Hosted Book-OS Validation run 49005070290 succeeded for head commit 4dc46c911340465f8e98b8cc976978e934d95af4.
+- [x] Replay executor tests and schema validation passed as part of the aggregate workflow.
 - [ ] Review API/record semantics before L4 assignment.
 
-The new source is L3 until tests pass in hosted CI. The computation-run schema's prior L4 status does not automatically transfer to the replay executor.
+**Verified maturity:** replay executor source, tests and schema integration reached L4 for commit 4dc46c911340465f8e98b8cc976978e934d95af4, based on successful hosted run 49005070290 (job 150730616063). The run reported 161 tests passed and 0 failed. This evidence applies to the bounded worksheet replay scope only; it does not qualify process isolation, enforceable memory quotas, formal verification, or production use. The computation-run schema's earlier L4 evidence does not automatically qualify unrelated components.
 
 ## Still open
 - [ ] Process-level timeout/cancellation and enforceable memory quotas.
