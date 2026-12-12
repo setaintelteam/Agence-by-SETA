@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:book-manifest:1.0.0",
+  "title": "Agence Book Manifest 1.0.0",
+  "description": "Machine-readable identity and trust metadata for a portable Agence book package. Manifest validity does not prove package signature authenticity or authorize execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifest_version", "book_id", "title", "version", "language", "summary", "content_root", "dependencies", "capabilities", "trust"],
+  "properties": {
+    "manifest_version": { "const": "1.0.0" },
+    "book_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$" },
+    "language": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$" },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "content_root": { "type": "string", "pattern": "^[a-zA-Z0-9._/-]{1,240}$" },
+    "dependencies": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["book_id", "version_range"],
+        "properties": {
+          "book_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$" },
+          "version_range": { "type": "string", "minLength": 1, "maxLength": 100 }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9._:-]{1,99}$" }
+    },
+    "trust": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["execution_default", "digest"],
+      "properties": {
+        "execution_default": { "enum": ["read_only", "manual_review", "disabled"] },
+        "digest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["algorithm", "value_scope"],
+          "properties": {
+            "algorithm": { "enum": ["sha-256"] },
+            "value_scope": { "enum": ["package_files_excluding_manifest_digest_fields"] }
+          }
+        },
+        "signature": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["format", "required_for_execution", "key_reference"],
+          "properties": {
+            "format": { "enum": ["detached-signature-v1"] },
+            "required_for_execution": { "type": "boolean" },
+            "key_reference": { "type": ["string", "null"], "maxLength": 300 }
+          }
+        },
+        "provenance_ref": { "type": ["string", "null"], "maxLength": 1000 }
+      }
+    },
+    "locales": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$" }
+    },
+    "license": { "type": ["string", "null"], "maxLength": 200 },
+    "source_revision": { "type": ["string", "null"], "maxLength": 200 }
+  }
+}
