@@ -261,3 +261,38 @@ No merge, deployment, production activation, Make mutation, paid service, or ext
 4. Add verifier workflow coverage and confirm it runs on the current PR head.
 5. Continue ARK catalogue/retrieval provenance and Book OS acceptance tests; keep push draft-only.
 6. Inspect SF-001 persistence and Make-to-GitHub mappings as documentation-only work, without touching Make.
+
+## Task Envelope schema strict-mode repair — 2026-12-12
+
+### Repository audit
+- Re-inspected PR #17 and the authorized branch before this increment. PR #17 remains open, draft and unmerged; its head was 02cf76b57b6e0e60892bc413905beba0ba0dee0e at the start of the run.
+- Confirmed the latest Task Envelope workflow run available before the repair failed at the step Validate Task Envelope JSON Schema Draft 2020-12; operation-registry validation and Node tests were skipped.
+- The corresponding ARK Online Command Tests run succeeded, but it was a separate workflow and does not validate the Task Envelope path.
+- The current PR head had no workflow run returned by the commit-specific Actions query at audit time.
+
+### Increment completed
+- Updated schemas/task-envelope/1.0.0.schema.json: both conditional authorization branches (DENY and TEST_ONLY) now explicitly require authorization.decision inside their if subschemas. This makes the conditions unambiguous to strict JSON Schema validators.
+- Expanded scripts/validate-task-envelope-schema.mjs with cases for missing decision, DENY in test mode, DENY in live mode, and APPROVED with explicit approver and time bounds.
+- No runtime, dependency, workflow, or production behavior was changed.
+
+### Commits
+- Conditional schema correction: 8ea6435c938d328b70bccda3033e762024f231b6.
+- Regression cases: 4e2766a7604b205627b2229334b384c40e00f50a.
+
+### Validation and limitations
+- Fetched each target file and its current blob SHA from the authorized branch before updating it.
+- Rechecked PR #17 and the branch ref after both writes: both point to 4e2766a7604b205627b2229334b384c40e00f50a; PR remains draft and unmerged.
+- No new hosted workflow run was visible for the new head at the end of this run. The latest visible failure is on older commit a56deefef50293609cf8a763f1eca053d76c9920; it is historical evidence, not a result for the repaired head.
+- No local Node/Ajv execution or clean-checkout test was available in this run. The added cases are authored, not reported as passing.
+- Current-head CI is pending / unverified. Do not claim the schema fix is validated until the workflow runs against the exact new head and schema, registry and Node test steps complete.
+
+### Controls
+- Only the existing sprint branch and PR #17 were updated.
+- PR #17 remains draft; no PR was merged.
+- No main-branch write, PR #15/#16 change, Make operation, paid API, new infrastructure, deployment, human intervention or animal trial occurred.
+
+### Next actions
+1. Obtain a Task Envelope workflow run against 4e2766a7604b205627b2229334b384c40e00f50a and inspect each step.
+2. If strict validation passes, capture the exact run URL and tested SHA; if it fails, inspect the validator output before changing the schema again.
+3. Run the full repository test suite in a clean checkout with pinned dependencies and capture Node/npm versions and test counts.
+4. Continue ARK synchronization fixture coverage, Book OS provenance/rights, and Make-to-GitHub migration mapping as documentation/test contracts only.
