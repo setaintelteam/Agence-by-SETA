@@ -47,3 +47,11 @@ test("rejects a mismatched manifest identity", async () => {
     await assert.rejects(() => verifyBookPackage(temp), /Package ID does not match/);
   } finally { await rm(temp, { recursive: true, force: true }); }
 });
+test("rejects unlisted extra payload files", async () => {
+  const temp = await mkdtemp(path.join(os.tmpdir(), "agence-book-extra-"));
+  try {
+    await cp(fixture, temp, { recursive: true });
+    await writeFile(path.join(temp, "unexpected.txt"), "not in package index");
+    await assert.rejects(() => verifyBookPackage(temp), /Unlisted package file/);
+  } finally { await rm(temp, { recursive: true, force: true }); }
+});
