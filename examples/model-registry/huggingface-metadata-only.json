@@ -1,0 +1,16 @@
+{
+  "model_id": "hf.example.text-model",
+  "source": "Hugging Face Hub",
+  "source_model_id": "example-org/example-text-model",
+  "revision": null,
+  "modalities": ["text"],
+  "tasks": ["text-generation"],
+  "license": null,
+  "license_review": "unreviewed",
+  "runtime_mode": "hub_metadata_only",
+  "status": "discovered",
+  "evaluation": { "suite_id": null, "suite_version": null, "status": "not_evaluated", "report_ref": null },
+  "data_handling": "public_metadata_only",
+  "discovered_at": "2026-12-12T00:00:00Z",
+  "reviewed_at": null
+}
