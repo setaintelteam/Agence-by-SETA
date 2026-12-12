@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "worksheet_id": "continuity.essential-function-availability",
+  "version": "1.0.0",
+  "title": "Continuity — Essential Function Availability",
+  "mode": "offline_deterministic",
+  "description": "Calculate the percentage of eligible observation time during which a declared essential function met its threshold. Use synthetic durations and define exclusions before interpreting a real service.",
+  "inputs": [
+    { "name": "acceptable_time", "type": "number", "minimum": 0, "unit": "time units" },
+    { "name": "eligible_time", "type": "number", "minimum": 1, "unit": "same time units" }
+  ],
+  "expression": { "op": "percent_of", "args": [{ "input": "acceptable_time" }, { "input": "eligible_time" }] },
+  "output": { "name": "essential_function_availability", "unit": "percent", "precision": 2 }
+}
