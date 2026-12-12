@@ -367,3 +367,25 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Add independent observer review and reproducible reconstruction masks.
 
 **Current maturity:** executable baseline committed to sprint branch; runtime tests authored but not yet observed running in hosted CI. This baseline measures grayscale image structure only. It does not decode JPEG/PNG, identify materials, recognize scripts, interpret meaning, reconstruct 3-D geometry or simulate a human brain.
+
+
+## Sprint 014 — Real Image Intake
+
+- [x] Add dependency-free PNG decoder using Node built-in zlib.
+- [x] Support non-interlaced 8-bit grayscale, RGB, grayscale-alpha and RGBA PNGs.
+- [x] Implement PNG None, Sub, Up, Average and Paeth scanline filters.
+- [x] Verify PNG chunk CRCs and reject unsupported critical/transparent-key formats.
+- [x] Add bounded 12-megapixel intake and decompressed scanline checks.
+- [x] Convert supported input to grayscale with documented luminance weights and white alpha compositing.
+- [x] Hash and record original PNG bytes with SHA-256, byte length and decoder version.
+- [x] Add file-based artifact analysis CLI and connect decoded pixels to multi-scale feature analysis.
+- [x] Add PNG decoder tests for grayscale, RGB, filtering, CRC, unsupported formats and bounds.
+- [x] Include PNG tests in `npm run validate:svpe` and Book-OS aggregate validation.
+- [ ] Run the new test suite in hosted CI and verify all cases pass.
+- [ ] Add JPEG, HEIC and EXIF-orientation support through separately tested adapters.
+- [ ] Add ICC/gamma-aware color conversion and perceptual blur/glare quality estimates.
+- [ ] Add source case manifest, region coordinates and transform provenance.
+- [ ] Add groove/line segmentation and multi-view consistency tests.
+- [ ] Evaluate on a rights-cleared natural-pattern versus inscription benchmark.
+
+**Current maturity:** PNG intake and analysis CLI are implemented in the sprint branch; runtime/CI verification remains pending. Only the documented PNG subset is supported. This is not general image-format support, material identification, OCR, inscription translation or a human-brain simulation.
