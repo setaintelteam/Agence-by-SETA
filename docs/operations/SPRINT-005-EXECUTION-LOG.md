@@ -54,3 +54,11 @@ No new spending, paid inference, rented compute, production deployment, unsandbo
 - [x] Added positive/negative interchange envelope checks, bounded workload checks, task dependency-cycle check and twelve-book catalogue integrity check.
 - [x] Integrated npm run validate:arithmetic-books into validate:book-os and therefore validate:all.
 - [ ] Observe CI result for the latest commit; source creation is not a test pass.
+
+## CI feedback and corrective patch
+
+- GitHub Actions Book-OS validation run 49000462501 completed with failure on commit c4c1f9237d56125b52c1650d38f70328c3517910.
+- The run confirmed the existing envelope, registry, agent, book-manifest, model-catalog and skill-registry checks passed.
+- Two new arithmetic-book validator cases exposed defects: PUSH idempotency was not required when absent, and the cycle test callback ignored its supplied test graph.
+- Corrected the PUSH conditional schema to require idempotency_key and corrected the graph test to validate the supplied cyclic graph.
+- [ ] Re-run and observe CI after these fixes; no green result is claimed yet.
