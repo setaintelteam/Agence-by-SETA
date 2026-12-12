@@ -53,4 +53,31 @@ expectInvalid("malformed RFC 3339 date-time", {
   created_at: "not-a-date"
 });
 
+expectInvalid("authorization decision is required", {
+  ...fixture,
+  authorization: { scope: ["docs.validate"] }
+});
+
+expectValid("DENY permits test mode", {
+  ...fixture,
+  authorization: { decision: "DENY", scope: ["docs.validate"] },
+  mode: "test"
+});
+expectInvalid("DENY cannot use live mode", {
+  ...fixture,
+  authorization: { decision: "DENY", scope: ["docs.validate"] },
+  mode: "live"
+});
+expectValid("APPROVED with explicit approver and time bounds", {
+  ...fixture,
+  authorization: {
+    decision: "APPROVED",
+    scope: ["docs.validate"],
+    approver: "human-reviewer-001",
+    approved_at: "2026-12-12T18:00:00Z",
+    expires_at: "2026-12-12T19:00:00Z"
+  },
+  mode: "live"
+});
+
 if (process.exitCode) process.exit(process.exitCode);
