@@ -153,3 +153,6 @@ For each item report one of: `NOT_STARTED`, `DRAFTED`, `IMPLEMENTED_UNVERIFIED`,
 
 
 The bounded Markdown reader was hardened to reject Windows drive-relative and dot-segment paths, use a bounded file-handle read and apply O_NOFOLLOW where supported. Ten focused retrieval tests passed in the reconstructed Node harness. This does not replace clean-checkout testing or independent security review; a complete race-resistant sandbox is not claimed.
+
+
+The catalogue integration path was also exercised in a reconstructed Node.js v22.16.0 harness: 4/4 A03/A04 registration, vector-reference, PULL and bounded Markdown retrieval checks passed. Combined focused reconstructed harness result is 38/38. Clean-checkout and hosted CI execution remain open.
