@@ -62,3 +62,11 @@ No new spending, paid inference, rented compute, production deployment, unsandbo
 - Two new arithmetic-book validator cases exposed defects: PUSH idempotency was not required when absent, and the cycle test callback ignored its supplied test graph.
 - Corrected the PUSH conditional schema to require idempotency_key and corrected the graph test to validate the supplied cyclic graph.
 - [ ] Re-run and observe CI after these fixes; no green result is claimed yet.
+
+## CI verification after fixes
+
+- [x] Agence Book-OS Validation workflow run 49000564942 completed successfully for validator commit 6e8047127377a103634e65899f05cc1b6e8df43a.
+- [x] The aggregate validation step completed successfully, including arithmetic book interchange/workload checks.
+- [x] Task Envelope Tests workflow run 49000565058 completed successfully for the same commit.
+- [ ] Registry and Authorization Tests run 49000564945 was still in progress at the time of this log update.
+- [ ] Recheck the latest main-branch commit after documentation-only updates; workflow coverage may be path-triggered.
