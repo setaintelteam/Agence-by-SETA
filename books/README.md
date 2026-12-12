@@ -1,0 +1,35 @@
+# SETA Compository Arithmetic Books
+
+This directory contains human-readable book editions and their supporting learning materials.
+
+## Publishing rule
+
+A directory or draft file is not proof of publication. Every volume carries a version and status. Translations remain drafts until reviewed by qualified native-language mathematics editors. Numeric examples are shared through language-neutral test vectors so translations cannot silently change their mathematical meaning.
+
+## Current arithmetic series
+
+| ID | Volume | Status | Path |
+|---|---|---|---|
+| A01 | Counting, Place Value and Zero | Four language drafts; editorial review open | [A01](arithmetic/A01-counting-place-value-zero/) |
+| A02 | The Four Operations | Four language drafts; editorial review open | [A02](arithmetic/A02-four-operations/) |
+| A03 | Fractions, Decimals and Ratios | Planned | — |
+| A04 | Measurement and Unit Conversion | Planned | — |
+| A05 | Time, Calendars and Rates | Planned | — |
+| A06 | Geometry for Everyday Use | Planned | — |
+| A07 | Probability, Statistics and Uncertainty | Planned | — |
+| A08 | Mechanical Calculators and Paper Instruments | Specification exists; book planned | — |
+| A09 | Balanced Ternary and Alternative Number Systems | Specification foundation exists; book planned | — |
+| A10 | Prediction Arithmetic and Forecast Evaluation | Specification exists; book planned | — |
+
+## Book component structure
+
+Each volume should include:
+- `en.md`, `zh-Hans.md`, `ja.md`, `ko.md` where translated editions are available;
+- canonical examples and language-neutral test vectors;
+- exercises and answer keys;
+- paper/mechanical practice sheet where relevant;
+- source and editorial record.
+
+## Broader SETA collections
+
+The universal library architecture is defined in [SETA Universal Arithmetic Library 001](../docs/architecture/SETA-UNIVERSAL-ARITHMETIC-LIBRARY-001.md). Domain books and practical skill manuals are indexed in the documentation catalogue as they are authored and reviewed.
