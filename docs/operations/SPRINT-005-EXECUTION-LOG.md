@@ -47,3 +47,10 @@ No new spending, paid inference, rented compute, production deployment, unsandbo
 - [ ] Validate both schemas with the repository's pinned Ajv configuration.
 - [ ] Add positive and negative fixtures, including unknown operation, missing idempotency key, oversized workload and invalid backend classification.
 - [ ] Add semantic dependency-DAG cycle and unknown-reference checks; JSON Schema alone cannot prove graph acyclicity.
+
+## Validator integration
+
+- [x] Added scripts/validate-arithmetic-book-contracts.mjs using the repository's Ajv 2020 and ajv-formats dependencies.
+- [x] Added positive/negative interchange envelope checks, bounded workload checks, task dependency-cycle check and twelve-book catalogue integrity check.
+- [x] Integrated npm run validate:arithmetic-books into validate:book-os and therefore validate:all.
+- [ ] Observe CI result for the latest commit; source creation is not a test pass.
