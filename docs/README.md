@@ -86,6 +86,11 @@ This directory contains the operating documentation for Agence by SETA.
 - Workload and scientific reproducibility: [Research Simulation Workloads 001](architecture/RESEARCH-SIMULATION-WORKLOADS-001.md)
 - The local read-only book registry and offline worksheet evaluator have source implementations. PUSH/SYNC, remote execution and provider integrations remain unimplemented.
 
+## Vitalistics and continuity books
+- [VITALISTICS-001 — Arithmetic Book of Living Systems](../books/vitalistics/VITALISTICS-001.md)
+- [CONTINUITY-001 — Arithmetic Book of Persistence and Renewal](../books/continuity/CONTINUITY-001.md)
+- Both are L1/L2 documentation baselines. Machine-readable manifests, worksheet fixtures, validators, runtime integration and scientific/operational validation remain open.
+
 ## Tik.red live intelligence foundation
 - [Tik.red architecture](architecture/TIK-RED-001.md)
 - [Tik.red Sprint 001 plan](operations/TIK-RED-SPRINT-001.md)
