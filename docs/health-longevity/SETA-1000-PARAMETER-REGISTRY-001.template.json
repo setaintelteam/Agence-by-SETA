@@ -1,0 +1,6 @@
+{
+  "registryId": "SETA-1000-PARAMETER-REGISTRY-001",
+  "registryVersion": "1.0.0",
+  "evidencePolicy": "No human-relevant parameter may be used for calibration or prediction until independently reviewed and approved for the stated target context.",
+  "records": []
+}
