@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { resolve, sep } from "node:path";
+import path from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
 
 const root = new URL("../", import.meta.url);
@@ -9,25 +9,23 @@ const catalogue = readJson("examples/arithmetic-books/catalogue-1.0.0.json");
 const ajv = new Ajv2020({ allErrors: true, strict: true });
 const validate = ajv.compile(schema);
 const failures = [];
-const expected = new Map(catalogue.books.map((book) => [book.book_id.toLowerCase(), book]));
+const expected = new Map(catalogue.books.map((book) => [book.book_id, book]));
+const manifests = [];
 
 function check(condition, message) {
   if (!condition) failures.push(message);
 }
-
-function hasAcyclicDependencies(manifests) {
-  const byId = new Map(manifests.map((manifest) => [manifest.book_id, manifest]));
+function hasAcyclicDependencies(items) {
+  const byId = new Map(items.map((item) => [item.book_id, item]));
   const visiting = new Set();
   const visited = new Set();
   function visit(id) {
     if (visiting.has(id)) return false;
     if (visited.has(id)) return true;
-    const manifest = byId.get(id);
-    if (!manifest) return false;
+    const item = byId.get(id);
+    if (!item) return false;
     visiting.add(id);
-    for (const dependency of manifest.dependencies) {
-      if (!visit(dependency.book_id)) return false;
-    }
+    for (const dependency of item.dependencies) if (!visit(dependency.book_id)) return false;
     visiting.delete(id);
     visited.add(id);
     return true;
@@ -35,40 +33,35 @@ function hasAcyclicDependencies(manifests) {
   return [...byId.keys()].every(visit);
 }
 
-const manifests = [];
 for (const book of catalogue.books) {
-  const id = book.book_id;
-  const relative = `examples/arithmetic-books/books/${id}/book.manifest.json`;
-  const content = `examples/arithmetic-books/books/${id}/content/README.md`;
+  const relative = `books/${book.book_id}/manifest.json`;
+  const content = `books/${book.book_id}/chapters/README.md`;
   try {
     const manifest = readJson(relative);
     manifests.push(manifest);
-    check(validate(manifest), `${id}: schema invalid: ${JSON.stringify(validate.errors)}`);
-    check(manifest.book_id === id.toLowerCase(), `${id}: manifest ID mismatch`);
-    check(manifest.title === book.title, `${id}: title mismatch`);
-    check(manifest.version === book.version, `${id}: version mismatch`);
-    check(manifest.summary === book.scope, `${id}: scope/summary mismatch`);
-    check(existsSync(resolve(new URL("../", import.meta.url).pathname, content)), `${id}: content root README missing`);
-    const actualDependencies = manifest.dependencies.map((dependency) => dependency.book_id).sort();
-    const expectedDependencies = book.dependencies.map((dependency) => dependency.toLowerCase()).sort();
-    check(JSON.stringify(actualDependencies) === JSON.stringify(expectedDependencies), `${id}: dependency mismatch`);
-    console.log(`PASS: ${id} manifest, catalogue and content root`);
+    check(validate(manifest), `${book.book_id}: schema invalid: ${JSON.stringify(validate.errors)}`);
+    check(manifest.book_id === book.book_id, `${book.book_id}: manifest ID mismatch`);
+    check(manifest.title === book.title, `${book.book_id}: title mismatch`);
+    check(manifest.version === book.version, `${book.book_id}: version mismatch`);
+    check(manifest.summary === book.scope, `${book.book_id}: scope/summary mismatch`);
+    check(existsSync(new URL(content, root)), `${book.book_id}: chapter README missing`);
+    const actual = manifest.dependencies.map((item) => item.book_id).sort();
+    const declared = book.dependencies.slice().sort();
+    check(JSON.stringify(actual) === JSON.stringify(declared), `${book.book_id}: dependency mismatch`);
+    console.log(`PASS: ${book.book_id} manifest, catalogue and chapter`);
   } catch (error) {
-    failures.push(`${id}: ${error.message}`);
+    failures.push(`${book.book_id}: ${error.message}`);
   }
 }
-
 check(manifests.length === 12, `expected 12 manifests, found ${manifests.length}`);
-check(new Set(manifests.map((manifest) => manifest.book_id)).size === manifests.length, "duplicate manifest IDs");
-check(manifests.every((manifest) => manifest.dependencies.every((dependency) => expected.has(dependency.book_id))), "manifest references an unknown book");
-check(hasAcyclicDependencies(manifests), "book dependency graph contains a cycle or missing node");
-
-const cyclicFixture = [
+check(new Set(manifests.map((item) => item.book_id)).size === manifests.length, "duplicate book IDs");
+check(manifests.every((item) => item.dependencies.every((dependency) => expected.has(dependency.book_id))), "unknown dependency reference");
+check(hasAcyclicDependencies(manifests), "dependency graph contains a cycle or missing node");
+const cyclic = [
   { book_id: "cycle-a", dependencies: [{ book_id: "cycle-b" }] },
   { book_id: "cycle-b", dependencies: [{ book_id: "cycle-a" }] }
 ];
-check(!hasAcyclicDependencies(cyclicFixture), "cycle detector accepted a cyclic fixture");
-
+check(!hasAcyclicDependencies(cyclic), "cycle detector accepted cyclic fixture");
 if (failures.length) {
   for (const failure of failures) console.error("FAIL:", failure);
   process.exit(1);
