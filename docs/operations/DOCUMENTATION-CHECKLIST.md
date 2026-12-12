@@ -346,3 +346,24 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Integrate all tests into CI and record actual passing workflow evidence.
 
 **Maturity:** SVPE remains L2 documentation/architecture. No human-brain simulation, production visual cognition system or validated inscription-reading capability is claimed.
+
+
+## Sprint 013 — Visual Thinking Laboratory
+
+- [x] Dependency-free grayscale JSON intake and strict pixel-buffer validation implemented.
+- [x] Deterministic multi-scale image pyramid and 16-bin intensity summaries implemented.
+- [x] Sobel gradient magnitude, edge density and orientation histogram implemented.
+- [x] Row/column contrast projections and spacing descriptors implemented.
+- [x] Low-resolution, low-contrast and high-edge-density quality flags implemented.
+- [x] Explicit INDETERMINATE / NOT_CALIBRATED interpretation gate implemented.
+- [x] Node built-in tests added for determinism, repeated-band non-interpretation, quality flags, malformed input and scale/confidence boundaries.
+- [x] SVPE prototype test command integrated into Book-OS aggregate validation.
+- [ ] Execute tests in hosted CI and capture passing run evidence.
+- [ ] Add tested JPEG/PNG decoder adapter and immutable original-image digest/provenance intake.
+- [ ] Add multi-region annotations and coordinate transforms.
+- [ ] Implement line/groove segmentation and connected component analysis with hard-negative fixtures.
+- [ ] Build a rights-cleared benchmark of natural patterns, tool marks, known inscriptions and deceptive lookalikes.
+- [ ] Evaluate false-positive inscription rate, calibration, abstention coverage and domain shift.
+- [ ] Add independent observer review and reproducible reconstruction masks.
+
+**Current maturity:** executable baseline committed to sprint branch; runtime tests authored but not yet observed running in hosted CI. This baseline measures grayscale image structure only. It does not decode JPEG/PNG, identify materials, recognize scripts, interpret meaning, reconstruct 3-D geometry or simulate a human brain.
