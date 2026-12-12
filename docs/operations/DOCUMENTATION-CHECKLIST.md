@@ -307,3 +307,23 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Hard execution isolation, preemptive timeout, remote workers, queue fairness and tenant isolation.
 
 **Acceptance:** checkpoint/recovery is a local single-writer test capability only until crash, concurrency, backup and platform qualification passes.
+
+
+## Sprint 011 — Artifact Intelligence and Reconstruction
+
+- [x] SAI-001 package index and evidence-first scope documented.
+- [x] SAI-ARCH-001 architecture defines intake, observation, hypothesis testing, inscription gate, reconstruction modes and validation.
+- [x] SAI-BOOKS-001 registers twelve arithmetic/vitalistics artifact books.
+- [x] SAI-CASE-0001 records the submitted burned-wood photograph without claiming an inscription or translation.
+- [x] Artifact observation JSON Schema 1.0.0 added.
+- [ ] Add valid and invalid observation fixtures and a dedicated schema validator.
+- [ ] Integrate the schema and tests into npm run validate:all.
+- [ ] Implement immutable image intake, digest recording and provenance metadata.
+- [ ] Implement reproducible image-quality assessment and region annotation.
+- [ ] Build a labeled, rights-cleared benchmark covering natural patterns, tool marks, known inscriptions and deceptive lookalikes.
+- [ ] Implement baseline geometry/texture measurements and report false inscription rate.
+- [ ] Add reconstruction masks distinguishing original, transformed, interpolated and generated pixels.
+- [ ] Independent review of any candidate reading; no automatic authentication or translation.
+- [ ] Create the twelve book manifests and initial chapter manuscripts; catalogue presence is not manuscript completion.
+
+**Acceptance:** do not claim an operational artifact-reading or reconstruction engine until the validators, image pipeline, benchmark, calibration, independent review and reproducible CI evidence exist. Current deliverables are L1/L2 documentation and a preliminary case record only.
