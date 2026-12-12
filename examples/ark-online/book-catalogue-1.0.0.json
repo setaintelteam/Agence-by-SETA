@@ -130,7 +130,62 @@
       ],
       "visibility": "public",
       "canonical_path": "books/arithmetic/A01-counting-place-value-zero/en.md"
+    },
+    {
+      "book_id": "SETA-ARITH-A03",
+      "title": "Fractions, Decimals and Ratios",
+      "domain": "arithmetic",
+      "description": "English draft on fractions, exact finite decimals, ratios, rates and percentages; mathematical and editorial review pending.",
+      "sections": [
+        "Equivalent fractions",
+        "Fraction operations",
+        "Decimals",
+        "Ratios and rates",
+        "Percentages",
+        "Rounding and precision",
+        "Practice and answer key"
+      ],
+      "tags": [
+        "arithmetic",
+        "A03",
+        "fractions",
+        "decimals",
+        "ratios",
+        "percentages",
+        "en"
+      ],
+      "visibility": "public",
+      "canonical_path": "books/arithmetic/A03-fractions-decimals-ratios/en.md"
+    },
+    {
+      "book_id": "SETA-ARITH-A04",
+      "title": "Measurement and Unit Conversion",
+      "domain": "arithmetic",
+      "description": "English draft on SI and customary units, dimensional analysis, exact conversion factors, temperature scales and measurement uncertainty; metrology review pending.",
+      "sections": [
+        "Quantity and dimension",
+        "SI units",
+        "Length",
+        "Mass and weight",
+        "Volume",
+        "Time",
+        "Temperature",
+        "Dimensional analysis",
+        "Uncertainty",
+        "Practice and answer key"
+      ],
+      "tags": [
+        "arithmetic",
+        "A04",
+        "measurement",
+        "units",
+        "conversion",
+        "metrology",
+        "en"
+      ],
+      "visibility": "public",
+      "canonical_path": "books/arithmetic/A04-measurement-unit-conversion/en.md"
     }
   ],
-  "updated_at": "2026-12-12T23:00:00Z"
+  "updated_at": "2026-12-12T23:59:00Z"
 }
