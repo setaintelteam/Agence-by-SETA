@@ -152,3 +152,13 @@ No merge, deployment, production activation, Make mutation, paid service, or ext
 3. Add machine-readable sync request/response fixtures and tests only after the schema and expected conflict semantics are agreed.
 4. Reconcile the Make adapter mapping with a repository-only migration inventory; treat Make scenario IDs/statuses in the existing mapping document as legacy references requiring revalidation, not current live state.
 5. Continue the Book OS provenance/rights and ARK retrieval security review.
+
+
+### Post-commit CI check — 2026-12-12
+
+- ARK synchronization contract commit: `d01f4d09443589f2217d111619f51c8fb930cbc9`.
+- Execution-log update commit: `b7b9f04252bc11261bff517e181447fc312ca620`.
+- PR #17 head after these commits: `b7b9f04252bc11261bff517e181447fc312ca620`; still open, draft and unmerged.
+- Queried GitHub Actions runs for the new head SHA across `pull_request`, `push` and `schedule` events. No workflow runs were returned, and the commit combined status contained no status entries.
+- The available workflow tools in this session expose run inspection and reruns but no workflow-dispatch action. The older Task Envelope failure and older ARK success are not evidence for this new head. Do not claim current-head CI passed or failed; status is **not yet run / unverified**.
+- Next action for an authorized repository operator: use GitHub Actions to dispatch the Task Envelope Tests workflow against the sprint branch, or make a new PR synchronization commit through the normal GitHub workflow, then verify all three steps and capture the run URL and exact tested SHA.
