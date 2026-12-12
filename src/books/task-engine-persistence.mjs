@@ -12,7 +12,7 @@ function fail(message, code = "INVALID_CHECKPOINT") {
 }
 function graphDigest(tasks) { return sha256(tasks); }
 function envelope(payload) { return { schema_version: CHECKPOINT_VERSION, payload, payload_sha256: sha256(payload) }; }
-function validateEnvelope(value, expectedGraphDigest) {
+function validateEnvelope(value, expectedGraphDigest, tasks) {
   if (!value || value.schema_version !== CHECKPOINT_VERSION || !value.payload || typeof value.payload !== "object") fail("Unsupported or malformed checkpoint");
   if (sha256(value.payload) !== value.payload_sha256) fail("Checkpoint digest mismatch", "CHECKPOINT_INTEGRITY_ERROR");
   if (value.payload.graph_sha256 !== expectedGraphDigest) fail("Checkpoint belongs to a different task graph", "CHECKPOINT_GRAPH_MISMATCH");
@@ -49,7 +49,7 @@ export function loadTaskCheckpoint(checkpointPath, tasks) {
   if (!stat.isFile() || stat.isSymbolicLink() || stat.size > MAX_CHECKPOINT_BYTES) fail("Checkpoint must be a regular file within the 8 MiB limit");
   let parsed;
   try { parsed = JSON.parse(readFileSync(path, "utf8")); } catch { fail("Checkpoint is not valid JSON"); }
-  return validateEnvelope(parsed, graphDigest(tasks));
+  return validateEnvelope(parsed, graphDigest(tasks), tasks);
 }
 
 export function saveTaskCheckpoint(checkpointPath, payload) {
