@@ -45,7 +45,6 @@ export function calculateTaskCompensation({ taskId, category, description, gross
   for (const [name, amount] of Object.entries({ grossMinor, platformFeeMinor, setaVeraAllocationMinor })) {
     if (!Number.isSafeInteger(amount) || amount < 0) reject(`${name} must be a non-negative safe integer`);
   }
-  if (platformFeeMinor + setaVeraAllocationMinor > grossMinor) reject("Fees and allocations cannot exceed gross compensation");
   if (setaVeraAllocationMinor > 0 && allocationDisclosed !== true) reject("SETA VERA allocation must be disclosed before task acceptance");
   if (!/^[A-Z]{3}$/.test(currency)) reject("Currency must be an ISO-style three-letter code");
   if (!Number.isInteger(estimatedMinutes) || estimatedMinutes < 1 || estimatedMinutes > 10080) reject("Estimated minutes are invalid");
@@ -53,7 +52,7 @@ export function calculateTaskCompensation({ taskId, category, description, gross
     schema_version: "1.0.0", task_id: taskId, category, description: description.trim(),
     status: "review_required", gross_compensation_minor: grossMinor, currency,
     platform_fee_minor: platformFeeMinor,
-    participant_net_minor: grossMinor - platformFeeMinor - setaVeraAllocationMinor,
+    participant_net_minor: grossMinor, // Worker compensation is protected; fees/allocations are accounted separately.
     estimated_minutes: estimatedMinutes, compensation_disclosed: true,
     human_review_required: true, seta_vera_allocation_minor: setaVeraAllocationMinor,
     allocation_disclosed: allocationDisclosed
