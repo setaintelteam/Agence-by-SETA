@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:arithmetic-worksheet:1.0.0",
+  "title": "SETA Arithmetic Worksheet 1.0.0",
+  "description": "A declarative, offline-safe arithmetic worksheet. Expressions are data and are never evaluated as source code.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "worksheet_id", "version", "title", "mode", "inputs", "expression", "output"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "worksheet_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$" },
+    "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "mode": { "const": "offline_deterministic" },
+    "description": { "type": "string", "maxLength": 2000 },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "type"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" },
+          "type": { "const": "number" },
+          "minimum": { "type": "number" },
+          "maximum": { "type": "number" },
+          "unit": { "type": "string", "maxLength": 40 },
+          "description": { "type": "string", "maxLength": 300 }
+        }
+      }
+    },
+    "expression": { "$ref": "#/$defs/expression" },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "precision"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "unit": { "type": "string", "maxLength": 40 },
+        "precision": { "type": "integer", "minimum": 0, "maximum": 12 }
+      }
+    }
+  },
+  "$defs": {
+    "expression": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["input"],
+          "properties": { "input": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value"],
+          "properties": { "value": { "type": "number" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "args"],
+          "properties": {
+            "op": { "enum": ["add", "subtract", "multiply", "divide", "percent_of", "min", "max"] },
+            "args": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 32,
+              "items": { "$ref": "#/$defs/expression" }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
