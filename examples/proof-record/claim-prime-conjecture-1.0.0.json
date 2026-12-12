@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "claim_id": "prime-gap-conjecture-demo",
+  "version": "1.0.0",
+  "proposition": "For every integer n greater than 2, there is at least one prime number between n and 2n.",
+  "domain": "elementary_number_theory",
+  "status": "CONJECTURE",
+  "method": "literature_review",
+  "assumptions": ["n is an integer greater than 2"],
+  "evidence": [
+    {
+      "evidence_id": "demo-literature-note-001",
+      "kind": "review",
+      "description": "Illustrative unverified record only; the proposition and cited literature must be reviewed before research use."
+    }
+  ],
+  "provenance": {
+    "created_at": "2026-12-12T12:00:00-05:00",
+    "source_book": "aar-003",
+    "recorded_by": "SETA PROOF-001 fixture"
+  },
+  "resource_bounds": {
+    "max_steps": 10000,
+    "max_seconds": 5,
+    "search_bound": "No computational search performed."
+  },
+  "limitations": [
+    "This is a schema fixture, not a mathematical result.",
+    "A finite computation or literature summary cannot promote this record to PROVEN.",
+    "An independent formal derivation and successful verifier result are required for PROVEN."
+  ]
+}
