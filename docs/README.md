@@ -84,6 +84,7 @@ This directory contains the operating documentation for Agence by SETA.
 ## Tik.red live intelligence foundation
 - [Tik.red architecture](architecture/TIK-RED-001.md)
 - [Tik.red Sprint 001 plan](operations/TIK-RED-SPRINT-001.md)
+- [Tik.red Sprint 001 execution log](operations/TIK-RED-SPRINT-001-EXECUTION-LOG.md)
 - [Source authorization schema](../schemas/tik-red/source-authorization/1.0.0.schema.json)
 - [Non-identifying observation schema](../schemas/tik-red/observation/1.0.0.schema.json)
 - [Nonsexual task schema](../schemas/tik-red/task/1.0.0.schema.json)
