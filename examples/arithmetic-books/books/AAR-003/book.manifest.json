@@ -1,0 +1,42 @@
+{
+  "manifest_version": "1.0.0",
+  "book_id": "aar-003",
+  "title": "Simulation Swarm Mathematics",
+  "version": "0.1.0",
+  "language": "en",
+  "summary": "Partitioning, aggregation, deterministic seeds and reconciliation",
+  "content_root": "content",
+  "dependencies": [
+    {
+      "book_id": "aar-001",
+      "version_range": "^0.1.0"
+    },
+    {
+      "book_id": "aar-002",
+      "version_range": "^0.1.0"
+    }
+  ],
+  "capabilities": [
+    "book.read",
+    "book.index",
+    "arithmetic.verify"
+  ],
+  "trust": {
+    "execution_default": "read_only",
+    "digest": {
+      "algorithm": "sha-256",
+      "value_scope": "package_files_excluding_manifest_digest_fields"
+    },
+    "signature": {
+      "format": "detached-signature-v1",
+      "required_for_execution": true,
+      "key_reference": null
+    },
+    "provenance_ref": null
+  },
+  "locales": [
+    "en"
+  ],
+  "license": null,
+  "source_revision": null
+}
