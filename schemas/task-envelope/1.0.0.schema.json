@@ -231,6 +231,11 @@
               "approved_at": { "type": "string", "format": "date-time" },
               "expires_at": { "type": "string", "format": "date-time" }
             },
+            "properties": {
+              "approver": { "type": "string", "minLength": 1, "maxLength": 200 },
+              "approved_at": { "type": "string", "format": "date-time" },
+              "expires_at": { "type": "string", "format": "date-time" }
+            },
             "required": [
               "approver",
               "approved_at",
