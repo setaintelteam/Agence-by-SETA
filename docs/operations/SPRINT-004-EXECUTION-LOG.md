@@ -21,7 +21,7 @@ Build a testable, software-only foundation for animal intelligence research and 
 - [x] Five versioned schemas authored for animal profile, research session, observation, welfare event, and defensive alert.
 - [x] Five positive and five negative synthetic fixtures authored; no real animal or location data.
 - [x] Ajv Draft 2020-12 validator added and wired into `npm run validate:all`.
-- [ ] Execute the validator from a clean checkout and capture successful output/hosted CI evidence.
+- [x] GitHub Actions executed the dedicated validator on commit `57de0cbf3afb47caead11e2f9226a9c0892913b0`; all five schemas and ten positive/negative fixture checks passed.
 - [ ] Software-only prototype.
 - [ ] Defensive alert and recovery tests.
 - [ ] Agent permission and location privacy tests.
@@ -35,11 +35,17 @@ Preparation commits are recorded in the branch history. The branch now contains 
 | Workstream | Status | Evidence |
 |---|---|---|
 | S4-A Requirements/welfare review | Not started | Pending independent review |
-| S4-B Data contracts | Authored; validation pending | Five schemas, ten synthetic fixtures, Ajv validator; clean-checkout execution pending |
+| S4-B Data contracts | Accepted | Five Draft 2020-12 schemas; ten synthetic fixtures; dedicated GitHub Actions validator passed 10/10 checks on commit `57de0cbf3afb47caead11e2f9226a9c0892913b0` |
 | S4-C Observation prototype | Not started | Software-only work pending |
 | S4-D Defensive logic | Not started | Synthetic tests pending |
 | S4-E Agent/security review | Not started | Permission tests pending |
 | S4-F Sprint review | Not started | Pending |
+
+## CI findings and carryover
+
+- The dedicated SAIDR/SADS schema-validation step passed all 10 fixture checks.
+- The overall Task Envelope workflow remains failed because the existing Node test suite reports 19 authorization-related assertion failures and the developer-agent role-registry test hits an Ajv strict-mode schema error (missing array type for `contains`). These failures are outside the SAIDR/SADS schema validator and remain visible blockers; do not report the full repository CI as green.
+- The separate registry/authorization workflow's schema-validation section passed, including the corrected capability-grant revocation rule; the downstream test suite remains red as above.
 
 ## Weekly reviews
 
