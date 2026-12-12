@@ -16,6 +16,8 @@ Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” T
 - [Sprint 003 plan — larger three-week sprint](docs/operations/SPRINT-003-PLAN.md)
 - [Sprint 003 execution log](docs/operations/SPRINT-003-EXECUTION-LOG.md)
 - [console.seta foundation](console/README.md)
+- [Agence Book-OS 001](docs/architecture/BOOK-OS-001.md)
+- [SETA ARK-001 preservation tablet package](specs/ark/README.md)
 
 ## Current engineering posture
 
@@ -44,6 +46,7 @@ A maturity claim must link to evidence (commit, test output, integration record,
 5. **Honest compute claims.** Virtual resource allocation and simulation are not physical GPU provisioning or proof of hardware execution.
 6. **Typed and validated interfaces.** Apply TypeSafe design: explicit types, schema validation, bounded inputs, deterministic error handling, and versioned contracts.
 7. **Evidence-backed status.** Distinguish specified, implemented, tested, integrated, deployed, and monitored states.
+8. **Archive integrity over “unhackable” claims.** Use least privilege, signed releases, checksums, independent backups, threat modeling, and tested recovery. No system is guaranteed unhackable.
 
 ## Initial system domains
 
@@ -55,6 +58,8 @@ A maturity claim must link to evidence (commit, test output, integration record,
 - **SREEK OS:** desktop/session architecture; existing test-only gateway is not a production desktop.
 - **ATLAS:** simulation and repository/workflow coordination; no physical-world or GPU capability is implied.
 - **FVGPU-001:** virtual GPU request and allocation simulation only unless separately verified hardware integration is documented.
+- **SETA ARK-001:** proposed book-based knowledge archive and preservation tablet; biological preservation remains with qualified partner facilities.
+- **Agence Book-OS:** arithmetic-native documentation, model/skill adapter registry, retrieval, provenance, and archive interoperability.
 
 ## Repository layout
 
@@ -67,36 +72,19 @@ A maturity claim must link to evidence (commit, test output, integration record,
 │   ├── governance/
 │   └── operations/
 ├── schemas/
-│   └── task-envelope/
 ├── specs/
 │   ├── agence/
-│   ├── trine/
-│   ├── trika/
+│   ├── ark/
 │   ├── sf-001/
 │   ├── sreek-os/
-│   ├── atlas/
-│   └── fvgpu/
+│   ├── trika/
+│   └── trine/
 ├── examples/
 ├── src/
-│   ├── console/
-│   └── task-envelope/
 ├── tests/
-│   ├── console/
-│   └── task-envelope/
 ├── trine/
-├── seta-vh/
-└── .github/workflows/
+└── seta-vh/
 ```
-
-## Initial delivery sequence
-
-1. Establish the task envelope and maturity/evidence conventions.
-2. Specify safety, authorization, idempotency, and error semantics.
-3. Preserve TRINE and TRIKA language contracts as versioned specifications.
-4. Define SF-001 persistence qualification and ledger invariants.
-5. Add machine-readable schemas, examples, and validation tests.
-6. Integrate Make only after the contracts are stable; keep scenarios inactive until test evidence is reviewed.
-
 
 ## Current implementation snapshot
 
@@ -104,14 +92,16 @@ A maturity claim must link to evidence (commit, test output, integration record,
 |---|---|---|
 | Task Envelope v1 specification | L2 | Versioned contract and JSON Schema committed. |
 | Task Envelope validator | L3 | Dependency-free Node.js implementation committed. |
-| Task Envelope tests | L3 | 14 envelope tests passed in a local Node.js v22.16.0 harness; an Ajv Draft 2020-12 validation script is committed; hosted CI has not yet run. |
-| Task lifecycle state machine | L3 | Deterministic transition helper and 8 tests; all 22 repository tests passed in the local harness. |
+| Task Envelope tests | L3 | 14 envelope tests passed in a local Node.js v22.16.0 harness; hosted CI status must be checked separately. |
+| Task lifecycle state machine | L3 | Deterministic transition helper and tests committed. |
+| console.seta local API | L4 (local development slice) | Repository test evidence exists; production identity, durable storage, UI, and dispatch remain unimplemented. |
 | Agence reference architecture | L2 | Logical components and adapter contract documented. |
-| console.seta local API | L4 (local development slice) | 32/32 repository Node.js tests passed in GitHub Actions; production identity, durable storage, UI, and dispatch remain unimplemented. |
 | Make envelope adapter | L2 | Mapping documented; numeric operation/mode/permission and identity mappings remain unresolved. |
-| TRINE / TRIKA | L1–L2 | Baselines preserved; a first Haskell balanced-ternary/TAM arithmetic package is committed but not yet compiled. No compiler/runtime is claimed. |
-| SETA-VH-001 | L3 source / unverified | Haskell virtual-resource ledger, lifecycle, TRINE arithmetic bridge, and TRIKA policy modules committed; GHC/Cabal compilation and acceptance tests remain unverified. Simulation-only; no physical hardware claims. |
+| TRINE / TRIKA | L1–L2 | Proposed baselines and reference package; compiler/runtime claims require independent build evidence. |
+| SETA-VH-001 | L3 source / unverified | Simulation-only; no physical hardware claims. |
 | SF-001 | L2 | Ledger and backend qualification requirements documented; durable persistence unverified. |
+| Agence Book-OS | L1–L2 | Architecture documentation exists; provider registry, model routing, universal skill discovery, and archive execution require implementation and tests. |
+| SETA ARK-001 | L1–L2 | Preliminary mechanical, biological, archive, BOM, book-catalogue, and Agence integration documents committed; no physical prototype or preservation qualification exists. |
 
 ## Contribution and change control
 
