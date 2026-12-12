@@ -50,3 +50,45 @@ export function executeIntegerOperation(request) {
     default: throw new RangeError("unsupported_integer_operation");
   }
 }
+
+
+const BALANCED_DIGITS = new Set(["-", "0", "+"]);
+const MAX_TRITS = 2100;
+
+/** Convert a canonical base-10 integer string into balanced ternary (-, 0, +). */
+export function toBalancedTernary(value) {
+  let number = parseInteger(value, 1);
+  if (number === 0n) return "0";
+  const digits = [];
+  while (number !== 0n) {
+    const remainder = ((number % 3n) + 3n) % 3n;
+    if (remainder === 0n) {
+      digits.push("0");
+      number /= 3n;
+    } else if (remainder === 1n) {
+      digits.push("+");
+      number = (number - 1n) / 3n;
+    } else {
+      digits.push("-");
+      number = (number + 1n) / 3n;
+    }
+    if (digits.length > MAX_TRITS) throw new RangeError("balanced_ternary_result_too_large");
+  }
+  return digits.reverse().join("");
+}
+
+/** Convert a canonical balanced-ternary word into a base-10 integer string. */
+export function fromBalancedTernary(word) {
+  if (typeof word !== "string" || word.length < 1 || word.length > MAX_TRITS
+    || [...word].some((digit) => !BALANCED_DIGITS.has(digit))
+    || (word.length > 1 && word[0] === "0")) {
+    throw new TypeError("invalid_balanced_ternary_word");
+  }
+  let number = 0n;
+  for (const digit of word) {
+    number *= 3n;
+    if (digit === "+") number += 1n;
+    else if (digit === "-") number -= 1n;
+  }
+  return formatInteger(number);
+}
