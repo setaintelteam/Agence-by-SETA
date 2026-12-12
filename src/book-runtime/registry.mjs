@@ -11,12 +11,13 @@ function within(parent, child) {
   return relative === "" || (!relative.startsWith("..") && !path.isAbsolute(relative));
 }
 
-export function loadBookPackage(booksRoot, bookId) {
-  if (typeof bookId !== "string" || !BOOK_ID.test(bookId)) {
+export function loadBookPackage(booksRoot, bookId, directoryName = bookId) {
+  if (typeof bookId !== "string" || !BOOK_ID.test(bookId)
+    || typeof directoryName !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._-]{2,99}$/.test(directoryName)) {
     throw new TypeError("Invalid book ID");
   }
   const root = realpathSync(booksRoot);
-  const packagePath = realpathSync(path.join(root, bookId));
+  const packagePath = realpathSync(path.join(root, directoryName));
   if (!within(root, packagePath) || !statSync(packagePath).isDirectory()) {
     throw new Error("Book package path escapes registry root or is not a directory");
   }
@@ -51,8 +52,14 @@ export function loadBookPackage(booksRoot, bookId) {
 export function createBookRegistry(booksRoot) {
   const root = realpathSync(booksRoot);
   const entries = readdirSync(root, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && BOOK_ID.test(entry.name))
-    .map((entry) => loadBookPackage(root, entry.name))
+    .filter((entry) => entry.isDirectory() && /^[A-Za-z0-9][A-Za-z0-9._-]{2,99}$/.test(entry.name))
+    .map((entry) => {
+      const packagePath = path.join(root, entry.name);
+      const canonical = path.join(packagePath, "book.manifest.json");
+      const manifestPath = existsSync(canonical) ? canonical : path.join(packagePath, "manifest.json");
+      const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+      return loadBookPackage(root, manifest.book_id, entry.name);
+    })
     .sort((a, b) => a.manifest.book_id.localeCompare(b.manifest.book_id));
   const byId = new Map(entries.map((entry) => [entry.manifest.book_id, entry]));
   if (byId.size !== entries.length) throw new Error("Duplicate book IDs detected");
