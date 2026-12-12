@@ -79,10 +79,10 @@ The A04 US liquid gallon test vector was normalized to a reduced exact rational.
 
 - Temporary validation directory: /tmp/seta-sprint004-validation (outside the repository; no repository checkout or working-tree mutation).
 - Node.js: v22.16.0.
-- Suites exercised: A03 exact rational arithmetic (12 cases), A04 unit conversion/dimension rejection (12 cases), and ARK bounded Markdown retrieval/path controls (8 cases).
+- Suites exercised: A03 exact rational arithmetic (12 cases), A04 unit conversion/dimension rejection (12 cases), and ARK bounded Markdown retrieval/path controls (10 cases).
 - First result: 31 passed, 1 failed. MC-003 revealed that the mile factor used a kilometre base while the registry's other length units used metres.
 - Corrective change: the mile factor in the committed A04 vector registry is now 201168/125 metres; the kilometre factor remains 1000 metres.
-- Reconstructed rerun: **32 passed, 0 failed**.
+- Reconstructed rerun: **34 passed, 0 failed**.
 - Evidence limitation: the harness was reconstructed from the committed source/test content in a temporary directory. It is useful local evidence, but it does not replace running the repository from a clean checkout or a hosted GitHub Actions run.
 
 
@@ -96,3 +96,12 @@ The A04 US liquid gallon test vector was normalized to a reduced exact rational.
 | Catalogue-to-Markdown integration tests | tests/ark-online/arithmetic-book-retrieval.test.mjs | Authored; clean-checkout/hosted execution pending |
 
 The integration tests are included in the isolated ARK workflow's tests/ark-online glob. The workflow is still not confirmed on the base branch, so no hosted run is claimed. A03/A04 records remain status=draft pending mathematical/metrology review, source/rights review and publication approval.
+
+
+### Retrieval hardening iteration — 2026-12-12
+
+- Added Windows drive-relative path and dot-segment rejection.
+- Replaced the unbounded convenience read with a bounded file-handle read, post-open file metadata check and O_NOFOLLOW where the platform provides it.
+- Added two negative tests. Reconstructed Node.js v22.16.0 harness rerun: **34 passed, 0 failed** (12 A03 + 12 A04 + 10 Markdown retrieval cases).
+- This remains a reconstructed temporary harness, not a clean repository checkout. The module is not a complete race-resistant sandbox; platform-specific and adversarial security review remains open.
+- A03/A04 catalogue-to-Markdown integration tests were added after the focused harness and were not included in the 34-case run.
