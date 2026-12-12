@@ -279,7 +279,8 @@
               },
               "required": [
                 "kind"
-              ]
+              ],
+              "type": "object"
             },
             "type": "array"
           },
@@ -316,7 +317,8 @@
               },
               "required": [
                 "kind"
-              ]
+              ],
+              "type": "object"
             },
             "type": "array"
           }
