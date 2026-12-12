@@ -22,6 +22,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Arithmetic Social Book API 001](architecture/ARITHMETIC-SOCIAL-BOOK-API-001.md)
 - [Book Calculator Internet Runtime 001](architecture/BOOK-CALCULATOR-INTERNET-RUNTIME-001.md) — book-first calculators for offline arithmetic and authorized online Google, GitHub, Meta and AI-provider workflows — online/offline arithmetic worksheets, Agence Book API, Meta/Facebook, GPT and Grok adapters, authorized import and human-approved publishing
 - [Book Runtime Contract 001](architecture/BOOK-RUNTIME-CONTRACT-001.md)
+- [Integer Reference Engine 001](architecture/INTEGER-REFERENCE-ENGINE-001.md)
 - [Book Runtime Implementation 001](architecture/BOOK-RUNTIME-IMPLEMENTATION-001.md)
 - [Arithmetic Verification Contract 001](architecture/ARITHMETIC-VERIFICATION-CONTRACT-001.md)
 - [Arithmetic Book Series 001](architecture/ARITHMETIC-BOOK-SERIES-001.md)
