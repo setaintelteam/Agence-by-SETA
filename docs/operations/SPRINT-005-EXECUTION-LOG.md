@@ -38,3 +38,12 @@ Existing foundations include a book manifest schema/validator, Book Runtime cont
 ## Guardrails
 
 No new spending, paid inference, rented compute, production deployment, unsandboxed code execution, real patient data, peptide dosing/synthesis/administration guidance or unsupported biological/quantum claims. No background execution is implied by this log.
+
+## Additional schema and catalogue artifacts
+
+- [x] Book interchange request envelope JSON Schema 1.0.0 committed.
+- [x] Research simulation workload JSON Schema 1.0.0 committed with hard upper bounds on task count, fan-out, depth, retries and resource ceilings.
+- [x] Twelve-book arithmetic catalogue JSON fixture committed with initial dependency references.
+- [ ] Validate both schemas with the repository's pinned Ajv configuration.
+- [ ] Add positive and negative fixtures, including unknown operation, missing idempotency key, oversized workload and invalid backend classification.
+- [ ] Add semantic dependency-DAG cycle and unknown-reference checks; JSON Schema alone cannot prove graph acyclicity.
