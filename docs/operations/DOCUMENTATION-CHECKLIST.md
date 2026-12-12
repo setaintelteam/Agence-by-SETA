@@ -145,6 +145,19 @@
 Update this checklist in the same pull request as the deliverable it tracks. For every item closed, add the source path and, where applicable, a test/run/commit/evidence link. Keep unresolved decisions visible rather than silently choosing defaults.
 
 
+## Sprint 004 Book-OS package foundation
+
+- [x] Existing Book Manifest 1.0.0 schema and validator reused.
+- [x] Package Integrity Index schema 1.0.0 added.
+- [x] Offline SHA-256 package verifier and tamper/path traversal tests added.
+- [x] Model Registry and Skill Registry metadata schemas and fixtures added.
+- [x] Validation commands integrated into package scripts.
+- [ ] Clean-checkout npm ci and npm run validate:all evidence.
+- [ ] Hosted GitHub Actions run observed and linked.
+- [ ] Signature authenticity, key custody, strict extra-file inventory, runtime and console integration remain open.
+
+Acceptance: package validation must pass from a clean checkout; integrity must not be confused with authenticity or execution authorization.
+
 ## Sprint 002 tracking
 
 - [x] Sprint 002 plan created — `docs/operations/SPRINT-002-PLAN.md`.
