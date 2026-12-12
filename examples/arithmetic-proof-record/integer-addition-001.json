@@ -1,0 +1,83 @@
+{
+  "proof_id": "SETA-APR-EXAMPLE-ADD-001",
+  "schema_version": "1.0.0",
+  "claim": "For exact integers a = 2 and b = 3, a + b = 5.",
+  "claim_kind": "arithmetic_identity",
+  "domain": "integer arithmetic",
+  "status": "DRAFT",
+  "assumptions": [
+    {
+      "id": "A1",
+      "statement": "The input values are exact integers and the operation is ordinary integer addition."
+    }
+  ],
+  "inputs": [
+    {
+      "input_id": "a",
+      "value": {
+        "kind": "integer",
+        "integer": "2"
+      },
+      "exactness": "exact",
+      "source_ref": "fixture:inline"
+    },
+    {
+      "input_id": "b",
+      "value": {
+        "kind": "integer",
+        "integer": "3"
+      },
+      "exactness": "exact",
+      "source_ref": "fixture:inline"
+    }
+  ],
+  "method": {
+    "rule_set": "SETA-APR integer arithmetic subset",
+    "rule_set_version": "0.1.0",
+    "algorithm": "single addition operation",
+    "algorithm_version": "0.1.0",
+    "steps": [
+      {
+        "step_id": "S1",
+        "rule": "INTEGER_ADD",
+        "operands": [
+          "a",
+          "b"
+        ],
+        "output": "5",
+        "justification": "Add the two exact integer operands."
+      }
+    ]
+  },
+  "result": {
+    "conclusion": "The sum is 5.",
+    "exactness": "exact",
+    "value": {
+      "kind": "integer",
+      "integer": "5"
+    }
+  },
+  "verification": {
+    "state": "not_run",
+    "checker": "pending deterministic checker",
+    "checker_version": "not-implemented",
+    "outcome": "Fixture only; no executable verification has been performed.",
+    "independent": false
+  },
+  "counterexamples": [],
+  "uncertainty": [],
+  "provenance": {
+    "created_at": "2026-12-12T00:00:00Z",
+    "contributors": [
+      "SETA specification fixture"
+    ],
+    "source_refs": [
+      "docs/architecture/SETA-ARITHMETIC-PROOF-RECORD-001.md"
+    ],
+    "content_digest": "fixture-digest-pending",
+    "revision": "1"
+  },
+  "review": {
+    "state": "not_reviewed"
+  }
+}
