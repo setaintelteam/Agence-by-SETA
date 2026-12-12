@@ -118,3 +118,37 @@ The user requested a broader Agence-by-SETA 40-hour sprint with automated contin
 6. Keep TRINE/TRIKA, SF-001, provider adapters, developer-agent workforce, ATLAS, SETA VERA, SETA HOST and console.seta as explicit specification/test backlog unless a bounded, reviewable increment fits the sprint.
 
 No merge, deployment, production activation, Make mutation, paid service, or external live action was performed.
+
+
+## Sprint continuation — synchronization contract and CI evidence audit — 2026-12-12
+
+### Repository state inspected before this increment
+
+- PR #17 remains open, draft and unmerged. Its current branch is `research/human-canine-vitalistics-ark-online-001`; the inspected head before this increment was `45811f351a153e7272159d9f6e369fc35f97da11`.
+- PR #17 currently reports 65 changed files and 131 commits. No changes were made to PR #15 or PR #16.
+- The current Task Envelope schema at the inspected branch head contains the missing `"type": "object"` under `allOf[2].then.properties.authorization`. This confirms the schema correction is present in the branch content.
+- Important CI provenance correction: runs `48998582222` (Task Envelope Tests, failure) and `48998582226` (ARK Online Command Tests, success) both ran against head commit `a56deefef50293609cf8a763f1eca053d76c9920`, not the later PR head `45811f351a153e7272159d9f6e369fc35f97da11`. The failed run's exact error was the missing object type at authorization. Therefore neither run verifies the later schema correction. The ARK workflow passed on the older commit only.
+- The failure also surfaced one moderate-severity npm audit finding during temporary Ajv installation; dependency triage is open. No `npm audit fix` or dependency upgrade was run.
+- The inspected Task Envelope schema on the current branch has the object type in the conditional branch. A fresh workflow run against the corrected head is still required before calling the defect fixed.
+
+### Increment completed
+
+- Extended `docs/architecture/ARK-ONLINE-001.md` with Section 13: offline synchronization, exact-version pull, draft-only idempotent push, optimistic concurrency, conflict preservation, offline replay, backup/restore acceptance and a ten-case test matrix.
+- The addendum explicitly distinguishes content digests from identity/signatures and specifies that no last-write-wins merge is allowed for canonical content.
+- This is an L2 specification increment only. No sync runtime, persistent database, reviewer service, backup service or public endpoint was implemented.
+
+### Verification and next evidence
+
+- Pre-increment PR #17 state and target file content/SHA were fetched from GitHub before writing.
+- The ARK documentation update is committed to the existing sprint branch; commit SHA is recorded by the GitHub update response for this execution.
+- The changed path `docs/architecture/ARK-ONLINE-001.md` is included in the Task Envelope workflow's pull-request path filter, so a new workflow run should be triggered by the branch update. Its result must be checked against the new PR head SHA.
+- No local clean-checkout test was run in this conversation. No test count is claimed for this increment.
+- No production action, merge, deployment, Make mutation, paid service or external write was performed.
+
+### Queued next actions
+
+1. Inspect the new Task Envelope workflow run on the post-update PR head; verify schema validation, operation-registry validation and the complete `npm test` step.
+2. If the schema correction passes, close the defect with the exact workflow run URL and head SHA; if not, inspect the new failure before changing code.
+3. Add machine-readable sync request/response fixtures and tests only after the schema and expected conflict semantics are agreed.
+4. Reconcile the Make adapter mapping with a repository-only migration inventory; treat Make scenario IDs/statuses in the existing mapping document as legacy references requiring revalidation, not current live state.
+5. Continue the Book OS provenance/rights and ARK retrieval security review.
