@@ -4,7 +4,7 @@ This directory contains SETA-1000 research specifications, simulation contracts,
 
 - [SETA-1000 UV-ENGINE-002](SETA-1000-UV-ENGINE-002.md) — multiscale research architecture and evidence standards.
 - [SETA-1000 Arithmetic Books](SETA-1000-ARITHMETIC-BOOKS.md) — twelve-volume research library.
-- [SETA-1000 Simulation Lab 001](SETA-1000-SIMULATION-LAB-001.md) — synthetic competing-risk engine, equations, tests, and limitations.
+- [SETA-1000 Simulation Lab 001](SETA-1000-SIMULATION-LAB-001.md) — synthetic competing-risk engine, equations, tests, and limitations.\n- [SETA-1000 Cell-Clone Toy Model 001](SETA-1000-CELL-CLONE-TOY-001.md) — abstract cell-state transitions; explicitly not clinical incidence or mortality.
 - [SETA-1000 Research Sprint 001 Plan](SETA-1000-SPRINT-001-PLAN.md) — implementation sequence and acceptance gates.
 - [SETA-1000 Research Sprint 001 Execution Log](SETA-1000-SPRINT-001-EXECUTION-LOG.md) — completed work and observed test evidence.
 
