@@ -100,6 +100,9 @@ Stop for explicit approval before new spending, production deployment, external 
 - [x] Book Runtime Contract 001 added.
 - [x] Hugging Face Model Catalog Contract 001 added.
 - [x] Skills Registry Contract 001 added.
+- [x] Model Catalog 1.0.0 schema and metadata-only fixture added.
+- [x] Skill Registry 1.0.0 schema and quarantined fixture added.
+- [x] Model/skill Ajv validator included in aggregate validation command.
 - [x] Arithmetic Verification Contract 001 added.
 - [x] SETA VERA Provenance and Preservation Contract 001 added.
 - [x] Two pre-existing Ajv strict-schema compile blockers diagnosed and patched.
