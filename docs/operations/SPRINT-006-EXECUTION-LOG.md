@@ -56,3 +56,13 @@ The runtime is an initial local L3 implementation pending hosted verification. I
 - [ ] Run npm run validate:all in GitHub Actions after the latest commits.
 - [ ] Confirm Node 22 runtime tests and all twelve manifest checks pass.
 - [ ] Record exact workflow run IDs and conclusions.
+
+## Hosted CI evidence
+
+- [x] Agence Book-OS Validation run 49001684386 completed successfully for commit fdea13fa6ee917da14941f5b1d4de66bfd9dd228. This runs npm run validate:all, including the twelve arithmetic-book manifest checks and Node test suite.
+- [x] Registry and Authorization Tests run 49001684363 completed successfully for the same commit.
+- [x] Task Envelope Tests run 49001684276 completed successfully for the same commit.
+- [x] CI path filters now include books/** for push and pull_request so canonical book package changes are validated.
+- [x] Earlier failures were traced to stale validator layout/metadata assumptions; canonical package validator now targets books/<book-id>/manifest.json and chapters/README.md.
+
+**Verified maturity:** source plus hosted automated test evidence for the current local slice. This does not establish production integration, cryptographic package authenticity, remote compute or clinical validity.
