@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "session_id": "SESSION-SYNTH-001",
+  "animal_ref": "ANIMAL-SYNTH-001",
+  "handler_ref": "HANDLER-SYNTH-001",
+  "protocol_ref": "SAIDR-SCENT-GAME-001",
+  "started_at": "2026-12-12T12:05:00Z",
+  "ended_at": "2026-12-12T12:10:00Z",
+  "session_state": "completed",
+  "participation_state": "completed",
+  "environment_class": "familiar_indoor",
+  "welfare_check": {
+    "pre_session_completed": true,
+    "stop_conditions_reviewed": true,
+    "notes": "Synthetic fixture; ordinary voluntary enrichment scenario."
+  },
+  "purpose": "Synthetic example of a short, voluntary enrichment session.",
+  "synthetic_data": true
+}
