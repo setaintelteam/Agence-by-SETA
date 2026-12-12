@@ -58,3 +58,32 @@ test("rejects missing dependencies and dependency cycles", () => {
     assert.throws(() => createBookRegistry(cyclic), /Dependency cycle/);
   } finally { rmSync(cyclic, { recursive: true, force: true }); }
 });
+
+test("loads the committed twelve-book series", () => {
+  const root = new URL("../../books/", import.meta.url);
+  const registry = createBookRegistry(root);
+  assert.equal(registry.list().length, 12);
+  assert.equal(registry.get("aar-010").manifest.title, "Human Healthspan and Lifespan Models");
+  assert.deepEqual(registry.search("peptide").map((item) => item.book_id), ["aar-006"]);
+});
+
+test("PULL is denied by default and requires an explicit policy decision", () => {
+  const root = new URL("../../books/", import.meta.url);
+  const registry = createBookRegistry(root);
+  assert.throws(() => registry.pull({ bookId: "aar-001" }), /denied/);
+  const pulled = registry.pull({
+    bookId: "aar-001",
+    relativePath: "README.md",
+    authorize: (request) => request.operation === "book.pull" && request.book_id === "aar-001"
+  });
+  assert.match(pulled.content, /Universal Arithmetic Engine/);
+  assert.equal(pulled.execution_allowed, false);
+});
+
+test("PULL rejects path traversal and oversized reads", () => {
+  const root = new URL("../../books/", import.meta.url);
+  const registry = createBookRegistry(root);
+  const authorize = () => true;
+  assert.throws(() => registry.pull({ bookId: "aar-001", relativePath: "../manifest.json", authorize }), /Invalid book-relative path/);
+  assert.throws(() => registry.pull({ bookId: "aar-001", relativePath: "README.md", authorize, maxBytes: 1 }), /size limit/);
+});
