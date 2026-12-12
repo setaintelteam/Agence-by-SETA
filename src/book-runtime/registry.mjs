@@ -1,7 +1,10 @@
-import { readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
+import Ajv2020 from "ajv/dist/2020.js";
 import path from "node:path";
 
 const BOOK_ID = /^[a-z0-9][a-z0-9._-]{2,99}$/;
+const BOOK_SCHEMA = JSON.parse(readFileSync(new URL("../../schemas/book-manifest/1.0.0.schema.json", import.meta.url), "utf8"));
+const validateBookManifest = new Ajv2020({ allErrors: true, strict: true }).compile(BOOK_SCHEMA);
 
 function within(parent, child) {
   const relative = path.relative(parent, child);
@@ -17,9 +20,13 @@ export function loadBookPackage(booksRoot, bookId) {
   if (!within(root, packagePath) || !statSync(packagePath).isDirectory()) {
     throw new Error("Book package path escapes registry root or is not a directory");
   }
-  const manifestPath = realpathSync(path.join(packagePath, "manifest.json"));
+  const canonicalManifest = path.join(packagePath, "book.manifest.json");
+  const manifestPath = realpathSync(existsSync(canonicalManifest) ? canonicalManifest : path.join(packagePath, "manifest.json"));
   if (!within(packagePath, manifestPath)) throw new Error("Manifest path escapes package root");
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  if (path.basename(manifestPath) === "book.manifest.json" && !validateBookManifest(manifest)) {
+    throw new Error(`Book manifest schema invalid: ${JSON.stringify(validateBookManifest.errors)}`);
+  }
   if (manifest.manifest_version !== "1.0.0" || manifest.book_id !== bookId) {
     throw new Error("Manifest version or book ID does not match requested package");
   }
