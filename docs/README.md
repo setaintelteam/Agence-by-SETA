@@ -29,6 +29,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Book Calculator Internet Runtime 001](architecture/BOOK-CALCULATOR-INTERNET-RUNTIME-001.md)
 - [Book Runtime Contract 001](architecture/BOOK-RUNTIME-CONTRACT-001.md)
 - [Integer Reference Engine 001](architecture/INTEGER-REFERENCE-ENGINE-001.md)
+- [Computation Replay Executor 001](architecture/COMPUTATION-REPLAY-EXECUTOR-001.md)
 - [Book Runtime Implementation 001](architecture/BOOK-RUNTIME-IMPLEMENTATION-001.md)
 - [Arithmetic Verification Contract 001](architecture/ARITHMETIC-VERIFICATION-CONTRACT-001.md)
 - [Independent Proof Verifier Adapter 001](architecture/PROOF-VERIFIER-ADAPTER-001.md)
