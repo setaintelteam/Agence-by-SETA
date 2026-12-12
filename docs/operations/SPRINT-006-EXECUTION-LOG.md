@@ -33,3 +33,26 @@ The evaluator accepts only declared numeric inputs and an allowlisted expression
 3. Add exact decimal arithmetic and unit-aware validation where needed.
 4. Add connector capability manifests and mocked read-only provider adapters.
 5. Add online read authorization and provenance receipts; keep writes disabled.
+
+## Arithmetic Book Runtime workstream
+
+The following additional runtime work was committed alongside the worksheet evaluator:
+
+- [x] Added twelve individual packages under books/aar-001 through books/aar-012.
+- [x] Each package includes a Book Manifest 1.0.0 and chapter entrypoint.
+- [x] Aligned catalogue IDs and dependency references with lowercase package IDs.
+- [x] Updated manifest validation to compare canonical package manifests with catalogue metadata, content roots and dependency DAG.
+- [x] Added src/book-runtime/registry.mjs for package loading, discovery, dependency validation, listing, search and policy-gated PULL.
+- [x] PULL denies by default, constrains paths to the chapter root and enforces a byte ceiling.
+- [x] Added tests for isolated package fixtures, path traversal, dependency failures/cycles, committed catalogue loading, search, PULL policy and size limits.
+- [x] Added docs/architecture/BOOK-RUNTIME-IMPLEMENTATION-001.md and docs/operations/SPRINT-006-PLAN.md.
+
+## Trust and maturity boundaries
+
+The runtime is an initial local L3 implementation pending hosted verification. It does not verify package digests or signatures, authenticate real principals, execute book code, persist PUSH submissions, reconcile SYNC conflicts, run remote workers or connect to Hugging Face or quantum hardware. All packages remain unsigned and read-only.
+
+## Verification still required
+
+- [ ] Run npm run validate:all in GitHub Actions after the latest commits.
+- [ ] Confirm Node 22 runtime tests and all twelve manifest checks pass.
+- [ ] Record exact workflow run IDs and conclusions.
