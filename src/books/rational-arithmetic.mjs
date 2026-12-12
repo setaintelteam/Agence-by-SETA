@@ -79,7 +79,8 @@ export const UNIT_REGISTRY=Object.freeze({
 });
 export function convertQuantity(quantity,targetUnit) {
   if(!quantity||typeof quantity!=="object"||Array.isArray(quantity)) fail("quantity must be an object");
-  const source=UNIT_REGISTRY[quantity.unit], target=UNIT_REGISTRY[targetUnit];
+  const source=Object.hasOwn(UNIT_REGISTRY,quantity.unit) ? UNIT_REGISTRY[quantity.unit] : null;
+  const target=Object.hasOwn(UNIT_REGISTRY,targetUnit) ? UNIT_REGISTRY[targetUnit] : null;
   if(!source||!target) fail("unknown source or target unit","UNKNOWN_UNIT");
   if(source.dimension!==target.dimension) fail("unit dimensions do not match","DIMENSION_MISMATCH");
   const factor=rationalDivide(source.scale,target.scale);
