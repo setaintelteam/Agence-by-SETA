@@ -1,7 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import Ajv2020 from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
 import { canonicalJson, executeWorksheetReplay, sha256 } from "../src/books/computation-replay.mjs";
+const schema = JSON.parse(readFileSync(new URL("../schemas/computation-run/1.0.0.schema.json", import.meta.url), "utf8"));
+const ajv = new Ajv2020({ allErrors: true, strict: true });
+addFormats(ajv);
+const validateRecord = ajv.compile(schema);
 
 const worksheet = JSON.parse(readFileSync(new URL("../examples/arithmetic-worksheets/engagement-rate-1.0.0.json", import.meta.url), "utf8"));
 const request = (overrides = {}) => ({
@@ -23,6 +29,7 @@ test("canonical JSON is independent of object insertion order", () => {
 test("executes a worksheet and emits a schema-shaped replay record", () => {
   const record = executeWorksheetReplay(request());
   assert.equal(record.status, "REPLAYED_MATCH");
+  assert.equal(validateRecord(record), true, JSON.stringify(validateRecord.errors));
   assert.deepEqual(record.actual_output, request().expected_output);
   assert.equal(record.engine.deterministic, true);
   assert.equal(record.evidence.length, 3);
@@ -33,6 +40,7 @@ test("detects expected-output mismatch without silently changing expectation", (
   const expected = { output_name: "engagement_rate", value: 9, unit: "percent", precision: 2 };
   const record = executeWorksheetReplay(request({ expected_output: expected }));
   assert.equal(record.status, "REPLAY_MISMATCH");
+  assert.equal(validateRecord(record), true, JSON.stringify(validateRecord.errors));
   assert.deepEqual(record.expected_output, expected);
   assert.equal(record.actual_output.value, 10);
   assert.ok(record.limitations.length > 1);
