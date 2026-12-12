@@ -1,7 +1,7 @@
 # SETA-VITALISTICS-40H-SPRINT-001 — Execution Log
 
 **Date opened:** 2026-12-12  
-**Status:** Block 1 substantially drafted; Block 2 started; remaining work queued.  
+**Status:** Block 1 drafted; Block 2 substantially drafted; local command/index prototype and schema fixtures added; remaining work queued.  
 **Execution note:** This is a repository activity log, not proof of 40 elapsed hours or continuous background execution.
 
 ## Repository work completed in this session
@@ -23,8 +23,9 @@
 
 ## Verification
 
-- The command parser and arithmetic engine were reproduced in a local Node.js v22.16.0 test harness.
-- Result: 15 tests passed, 0 failed.
+- The command parser, arithmetic engine and read-only book index were reproduced in a local Node.js v22.16.0 test harness.
+- Result: 24 tests passed, 0 failed.
+- The three ARK Draft 2020-12 schemas and their fixtures were checked with Python jsonschema 4.26.0; all three schemas passed meta-schema checks and all three fixtures passed validation.
 - GitHub Actions Task Envelope Tests run 48987974386 failed before reaching the repository test step.
 - Failure: existing Task Envelope schema strict-mode error: missing type object for required at authorization under allOf/2/then/properties.
 - The new isolated ARK workflow was added in this pull request; GitHub does not execute a newly introduced pull-request workflow until the workflow is available from the base branch or otherwise dispatchable.
@@ -33,14 +34,13 @@
 ## Next queued work
 
 1. Validate the book-record schema with the repository's Draft 2020-12 validator.
-2. Add tests for schema/fixture validation and command edge cases.
-3. Define book catalogue and operation registry formats.
-4. Add read-only local book lookup and search over versioned Markdown files.
-5. Add draft-only push records with schema validation and immutable local history.
-6. Define synchronization, idempotency, conflict resolution and backup/restore tests.
-7. Add human and canine evidence intake books and literature-source contracts.
-8. Run isolated CI and document actual results.
-9. Complete independent review of human, canine, comparative and online-book specifications.
+2. Run the committed Ajv schema-validation test file in the isolated GitHub workflow.
+3. Extend the read-only book index to resolve canonical Markdown paths and return bounded excerpts.
+4. Add draft-only push records with schema validation and immutable local history.
+5. Define synchronization, idempotency, conflict resolution and backup/restore tests.
+6. Add human and canine evidence intake books and literature-source contracts.
+7. Run isolated CI and document actual results.
+8. Complete independent review of human, canine, comparative and online-book specifications.
 
 ## Sprint integrity
 
