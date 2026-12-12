@@ -60,6 +60,13 @@ This directory contains the operating documentation for Agence by SETA.
 - [Role registry fixture](../examples/developer-agent/role-registry-1.0.0.json)
 - Validate with npm run validate:agent-registry; included in npm run validate:all.
 
+## Artifact intelligence and reconstruction
+- [SETA Artifact Intelligence 001 index](../specs/artifact-intelligence/README.md)
+- [Artifact reading and reconstruction architecture](../specs/artifact-intelligence/SAI-ARCH-001.md)
+- [Arithmetic and Vitalistics artifact book catalogue](../specs/artifact-intelligence/SAI-BOOKS-001.md)
+- [Initial burned-wood photograph case](../specs/artifact-intelligence/cases/SAI-CASE-0001-burned-wood-photo.md)
+- [Artifact observation JSON Schema](../schemas/artifact-intelligence/artifact-observation.schema.json)
+
 ## Specifications
 - [Task Envelope 001](../specs/agence/SETA-TASK-ENVELOPE-001.md)
 - [Task Lifecycle 001](../specs/agence/SETA-TASK-LIFECYCLE-001.md)
