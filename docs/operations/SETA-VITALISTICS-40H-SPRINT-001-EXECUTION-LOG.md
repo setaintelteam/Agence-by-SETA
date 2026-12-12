@@ -42,6 +42,12 @@
 7. Run isolated CI and document actual results.
 8. Complete independent review of human, canine, comparative and online-book specifications.
 
+## Scheduled continuation
+
+The existing ChatGPT automation titled **SETA Vitalistics Sprint** was updated to this repository branch and time-boxed. It remains enabled with a daily recurrence ending at 2026-12-13T20:27:29Z. Its next scheduled run is 2026-12-12 at approximately 15:27 America/New_York, followed by the final scheduled run on 2026-12-13 at approximately 15:27 America/New_York. The 40-hour window ends at 2026-12-14T06:57:33Z.
+
+This provides two scheduled continuation runs, not continuous computation for 40 hours. An immediate run request was handled inline in the current conversation; it did not create a continuous background worker.
+
 ## Sprint integrity
 
 No new spending, paid services, hardware, animal field trials, human interventions or external production actions were undertaken. No PR was merged. PR #15 and PR #16 remain untouched.
