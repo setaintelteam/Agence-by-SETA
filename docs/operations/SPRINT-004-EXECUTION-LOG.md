@@ -112,3 +112,13 @@ The integration tests are included in the isolated ARK workflow's tests/ark-onli
 - Reconstructed Node.js v22.16.0 integration harness exercised the A03 and A04 catalogue records, edition paths, vector-file references, index PULL and bounded Markdown excerpt retrieval: **4 passed, 0 failed**.
 - Combined focused reconstructed harness result: **38 passed, 0 failed** (12 A03 + 12 A04 + 10 Markdown retrieval + 4 catalogue integration).
 - The integration harness used temporary sample catalogue/record/book fixtures and copied test logic. It is not a clean checkout of the repository. The committed integration tests remain pending execution from a clean checkout and hosted CI.
+
+
+## Iteration 4 — source and publication governance
+
+| Deliverable | Path | Status |
+|---|---|---|
+| Book edition review and publication governance | docs/governance/BOOK-EDITION-REVIEW-AND-PUBLICATION-001.md | Governance proposal drafted; enforcement not implemented |
+| Source and rights register template | books/templates/source-and-rights-register-template.md | Added; per-book source registers remain to be populated |
+
+The governance proposal defines edition states, independent reviewer roles, source/rights, translation, accessibility, acceptance, correction, withdrawal and supersession gates. It does not itself verify reviewers, authorize status changes or publish content. Rights and source metadata for A01–A04 remain incomplete.
