@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0.0",
+  "source_id":"fixture.demo-001",
+  "source_kind":"synthetic_fixture",
+  "authorization_status":"approved",
+  "permitted_purposes":["nonidentifying_scene_observation"],
+  "retention_hours":0,
+  "audio_enabled":false,
+  "participant_consent_required":true,
+  "reviewed_at":"2026-12-12T00:00:00.000Z",
+  "authorization_evidence_ref":"synthetic-fixture-no-real-person"
+}
