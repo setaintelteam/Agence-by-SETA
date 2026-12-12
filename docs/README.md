@@ -24,6 +24,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Free and on-device model integration 001](architecture/FREE-AND-ON-DEVICE-MODEL-INTEGRATION-001.md)
 - [Agence reference architecture 001](architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md)
 - [Agence Book-OS 001](architecture/BOOK-OS-001.md)
+- [Tik.red live webcam intelligence 001](architecture/TIK-RED-001.md)
 - [Arithmetic Social Book API 001](architecture/ARITHMETIC-SOCIAL-BOOK-API-001.md)
 - [Book Calculator Internet Runtime 001](architecture/BOOK-CALCULATOR-INTERNET-RUNTIME-001.md)
 - [Book Runtime Contract 001](architecture/BOOK-RUNTIME-CONTRACT-001.md)
