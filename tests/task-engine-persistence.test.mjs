@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { runTaskGraphPersistent, loadTaskCheckpoint } from "../src/books/task-engine-persistence.mjs";
 import { runTaskGraph } from "../src/books/task-engine.mjs";
+import { sha256 } from "../src/books/computation-replay.mjs";
 import { readFileSync as read } from "node:fs";
 
 const worksheet = JSON.parse(read(new URL("../examples/arithmetic-worksheets/engagement-rate-1.0.0.json", import.meta.url), "utf8"));
@@ -41,7 +42,18 @@ test("rejects checkpoint tampering and graph mismatch", () => {
     parsed.payload.completed = [];
     writeFileSync(checkpointPath, JSON.stringify(parsed));
     assert.throws(() => loadTaskCheckpoint(checkpointPath, [task]), (error) => error.code === "CHECKPOINT_INTEGRITY_ERROR");
-    assert.throws(() => loadTaskCheckpoint(checkpointPath, [{ ...task, task_id: "task-other" }]), /digest mismatch/);
+    runTaskGraphPersistent([task], { checkpointPath });
+    const otherGraph = [{ ...task, task_id: "task-other" }];
+    const validOtherGraphEnvelope = JSON.parse(readFileSync(checkpointPath, "utf8"));
+    validOtherGraphEnvelope.payload.completed = [];
+    validOtherGraphEnvelope.payload.idempotency = [];
+    validOtherGraphEnvelope.payload.graph_sha256 = sha256(otherGraph);
+    validOtherGraphEnvelope.payload_sha256 = sha256(validOtherGraphEnvelope.payload);
+    writeFileSync(checkpointPath, JSON.stringify(validOtherGraphEnvelope));
+    assert.throws(
+      () => loadTaskCheckpoint(checkpointPath, [task]),
+      (error) => error.code === "CHECKPOINT_GRAPH_MISMATCH"
+    );
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
