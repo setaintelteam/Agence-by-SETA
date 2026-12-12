@@ -40,6 +40,13 @@ This directory contains the operating documentation for Agence by SETA.
 - [SETA-VH-001 virtual allocation engine](../specs/sreek-os/SETA-VH-001.md)
 - [SAIDR-001 animal intelligence research specification](../specs/sreek-forces/SAIDR-001.md)
 - [SADS-001 defensive support system specification](../specs/sreek-forces/SADS-001.md)
+- [SAIDR animal profile schema 1.0.0](../schemas/saidr/animal-profile/1.0.0.schema.json)
+- [SAIDR research session schema 1.0.0](../schemas/saidr/research-session/1.0.0.schema.json)
+- [SAIDR observation schema 1.0.0](../schemas/saidr/observation/1.0.0.schema.json)
+- [SAIDR welfare event schema 1.0.0](../schemas/saidr/welfare-event/1.0.0.schema.json)
+- [SADS defensive alert schema 1.0.0](../schemas/sads/defensive-alert/1.0.0.schema.json)
+- [Synthetic fixtures](../examples/saidrsads/) — positive and negative examples; all are explicitly synthetic.
+- Validate with `npm run validate:saidrsads`; included in `npm run validate:all`.
 - TRINE and TRIKA language baselines are maintained under `specs/`.
 
 ## R&D roadmaps
