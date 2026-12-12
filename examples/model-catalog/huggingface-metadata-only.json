@@ -1,0 +1,13 @@
+{
+  "record_version": "1.0.0",
+  "model_id": "huggingface.example.text-model",
+  "source": { "platform": "huggingface", "source_model_id": "example-org/example-model", "source_url": "https://huggingface.co/example-org/example-model" },
+  "revision": null,
+  "tasks": ["text-generation"],
+  "modalities": ["text"],
+  "license": { "identifier": null, "review_status": "review_required" },
+  "deployment_mode": "metadata_only",
+  "lifecycle_state": "discovered",
+  "evaluation": null,
+  "observed_at": "2026-12-12T18:00:00Z"
+}
