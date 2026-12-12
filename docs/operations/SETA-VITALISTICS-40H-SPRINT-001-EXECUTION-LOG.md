@@ -74,7 +74,7 @@ No new spending, paid services, hardware, animal field trials, human interventio
 - [x] Canonical examples and edge case for division by zero represented in a language-neutral vector file.
 - [x] Test implementation evaluates integer operations and parses the two order-of-operations examples without using `eval`.
 - [x] A01 printable place-value worksheet and answer key added.
-- [ ] Run `node --test tests/arithmetic/*.test.mjs` from a clean checkout and record actual output.
+- [ ] Run `node --test tests/arithmetic/*.test.mjs` from a clean checkout and record actual output. A separate local reproduction of the committed A02 vector/test logic passed 8/8 cases; this is not a clean-checkout or hosted-CI result.
 - [ ] Confirm the A02 test suite and all shared vectors pass in GitHub Actions.
 - [ ] Obtain independent native-language mathematics educator review for zh-Hans, ja and ko.
 - [ ] Complete technical review of arithmetic conventions, accessibility, print layout and licensing/source metadata.
