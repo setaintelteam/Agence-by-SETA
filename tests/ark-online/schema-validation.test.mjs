@@ -30,3 +30,9 @@ test("ARK book record fixture validates", () => {
   const fixture = readJson("examples/ark-online/book-record-1.0.0.json");
   assert.equal(ajv.compile(schema)(fixture), true);
 });
+
+test("A01 ARK book record fixture validates", () => {
+  const schema = readJson("schemas/ark-online/book-record/1.0.0.schema.json");
+  const fixture = readJson("examples/ark-online/a01-book-record-1.0.0.json");
+  assert.equal(ajv.compile(schema)(fixture), true);
+});
