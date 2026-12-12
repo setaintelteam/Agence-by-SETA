@@ -8,6 +8,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 001 execution log](operations/SPRINT-001-EXECUTION-LOG.md)
 - [Sprint 002 plan](operations/SPRINT-002-PLAN.md)
 - [Sprint 002 execution log](operations/SPRINT-002-EXECUTION-LOG.md)
+- [Sprint 003 arithmetic addendum](operations/SPRINT-003-ARITHMETIC-ADDENDUM.md)
 
 ## SETA Arithmetic, Vitalistics and ARK Online
 - [SETA Multilingual Arithmetic Books 001](../specs/arithmetic/SETA-MULTILINGUAL-ARITHMETIC-BOOKS-001.md)
@@ -27,6 +28,13 @@ This directory contains the operating documentation for Agence by SETA.
 - [ARK read-only book index](../src/ark-online/book-index.mjs)
 - [ARK command parser and arithmetic engine](../src/ark-online/command-engine.mjs)
 - [ARK command-engine tests](../tests/ark-online/command-engine.test.mjs)
+
+### A01 — Counting, Place Value and Zero
+- [English edition](../books/arithmetic/A01-counting-place-value-zero/en.md)
+- [Simplified Chinese edition](../books/arithmetic/A01-counting-place-value-zero/zh-Hans.md)
+- [Japanese edition](../books/arithmetic/A01-counting-place-value-zero/ja.md)
+- [Korean edition](../books/arithmetic/A01-counting-place-value-zero/ko.md)
+- [Language-neutral arithmetic test vectors](../tests/arithmetic/vectors/basic-place-value-001.json)
 
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
