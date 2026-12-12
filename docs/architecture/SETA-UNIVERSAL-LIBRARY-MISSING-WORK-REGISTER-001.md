@@ -15,10 +15,10 @@ This register turns the known gaps in the SETA Universal Arithmetic Library, ARK
 ### Current volumes
 - A01 — Counting, Place Value and Zero: four language drafts; native-language review, full test coverage and publication approval remain open.
 - A02 — The Four Operations: four language drafts; clean-checkout/hosted CI, native-language review, ARK registration and publication approval remain open.
+- A03 — Fractions, Decimals and Ratios: English draft and exact vectors/tests authored; clean-checkout/hosted CI, independent mathematical review, translations, rights review and ARK registration remain open.
+- A04 — Measurement and Unit Conversion: English draft and exact conversion vectors/tests authored; metrology review, clean-checkout/hosted CI, translations, rights review and ARK registration remain open.
 
 ### Missing volumes
-- A03 — Fractions, Decimals and Ratios: author complete content, worked examples, exercises, answer key, exact test vectors and four language editions.
-- A04 — Measurement and Unit Conversion: author complete content, SI and customary-unit coverage, dimensional analysis, conversion precision/rounding, exercises, answer key and four language editions.
 - A05 — Time, Calendars and Rates: time intervals, time zones, calendars, rates, speed and compound rates; explicitly model calendar conventions and daylight-saving ambiguity.
 - A06 — Geometry for Everyday Use: lengths, perimeter, area, volume, angles, scale drawings and geometric reasoning.
 - A07 — Probability, Statistics and Uncertainty: distributions, sampling, descriptive statistics, inference limits, risk communication and calibration.
@@ -50,7 +50,7 @@ Each skill must distinguish knowledge from demonstrated competence. Include prer
 
 ## 3. ARK Online retrieval and publishing workflow
 
-- Extend read-only catalogue retrieval to resolve canonical Markdown paths and return bounded excerpts.
+- Extend read-only catalogue retrieval to resolve canonical Markdown paths and return bounded excerpts. A local bounded-excerpt prototype now exists at src/ark-online/markdown-retrieval.mjs with path, symlink, size and range checks; tests are authored but not yet executed or security-reviewed.
 - Add search across title, subject, concept, language and tags with deterministic ranking and explainable results.
 - Add language/edition selection and fallback behavior that never silently substitutes an unreviewed translation.
 - Add draft-only PUSH intake with schema validation, author identity placeholder clearly marked non-production, review queue and immutable revision history.
@@ -128,3 +128,19 @@ No claim of "unhackable" is acceptable. Security claims require a threat model, 
 ## 10. Completion reporting
 
 For each item report one of: `NOT_STARTED`, `DRAFTED`, `IMPLEMENTED_UNVERIFIED`, `TESTED`, `REVIEWED`, `APPROVED`, `DEPLOYED_VERIFIED`. Include evidence and date. A drafted specification is not an implementation; a local test is not hosted CI; a passing schema is not a security assessment; a generated book is not a reviewed publication.
+
+
+## 11. Sprint 004 update — 2026-12-12
+
+### Authored or implemented as draft
+- A03 English draft and exact rational test source are present; the committed test source formatting defect was corrected. Clean-checkout execution and independent review remain open.
+- A04 English measurement and unit-conversion draft, 12 exact conversion vectors and Node test source are present. The conversion factors and temperature-offset model require independent metrology review; tests have not been run from a clean checkout.
+- A local read-only Markdown excerpt prototype was added. It checks relative paths, resolved paths, symlink escapes, file type, byte limits and line limits. This is not a production sandbox or a fully race-resistant security boundary; execution and security review remain open.
+- A practical-skills volume template and a low-risk digital file-organization pilot were added. Both remain drafts.
+- Sprint 004 plan and execution log were created as a 40-hour, five-block plan; no continuous background execution is implied.
+
+### Remaining critical gaps
+- Clean-checkout execution of all tests and successful hosted CI tied to a specific commit.
+- ARK catalogue-to-Markdown record integration, edition selection, search, draft review/approval, export/import and persistence.
+- Source/rights registry, native-language translation review and publication workflow.
+- Independent mathematical, metrology, security and accessibility review.
