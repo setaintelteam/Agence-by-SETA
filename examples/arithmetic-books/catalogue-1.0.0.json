@@ -2,157 +2,157 @@
   "catalogue_version": "1.0.0",
   "series_id": "AAR-001-SERIES",
   "title": "SETA Arithmetic Automation Book Series",
-  "status": "proposed",
+  "status": "scaffolded",
   "books": [
     {
-      "book_id": "AAR-001",
+      "book_id": "aar-001",
       "title": "Universal Arithmetic Engine",
       "version": "0.1.0",
-      "status": "planned",
+      "status": "scaffolded",
       "scope": "Numeric conventions, units, precision and reference vectors",
       "dependencies": [],
       "evidence_class": "not_applicable",
       "execution_default": "read_only"
     },
     {
-      "book_id": "AAR-002",
+      "book_id": "aar-002",
       "title": "Arithmetic Automation",
       "version": "0.1.0",
-      "status": "planned",
+      "status": "scaffolded",
       "scope": "Task definitions, dependencies, retries, checkpoints and scheduling",
       "dependencies": [
-        "AAR-001"
+        "aar-001"
       ],
       "evidence_class": "not_applicable",
       "execution_default": "read_only"
     },
     {
-      "book_id": "AAR-003",
+      "book_id": "aar-003",
       "title": "Simulation Swarm Mathematics",
       "version": "0.1.0",
-      "status": "planned",
+      "status": "scaffolded",
       "scope": "Partitioning, aggregation, deterministic seeds and reconciliation",
       "dependencies": [
-        "AAR-001",
-        "AAR-002"
+        "aar-001",
+        "aar-002"
       ],
       "evidence_class": "not_applicable",
       "execution_default": "read_only"
     },
     {
-      "book_id": "AAR-004",
+      "book_id": "aar-004",
       "title": "Quantum Arithmetic",
       "version": "0.1.0",
-      "status": "planned",
+      "status": "scaffolded",
       "scope": "State vectors, operators, circuits, noise and classical simulation limits",
       "dependencies": [
-        "AAR-001",
-        "AAR-003"
+        "aar-001",
+        "aar-003"
       ],
       "evidence_class": "not_applicable",
       "execution_default": "read_only"
     },
     {
-      "book_id": "AAR-005",
+      "book_id": "aar-005",
       "title": "Molecular Vitalistics",
       "version": "0.1.0",
-      "status": "planned",
+      "status": "scaffolded",
       "scope": "Molecular data, structure provenance and computational biology",
       "dependencies": [
-        "AAR-001",
-        "AAR-011"
+        "aar-001",
+        "aar-011"
       ],
       "evidence_class": "not_applicable",
       "execution_default": "read_only"
     },
     {
-      "book_id": "AAR-006",
+      "book_id": "aar-006",
       "title": "Peptide Discovery Arithmetic",
       "version": "0.1.0",
-      "status": "planned",
+      "status": "scaffolded",
       "scope": "Sequence representation, descriptors and computational screening",
       "dependencies": [
-        "AAR-005",
-        "AAR-011"
+        "aar-005",
+        "aar-011"
       ],
       "evidence_class": "not_applicable",
       "execution_default": "read_only"
     },
     {
-      "book_id": "AAR-007",
+      "book_id": "aar-007",
       "title": "Protein Interaction Arithmetic",
       "version": "0.1.0",
-      "status": "planned",
+      "status": "scaffolded",
       "scope": "Binding hypotheses, interaction features and uncertainty",
       "dependencies": [
-        "AAR-005",
-        "AAR-006"
+        "aar-005",
+        "aar-006"
       ],
       "evidence_class": "not_applicable",
       "execution_default": "read_only"
     },
     {
-      "book_id": "AAR-008",
+      "book_id": "aar-008",
       "title": "Cellular Longevity",
       "version": "0.1.0",
-      "status": "planned",
+      "status": "scaffolded",
       "scope": "Senescence, repair, metabolism and cell-state model interfaces",
       "dependencies": [
-        "AAR-005",
-        "AAR-011"
+        "aar-005",
+        "aar-011"
       ],
       "evidence_class": "not_applicable",
       "execution_default": "read_only"
     },
     {
-      "book_id": "AAR-009",
+      "book_id": "aar-009",
       "title": "Cancer Evolution and Resistance",
       "version": "0.1.0",
-      "status": "planned",
+      "status": "scaffolded",
       "scope": "Clonal evolution, heterogeneity and resistance hypotheses",
       "dependencies": [
-        "AAR-008",
-        "AAR-011"
+        "aar-008",
+        "aar-011"
       ],
       "evidence_class": "not_applicable",
       "execution_default": "read_only"
     },
     {
-      "book_id": "AAR-010",
+      "book_id": "aar-010",
       "title": "Human Healthspan and Lifespan Models",
       "version": "0.1.0",
-      "status": "planned",
+      "status": "scaffolded",
       "scope": "Population, organism and healthspan model composition",
       "dependencies": [
-        "AAR-008",
-        "AAR-009",
-        "AAR-011"
+        "aar-008",
+        "aar-009",
+        "aar-011"
       ],
       "evidence_class": "not_applicable",
       "execution_default": "read_only"
     },
     {
-      "book_id": "AAR-011",
+      "book_id": "aar-011",
       "title": "Research Prediction and Validation",
       "version": "0.1.0",
-      "status": "planned",
+      "status": "scaffolded",
       "scope": "Calibration, uncertainty, baselines and falsification",
       "dependencies": [
-        "AAR-001"
+        "aar-001"
       ],
       "evidence_class": "not_applicable",
       "execution_default": "read_only"
     },
     {
-      "book_id": "AAR-012",
+      "book_id": "aar-012",
       "title": "Book Interconnection Protocol",
       "version": "0.1.0",
-      "status": "planned",
+      "status": "scaffolded",
       "scope": "Search, pull, push, sync, access policy and provenance",
       "dependencies": [
-        "AAR-001",
-        "AAR-002",
-        "AAR-003"
+        "aar-001",
+        "aar-002",
+        "aar-003"
       ],
       "evidence_class": "not_applicable",
       "execution_default": "read_only"
