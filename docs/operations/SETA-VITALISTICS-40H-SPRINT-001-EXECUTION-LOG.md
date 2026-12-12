@@ -162,3 +162,29 @@ No merge, deployment, production activation, Make mutation, paid service, or ext
 - Queried GitHub Actions runs for the new head SHA across `pull_request`, `push` and `schedule` events. No workflow runs were returned, and the commit combined status contained no status entries.
 - The available workflow tools in this session expose run inspection and reruns but no workflow-dispatch action. The older Task Envelope failure and older ARK success are not evidence for this new head. Do not claim current-head CI passed or failed; status is **not yet run / unverified**.
 - Next action for an authorized repository operator: use GitHub Actions to dispatch the Task Envelope Tests workflow against the sprint branch, or make a new PR synchronization commit through the normal GitHub workflow, then verify all three steps and capture the run URL and exact tested SHA.
+
+
+## Arithmetic proof-record contract — 2026-12-12
+
+### Increment completed
+- Added `docs/architecture/SETA-ARITHMETIC-PROOF-RECORD-001.md`, a versioned specification draft for narrow, reproducible arithmetic claims.
+- The contract defines claim kinds and scoped statuses; explicit assumptions; exact integer/rational and unit-aware values; derivation steps; counterexample handling; uncertainty; provenance; independent verification; and minimum acceptance tests.
+- It explicitly prevents a mathematical consistency check or simulation from being represented as proof of an empirical biological or other real-world claim.
+- Added the new specification to `docs/README.md`.
+
+### Repository commits
+- Proof-record specification: `cf56297fd9d1d43db56f420a8850139c5134fdfc`.
+- Documentation index update: `a346d97e28c38a086754859ce4b94ec806da6ecc`.
+
+### Verification and limitations
+- Repository writes were made only to `research/human-canine-vitalistics-ark-online-001` after inspecting the PR and fetching current file contents/blob SHA values.
+- This is a specification and index update. No JSON Schema, executable proof checker, arithmetic runtime extension, adversarial test suite or independent mathematical review was implemented in this increment.
+- No local clean-checkout tests were run. Current-head hosted CI remains unverified; the latest query before this increment returned no workflow runs and no combined status entries for the then-current head. A fresh query is required after this commit.
+- PR #17 remains draft/unmerged. No main-branch write, PR #15/#16 change, Make operation, paid API, deployment or production action was performed.
+
+### Next actions
+1. Add a Draft 2020-12 schema and synthetic fixtures for the proof-record envelope.
+2. Implement a small deterministic checker for a deliberately narrow subset (integer/rational identities and declared unit conversions), with explicit unsupported-claim rejection.
+3. Add counterexample, unknown-value, precision and unit-mismatch tests.
+4. Obtain current-head CI evidence and record exact tested SHA before claiming validation.
+5. Continue Make-to-GitHub mapping as documentation only.
