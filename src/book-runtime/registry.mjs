@@ -84,7 +84,7 @@ export function createBookRegistry(booksRoot) {
         throw new Error("Book pull denied by access policy");
       }
       if (typeof relativePath !== "string" || path.isAbsolute(relativePath)
-        || relativePath.split(/[\\\\/]/).some((part) => part === ".." || part === "")) {
+        || relativePath.split(/[\/\\]/).some((part) => part === ".." || part === "")) {
         throw new Error("Invalid book-relative path");
       }
       const filePath = realpathSync(path.join(entry.contentPath, relativePath));
