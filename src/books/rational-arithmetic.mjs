@@ -1,6 +1,7 @@
 const MAX_INPUT_DIGITS = 1000;
 const MAX_RESULT_DIGITS = 2000;
 const INTEGER = /^(?:0|-?[1-9][0-9]*)$/;
+const FRACTION = /^(-?(?:0|[1-9][0-9]*))\/([1-9][0-9]*)$/;
 
 function fail(message, code = "INVALID_RATIONAL") {
   const error = new Error(message);
@@ -8,9 +9,9 @@ function fail(message, code = "INVALID_RATIONAL") {
   throw error;
 }
 
-function parseInteger(value, label) {
+function parseInteger(value, label, maxDigits = MAX_INPUT_DIGITS) {
   if (typeof value !== "string" || !INTEGER.test(value)) fail(`${label} must be a canonical base-10 integer string`);
-  if (value.replace("-", "").length > MAX_INPUT_DIGITS) fail(`${label} exceeds ${MAX_INPUT_DIGITS} digits`, "RESOURCE_LIMIT");
+  if (value.replace("-", "").length > maxDigits) fail(`${label} exceeds ${maxDigits} digits`, "RESOURCE_LIMIT");
   return BigInt(value);
 }
 
@@ -27,10 +28,7 @@ function resultInteger(value, label) {
   return text;
 }
 
-/** Return a reduced rational with a positive denominator and canonical integer strings. */
-export function createRational(numerator, denominator = "1") {
-  let n = parseInteger(numerator, "numerator");
-  let d = parseInteger(denominator, "denominator");
+function normalize(n, d) {
   if (d === 0n) fail("denominator must not be zero", "DIVISION_BY_ZERO");
   if (d < 0n) { n = -n; d = -d; }
   const divisor = gcd(n, d);
@@ -42,12 +40,21 @@ export function createRational(numerator, denominator = "1") {
   });
 }
 
+/** Return a reduced rational with a positive denominator and canonical integer strings. */
+export function createRational(numerator, denominator = "1") {
+  return normalize(parseInteger(numerator, "numerator"), parseInteger(denominator, "denominator"));
+}
+
 export function parseRational(value) {
-  if (typeof value === "string") return createRational(value, "1");
+  if (typeof value === "string") {
+    const fraction = FRACTION.exec(value);
+    if (fraction) return createRational(fraction[1], fraction[2]);
+    return createRational(value, "1");
+  }
   if (!value || typeof value !== "object" || Array.isArray(value)
     || typeof value.numerator !== "string" || typeof value.denominator !== "string"
     || Object.keys(value).some((key) => key !== "numerator" && key !== "denominator")) {
-    fail("rational must be an integer string or { numerator, denominator }");
+    fail("rational must be an integer/fraction string or { numerator, denominator }");
   }
   return createRational(value.numerator, value.denominator);
 }
@@ -59,23 +66,23 @@ function parts(value) {
 
 export function rationalAdd(left, right) {
   const [a, b] = parts(left), [c, d] = parts(right);
-  return createRational(resultInteger(a * d + c * b, "sum numerator"), resultInteger(b * d, "sum denominator"));
+  return normalize(a * d + c * b, b * d);
 }
 
 export function rationalSubtract(left, right) {
   const [a, b] = parts(left), [c, d] = parts(right);
-  return createRational(resultInteger(a * d - c * b, "difference numerator"), resultInteger(b * d, "difference denominator"));
+  return normalize(a * d - c * b, b * d);
 }
 
 export function rationalMultiply(left, right) {
   const [a, b] = parts(left), [c, d] = parts(right);
-  return createRational(resultInteger(a * c, "product numerator"), resultInteger(b * d, "product denominator"));
+  return normalize(a * c, b * d);
 }
 
 export function rationalDivide(left, right) {
   const [a, b] = parts(left), [c, d] = parts(right);
   if (c === 0n) fail("cannot divide by zero", "DIVISION_BY_ZERO");
-  return createRational(resultInteger(a * d, "quotient numerator"), resultInteger(b * c, "quotient denominator"));
+  return normalize(a * d, b * c);
 }
 
 export function rationalCompare(left, right) {
@@ -111,8 +118,7 @@ export const UNIT_REGISTRY = Object.freeze({
 /** Convert an exact quantity without passing through IEEE-754 floating point. */
 export function convertQuantity(quantity, targetUnit) {
   if (!quantity || typeof quantity !== "object" || Array.isArray(quantity)) fail("quantity must be an object");
-  const sourceUnit = quantity.unit;
-  const source = UNIT_REGISTRY[sourceUnit];
+  const source = UNIT_REGISTRY[quantity.unit];
   const target = UNIT_REGISTRY[targetUnit];
   if (!source || !target) fail("unknown source or target unit", "UNKNOWN_UNIT");
   if (source.dimension !== target.dimension) fail("unit dimensions do not match", "DIMENSION_MISMATCH");
