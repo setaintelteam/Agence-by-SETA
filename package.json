@@ -14,7 +14,7 @@
     "validate:book-os": "npm run validate:book-manifest && npm run validate:model-skill-catalog && npm run validate:arithmetic-books",
     "validate:all": "npm run validate:schema && npm run validate:registry && npm run validate:agent-registry && npm run validate:book-os && npm test",
     "validate:agent-registry": "node scripts/validate-developer-agent-role-registry.mjs",
-    "validate:arithmetic-books": "node scripts/validate-arithmetic-book-contracts.mjs"
+    "validate:arithmetic-books": "node scripts/validate-arithmetic-book-contracts.mjs && node scripts/validate-arithmetic-book-manifests.mjs"
   },
   "engines": {
     "node": ">=20"
