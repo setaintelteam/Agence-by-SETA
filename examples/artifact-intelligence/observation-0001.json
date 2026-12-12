@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "SAI-CASE-0001",
+  "observation_id": "OBS-0001",
+  "evidence_class": "O",
+  "description": "A dark elongated ribbed feature is visible near the center of the displayed photograph.",
+  "source_region": {
+    "coordinate_space": "normalized_0_1",
+    "x": 0.35,
+    "y": 0.2,
+    "width": 0.3,
+    "height": 0.45
+  },
+  "measurement": {
+    "value": 120,
+    "unit": "px",
+    "method": "Illustrative image-space estimate only; not a physical measurement.",
+    "scale_calibrated": false
+  },
+  "hypothesis_ids": [
+    "H1",
+    "H3",
+    "H4",
+    "H6"
+  ],
+  "confidence_status": "tentative",
+  "alternatives": [
+    "Natural wood structure",
+    "Thermal cracking",
+    "Human modification",
+    "Display or lighting artifact"
+  ],
+  "review_status": "unreviewed"
+}
