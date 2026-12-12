@@ -117,9 +117,9 @@ No claim of "unhackable" is acceptable. Security claims require a threat model, 
 ## 9. Recommended execution order
 
 1. Close A01/A02 mathematical and retrieval tests; record clean-checkout and CI evidence.
-2. Implement ARK Markdown path resolution and bounded retrieval.
-3. Author A03 and A04 in English with canonical test vectors; then translate and review.
-4. Build reusable skills-book template and first practical-skills collection.
+2. Complete ARK Markdown retrieval integration, path-security review and clean-checkout tests.
+3. Complete A03/A04 mathematical and metrology review, source/rights metadata, translations and publication registration; then author A05/A06.
+4. Expand the reusable skills-book template and review the first practical-skills collection.
 5. Complete evidence/source registry, publication workflow and rights review.
 6. Expand arithmetic coverage, TRINE/TRIKA conformance and calculator design/test artifacts.
 7. Complete security/privacy/identity and persistence qualification before multi-user or production claims.
