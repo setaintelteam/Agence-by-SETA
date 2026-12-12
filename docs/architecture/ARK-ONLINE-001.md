@@ -192,3 +192,85 @@ Live health data, live animal telemetry, clinical decisions, intervention recomm
 - Define signed provenance and source snapshot strategy.
 - Define conflict resolution and backup/restore tests.
 - Establish a public/private book publishing policy.
+
+
+## 13. Offline synchronization and immutable revision contract — Sprint continuation
+
+This section narrows the synchronization requirements into testable rules. It is a specification, not an implemented sync service.
+
+### 13.1 Identity and revision keys
+
+Every synchronizable object MUST carry:
+- stable `record_id` and `book_id`;
+- positive integer `version` within that record's revision lineage;
+- immutable `parent_record_id` or explicit null for the first revision;
+- `created_at` and `updated_at` timestamps in RFC 3339 date-time form;
+- `content_digest` over a documented canonical serialization;
+- `schema_version`, `author_ref`, and provenance;
+- an idempotency key scoped to the submitting principal and operation.
+
+The digest algorithm and canonicalization profile must be fixed by a future versioned contract before any digest is treated as a signature or proof of authorship. A digest detects content changes; it does not establish identity, authorization, truth, or rights.
+
+### 13.2 Pull semantics
+
+1. PULL is read-only and returns the exact revision requested, not an implicitly upgraded "latest" revision.
+2. A separate explicit latest-version lookup may return the current head plus the revision identifier used to resolve it.
+3. Every response includes record ID, version, schema version, digest, status, provenance, access classification, and retrieval timestamp.
+4. A missing or inaccessible record is distinguishable from an empty record; the interface must not leak restricted record existence to unauthorized callers.
+5. A stale offline cache is labeled stale and includes its last verified synchronization checkpoint.
+
+### 13.3 Draft-only push and idempotency
+
+1. PUSH creates a local or server-side draft proposal; it never commits directly to an accepted/public revision.
+2. The request includes an expected parent revision and idempotency key.
+3. Repeating the same key with the same canonical request returns the original proposal result.
+4. Reusing a key with different content is rejected as an idempotency conflict.
+5. A write proposal records author/principal, requested scope, schema validation result, source references, content digest, timestamp and review status.
+6. Promotion from draft to reviewed/accepted requires an independent authorized reviewer and an auditable decision record. The proposer cannot approve their own proposal.
+7. Until authenticated identity, persistent storage, append-only history, authorization checks and human approval are implemented and qualified, PUSH remains an uncommitted local draft only.
+
+### 13.4 Conflict detection and resolution
+
+A sync client MUST NOT use last-write-wins for canonical book content. If the server head differs from the proposal's expected parent revision:
+- preserve both the current head and incoming proposal;
+- create a conflict record with both revision identifiers and digests;
+- do not silently overwrite, merge, or discard either side;
+- require a reviewer to choose an explicit resolution strategy;
+- record the resolution as a new revision with links to both inputs and the reviewer decision.
+
+Automatic field-level merge may be considered only for fields explicitly declared merge-safe by schema. Narrative text, evidence conclusions, access policy, provenance and approval decisions are never silently auto-merged.
+
+### 13.5 Offline queue and replay
+
+An offline client queue stores operation ID, principal reference, object ID, expected parent version, schema version, idempotency key, payload digest, creation time and local status. Replay is ordered per object, bounded, and retry-safe. The queue must distinguish pending, sent, acknowledged, rejected, conflicted and unknown-outcome states. A timeout is an unknown outcome, not proof that the server did not commit; clients must query by idempotency key before retrying a write.
+
+### 13.6 Backup and restore acceptance
+
+A future persistence adapter must pass, at minimum:
+- export/import round-trip with record counts and digest equality;
+- restore into an isolated empty target;
+- verification that revision parents and audit references remain resolvable;
+- interrupted backup and interrupted restore tests;
+- duplicate replay and idempotency tests;
+- conflict preservation and reviewer-resolution tests;
+- authorization denial tests for restricted records;
+- point-in-time recovery evidence with a stated recovery-point and recovery-time objective.
+
+An in-memory index, local file cache or Git commit alone is not described as a qualified SF-001 durable database.
+
+### 13.7 Acceptance matrix
+
+| ID | Requirement | Minimum evidence |
+|---|---|---|
+| SYNC-01 | Exact-version pull | Test proves requested revision is returned unchanged |
+| SYNC-02 | Stale cache labeling | Test proves stale state and checkpoint are visible |
+| SYNC-03 | Idempotent draft push | Same key/request yields one proposal |
+| SYNC-04 | Key misuse rejection | Same key/different payload is rejected |
+| SYNC-05 | Optimistic concurrency | Parent-version mismatch creates a conflict |
+| SYNC-06 | No silent overwrite | Both revisions remain addressable after conflict |
+| SYNC-07 | Independent approval | Proposer cannot approve own draft |
+| SYNC-08 | Offline replay | Retry after timeout queries idempotency result before resubmission |
+| SYNC-09 | Backup/restore | Restored counts, digests, ancestry and audit links verify |
+| SYNC-10 | Restricted access | Unauthorized pull reveals no protected content |
+
+**Current maturity:** L2 specification. No synchronization endpoint, persistent queue, backup service, independent reviewer service or production storage integration is claimed.
