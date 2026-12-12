@@ -70,6 +70,14 @@ A push-triggered GitHub Actions run was observed for commit 17e4131036bec7bc3f5d
 - The GitHub Actions run state after these fixes remains unverified; a new completed run must be observed.
 - The workflow install reported one moderate-severity npm audit finding. Its package/advisory details have not yet been investigated; do not run force upgrades without dependency impact review.
 
+## Additional kickoff deliverables
+
+- [x] Arithmetic Verification Contract 001 added and indexed.
+- [x] SETA VERA Provenance and Preservation Contract 001 added and indexed.
+- [x] Two strict-schema compile errors found in hosted workflow logs and patched in the capability-grant and task-envelope schemas.
+- [ ] Re-run/observe CI after the schema patches; no post-fix green status is claimed.
+- [ ] Investigate the moderate npm audit finding from the workflow install without force-upgrading dependencies.
+
 ## Carryover
 
 Unfinished work is retained for the next continuation block and Sprint 005. Do not mark a workstream complete without a committed artifact and its acceptance evidence.
