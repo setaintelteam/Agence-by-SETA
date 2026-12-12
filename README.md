@@ -94,7 +94,7 @@ A maturity claim must link to evidence (commit, test output, integration record,
 |---|---|---|
 | Task Envelope v1 specification | L2 | Versioned contract and JSON Schema committed. |
 | Task Envelope validator | L3 | Dependency-free Node.js implementation committed. |
-| Task Envelope tests | L3 | 14 envelope tests passed in a local Node.js v22.16.0 harness; hosted CI status must be checked separately. |
+| Task Envelope tests | L4 | Hosted Node test workflow passed in commit `94e8296237af42a46760f15310d0730bd8f9725a`; 124 tests passed, 0 failed across the repository test suite. |
 | Task lifecycle state machine | L3 | Deterministic transition helper and tests committed. |
 | console.seta local API | L4 (local development slice) | Repository test evidence exists; production identity, durable storage, UI, and dispatch remain unimplemented. |
 | Agence reference architecture | L2 | Logical components and adapter contract documented. |
@@ -102,8 +102,8 @@ A maturity claim must link to evidence (commit, test output, integration record,
 | TRINE / TRIKA | L1–L2 | Proposed baselines and reference package; compiler/runtime claims require independent build evidence. |
 | SETA-VH-001 | L3 source / unverified | Simulation-only; no physical hardware claims. |
 | SF-001 | L2 | Ledger and backend qualification requirements documented; durable persistence unverified. |
-| Agence Book-OS | L1–L2 | Architecture documentation exists; provider registry, model routing, universal skill discovery, and archive execution require implementation and tests. |
-| SETA ARK-001 | L1–L2 | Preliminary mechanical, biological, archive, BOM, book-catalogue, and Agence integration documents committed; no physical prototype or preservation qualification exists. |
+| Agence Book-OS | L3 (local read-only slice) | Twelve schema-validated packages, local registry/search, policy-gated PULL, and path/size checks have source and hosted test evidence. Remote PUSH/SYNC, signature verification, model routing, skill execution and production remain open. |
+| Arithmetic worksheet/reference engine | L3 | Offline deterministic worksheet evaluator and bounded BigInt exact-integer reference engine have source and hosted test evidence; no quantum hardware or scientific efficacy claim. |\n| SETA ARK-001 | L1–L2 | Preliminary mechanical, biological, archive, BOM, book-catalogue, and Agence integration documents committed; no physical prototype or preservation qualification exists. |
 
 ## Contribution and change control
 
