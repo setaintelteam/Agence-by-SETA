@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:saidrsads:animal-profile:1.0.0",
+  "title": "SAIDR Animal Profile 1.0.0",
+  "description": "Pseudonymous, minimum-necessary profile for voluntary animal research. Synthetic test data only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "animal_ref",
+    "species",
+    "profile_status",
+    "care_context",
+    "welfare_constraints",
+    "data_policy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "animal_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[A-Z0-9][A-Z0-9._:-]+$"
+    },
+    "species": {
+      "type": "string",
+      "enum": [
+        "dog",
+        "cat",
+        "horse",
+        "bird",
+        "other"
+      ]
+    },
+    "species_description": {
+      "type": "string",
+      "minLength": 0,
+      "maxLength": 120
+    },
+    "profile_status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "paused",
+        "retired"
+      ]
+    },
+    "care_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_handler_ref",
+        "veterinary_contact_recorded"
+      ],
+      "properties": {
+        "primary_handler_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "veterinary_contact_recorded": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "welfare_constraints": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "voluntary_participation",
+          "no_aversive_methods",
+          "stop_on_disengagement",
+          "no_food_or_water_deprivation",
+          "no_invasive_devices",
+          "handler_supervision"
+        ]
+      }
+    },
+    "data_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "location_sharing",
+        "retention_class",
+        "pseudonymous"
+      ],
+      "properties": {
+        "location_sharing": {
+          "type": "string",
+          "enum": [
+            "disabled",
+            "coarse_only"
+          ]
+        },
+        "retention_class": {
+          "type": "string",
+          "enum": [
+            "short_term",
+            "research_review",
+            "user_defined"
+          ]
+        },
+        "pseudonymous": {
+          "const": true
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "synthetic_data": {
+      "type": "boolean"
+    }
+  }
+}

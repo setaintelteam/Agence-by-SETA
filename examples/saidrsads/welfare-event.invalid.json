@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "welfare_event_id": "WELFARE-SYNTH-001",
+  "session_id": "SESSION-SYNTH-001",
+  "animal_ref": "ANIMAL-SYNTH-001",
+  "occurred_at": "2026-12-12T12:08:00Z",
+  "event_type": "animal_disengaged",
+  "observed_signs": [
+    "Animal moved away from the activity area."
+  ],
+  "action_taken": "continue_session",
+  "review_status": "handler_reviewed",
+  "recorded_by": "HANDLER-SYNTH-001",
+  "follow_up_notes": "Session ended without further prompting.",
+  "synthetic_data": true
+}

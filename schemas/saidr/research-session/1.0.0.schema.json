@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:saidrsads:research-session:1.0.0",
+  "title": "SAIDR Research Session 1.0.0",
+  "description": "Handler-supervised, voluntary session record. Does not authorize field deployment.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "session_id",
+    "animal_ref",
+    "handler_ref",
+    "protocol_ref",
+    "started_at",
+    "session_state",
+    "participation_state",
+    "environment_class",
+    "welfare_check"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "animal_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "handler_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "protocol_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ended_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "session_state": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "in_progress",
+        "paused",
+        "completed",
+        "stopped"
+      ]
+    },
+    "participation_state": {
+      "type": "string",
+      "enum": [
+        "invited",
+        "engaged_voluntarily",
+        "paused",
+        "disengaged",
+        "stopped_welfare",
+        "completed"
+      ]
+    },
+    "environment_class": {
+      "type": "string",
+      "enum": [
+        "familiar_indoor",
+        "familiar_outdoor",
+        "supervised_training_area",
+        "other_assessed_safe"
+      ]
+    },
+    "welfare_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pre_session_completed",
+        "stop_conditions_reviewed"
+      ],
+      "properties": {
+        "pre_session_completed": {
+          "type": "boolean"
+        },
+        "stop_conditions_reviewed": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 500
+    },
+    "synthetic_data": {
+      "type": "boolean"
+    }
+  }
+}

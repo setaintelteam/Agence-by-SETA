@@ -9,13 +9,18 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - "src/task-envelope/**"
+      - "src/saidr-sads/**"
       - "src/console/**"
       - "console/**"
       - "schemas/task-envelope/**"
       - "schemas/operation-registry/**"
+      - "schemas/saidr/**"
+      - "schemas/sads/**"
+      - "examples/saidrsads/**"
       - "examples/task-envelope/**"
       - "examples/operation-registry/**"
       - "tests/task-envelope/**"
+      - "tests/saidr-sads/**"
       - "schemas/provider-adapter/**"
       - "examples/provider-adapter/**"
       - "tests/provider-adapter/**"
@@ -41,5 +46,7 @@ jobs:
         run: npm run validate:schema
       - name: Validate operation registry JSON Schema Draft 2020-12
         run: npm run validate:registry
+      - name: Validate SAIDR and SADS JSON Schemas Draft 2020-12
+        run: npm run validate:saidrsads
       - name: Run task-envelope and lifecycle tests
         run: npm test

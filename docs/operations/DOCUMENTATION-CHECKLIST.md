@@ -194,3 +194,41 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Obtain successful hosted CI evidence for the aggregate suite.
 
 **Boundary:** semantic validation does not authenticate identities, verify signatures, establish grant/approval authority, check authoritative revocation, or provide durable audit. It is not a production authorization boundary.
+
+
+## J. SAIDR-001 and SADS-001 — animal intelligence research and defensive support
+
+- [x] SAIDR-001 research scope, operating model, non-goals, subsystem register, evidence rules, and acceptance criteria documented — `specs/sreek-forces/SAIDR-001.md`.
+- [x] SADS-001 defensive support architecture, alert contract, hardware boundaries, failure modes, privacy, and acceptance criteria documented — `specs/sreek-forces/SADS-001.md`.
+- [x] Animal welfare and voluntary participation policy drafted — `docs/governance/SAIDR-WELFARE-PROTOCOL-001.md`.
+- [x] SETA/Agence/ATLAS/SF-001 integration boundaries and proposed data envelopes documented — `docs/architecture/SAIDR-SADS-INTEGRATION-001.md`.
+- [x] Documentation-first R&D roadmap and gated release sequence documented — `docs/operations/SAIDR-SADS-R&D-ROADMAP-001.md`.
+- [x] Requirements traceability matrix drafted with unique IDs, source sections, verification methods, evidence, and independent-review questions — `docs/governance/SAIDR-SADS-REQUIREMENTS-TRACEABILITY-001.md`.
+- [ ] Independent veterinary/qualified behavior review of welfare and wearable requirements.
+- [x] Five versioned JSON Schemas authored for animal profile, research session, observation, welfare event, and defensive alert — `schemas/saidr/` and `schemas/sads/`.
+- [x] Five positive and five negative synthetic fixtures authored — `examples/saidrsads/`; no real animal or location data.
+- [x] Dedicated Ajv Draft 2020-12 validation script added — `scripts/validate-saidr-sads-schemas.mjs`; available as `npm run validate:saidrsads` and included in `npm run validate:all`.
+- [x] Dedicated validator executed successfully in GitHub Actions on commit `57de0cbf3afb47caead11e2f9226a9c0892913b0`: all five schemas and ten synthetic fixture checks passed.
+- [x] Initial process-local synthetic-only recorder and 12 unit tests added — `src/saidr-sads/recorder.mjs`, `tests/saidr-sads/recorder.test.mjs`; all 12 recorder tests passed in GitHub Actions on commit `4cebfe7a141887dc10547f5ec4a6fd558ad9be32`.
+- [ ] Complete local review/export UX, persistence policy, and broader deterministic test coverage; current recorder is in-memory only and accepts synthetic fixtures only.
+- [ ] Security/privacy review, including location access, retention, and agent scopes.
+- [ ] Manufacturer/device evaluation; no purchase or animal-worn test until separately approved.
+- [ ] Separate written field-research authorization and applicable ethics/regulatory determination.
+
+**Acceptance:** documentation is reviewed; all data contracts are versioned and tested; welfare and privacy gates are satisfied; software agents remain read-only; physical evaluation is separately authorized. No hardware or field deployment is implied by the checked documentation items.
+
+**Mandatory boundary:** no autonomous animal dispatch, attack/pursuit/confrontation training, aversive stimulation, invasive interface, or unsupported interpretation of animal behavior. A welfare concern blocks testing regardless of technical progress.
+
+
+## Sprint 004 tracking — SAIDR/SADS software foundation
+
+- [x] Sprint 004 plan and execution log opened — formal window proposed for 2027-01-07 through 2027-01-20.
+- [ ] S4-A requirements traceability and welfare review accepted.
+- [x] S4-B versioned schemas and synthetic fixtures pass validation — GitHub Actions evidence on commit `57de0cbf3afb47caead11e2f9226a9c0892913b0`.
+- [ ] S4-C local software-only observation prototype passes tests.
+- [ ] S4-D defensive alert and recovery scenarios pass deterministic tests.
+- [ ] S4-E read-only agent permissions and location privacy tests pass.
+- [ ] Independent welfare, security, and technical review findings recorded.
+- [ ] Sprint review and carryovers documented.
+
+**Boundary:** Sprint 004 is planned, not started. Preparation documents do not count as implementation evidence. No hardware purchase, animal-worn test, field trial, autonomous dispatch, or production integration is authorized.

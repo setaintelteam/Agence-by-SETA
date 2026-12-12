@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:saidrsads:welfare-event:1.0.0",
+  "title": "SAIDR Welfare Event 1.0.0",
+  "description": "Records a welfare pause, disengagement, or stop. Not a veterinary diagnosis.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "welfare_event_id",
+    "session_id",
+    "animal_ref",
+    "occurred_at",
+    "event_type",
+    "observed_signs",
+    "action_taken",
+    "review_status",
+    "recorded_by"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "welfare_event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "animal_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "pause_requested",
+        "animal_disengaged",
+        "stop_work",
+        "equipment_discomfort",
+        "environmental_concern",
+        "injury_or_illness_concern",
+        "other"
+      ]
+    },
+    "observed_signs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 300
+      }
+    },
+    "action_taken": {
+      "type": "string",
+      "enum": [
+        "session_paused",
+        "session_stopped",
+        "equipment_removed",
+        "moved_to_safe_area",
+        "veterinary_advice_sought",
+        "other_safe_action"
+      ]
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "handler_reviewed",
+        "professional_review_needed",
+        "professional_reviewed",
+        "open"
+      ]
+    },
+    "recorded_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "follow_up_notes": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "diagnosis": {
+      "not": {}
+    },
+    "synthetic_data": {
+      "type": "boolean"
+    }
+  }
+}

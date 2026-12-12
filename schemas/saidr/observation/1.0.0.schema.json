@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:saidrsads:observation:1.0.0",
+  "title": "SAIDR Observation 1.0.0",
+  "description": "Directly observed behavior separated from interpretation and hypothesis.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "session_id",
+    "occurred_at",
+    "animal_ref",
+    "observer_ref",
+    "observation_domain",
+    "direct_observation",
+    "evidence_class",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "animal_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "observer_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "observation_domain": {
+      "type": "string",
+      "enum": [
+        "olfaction",
+        "sensory_behavior",
+        "learning",
+        "choice",
+        "communication",
+        "environment",
+        "navigation",
+        "other"
+      ]
+    },
+    "direct_observation": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 2000
+    },
+    "handler_interpretation": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "research_hypothesis": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "evidence_class": {
+      "type": "string",
+      "enum": [
+        "OBSERVED",
+        "MEASURED",
+        "REPEATED",
+        "VERIFIED",
+        "MODELED",
+        "HYPOTHESIS",
+        "UNRESOLVED"
+      ]
+    },
+    "environment_measurements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "metric",
+          "value",
+          "unit",
+          "measured_at",
+          "source_ref",
+          "calibration_status"
+        ],
+        "properties": {
+          "metric": {
+            "type": "string",
+            "enum": [
+              "temperature",
+              "humidity",
+              "air_quality_index",
+              "particulate_matter",
+              "ambient_noise",
+              "other"
+            ]
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "measured_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "source_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "calibration_status": {
+            "type": "string",
+            "enum": [
+              "current",
+              "expired",
+              "unknown",
+              "not_applicable"
+            ]
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recorded_by",
+        "recorded_at",
+        "source_type"
+      ],
+      "properties": {
+        "recorded_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "handler_observation",
+            "instrument",
+            "reviewed_import"
+          ]
+        }
+      }
+    },
+    "location_precision": {
+      "type": "string",
+      "enum": [
+        "none",
+        "coarse_area"
+      ]
+    },
+    "synthetic_data": {
+      "type": "boolean"
+    }
+  }
+}
