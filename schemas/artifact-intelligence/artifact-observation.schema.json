@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.invalid/schemas/artifact-intelligence/artifact-observation.schema.json",
+  "title": "SETA Artifact Observation",
+  "description": "Evidence-first observation record. This schema does not authenticate artifacts or establish inscription readings.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "case_id", "observation_id", "evidence_class", "description", "source_region", "confidence_status"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "case_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "observation_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "evidence_class": { "enum": ["O", "E", "I", "H", "C", "R", "V"] },
+    "description": { "type": "string", "minLength": 1, "maxLength": 4000 },
+    "source_region": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coordinate_space"],
+      "properties": {
+        "coordinate_space": { "enum": ["original_image_pixels", "normalized_0_1", "unknown"] },
+        "x": { "type": "number", "minimum": 0 },
+        "y": { "type": "number", "minimum": 0 },
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": "number" },
+        "unit": { "enum": ["px", "degree", "ratio", "mm", "cm", "m", "unknown"] },
+        "method": { "type": "string", "maxLength": 1000 },
+        "scale_calibrated": { "type": "boolean" }
+      }
+    },
+    "hypothesis_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 128 },
+      "uniqueItems": true
+    },
+    "confidence_status": { "enum": ["supported", "tentative", "indeterminate", "contradicted"] },
+    "confidence_value": { "type": "number", "minimum": 0, "maximum": 1 },
+    "confidence_method": { "type": "string", "maxLength": 1000 },
+    "alternatives": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 1000 }
+    },
+    "review_status": { "enum": ["unreviewed", "peer_reviewed", "independently_verified"] },
+    "review_reference": { "type": "string", "maxLength": 2048 }
+  }
+}
