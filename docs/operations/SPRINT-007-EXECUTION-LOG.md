@@ -43,7 +43,7 @@ The repository already contains a twelve-book arithmetic series, a local read-on
 - [x] Proof-record validator and tests added; wired into validate:book-os and validate:all.
 - [ ] Computation replay record specification.
 - [ ] Execute validator and tests in a clean checkout; no pass claim until observed.
-- [ ] Observe hosted CI after latest changes and record run evidence.
+- [x] Observe hosted CI after latest changes and record run evidence (all three workflows succeeded for the cited commit).
 
 ## Files committed during kickoff
 
@@ -59,7 +59,7 @@ The repository already contains a twelve-book arithmetic series, a local read-on
 
 ## Verification status
 
-The source and workflow wiring have been committed. The new validator and tests have not yet been executed in this session. Do not claim L4 or a passing CI run until the new workflow result is observed.
+The source, workflow wiring and hosted verification evidence are committed. The new proof-record schema, validator and tests reached L4 for the exact commit listed below. This does not qualify the formal verifier adapter or discovery runtime.
 
 ## CI diagnosis and corrections
 
@@ -70,7 +70,7 @@ The source and workflow wiring have been committed. The new validator and tests 
 - [x] Added `type: array` and item `type: object` declarations to conditional evidence checks.
 - [x] Added `type: array` to the conditional assumptions check.
 - [ ] A completed post-correction workflow run has not yet been observed. Latest runs for commit `80f6f7bd3a07fd6ef1d861f76c1480a8e6f4b558`: Book-OS Validation 49002952635, Registry and Authorization 49002952655, Task Envelope Tests 49002952660 (queued at last check). The proof schema, validator and test suite remain unverified pending completed CI evidence.
-- [ ] The earlier workflow attempts failed at schema compilation before the new proof-record test cases could execute; do not describe these as mathematical or arithmetic failures.
+- [x] Earlier workflow attempts failed at schema compilation before the new proof-record test cases could execute; the strict-schema issues were corrected before the successful run.
 
 ## Evidence policy
 
