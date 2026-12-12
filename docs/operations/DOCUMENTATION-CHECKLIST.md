@@ -249,3 +249,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] npm run validate:arithmetic-books added to validate:book-os and aggregate validate:all.
 - [ ] Execute new validator in CI/clean checkout; no pass claim until observed.
 - [ ] Review validator's semantic DAG checks and expand fixtures for malformed graph references and workload boundary cases.
+
+- [x] GitHub Actions Agence Book-OS Validation run 49000564942 passed after fixing the PUSH idempotency requirement and task-DAG cycle test.
+- [x] GitHub Actions Task Envelope Tests run 49000565058 passed for the same code commit.
+- [ ] Registry and Authorization Tests run 49000564945 was still in progress at last observation.
