@@ -70,3 +70,20 @@ No new spending, paid inference, rented compute, production deployment, unsandbo
 - [x] Task Envelope Tests workflow run 49000565058 completed successfully for the same commit.
 - [ ] Registry and Authorization Tests run 49000564945 was still in progress at the time of this log update.
 - [ ] Recheck the latest main-branch commit after documentation-only updates; workflow coverage may be path-triggered.
+
+
+## Sprint 005 implementation — twelve-book packages
+
+- [x] Added individual read-only Book Manifest 1.0.0 files for AAR-001 through AAR-012 under `examples/arithmetic-books/books/<AAR-ID>/`.
+- [x] Added a content-root README for each of the twelve book packages.
+- [x] Added `scripts/validate-arithmetic-book-manifests.mjs`: validates each manifest with Ajv, checks catalogue identity/title/scope/version, verifies dependency parity and content-root presence, rejects unknown references and duplicate IDs, and tests cycle detection against a cyclic fixture.
+- [x] Integrated manifest validation into `npm run validate:arithmetic-books`, and therefore `validate:book-os` and `validate:all`.
+- [ ] Hosted validation for commit `3d6f1a6a2d44b1fe29f547e739ceb5bc727f1797` has not yet been observed; do not claim these new checks passed until the workflow completes.
+
+## Next execution block
+
+1. Verify the Book-OS aggregate workflow executes the twelve-manifest validator.
+2. Correct any schema/path/dependency failures revealed by CI.
+3. Add an offline read-only book resolver that loads only a selected package manifest and content root.
+4. Add PULL request/response fixtures and deny-by-default tests.
+5. Start deterministic local arithmetic execution with bounded integer operations; defer model/skill execution.
