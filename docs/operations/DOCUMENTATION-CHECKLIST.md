@@ -244,3 +244,8 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Book interchange request envelope schema 1.0.0 added; validator/fixtures remain open.
 - [x] Research simulation workload manifest schema 1.0.0 added; semantic DAG validation/fixtures remain open.
 - [x] Twelve-book arithmetic catalogue fixture added; individual book packages/manifests remain open.
+
+- [x] Arithmetic book contract validator added for interchange/workload schema fixtures and catalogue integrity.
+- [x] npm run validate:arithmetic-books added to validate:book-os and aggregate validate:all.
+- [ ] Execute new validator in CI/clean checkout; no pass claim until observed.
+- [ ] Review validator's semantic DAG checks and expand fixtures for malformed graph references and workload boundary cases.
