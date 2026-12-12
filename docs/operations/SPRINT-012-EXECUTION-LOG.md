@@ -12,10 +12,12 @@
 - [x] Added sprint plan and execution log.
 
 ## Verification pending
-- [ ] Manifest schema validation.
-- [ ] Worksheet schema/runtime validation.
-- [ ] Expected output checks and invalid-input tests.
-- [ ] Aggregate Book-OS validation.
+- [x] Added a validator for both portable manifests using the existing Book Manifest 1.0.0 schema.
+- [x] Checked read-only defaults, required-but-unconfigured signatures, pending provenance and declared dependencies.
+- [x] Validated both worksheets against the existing JSON Schema and runtime.
+- [x] Added deterministic expected-output checks (25% and 90%) and invalid-input rejection checks.
+- [x] Added validate:living-books to the Book-OS aggregate validation chain.
+- [x] Indexed both manifests, worksheets and validator in docs/README.md.
 - [ ] Hosted CI evidence for final branch head.
 
 ## Evidence and trust notes
