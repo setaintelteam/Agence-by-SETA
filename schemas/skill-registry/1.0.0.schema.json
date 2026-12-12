@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:skill-registry-record:1.0.0",
+  "title": "Agence Skill Registry Record 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record_version", "skill_id", "version", "source", "license", "requested_capabilities", "network_egress", "data_classes", "side_effect_class", "sandbox", "lifecycle_state"],
+  "properties": {
+    "record_version": { "const": "1.0.0" },
+    "skill_id": { "type": "string", "pattern": "^[a-z][a-z0-9._-]{2,99}$" },
+    "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "reference", "revision"],
+      "properties": {
+        "kind": { "enum": ["git", "package_registry", "internal", "user_submission"] },
+        "reference": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "revision": { "type": ["string", "null"], "maxLength": 200 }
+      }
+    },
+    "license": {
+      "type": "object", "additionalProperties": false,
+      "required": ["identifier", "review_status"],
+      "properties": {
+        "identifier": { "type": ["string", "null"], "maxLength": 200 },
+        "review_status": { "enum": ["review_required", "approved", "restricted", "unknown"] }
+      }
+    },
+    "requested_capabilities": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9._:-]{1,99}$" } },
+    "network_egress": { "type": "array", "uniqueItems": true, "items": { "type": "string", "maxLength": 253 } },
+    "data_classes": { "type": "array", "uniqueItems": true, "items": { "enum": ["public", "internal", "confidential", "restricted"] } },
+    "side_effect_class": { "enum": ["read_only", "reversible_write", "irreversible_write"] },
+    "sandbox": {
+      "type": "object", "additionalProperties": false,
+      "required": ["profile", "network_default", "filesystem_default", "max_runtime_seconds"],
+      "properties": {
+        "profile": { "enum": ["metadata_only", "static_analysis", "isolated_test", "approved_runtime"] },
+        "network_default": { "enum": ["deny", "allowlist_only"] },
+        "filesystem_default": { "enum": ["read_only", "ephemeral_workspace", "none"] },
+        "max_runtime_seconds": { "type": "integer", "minimum": 1, "maximum": 3600 }
+      }
+    },
+    "lifecycle_state": { "enum": ["discovered", "quarantined", "review_required", "tested", "approved", "suspended", "retired"] },
+    "test_evidence_ref": { "type": ["string", "null"], "maxLength": 1000 }
+  }
+}
