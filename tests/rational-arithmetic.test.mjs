@@ -40,6 +40,7 @@ test("converts compatible units with exact rational scales", () => {
 });
 test("rejects unknown and incompatible units", () => {
   assert.throws(()=>convertQuantity({value:"1",unit:"parsec"},"m"),{code:"UNKNOWN_UNIT"});
+  assert.throws(()=>convertQuantity({value:"1",unit:"__proto__"},"m"),{code:"UNKNOWN_UNIT"});
   assert.throws(()=>convertQuantity({value:"1",unit:"m"},"s"),{code:"DIMENSION_MISMATCH"});
 });
 test("does not mutate input quantities", () => {
