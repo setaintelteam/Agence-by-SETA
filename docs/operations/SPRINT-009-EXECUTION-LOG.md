@@ -48,3 +48,17 @@ Sprint 008 had a computation replay schema and validator, but its example was ex
 7. Evidence-grounded cellular aging, cancer and peptide/protein model cards with synthetic/licensed datasets and uncertainty.
 
 No background process is implied; work continues when the user returns or an explicitly configured automation is active.
+
+## Hosted CI evidence
+
+The following three workflows completed successfully for code commit 69a3c33590806b943deddf94067d42aab5579d29, which includes the replay runtime, task graph runtime, schemas, examples, tests and aggregate validation wiring:
+
+- [x] Agence Book-OS Validation run 49005132352 — success; aggregate validation step succeeded.
+- [x] Registry and Authorization Tests run 49005132308 — success.
+- [x] Task Envelope Tests run 49005132370 — success.
+
+Earlier implementation checkpoints also passed:
+- [x] Replay validator commit 9d78210425397995e5ae4992316e57b7fc9d1f33: Book-OS run 49004947884 — success.
+- [x] Task-engine test commit a26a641aaccc13740f54d0647f9203977d1d60a0: Book-OS run 49005047108 — success.
+
+**Verified scope:** local deterministic worksheet replay and bounded in-memory task graph for the committed test fixtures. These CI runs do not qualify durable storage, remote execution, hard preemptive timeouts, clinical validity or formal theorem proving.
