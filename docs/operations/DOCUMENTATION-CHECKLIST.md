@@ -381,7 +381,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Add file-based artifact analysis CLI and connect decoded pixels to multi-scale feature analysis.
 - [x] Add PNG decoder tests for grayscale, RGB, filtering, CRC, unsupported formats and bounds.
 - [x] Include PNG tests in `npm run validate:svpe` and Book-OS aggregate validation.
-- [ ] Run the new test suite in hosted CI and verify all cases pass.
+- [x] Run hosted CI: 177 tests passed, 0 failed on the updated PNG intake commit (workflow runs 444 and 343).
 - [ ] Add JPEG, HEIC and EXIF-orientation support through separately tested adapters.
 - [ ] Add ICC/gamma-aware color conversion and perceptual blur/glare quality estimates.
 - [ ] Add source case manifest, region coordinates and transform provenance.
