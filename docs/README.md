@@ -9,7 +9,10 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 002 plan](operations/SPRINT-002-PLAN.md)
 - [Sprint 002 execution log](operations/SPRINT-002-EXECUTION-LOG.md)
 
-## SETA Vitalistics, Predictive Arithmetic and ARK Online
+## SETA Arithmetic, Vitalistics and ARK Online
+- [SETA Multilingual Arithmetic Books 001](../specs/arithmetic/SETA-MULTILINGUAL-ARITHMETIC-BOOKS-001.md)
+- [SETA Mechanical and Paper Calculator 001](../specs/arithmetic/SETA-MECHANICAL-CALCULATOR-001.md)
+- [SETA Arithmetic Glossary 4LANG 001](../specs/arithmetic/SETA-ARITHMETIC-GLOSSARY-4LANG-001.md)
 - [SETA Predictive Arithmetic v1.0](../specs/prediction/SETA-PREDICTIVE-ARITHMETIC-001.md)
 - [ARK-ONLINE-001 — Online Arithmetic Book Environment](architecture/ARK-ONLINE-001.md)
 - [ARK-ONLINE-ACCESS-CONTROL-001 — Pull, Push and Book Governance](governance/ARK-ONLINE-ACCESS-CONTROL-001.md)
