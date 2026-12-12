@@ -82,3 +82,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [A03 ARK book record](../examples/ark-online/a03-book-record-1.0.0.json)
 - [A04 ARK book record](../examples/ark-online/a04-book-record-1.0.0.json)
 - [A03/A04 catalogue-to-Markdown integration tests](../tests/ark-online/arithmetic-book-retrieval.test.mjs)
+
+
+### Book review, provenance and rights governance
+- [Book edition review and publication governance](governance/BOOK-EDITION-REVIEW-AND-PUBLICATION-001.md)
+- [Source and rights register template](../books/templates/source-and-rights-register-template.md)
