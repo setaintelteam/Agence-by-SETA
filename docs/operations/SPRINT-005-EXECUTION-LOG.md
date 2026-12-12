@@ -87,3 +87,28 @@ No new spending, paid inference, rented compute, production deployment, unsandbo
 3. Add an offline read-only book resolver that loads only a selected package manifest and content root.
 4. Add PULL request/response fixtures and deny-by-default tests.
 5. Start deterministic local arithmetic execution with bounded integer operations; defer model/skill execution.
+
+
+## Sprint 005 — verified package runtime and arithmetic implementation
+
+- [x] Twelve-book package manifests and content roots created for AAR-001 through AAR-012.
+- [x] Corrected manifest validator to use the canonical `book.manifest.json` layout and lowercase catalogue IDs.
+- [x] Agence Book-OS Validation run 49001129626 completed successfully for commit `94df108b8dd972dc9c4f6872a50b43f459ee3e2f`; all twelve manifests, catalogue metadata, content roots, dependency references and cycle checks passed.
+- [x] Existing Task Envelope Tests run 49001129628 completed successfully; 117 Node tests passed, zero failed.
+- [x] Registry and Authorization Tests run 49001129645 completed successfully.
+- [x] Corrected an existing Book Registry test import path after CI exposed the unresolved module path.
+- [x] Added `src/book-runtime/resolve-book.mjs`: schema-validates a local manifest, rejects unsupported versions and content-root traversal, bounds the README index, and always returns inert read-only/unverified status.
+- [x] Added Book Runtime tests for successful read-only loading, unsupported version rejection and content-root traversal rejection.
+- [x] Added `src/arithmetic/reference-engine.mjs`: bounded BigInt exact-integer add/subtract/multiply/divide, canonical string operands and explicit truncation-toward-zero quotient/remainder semantics.
+- [x] Added arithmetic tests and Integer Reference Engine Contract 001.
+- [ ] Hosted CI for resolver and integer-engine commits is not yet confirmed; await runs for the latest source commits.
+
+## Remaining Sprint 005 priorities
+
+1. Verify the newest Book-OS and Node test workflows after the resolver and arithmetic engine additions.
+2. Extend exact arithmetic with balanced-ternary encode/decode vectors and TAM boundary definitions.
+3. Implement local PULL request handling with explicit read-only scope and stable response envelopes.
+4. Add scheduler task/checkpoint/retry/cancel contracts and deterministic local runner.
+5. Add model cards and synthetic-only longevity/cancer/peptide fixtures with uncertainty and provenance.
+6. Add Hugging Face read-only metadata discovery and license/revision gating; no paid inference.
+7. Carry unresolved remote PULL/PUSH/SYNC, sandbox, SETA VERA and production trust work into Sprint 006 if not completed.
