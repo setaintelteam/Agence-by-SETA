@@ -17,10 +17,11 @@ function assertImage(image) {
 }
 
 function stats(values) {
-  const n = values.length;
-  const mean = values.reduce((a,b)=>a+b,0)/n;
-  const variance = values.reduce((a,v)=>a+(v-mean)**2,0)/n;
-  return { mean, standard_deviation: Math.sqrt(variance), min: Math.min(...values), max: Math.max(...values) };
+  let sum=0,min=Infinity,max=-Infinity;
+  for(const v of values){sum+=v;if(v<min)min=v;if(v>max)max=v;}
+  const mean=sum/values.length;
+  let squared=0;for(const v of values)squared+=(v-mean)**2;
+  return {mean,standard_deviation:Math.sqrt(squared/values.length),min,max};
 }
 
 function downsample(image) {
@@ -40,22 +41,24 @@ function downsample(image) {
 function analyzeLevel(image, level) {
   const histogram=new Array(16).fill(0);
   for(const v of image.pixels) histogram[Math.min(15,Math.floor(v/16))]++;
-  const gx=[],gy=[],magnitudes=[],orientationBins=new Array(8).fill(0);
-  let edgeCount=0;
+  const orientationBins=new Array(8).fill(0);
+  let edgeCount=0,gradientSum=0,gradientMax=0,gradientSquareSum=0,gradientCount=0;
   for(let y=1;y<image.height-1;y++) for(let x=1;x<image.width-1;x++) {
-    const p=image.pixels, w=image.width, i=y*w+x;
+    const p=image.pixels,w=image.width,i=y*w+x;
     const sx=-p[i-w-1]+p[i-w+1]-2*p[i-1]+2*p[i+1]-p[i+w-1]+p[i+w+1];
     const sy=-p[i-w-1]-2*p[i-w]-p[i-w+1]+p[i+w-1]+2*p[i+w]+p[i+w+1];
     const mag=Math.hypot(sx,sy);
-    gx.push(sx); gy.push(sy); magnitudes.push(mag);
-    if(mag>=160) { edgeCount++; const angle=(Math.atan2(sy,sx)+Math.PI)%(Math.PI); orientationBins[Math.min(7,Math.floor(angle/Math.PI*8))]++; }
+    gradientSum+=mag;gradientSquareSum+=mag*mag;gradientCount++;
+    if(mag>gradientMax)gradientMax=mag;
+    if(mag>=160){edgeCount++;const angle=(Math.atan2(sy,sx)+Math.PI)%(Math.PI);orientationBins[Math.min(7,Math.floor(angle/Math.PI*8))]++;}
   }
-  const pixelStats=stats(image.pixels), magStats=magnitudes.length?stats(magnitudes):{mean:0,standard_deviation:0,min:0,max:0};
-  const interior=Math.max(1,magnitudes.length);
+  const meanMagnitude=gradientCount?gradientSum/gradientCount:0;
+  const magnitudeStd=gradientCount?Math.sqrt(Math.max(0,gradientSquareSum/gradientCount-meanMagnitude**2)):0;
+  const interior=Math.max(1,gradientCount);
   return {
     level,width:image.width,height:image.height,
     intensity:{...pixelStats,histogram_16_bins:histogram},
-    gradients:{mean_magnitude:magStats.mean,max_magnitude:magStats.max,edge_density:edgeCount/interior,
+    gradients:{mean_magnitude:meanMagnitude,mean_magnitude_standard_deviation:magnitudeStd,max_magnitude:gradientMax,edge_density:edgeCount/interior,
       orientation_histogram_8_bins:orientationBins},
     coordinate_space:"level_image_pixels"
   };
