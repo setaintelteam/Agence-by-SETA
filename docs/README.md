@@ -7,6 +7,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 007 plan — proof records and continuous discovery](operations/SPRINT-007-PLAN.md)
 - [Sprint 007 execution log](operations/SPRINT-007-EXECUTION-LOG.md)
 - [Sprint 008 plan — computation replay and proof execution](operations/SPRINT-008-PLAN.md)
+- [Sprint 008 execution log](operations/SPRINT-008-EXECUTION-LOG.md)
 - [Sprint 006 plan — arithmetic worksheet and book runtime integration](operations/SPRINT-006-PLAN.md)
 - [Sprint 006 execution log — offline arithmetic worksheet and book runtime](operations/SPRINT-006-EXECUTION-LOG.md)
 - [Sprint 001 plan](operations/SPRINT-001-PLAN.md)
