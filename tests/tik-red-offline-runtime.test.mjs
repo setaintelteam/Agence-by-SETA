@@ -27,7 +27,7 @@ test("unsupported or sensitive label is rejected", () => {
 });
 test("task compensation preserves disclosed participant net", () => {
   const task = calculateTaskCompensation({ taskId: "task.demo-001", category: "caption_correction", description: "Correct synthetic captions", grossMinor: 1250, platformFeeMinor: 100, setaVeraAllocationMinor: 50, allocationDisclosed: true, estimatedMinutes: 20 });
-  assert.equal(task.participant_net_minor, 1100);
+  assert.equal(task.participant_net_minor, 1250);
   assert.equal(task.human_review_required, true);
 });
 test("SETA VERA allocation cannot be hidden", () => {
@@ -36,6 +36,7 @@ test("SETA VERA allocation cannot be hidden", () => {
 test("sexual/intimate work category cannot be created", () => {
   assert.throws(() => calculateTaskCompensation({ taskId: "task.demo-003", category: "sexual_activity", description: "Not an allowed task", grossMinor: 1000, estimatedMinutes: 10 }));
 });
-test("fees cannot exceed gross compensation", () => {
-  assert.throws(() => calculateTaskCompensation({ taskId: "task.demo-004", category: "accessibility_review", description: "Review synthetic transcript", grossMinor: 100, platformFeeMinor: 101, estimatedMinutes: 10 }));
+test("platform fees and SETA VERA allocation do not reduce promised worker pay", () => {
+  const task = calculateTaskCompensation({ taskId: "task.demo-004", category: "accessibility_review", description: "Review synthetic transcript", grossMinor: 1000, platformFeeMinor: 500, setaVeraAllocationMinor: 250, allocationDisclosed: true, estimatedMinutes: 10 });
+  assert.equal(task.participant_net_minor, 1000);
 });
