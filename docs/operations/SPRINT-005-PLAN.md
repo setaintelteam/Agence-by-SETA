@@ -60,6 +60,11 @@ Extend Agence Book-OS into an interoperable arithmetic book system with typed PU
 - [x] Define explicit division semantics, operand/result size ceilings and failure behavior.
 - [ ] Extend reference vectors to balanced-ternary conversion and TRINE/TAM interoperability.
 
+### S5-I — Exact arithmetic reference engine (P0)
+- [x] Implement bounded exact integer add/subtract/multiply/divide using BigInt and canonical decimal strings.
+- [x] Define explicit division semantics, operand/result size ceilings and failure behavior.
+- [ ] Extend reference vectors to balanced-ternary conversion and TRINE/TAM interoperability.
+
 ### S5-H — Integration and operations (P1)
 - [ ] Link deliverables from docs index and completion checklist.
 - [ ] Run offline validation from clean checkout.
