@@ -91,11 +91,11 @@ No new spending, paid endpoints, rented compute or subscriptions. No production 
 - [ ] Interchange schemas and fixtures validate.
 - [ ] Workload schemas reject cycles and unbounded resource requests.
 - [ ] Local scheduler passes retry, checkpoint, cancellation and idempotency tests.
-- [ ] Exact integer engine tests pass in hosted CI.
+- [x] Exact integer engine and Book Runtime tests pass in hosted CI (124 Node tests; Book-OS aggregate workflow run 61).
 - [ ] Quantum classification and resource-estimator tests pass.
 - [ ] Longevity/cancer and peptide model cards distinguish hypothesis, simulation and empirical evidence.
 - [ ] Security/privacy tests pass.
-- [ ] Clean-checkout and hosted CI evidence is recorded.
+- [x] Hosted CI evidence is recorded for commit `94e8296237af42a46760f15310d0730bd8f9725a`; a separate clean-checkout outside GitHub Actions remains open.
 - [ ] Documentation index, checklist and execution log are updated.
 
 This plan is not a background job and does not run between conversations. Safe documentation/schema/test work may continue in sequence. External side effects require explicit authorization.
