@@ -17,7 +17,7 @@
         "source_url": { "type": "string", "format": "uri" }
       }
     },
-    "revision": { "type": ["string", "null"], "maxLength": 200 },
+    "revision": { "type": ["string", "null"], "minLength": 1, "maxLength": 200 },
     "tasks": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,99}$" } },
     "modalities": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["text", "image", "audio", "video", "multimodal", "embedding", "tabular", "code"] } },
     "license": {
@@ -41,5 +41,25 @@
       }
     },
     "observed_at": { "type": "string", "format": "date-time" }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "type": "object",
+        "properties": { "lifecycle_state": { "const": "approved" } },
+        "required": ["lifecycle_state"]
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "revision": { "type": "string", "minLength": 7 },
+          "license": {
+            "type": "object",
+            "properties": { "review_status": { "const": "reviewed_compatible" } },
+            "required": ["review_status"]
+          }
+        }
+      }
+    }
+  ]
 }
