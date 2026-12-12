@@ -29,11 +29,16 @@ Sprint 003 remains open with its authorization-integrity, lockfile/CI, adapter c
 - [x] Added docs/architecture/BOOK-OS-001.md.
 - [x] Added BOOK-OS-001 to docs/README.md.
 - [x] Created Sprint 004 scope, workstreams, gates and auto-continue sequence.
-- [ ] Machine-readable book manifest schema and fixtures.
-- [ ] Runtime contract and arithmetic test vectors.
-- [ ] Hugging Face model and skill manifest schemas.
-- [ ] Security/provenance/ARK interface contracts.
-- [ ] Clean-install validation and hosted CI evidence.
+- [x] Added book manifest schema, valid fixture and Ajv validator.
+- [x] Added Book Runtime Contract 001.
+- [x] Added Hugging Face Model Catalog Contract 001.
+- [x] Added Skills Registry Contract 001.
+- [x] Extended npm run validate:all to include book-manifest validation.
+- [x] Updated documentation index and completion checklist.
+- [ ] Execute validator from clean checkout; no pass claim yet.
+- [ ] Add runtime/arithmetic test vectors, read-only model discovery and skill metadata ingestion.
+- [ ] Add SETA VERA/ARK interface contracts and recovery evidence.
+- [ ] Capture clean-install and hosted CI evidence.
 
 ## Hourly review
 
