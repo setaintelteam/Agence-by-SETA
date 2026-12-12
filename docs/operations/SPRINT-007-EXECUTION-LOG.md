@@ -42,7 +42,7 @@ The repository already contains a twelve-book arithmetic series, a local read-on
 - [x] Bounded conjecture discovery lifecycle contract committed (L2 specification only).
 - [x] Proof-record validator and tests added; wired into validate:book-os and validate:all.
 - [ ] Computation replay record specification.
-- [ ] Execute validator and tests in a clean checkout; no pass claim until observed.
+- [x] Hosted CI executed the validator and tests; results recorded below.
 - [x] Observe hosted CI after latest changes and record run evidence (all three workflows succeeded for the cited commit).
 
 ## Files committed during kickoff
@@ -69,8 +69,18 @@ The source, workflow wiring and hosted verification evidence are committed. The 
 - [x] Added `type: object` to that conditional verification subschema.
 - [x] Added `type: array` and item `type: object` declarations to conditional evidence checks.
 - [x] Added `type: array` to the conditional assumptions check.
-- [ ] A completed post-correction workflow run has not yet been observed. Latest runs for commit `80f6f7bd3a07fd6ef1d861f76c1480a8e6f4b558`: Book-OS Validation 49002952635, Registry and Authorization 49002952655, Task Envelope Tests 49002952660 (queued at last check). The proof schema, validator and test suite remain unverified pending completed CI evidence.
+- [x] Post-correction hosted CI completed successfully for commit `80f6f7bd3a07fd6ef1d861f76c1480a8e6f4b558`: Book-OS Validation 49002952635, Registry and Authorization 49002952655, Task Envelope Tests 49002952660.
 - [x] Earlier workflow attempts failed at schema compilation before the new proof-record test cases could execute; the strict-schema issues were corrected before the successful run.
+
+## Verified CI evidence — 2026-12-12
+
+- [x] Book-OS Validation run 49002952635 — success.
+- [x] Registry and Authorization Tests run 49002952655 — success.
+- [x] Task Envelope Tests run 49002952660 — success.
+- [x] Aggregate Node test suite: 133 passed, 0 failed.
+- [x] Proof-record validator accepted the conjecture fixture and rejected false PROVEN claims, simulation-as-proof, DISPROVEN without counterexample, unknown status and undeclared fields.
+
+**Verified maturity:** proof-record schema, validator and tests L4 for the cited commit. No theorem prover or autonomous discovery runtime is claimed.
 
 ## Evidence policy
 
