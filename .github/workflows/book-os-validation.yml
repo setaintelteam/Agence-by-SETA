@@ -6,6 +6,7 @@ on:
     paths:
       - "schemas/**"
       - "examples/**"
+      - "books/**"
       - "scripts/validate-*.mjs"
       - "src/**"
       - "tests/**"
