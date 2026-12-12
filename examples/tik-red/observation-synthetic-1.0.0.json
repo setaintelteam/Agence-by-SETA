@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0.0",
+  "observation_id":"obs.demo-001",
+  "source_id":"fixture.demo-001",
+  "observed_at":"2026-12-12T00:00:00.000Z",
+  "label":"scene_indoor",
+  "confidence":0.97,
+  "review_status":"unreviewed",
+  "model_revision":"synthetic-fixture-v1",
+  "synthetic":true,
+  "note":"Synthetic test fixture; not derived from webcam footage."
+}
