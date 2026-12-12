@@ -6,7 +6,12 @@
   "language": "en",
   "summary": "Calibration, uncertainty, baselines and falsification.",
   "content_root": "chapters",
-  "dependencies": [],
+  "dependencies": [
+    {
+      "book_id": "aar-001",
+      "version_range": "^0.1.0"
+    }
+  ],
   "capabilities": [
     "book.read",
     "book.index"
