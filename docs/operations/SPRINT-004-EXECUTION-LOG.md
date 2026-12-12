@@ -60,6 +60,16 @@ Sprint 003 remains open with its authorization-integrity, lockfile/CI, adapter c
 - SETA VERA authority, signing-key custody and receipt semantics remain unresolved.
 - Hosted CI status must be observed; never infer success from a commit.
 
+## CI diagnosis and repair activity
+
+A push-triggered GitHub Actions run was observed for commit 17e4131036bec7bc3f5d085f323a40ad5cd66f6c:
+- Registry/authorization workflow run 48999376097 failed during Ajv strict schema compilation because the revoked-grant conditional required revocation_ref without declaring it within that conditional schema.
+- Task-envelope workflow run 48999376066 failed during Ajv strict schema compilation because the conditional authorization schema used required without declaring its object type.
+- Both failures occurred before their downstream test steps; no test pass is claimed.
+- Corrective commits added the revocation_ref property/type to the conditional and the missing object type to the task-envelope conditional.
+- The GitHub Actions run state after these fixes remains unverified; a new completed run must be observed.
+- The workflow install reported one moderate-severity npm audit finding. Its package/advisory details have not yet been investigated; do not run force upgrades without dependency impact review.
+
 ## Carryover
 
 Unfinished work is retained for the next continuation block and Sprint 005. Do not mark a workstream complete without a committed artifact and its acceptance evidence.
