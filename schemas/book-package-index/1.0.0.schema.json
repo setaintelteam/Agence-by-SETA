@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:book-package-index:1.0.0",
+  "title": "Agence Book Package Integrity Index 1.0.0",
+  "description": "Integrity inventory for package payload files. It does not authenticate a signer or authorize execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["index_version", "package_id", "manifest_path", "digest_algorithm", "files", "package_digest"],
+  "properties": {
+    "index_version": { "const": "1.0.0" },
+    "package_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,99}$" },
+    "manifest_path": { "type": "string", "const": "book.json" },
+    "digest_algorithm": { "const": "sha-256" },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "size_bytes"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1, "maxLength": 240, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?(/|$))[A-Za-z0-9._/-]+$" },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "size_bytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "package_digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}
