@@ -14,6 +14,7 @@ This directory contains the operating documentation for Agence by SETA.
 
 ## SETA Arithmetic, Vitalistics and ARK Online
 - [SETA Universal Arithmetic Library 001](architecture/SETA-UNIVERSAL-ARITHMETIC-LIBRARY-001.md)
+- [SETA Arithmetic Proof Record 001](architecture/SETA-ARITHMETIC-PROOF-RECORD-001.md)
 - [SETA Multilingual Arithmetic Books 001](../specs/arithmetic/SETA-MULTILINGUAL-ARITHMETIC-BOOKS-001.md)
 - [SETA Compository Arithmetic Books Index](../books/README.md)
 - [SETA Mechanical and Paper Calculator 001](../specs/arithmetic/SETA-MECHANICAL-CALCULATOR-001.md)
@@ -55,9 +56,7 @@ This directory contains the operating documentation for Agence by SETA.
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
-
 - [SETA Universal Library Missing Work Register 001](architecture/SETA-UNIVERSAL-LIBRARY-MISSING-WORK-REGISTER-001.md)
-
 
 ### A03 — Fractions, Decimals and Ratios
 - [English draft](../books/arithmetic/A03-fractions-decimals-ratios/en.md)
@@ -77,12 +76,10 @@ This directory contains the operating documentation for Agence by SETA.
 - [Practical-skills volume template](../books/skills/templates/practical-skills-volume-template.md)
 - [Digital file organization pilot](../books/skills/digital-file-organization/en.md)
 
-
 ### ARK arithmetic book registration
 - [A03 ARK book record](../examples/ark-online/a03-book-record-1.0.0.json)
 - [A04 ARK book record](../examples/ark-online/a04-book-record-1.0.0.json)
 - [A03/A04 catalogue-to-Markdown integration tests](../tests/ark-online/arithmetic-book-retrieval.test.mjs)
-
 
 ### Book review, provenance and rights governance
 - [Book edition review and publication governance](governance/BOOK-EDITION-REVIEW-AND-PUBLICATION-001.md)
