@@ -1,0 +1,130 @@
+# SETA Universal Library — Missing Work and Acceptance Register
+
+**ID:** SETA-UAL-GAP-001  
+**Version:** 1.0.0  
+**Status:** Active backlog; this document records work not yet complete  
+**Updated:** 2026-12-12  
+**Branch:** research/human-canine-vitalistics-ark-online-001
+
+## Purpose
+
+This register turns the known gaps in the SETA Universal Arithmetic Library, ARK Online and the wider Agence repository into traceable work. It is a backlog, not a claim that planned features are implemented. Close an item only with repository paths and reproducible test, review or deployment evidence.
+
+## 1. Arithmetic book programme
+
+### Current volumes
+- A01 — Counting, Place Value and Zero: four language drafts; native-language review, full test coverage and publication approval remain open.
+- A02 — The Four Operations: four language drafts; clean-checkout/hosted CI, native-language review, ARK registration and publication approval remain open.
+
+### Missing volumes
+- A03 — Fractions, Decimals and Ratios: author complete content, worked examples, exercises, answer key, exact test vectors and four language editions.
+- A04 — Measurement and Unit Conversion: author complete content, SI and customary-unit coverage, dimensional analysis, conversion precision/rounding, exercises, answer key and four language editions.
+- A05 — Time, Calendars and Rates: time intervals, time zones, calendars, rates, speed and compound rates; explicitly model calendar conventions and daylight-saving ambiguity.
+- A06 — Geometry for Everyday Use: lengths, perimeter, area, volume, angles, scale drawings and geometric reasoning.
+- A07 — Probability, Statistics and Uncertainty: distributions, sampling, descriptive statistics, inference limits, risk communication and calibration.
+- A08 — Mechanical Calculators and Paper Instruments: design history, safe operating instructions, drawings, tolerances, materials, prototype test plan and manufacturing cost methodology.
+- A09 — Balanced Ternary and Alternative Number Systems: formal definitions, conversion algorithms, arithmetic, examples, error analysis, TRINE/TAM relationship and executable conformance tests.
+- A10 — Prediction Arithmetic and Forecast Evaluation: baselines, data leakage controls, calibration, uncertainty intervals, scoring rules, drift, backtesting, abstention and domain-specific limits.
+
+Acceptance for every volume: complete authored chapters; worked examples; exercises and answer key; canonical test vectors; source and rights record; accessibility and print review; technical review; translation review where applicable; edition/version metadata; ARK catalogue entry; successful retrieval and export tests.
+
+## 2. Universal practical-skills encyclopedias
+
+Create a common skills-book template and domain volumes. Initial priority collections:
+- Reading, writing, communication and languages.
+- Mathematics, logic and critical thinking.
+- Computing, software engineering, AI and cybersecurity.
+- Scientific method, laboratory safety and research literacy.
+- Engineering, electronics, mechanics and maintenance.
+- Construction, carpentry, plumbing and electrical safety.
+- Agriculture, horticulture, soil, forestry and food preservation.
+- Cooking, nutrition literacy, food safety and household management.
+- First aid and emergency preparedness, with qualified-source review and clear scope boundaries.
+- Finance, accounting, economics and business operations.
+- Arts, music, design and creative production.
+- History, geography, civics and cultural literacy.
+- Animal care, welfare, training and veterinary referral boundaries.
+- Environmental science, climate, water and conservation.
+
+Each skill must distinguish knowledge from demonstrated competence. Include prerequisites, tools/materials, safety hazards, stepwise procedures, quality criteria, common errors, assessment rubric, source dates and referral/escalation conditions. Do not claim a reader is competent solely because they completed a text lesson.
+
+## 3. ARK Online retrieval and publishing workflow
+
+- Extend read-only catalogue retrieval to resolve canonical Markdown paths and return bounded excerpts.
+- Add search across title, subject, concept, language and tags with deterministic ranking and explainable results.
+- Add language/edition selection and fallback behavior that never silently substitutes an unreviewed translation.
+- Add draft-only PUSH intake with schema validation, author identity placeholder clearly marked non-production, review queue and immutable revision history.
+- Add approval, supersession and withdrawal states; preserve prior editions.
+- Add deterministic LINK relationship validation and cycle/duplicate policy.
+- Add export/import for Markdown and structured records with checksums and provenance.
+- Add sync design with idempotency keys, optimistic concurrency, conflict resolution, retry and recovery.
+- Add backup/restore and catalogue rebuild tests.
+- Add pagination, resource limits, query timeouts and malformed-input handling.
+- Add end-to-end tests from clean checkout and hosted CI evidence.
+
+Boundary: local parser/index and fixtures are not a deployed multi-user service, database, identity system or durable storage layer.
+
+## 4. Arithmetic and formal-methods coverage
+
+- Define a typed expression grammar and parser for supported arithmetic; reject malformed and unsupported expressions.
+- Add signed integer, rational, decimal, percentage, ratio, exponent, modulo and comparison suites.
+- Define overflow, precision, rounding, division, negative remainder and precedence conventions.
+- Add unit/dimension types and dimensional-analysis checks.
+- Add property-based tests, boundary tests, fuzzing and cross-implementation differential tests.
+- Define operation registry metadata, stable IDs, versioning and deprecation.
+- Specify TRINE balanced-ternary encoding/conversion and TRIKA logic semantics with test vectors.
+- Establish conformance between prose definitions, schemas, code and examples.
+
+## 5. Evidence, sourcing and intellectual property
+
+- Add a source registry with title, creator, publisher, date, stable locator, retrieval date, license/rights, quotation limits and archived provenance where permitted.
+- Define evidence-quality labels per domain; do not equate arithmetic consistency with empirical truth.
+- Preserve disagreement, uncertainty, missing values and historical corrections.
+- Add a citation checker and stale-source review policy.
+- Require human review for high-impact health, safety, legal, financial and engineering content.
+- Use original explanations and licensed/public-domain material; do not copy entire copyrighted books or proprietary training datasets.
+
+## 6. Multilingual publishing and accessibility
+
+- Establish translation memory/glossary, locale conventions, script/font coverage and mathematical typography rules.
+- Require qualified native-language review for zh-Hans, ja and ko; add other languages only with a reviewer plan.
+- Keep examples/test vectors language-neutral.
+- Test right-to-left readiness, screen-reader structure, keyboard navigation, contrast, plain-language readability and print layout.
+- Record translator, reviewer, date and review outcome for every edition.
+
+## 7. Security, privacy and governance
+
+- Complete threat model and data classification for public knowledge, private reader data, contributor data and secrets.
+- Implement authentication, authorization, least privilege, reader-scoped private records and revocation before multi-user deployment.
+- Enforce authorization on search, retrieval, derived results, export, sync and admin actions.
+- Add rate limits, abuse controls, input validation, output encoding and dependency/secret scanning.
+- Define audit event schema, integrity protection, retention, deletion and incident response.
+- Separate public book knowledge from reader activity; no cross-reader personalization or model training on private records without explicit opt-in.
+- Define copyright, attribution, contributor terms, takedown/correction and content moderation processes.
+
+No claim of "unhackable" is acceptable. Security claims require a threat model, independent review, test evidence and ongoing operations.
+
+## 8. Operations, release and sustainability
+
+- Add local setup, contributor guide, configuration and secret-management guide.
+- Add operator runbooks, troubleshooting, backup/restore, incident and recovery playbooks.
+- Establish CI status and preserve successful run URLs tied to commits.
+- Add release tags, changelog, compatibility policy, rollback and sign-off.
+- Define service objectives, monitoring, alerting, ownership and support process before deployment.
+- Separate simulated capabilities from verified hardware, provider, production and persistent-service capabilities.
+- Document cost model, licensing, storage growth, compute assumptions and vendor exit strategy before incurring new spend.
+
+## 9. Recommended execution order
+
+1. Close A01/A02 mathematical and retrieval tests; record clean-checkout and CI evidence.
+2. Implement ARK Markdown path resolution and bounded retrieval.
+3. Author A03 and A04 in English with canonical test vectors; then translate and review.
+4. Build reusable skills-book template and first practical-skills collection.
+5. Complete evidence/source registry, publication workflow and rights review.
+6. Expand arithmetic coverage, TRINE/TRIKA conformance and calculator design/test artifacts.
+7. Complete security/privacy/identity and persistence qualification before multi-user or production claims.
+8. Add remaining A05–A10 books and domain encyclopedias in dependency order.
+
+## 10. Completion reporting
+
+For each item report one of: `NOT_STARTED`, `DRAFTED`, `IMPLEMENTED_UNVERIFIED`, `TESTED`, `REVIEWED`, `APPROVED`, `DEPLOYED_VERIFIED`. Include evidence and date. A drafted specification is not an implementation; a local test is not hosted CI; a passing schema is not a security assessment; a generated book is not a reviewed publication.
