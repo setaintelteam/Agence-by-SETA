@@ -4,6 +4,7 @@ This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
 - [Documentation completion checklist](operations/DOCUMENTATION-CHECKLIST.md)
+- [Sprint 006 execution log — offline arithmetic worksheet runtime](operations/SPRINT-006-EXECUTION-LOG.md)
 - [Sprint 001 plan](operations/SPRINT-001-PLAN.md)
 - [Sprint 001 execution log](operations/SPRINT-001-EXECUTION-LOG.md)
 - [Sprint 002 plan](operations/SPRINT-002-PLAN.md)
@@ -60,7 +61,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Twelve-book catalogue fixture](../examples/arithmetic-books/catalogue-1.0.0.json)
 - [Arithmetic book contract validator](../scripts/validate-arithmetic-book-contracts.mjs) — run with npm run validate:arithmetic-books; included in npm run validate:book-os and validate:all.
 - [Arithmetic worksheet schema 1.0.0](../schemas/arithmetic-worksheet/1.0.0.schema.json)
-- [Offline arithmetic worksheet runtime](../src/books/arithmetic-runtime.mjs) and [engagement-rate example](../examples/arithmetic-worksheets/engagement-rate-1.0.0.json)
+- [Offline arithmetic worksheet runtime](../src/books/arithmetic-runtime.mjs), [engagement-rate example](../examples/arithmetic-worksheets/engagement-rate-1.0.0.json), and [printable worksheet page](../books/arithmetic-worksheets/SOCIAL-ENGAGEMENT-RATE-001.md)
 - [Worksheet runtime tests](../tests/arithmetic-runtime.test.mjs) and [validator](../scripts/validate-arithmetic-worksheets.mjs); run with npm run validate:arithmetic-worksheets, included in npm run validate:book-os and validate:all.
 - Twelve-book scope and evidence model: [Arithmetic Book Series 001](architecture/ARITHMETIC-BOOK-SERIES-001.md)
 - Reader exchange contract: [Book Interchange Protocol 001](architecture/BOOK-INTERCHANGE-PROTOCOL-001.md)
