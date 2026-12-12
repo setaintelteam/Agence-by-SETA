@@ -1,0 +1,19 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:seta:tik-red:source-authorization:1.0.0",
+  "title":"Tik.red Source Authorization 1.0.0",
+  "type":"object","additionalProperties":false,
+  "required":["schema_version","source_id","source_kind","authorization_status","permitted_purposes","retention_hours","audio_enabled","participant_consent_required","reviewed_at"],
+  "properties":{
+    "schema_version":{"const":"1.0.0"},
+    "source_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9._-]{2,99}$"},
+    "source_kind":{"enum":["synthetic_fixture","rights_holder_authorized_public_stream","consented_private_stream"]},
+    "authorization_status":{"enum":["approved","pending","revoked","expired"]},
+    "permitted_purposes":{"type":"array","items":{"enum":["nonidentifying_scene_observation","accessibility_captioning","environmental_research","opt_in_nonsexual_activity_annotation"]},"uniqueItems":true},
+    "retention_hours":{"type":"integer","minimum":0,"maximum":720},
+    "audio_enabled":{"const":false},
+    "participant_consent_required":{"const":true},
+    "reviewed_at":{"type":"string","format":"date-time"},
+    "authorization_evidence_ref":{"type":"string","maxLength":500}
+  }
+}
