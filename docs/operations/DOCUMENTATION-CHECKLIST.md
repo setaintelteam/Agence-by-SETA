@@ -194,3 +194,22 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Obtain successful hosted CI evidence for the aggregate suite.
 
 **Boundary:** semantic validation does not authenticate identities, verify signatures, establish grant/approval authority, check authoritative revocation, or provide durable audit. It is not a production authorization boundary.
+
+
+## J. SAIDR-001 and SADS-001 — animal intelligence research and defensive support
+
+- [x] SAIDR-001 research scope, operating model, non-goals, subsystem register, evidence rules, and acceptance criteria documented — `specs/sreek-forces/SAIDR-001.md`.
+- [x] SADS-001 defensive support architecture, alert contract, hardware boundaries, failure modes, privacy, and acceptance criteria documented — `specs/sreek-forces/SADS-001.md`.
+- [x] Animal welfare and voluntary participation policy drafted — `docs/governance/SAIDR-WELFARE-PROTOCOL-001.md`.
+- [x] SETA/Agence/ATLAS/SF-001 integration boundaries and proposed data envelopes documented — `docs/architecture/SAIDR-SADS-INTEGRATION-001.md`.
+- [x] Documentation-first R&D roadmap and gated release sequence documented — `docs/operations/SAIDR-SADS-R&D-ROADMAP-001.md`.
+- [ ] Independent veterinary/qualified behavior review of welfare and wearable requirements.
+- [ ] Observation, animal profile, session, welfare-event, and alert JSON Schemas plus synthetic positive/negative fixtures.
+- [ ] Local software-only prototype and deterministic tests.
+- [ ] Security/privacy review, including location access, retention, and agent scopes.
+- [ ] Manufacturer/device evaluation; no purchase or animal-worn test until separately approved.
+- [ ] Separate written field-research authorization and applicable ethics/regulatory determination.
+
+**Acceptance:** documentation is reviewed; all data contracts are versioned and tested; welfare and privacy gates are satisfied; software agents remain read-only; physical evaluation is separately authorized. No hardware or field deployment is implied by the checked documentation items.
+
+**Mandatory boundary:** no autonomous animal dispatch, attack/pursuit/confrontation training, aversive stimulation, invasive interface, or unsupported interpretation of animal behavior. A welfare concern blocks testing regardless of technical progress.
