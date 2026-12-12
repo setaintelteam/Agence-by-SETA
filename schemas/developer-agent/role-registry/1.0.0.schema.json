@@ -101,6 +101,7 @@
     {
       "properties": {
         "roles": {
+          "type": "array",
           "contains": {
             "properties": {
               "role_id": {
@@ -117,6 +118,7 @@
     {
       "properties": {
         "roles": {
+          "type": "array",
           "contains": {
             "properties": {
               "role_id": {
@@ -133,6 +135,7 @@
     {
       "properties": {
         "roles": {
+          "type": "array",
           "contains": {
             "properties": {
               "role_id": {
@@ -149,6 +152,7 @@
     {
       "properties": {
         "roles": {
+          "type": "array",
           "contains": {
             "properties": {
               "role_id": {
@@ -165,6 +169,7 @@
     {
       "properties": {
         "roles": {
+          "type": "array",
           "contains": {
             "properties": {
               "role_id": {
@@ -181,6 +186,7 @@
     {
       "properties": {
         "roles": {
+          "type": "array",
           "contains": {
             "properties": {
               "role_id": {
