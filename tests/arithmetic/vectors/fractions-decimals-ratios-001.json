@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "suite_id": "SETA-ARITHMETIC-FRACTIONS-DECIMALS-RATIOS-001",
+  "book_id": "A03",
+  "edition_independent": true,
+  "cases": [
+    {"id":"FDR-001","skill":"normalize","numerator":"18","denominator":"24","expected_numerator":"3","expected_denominator":"4"},
+    {"id":"FDR-002","skill":"add","a_num":"1","a_den":"3","b_num":"1","b_den":"4","expected_numerator":"7","expected_denominator":"12"},
+    {"id":"FDR-003","skill":"subtract","a_num":"5","a_den":"6","b_num":"1","b_den":"4","expected_numerator":"7","expected_denominator":"12"},
+    {"id":"FDR-004","skill":"multiply","a_num":"3","a_den":"4","b_num":"2","b_den":"5","expected_numerator":"3","expected_denominator":"10"},
+    {"id":"FDR-005","skill":"divide","a_num":"5","a_den":"6","b_num":"1","b_den":"3","expected_numerator":"5","expected_denominator":"2"},
+    {"id":"FDR-006","skill":"compare","a_num":"5","a_den":"8","b_num":"3","b_den":"5","expected":"greater"},
+    {"id":"FDR-007","skill":"decimal_to_fraction","decimal":"0.375","expected_numerator":"3","expected_denominator":"8"},
+    {"id":"FDR-008","skill":"decimal_to_fraction","decimal":"1.2","expected_numerator":"6","expected_denominator":"5"},
+    {"id":"FDR-009","skill":"ratio_reduce","left":"18","right":"24","expected_left":"3","expected_right":"4"},
+    {"id":"FDR-010","skill":"percent_of","percent":"15","whole":"240","expected":"36"},
+    {"id":"FDR-011","skill":"part_percent","part":"12","whole":"48","expected_numerator":"25","expected_denominator":"1"},
+    {"id":"FDR-012","skill":"divide_by_zero","a_num":"1","a_den":"2","b_num":"0","b_den":"1","expected_error":"DIVISION_BY_ZERO"}
+  ],
+  "notes": [
+    "All exact rational values are serialized as decimal strings.",
+    "Rational normalization uses a positive denominator and greatest common divisor reduction.",
+    "Decimal inputs in this suite are finite base-10 strings and are converted exactly.",
+    "Rounding behavior is intentionally outside this exact-arithmetic suite."
+  ]
+}
