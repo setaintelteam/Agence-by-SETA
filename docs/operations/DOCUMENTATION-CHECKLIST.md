@@ -224,7 +224,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Formal arithmetic, TRINE/TRIKA conformance, evidence provenance, translation, accessibility, security, privacy and operational gaps documented.
 - [ ] Close A01/A02 clean-checkout and hosted CI verification.
 - [ ] Implement ARK Markdown resolution and bounded retrieval with tests.
-- [ ] Author A03/A04 complete English editions and canonical test vectors.
+- [x] A03 English draft and canonical exact-arithmetic test vectors authored; 12-case local harness passes. Clean-checkout/hosted CI and review remain open.\n- [ ] Author A04 Measurement and Unit Conversion with canonical test vectors.
 - [ ] Build and review reusable practical-skills book template and initial collection.
 - [ ] Complete source/rights registry and publication approval workflow.
 - [ ] Complete security, identity, privacy, persistence and operational qualification before production claims.
