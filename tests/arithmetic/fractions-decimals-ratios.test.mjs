@@ -45,7 +45,7 @@ function evaluate(v) {
       const g = gcd(left, right);
       return { left: left / g, right: right / g };
     }
-    case "percent_of": return { value: rational(BigInt(v.percent) * BigInt(v.whole), 100n).n / rational(BigInt(v.percent) * BigInt(v.whole), 100n).d };
+    case "percent_of": return rational(BigInt(v.percent) * BigInt(v.whole), 100n);
     case "part_percent": return rational(BigInt(v.part) * 100n, BigInt(v.whole));
     case "divide_by_zero": return rational(a.n * b.d, a.d * b.n);
     default: throw new Error("UNSUPPORTED_SKILL");
@@ -62,7 +62,7 @@ for (const v of suite.cases) {
     else if (v.skill === "ratio_reduce") {
       assert.equal(String(actual.left), v.expected_left);
       assert.equal(String(actual.right), v.expected_right);
-    } else if (v.skill === "percent_of") assert.equal(String(actual.value), v.expected);
+    } else if (v.skill === "percent_of") {\n      assert.equal(String(actual.n), v.expected);\n      assert.equal(String(actual.d), "1");\n    }
     else {
       assert.equal(String(actual.n), v.expected_numerator);
       assert.equal(String(actual.d), v.expected_denominator);
