@@ -48,6 +48,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [SADS defensive alert schema 1.0.0](../schemas/sads/defensive-alert/1.0.0.schema.json)
 - [Synthetic fixtures](../examples/saidrsads/) — positive and negative examples; all are explicitly synthetic.
 - Validate with `npm run validate:saidrsads`; included in `npm run validate:all`.
+- [Synthetic-only recorder prototype](../src/saidr-sads/recorder.mjs) with [12 recorder tests](../tests/saidr-sads/recorder.test.mjs); process-local only, no live-data or device interface.
 - TRINE and TRIKA language baselines are maintained under `specs/`.
 
 ## R&D roadmaps
