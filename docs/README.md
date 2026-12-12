@@ -4,7 +4,8 @@ This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
 - [Documentation completion checklist](operations/DOCUMENTATION-CHECKLIST.md)
-- [Sprint 006 execution log — offline arithmetic worksheet runtime](operations/SPRINT-006-EXECUTION-LOG.md)
+- [Sprint 006 plan — arithmetic worksheet and book runtime integration](operations/SPRINT-006-PLAN.md)
+- [Sprint 006 execution log — offline arithmetic worksheet and book runtime](operations/SPRINT-006-EXECUTION-LOG.md)
 - [Sprint 001 plan](operations/SPRINT-001-PLAN.md)
 - [Sprint 001 execution log](operations/SPRINT-001-EXECUTION-LOG.md)
 - [Sprint 002 plan](operations/SPRINT-002-PLAN.md)
@@ -21,6 +22,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Arithmetic Social Book API 001](architecture/ARITHMETIC-SOCIAL-BOOK-API-001.md)
 - [Book Calculator Internet Runtime 001](architecture/BOOK-CALCULATOR-INTERNET-RUNTIME-001.md) — book-first calculators for offline arithmetic and authorized online Google, GitHub, Meta and AI-provider workflows — online/offline arithmetic worksheets, Agence Book API, Meta/Facebook, GPT and Grok adapters, authorized import and human-approved publishing
 - [Book Runtime Contract 001](architecture/BOOK-RUNTIME-CONTRACT-001.md)
+- [Book Runtime Implementation 001](architecture/BOOK-RUNTIME-IMPLEMENTATION-001.md)
 - [Arithmetic Verification Contract 001](architecture/ARITHMETIC-VERIFICATION-CONTRACT-001.md)
 - [Arithmetic Book Series 001](architecture/ARITHMETIC-BOOK-SERIES-001.md)
 - [Book Interchange Protocol 001](architecture/BOOK-INTERCHANGE-PROTOCOL-001.md)
@@ -66,7 +68,7 @@ This directory contains the operating documentation for Agence by SETA.
 - Twelve-book scope and evidence model: [Arithmetic Book Series 001](architecture/ARITHMETIC-BOOK-SERIES-001.md)
 - Reader exchange contract: [Book Interchange Protocol 001](architecture/BOOK-INTERCHANGE-PROTOCOL-001.md)
 - Workload and scientific reproducibility: [Research Simulation Workloads 001](architecture/RESEARCH-SIMULATION-WORKLOADS-001.md)
-- Execution and verification remain planned; documentation does not establish an operational runtime.
+- The local read-only book registry and offline worksheet evaluator have source implementations; hosted verification remains pending. PUSH/SYNC, remote execution and provider integrations remain unimplemented.
 
 ## Haskell packages
 - [TRINE arithmetic package](../trine/README.md)
