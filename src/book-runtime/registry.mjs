@@ -77,6 +77,33 @@ export function createBookRegistry(booksRoot) {
       execution_allowed: false
     })),
     get: (id) => byId.get(id) ?? null,
+    pull: ({ bookId, relativePath = "README.md", authorize, maxBytes = 262144 }) => {
+      const entry = byId.get(bookId);
+      if (!entry) throw new Error("Unknown book ID");
+      if (typeof authorize !== "function" || authorize({ operation: "book.pull", book_id: bookId, relative_path: relativePath }) !== true) {
+        throw new Error("Book pull denied by access policy");
+      }
+      if (typeof relativePath !== "string" || path.isAbsolute(relativePath)
+        || relativePath.split(/[\\\\/]/).some((part) => part === ".." || part === "")) {
+        throw new Error("Invalid book-relative path");
+      }
+      const filePath = realpathSync(path.join(entry.contentPath, relativePath));
+      if (!within(entry.contentPath, filePath) || !statSync(filePath).isFile()) {
+        throw new Error("Requested path is not an allowed book file");
+      }
+      const size = statSync(filePath).size;
+      if (!Number.isSafeInteger(maxBytes) || maxBytes < 1 || size > maxBytes) {
+        throw new Error("Book pull exceeds configured size limit");
+      }
+      return Object.freeze({
+        book_id: bookId,
+        version: entry.manifest.version,
+        relative_path: relativePath,
+        content: readFileSync(filePath, "utf8"),
+        trust_status: entry.trustStatus,
+        execution_allowed: false
+      });
+    },
     search: (query) => {
       const needle = String(query).trim().toLocaleLowerCase("en");
       if (!needle) return [];
