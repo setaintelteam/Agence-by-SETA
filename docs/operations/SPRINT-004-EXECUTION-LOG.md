@@ -72,6 +72,10 @@ A push-triggered GitHub Actions run was observed for commit 17e4131036bec7bc3f5d
 
 ## Additional kickoff deliverables
 
+- [x] Model Catalog 1.0.0 JSON Schema and metadata-only fixture committed.
+- [x] Skill Registry 1.0.0 JSON Schema and quarantined fixture committed.
+- [x] Model/skill validator added to npm run validate:all; no execution pass claimed yet.
+
 - [x] Arithmetic Verification Contract 001 added and indexed.
 - [x] SETA VERA Provenance and Preservation Contract 001 added and indexed.
 - [x] Two strict-schema compile errors found in hosted workflow logs and patched in the capability-grant and task-envelope schemas.
