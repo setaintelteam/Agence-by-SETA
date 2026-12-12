@@ -10,14 +10,18 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 002 execution log](operations/SPRINT-002-EXECUTION-LOG.md)
 - [Sprint 004 plan](operations/SPRINT-004-PLAN.md)
 - [Sprint 004 execution log](operations/SPRINT-004-EXECUTION-LOG.md)
+- [Sprint 005 plan](operations/SPRINT-005-PLAN.md)
 
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [Agence reference architecture 001](architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md)
-- [Agence Book-OS 001](architecture/BOOK-OS-001.md) — arithmetic-native book packages, Hugging Face model interoperability, skills discovery, security and SETA VERA preservation architecture
+- [Agence Book-OS 001](architecture/BOOK-OS-001.md)
 - [Book Runtime Contract 001](architecture/BOOK-RUNTIME-CONTRACT-001.md)
 - [Arithmetic Verification Contract 001](architecture/ARITHMETIC-VERIFICATION-CONTRACT-001.md)
+- [Arithmetic Book Series 001](architecture/ARITHMETIC-BOOK-SERIES-001.md)
+- [Book Interchange Protocol 001](architecture/BOOK-INTERCHANGE-PROTOCOL-001.md)
+- [Research Simulation Workloads 001](architecture/RESEARCH-SIMULATION-WORKLOADS-001.md)
 - [Hugging Face Model Catalog Contract 001](architecture/HUGGING-FACE-MODEL-CATALOG-001.md)
 - [SETA ARK-001 Agence integration](architecture/ARK-AGENCE-INTEGRATION-001.md)
 - [Developer-agent workforce 001](architecture/DEVELOPER-AGENT-WORKFORCE-001.md)
@@ -37,7 +41,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Workforce architecture 001](architecture/DEVELOPER-AGENT-WORKFORCE-001.md)
 - [Role registry schema 1.0.0](../schemas/developer-agent/role-registry/1.0.0.schema.json)
 - [Role registry fixture](../examples/developer-agent/role-registry-1.0.0.json)
-- Validate with `npm run validate:agent-registry`; included in `npm run validate:all`.
+- Validate with npm run validate:agent-registry; included in npm run validate:all.
 
 ## Specifications
 - [Task Envelope 001](../specs/agence/SETA-TASK-ENVELOPE-001.md)
@@ -45,7 +49,13 @@ This directory contains the operating documentation for Agence by SETA.
 - [SF-001 persistence qualification plan](../specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md)
 - [SETA-VH-001 virtual allocation engine](../specs/sreek-os/SETA-VH-001.md)
 - [SETA ARK-001 preservation tablet package](../specs/ark/README.md)
-- TRINE and TRIKA language baselines are maintained under `specs/`.
+- TRINE and TRIKA language baselines are maintained under specs/.
+
+## Arithmetic book series
+- Twelve-book scope and evidence model: [Arithmetic Book Series 001](architecture/ARITHMETIC-BOOK-SERIES-001.md)
+- Reader exchange contract: [Book Interchange Protocol 001](architecture/BOOK-INTERCHANGE-PROTOCOL-001.md)
+- Workload and scientific reproducibility: [Research Simulation Workloads 001](architecture/RESEARCH-SIMULATION-WORKLOADS-001.md)
+- Execution and verification remain planned; documentation does not establish an operational runtime.
 
 ## Haskell packages
 - [TRINE arithmetic package](../trine/README.md)
@@ -56,7 +66,7 @@ This directory contains the operating documentation for Agence by SETA.
 Use L0–L6 maturity levels from the repository README and attach evidence to every implementation, test, integration, or release claim. A document existing does not mean the described capability is implemented.
 
 - [Provider Adapter Schema 1.0.0](../schemas/provider-adapter/1.0.0.schema.json)
-- [Book Manifest Schema 1.0.0](../schemas/book-manifest/1.0.0.schema.json) — validate with npm run validate:book-manifest
+- [Book Manifest Schema 1.0.0](../schemas/book-manifest/1.0.0.schema.json)
 - [Book Manifest Fixture](../examples/book-manifest/agence-book-os-core-1.0.0.json)
 - [Model Catalog Schema 1.0.0](../schemas/model-catalog/1.0.0.schema.json)
 - [Skill Registry Schema 1.0.0](../schemas/skill-registry/1.0.0.schema.json)
