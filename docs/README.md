@@ -53,6 +53,10 @@ This directory contains the operating documentation for Agence by SETA.
 - TRINE and TRIKA language baselines are maintained under specs/.
 
 ## Arithmetic book series
+
+- [Book interchange envelope schema 1.0.0](../schemas/book-interchange/1.0.0.schema.json)
+- [Research workload schema 1.0.0](../schemas/research-workload/1.0.0.schema.json)
+- [Twelve-book catalogue fixture](../examples/arithmetic-books/catalogue-1.0.0.json)
 - Twelve-book scope and evidence model: [Arithmetic Book Series 001](architecture/ARITHMETIC-BOOK-SERIES-001.md)
 - Reader exchange contract: [Book Interchange Protocol 001](architecture/BOOK-INTERCHANGE-PROTOCOL-001.md)
 - Workload and scientific reproducibility: [Research Simulation Workloads 001](architecture/RESEARCH-SIMULATION-WORKLOADS-001.md)
