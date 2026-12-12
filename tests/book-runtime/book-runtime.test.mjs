@@ -21,7 +21,7 @@ test("search returns a passage with a stable source reference", async () => {
   assert.equal(results[0].book_id, "agence.book-os.core");
   assert.equal(results[0].version, "0.1.0");
   assert.match(results[0].source_ref, /^agence\.book-os\.core@0\.1\.0:/);
-  assert.match(results[0].excerpt, /read-only package/);
+  assert.match(results[0].excerpt, /read-only book package/);
 });
 
 test("search rejects empty, too-short and excessive queries", async () => {
