@@ -87,7 +87,7 @@ const workload = {
 expect("valid bounded workload", validateWorkload, workload, true);
 expect("reject workload above task ceiling", validateWorkload, { ...workload, limits: { ...workload.limits, max_tasks: 1000001 } }, false);
 expect("reject unknown workload backend", validateWorkload, { ...workload, backend_class: "magic_quantum" }, false);
-expect("reject task dependency cycle", () => hasAcyclicDependencies(workload.tasks.map((task) => ({ ...task }))), workload.tasks.map((task, index) => ({ ...task, depends_on: index === 0 ? ["task-b"] : ["task-a"] })), false);
+expect("reject task dependency cycle", (tasks) => hasAcyclicDependencies(tasks), workload.tasks.map((task, index) => ({ ...task, depends_on: index === 0 ? ["task-b"] : ["task-a"] })), false);
 
 const ids = new Set(catalogue.books.map((book) => book.book_id));
 const catalogueValid = catalogue.catalogue_version === "1.0.0"
