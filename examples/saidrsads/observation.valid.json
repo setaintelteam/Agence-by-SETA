@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "event_id": "OBS-SYNTH-001",
+  "session_id": "SESSION-SYNTH-001",
+  "occurred_at": "2026-12-12T12:07:00Z",
+  "animal_ref": "ANIMAL-SYNTH-001",
+  "observer_ref": "HANDLER-SYNTH-001",
+  "observation_domain": "olfaction",
+  "direct_observation": "Animal approached the designated container and paused beside it.",
+  "handler_interpretation": "No conclusion recorded.",
+  "evidence_class": "OBSERVED",
+  "environment_measurements": [
+    {
+      "metric": "temperature",
+      "value": 21.5,
+      "unit": "celsius",
+      "measured_at": "2026-12-12T12:06:30Z",
+      "source_ref": "SENSOR-SYNTH-001",
+      "calibration_status": "current"
+    }
+  ],
+  "provenance": {
+    "recorded_by": "HANDLER-SYNTH-001",
+    "recorded_at": "2026-12-12T12:07:30Z",
+    "source_type": "handler_observation"
+  },
+  "location_precision": "none",
+  "synthetic_data": true
+}
