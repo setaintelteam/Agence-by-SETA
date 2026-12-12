@@ -92,7 +92,10 @@
             "type": "string",
             "minLength": 8
           }
-        }
+        },
+        "required": [
+          "idempotency_key"
+        ]
       }
     },
     {
