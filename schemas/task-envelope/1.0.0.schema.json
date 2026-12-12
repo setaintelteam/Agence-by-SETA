@@ -159,6 +159,7 @@
       "if": {
         "properties": {
           "authorization": {
+            "required": ["decision"],
             "properties": {
               "decision": {
                 "const": "DENY"
@@ -183,6 +184,7 @@
       "if": {
         "properties": {
           "authorization": {
+            "required": ["decision"],
             "properties": {
               "decision": {
                 "const": "TEST_ONLY"
