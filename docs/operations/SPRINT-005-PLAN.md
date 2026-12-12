@@ -14,8 +14,9 @@ Extend Agence Book-OS into an interoperable arithmetic book system with typed PU
 ### S5-A — Book series and taxonomy (P0)
 - [x] Define twelve AAR book IDs and scopes.
 - [x] Define package requirements and evidence classifications.
-- [ ] Add twelve machine-readable manifests and dependency links.
-- [ ] Add canonical book index and catalogue tests.
+- [x] Add twelve machine-readable manifests and dependency links.
+- [x] Add manifest/catalogue/content-root validator with duplicate, unknown-reference and cycle checks.
+- [ ] Add canonical book index and broader catalogue tests.
 
 ### S5-B — Book interchange (P0)
 - [x] Specify PULL/PUSH/SYNC/EXECUTE.
