@@ -21,7 +21,7 @@
     "validate:proof-and-replay": "npm run validate:proof-records && npm run validate:computation-runs",
     "validate:task-graph": "node scripts/validate-task-graph.mjs && node --test tests/task-engine-persistence.test.mjs",
     "validate:artifact-observations": "node scripts/validate-artifact-observations.mjs",
-    "validate:svpe": "node --test tests/vitalistics-perception.test.mjs"
+    "validate:svpe": "node --test tests/vitalistics-perception.test.mjs tests/vitalistics-png.test.mjs"
   },
   "engines": {
     "node": ">=20"
