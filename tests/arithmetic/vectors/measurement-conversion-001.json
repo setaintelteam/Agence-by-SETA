@@ -23,7 +23,7 @@
     "cm":{"dimension":"length","factor_num":"1","factor_den":"100","offset_num":"0","offset_den":"1"},
     "mm":{"dimension":"length","factor_num":"1","factor_den":"1000","offset_num":"0","offset_den":"1"},
     "in":{"dimension":"length","factor_num":"127","factor_den":"5000","offset_num":"0","offset_den":"1"},
-    "mi":{"dimension":"length","factor_num":"25146","factor_den":"15625","offset_num":"0","offset_den":"1"},
+    "mi":{"dimension":"length","factor_num":"201168","factor_den":"125","offset_num":"0","offset_den":"1"},
     "kg":{"dimension":"mass","factor_num":"1","factor_den":"1","offset_num":"0","offset_den":"1"},
     "lb":{"dimension":"mass","factor_num":"45359237","factor_den":"100000000","offset_num":"0","offset_den":"1"},
     "L":{"dimension":"volume","factor_num":"1","factor_den":"1","offset_num":"0","offset_den":"1"},
