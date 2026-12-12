@@ -13,6 +13,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [Agence reference architecture 001](architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md)
+- [Agence Book-OS 001](architecture/BOOK-OS-001.md) — arithmetic-native book packages, Hugging Face model interoperability, universal skills discovery, security and SETA VERA preservation architecture
 - [Developer-agent workforce 001](architecture/DEVELOPER-AGENT-WORKFORCE-001.md) — lead/specialist roles, task contracts, handoffs, budget routing, security and implementation gates
 - [Make task-envelope adapter mapping](architecture/MAKE-TASK-ENVELOPE-ADAPTER-MAPPING.md)
 
