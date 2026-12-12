@@ -253,3 +253,21 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] GitHub Actions Agence Book-OS Validation run 49000564942 passed after fixing the PUSH idempotency requirement and task-DAG cycle test.
 - [x] GitHub Actions Task Envelope Tests run 49000565058 passed for the same code commit.
 - [ ] Registry and Authorization Tests run 49000564945 was still in progress at last observation.
+
+
+## Sprint 006 — Arithmetic worksheet and book runtime
+
+- [x] Offline deterministic arithmetic worksheet schema, evaluator, example and authored tests.
+- [x] Twelve canonical arithmetic book packages with Book Manifest 1.0.0 and chapter entrypoints.
+- [x] Catalogue/package identity, title, version, summary and dependency validation.
+- [x] Local book registry with deterministic listing, lookup, search and dependency-cycle rejection.
+- [x] Read-only PULL guarded by an explicit policy callback, root containment and byte ceiling.
+- [x] Sprint 006 plan, execution log and runtime implementation note indexed.
+- [ ] Full hosted npm run validate:all passes on the latest main commit.
+- [ ] Canonical package digest and signature verification with trusted key lifecycle.
+- [ ] PUSH review queue and SYNC conflict-resolution implementation.
+- [ ] Bounded arithmetic task DAG executor, checkpointing and cancellation.
+- [ ] Exact decimal and unit-aware worksheet arithmetic.
+- [ ] Evidence-grounded longevity, cancer and peptide model cards with synthetic fixtures.
+
+**Acceptance:** local source implementation is not production readiness; record hosted CI evidence and retain unsigned packages as read-only until cryptographic trust and authorization are independently implemented.
