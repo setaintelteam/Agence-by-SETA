@@ -121,6 +121,9 @@
     "updated_at": {
       "type": "string",
       "format": "date-time"
+    },
+    "synthetic_data": {
+      "type": "boolean"
     }
   }
 }
