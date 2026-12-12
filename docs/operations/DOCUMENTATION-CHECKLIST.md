@@ -209,7 +209,8 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Five positive and five negative synthetic fixtures authored — `examples/saidrsads/`; no real animal or location data.
 - [x] Dedicated Ajv Draft 2020-12 validation script added — `scripts/validate-saidr-sads-schemas.mjs`; available as `npm run validate:saidrsads` and included in `npm run validate:all`.
 - [x] Dedicated validator executed successfully in GitHub Actions on commit `57de0cbf3afb47caead11e2f9226a9c0892913b0`: all five schemas and ten synthetic fixture checks passed.
-- [ ] Local software-only prototype and deterministic tests.
+- [x] Initial process-local synthetic-only recorder and 12 unit tests added — `src/saidr-sads/recorder.mjs`, `tests/saidr-sads/recorder.test.mjs`; all 12 recorder tests passed in GitHub Actions on commit `4cebfe7a141887dc10547f5ec4a6fd558ad9be32`.
+- [ ] Complete local review/export UX, persistence policy, and broader deterministic test coverage; current recorder is in-memory only and accepts synthetic fixtures only.
 - [ ] Security/privacy review, including location access, retention, and agent scopes.
 - [ ] Manufacturer/device evaluation; no purchase or animal-worn test until separately approved.
 - [ ] Separate written field-research authorization and applicable ethics/regulatory determination.
