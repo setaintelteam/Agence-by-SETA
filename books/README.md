@@ -64,3 +64,7 @@ A skills volume must teach safe procedures and include assessment criteria. Read
 - [Digital file organization pilot](skills/digital-file-organization/en.md)
 
 These practical-skills artifacts are drafts. The pilot is not a cybersecurity or records-management certification.
+
+
+### ARK registration status
+A03 and A04 now have draft ARK book records and catalogue entries. Their canonical English Markdown paths and vector references are connected by integration tests. The records remain draft; review, clean-checkout/hosted CI and publication approval are still open.
