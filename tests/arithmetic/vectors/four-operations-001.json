@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "suite_id": "SETA-ARITHMETIC-FOUR-OPERATIONS-001",
+  "book_id": "A02",
+  "edition_independent": true,
+  "cases": [
+    {"id":"FO-001","skill":"add","left":"248","right":"137","expected":"385"},
+    {"id":"FO-002","skill":"subtract","left":"503","right":"178","expected":"325"},
+    {"id":"FO-003","skill":"multiply","left":"23","right":"14","expected":"322"},
+    {"id":"FO-004","skill":"divide_exact","dividend":"156","divisor":"12","quotient":"13","remainder":"0"},
+    {"id":"FO-005","skill":"divide_remainder","dividend":"29","divisor":"6","quotient":"4","remainder":"5"},
+    {"id":"FO-006","skill":"order_of_operations","expression":"7+3*4","expected":"19"},
+    {"id":"FO-007","skill":"parentheses","expression":"(7+3)*4","expected":"40"},
+    {"id":"FO-008","skill":"divide_by_zero","dividend":"12","divisor":"0","expected_error":"DIVISION_BY_ZERO"}
+  ],
+  "notes": [
+    "Canonical values are decimal strings to avoid floating-point ambiguity.",
+    "The suite covers whole-number examples only; signed and fractional arithmetic require separate suites.",
+    "Each language edition must preserve these values and operation meanings."
+  ]
+}
