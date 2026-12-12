@@ -68,3 +68,8 @@ These practical-skills artifacts are drafts. The pilot is not a cybersecurity or
 
 ### ARK registration status
 A03 and A04 now have draft ARK book records and catalogue entries. Their canonical English Markdown paths and vector references are connected by integration tests. The records remain draft; review, clean-checkout/hosted CI and publication approval are still open.
+
+
+### Provenance and publication templates
+- [Source and rights register template](templates/source-and-rights-register-template.md)
+- [Book edition review and publication governance](../docs/governance/BOOK-EDITION-REVIEW-AND-PUBLICATION-001.md)
