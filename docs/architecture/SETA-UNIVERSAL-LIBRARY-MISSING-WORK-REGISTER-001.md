@@ -156,3 +156,9 @@ The bounded Markdown reader was hardened to reject Windows drive-relative and do
 
 
 The catalogue integration path was also exercised in a reconstructed Node.js v22.16.0 harness: 4/4 A03/A04 registration, vector-reference, PULL and bounded Markdown retrieval checks passed. Combined focused reconstructed harness result is 38/38. Clean-checkout and hosted CI execution remain open.
+
+
+### Publication governance progress — 2026-12-12
+- A book-edition review and publication governance proposal now defines lifecycle states, independent review roles, source/rights gates, translation review, accessibility checks, approval, correction, withdrawal and supersession.
+- A reusable source-and-rights register template is available for book authors.
+- These are governance documents only. Review identity, approval authority, immutable audit, rights adjudication and automated publication controls are not yet implemented.
