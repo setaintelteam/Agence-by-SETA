@@ -11,10 +11,11 @@
     "validate:registry": "node scripts/validate-operation-registry-schema.mjs",
     "validate:book-manifest": "node scripts/validate-book-manifest.mjs",
     "validate:model-skill-catalog": "node scripts/validate-model-skill-catalog.mjs",
-    "validate:book-os": "npm run validate:book-manifest && npm run validate:model-skill-catalog && npm run validate:arithmetic-books",
+    "validate:book-os": "npm run validate:book-manifest && npm run validate:model-skill-catalog && npm run validate:arithmetic-books && npm run validate:arithmetic-worksheets",
     "validate:all": "npm run validate:schema && npm run validate:registry && npm run validate:agent-registry && npm run validate:book-os && npm test",
     "validate:agent-registry": "node scripts/validate-developer-agent-role-registry.mjs",
-    "validate:arithmetic-books": "node scripts/validate-arithmetic-book-contracts.mjs && node scripts/validate-arithmetic-book-manifests.mjs"
+    "validate:arithmetic-books": "node scripts/validate-arithmetic-book-contracts.mjs && node scripts/validate-arithmetic-book-manifests.mjs",
+    "validate:arithmetic-worksheets": "node scripts/validate-arithmetic-worksheets.mjs"
   },
   "engines": {
     "node": ">=20"
