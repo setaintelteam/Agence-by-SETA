@@ -23,17 +23,17 @@ function expect(validator, name, value, expected) {
 }
 
 expect(validateModel, "metadata-only Hugging Face model fixture", modelFixture, true);
-expect(validateModel, "reject unreviewed model marked approved without review status", { ...modelFixture, lifecycle_state: "approved" }, true);
+expect(validateModel, "reject approved model without pinned revision and reviewed license", { ...modelFixture, lifecycle_state: "approved" }, false);
 expect(validateModel, "reject unsupported deployment mode", { ...modelFixture, deployment_mode: "automatic" }, false);
 expect(validateModel, "reject missing task", { ...modelFixture, tasks: [] }, false);
-expect(validateModel, "reject floating model revision as reproducibility evidence", { ...modelFixture, revision: "" }, true);
+expect(validateModel, "reject empty model revision", { ...modelFixture, revision: "" }, false);
 expect(validateModel, "reject unknown modality", { ...modelFixture, modalities: ["telepathy"] }, false);
 expect(validateModel, "reject malformed observation time", { ...modelFixture, observed_at: "yesterday" }, false);
 expect(validateSkill, "quarantined metadata-only skill fixture", skillFixture, true);
 expect(validateSkill, "reject unknown lifecycle state", { ...skillFixture, lifecycle_state: "trusted_forever" }, false);
 expect(validateSkill, "reject unbounded runtime", { ...skillFixture, sandbox: { ...skillFixture.sandbox, max_runtime_seconds: 999999 } }, false);
 expect(validateSkill, "reject undeclared network default", { ...skillFixture, sandbox: { ...skillFixture.sandbox, network_default: "open" } }, false);
-expect(validateSkill, "reject wildcard network egress", { ...skillFixture, network_egress: ["*"] }, true);
+expect(validateSkill, "reject wildcard network egress", { ...skillFixture, network_egress: ["*"] }, false);
 expect(validateSkill, "reject unknown side-effect class", { ...skillFixture, side_effect_class: "superuser" }, false);
 expect(validateSkill, "reject duplicate capability declarations", { ...skillFixture, requested_capabilities: ["book.read", "book.read"] }, false);
 
