@@ -50,14 +50,14 @@ A skills volume must teach safe procedures and include assessment criteria. Read
 
 
 ### A03 — Fractions, Decimals and Ratios
-The English 1.0.0-draft is authored at `arithmetic/A03-fractions-decimals-ratios/en.md`. Canonical exact-arithmetic vectors and a Node test suite are in `../tests/arithmetic/vectors/fractions-decimals-ratios-001.json` and `../tests/arithmetic/fractions-decimals-ratios.test.mjs`. Mathematical review, translations, ARK registration and hosted CI remain open.
+- [English draft](arithmetic/A03-fractions-decimals-ratios/en.md)
+- [Canonical test vectors](../tests/arithmetic/vectors/fractions-decimals-ratios-001.json)
+- [Executable tests](../tests/arithmetic/fractions-decimals-ratios.test.mjs)
 
-
-### A03 and A04 test assets
-- A03 exact-rational vectors: ../tests/arithmetic/vectors/fractions-decimals-ratios-001.json
-- A03 Node tests: ../tests/arithmetic/fractions-decimals-ratios.test.mjs
-- A04 exact unit-conversion vectors: ../tests/arithmetic/vectors/measurement-conversion-001.json
-- A04 Node tests: ../tests/arithmetic/measurement-conversion.test.mjs
+### A04 — Measurement and Unit Conversion
+- [English draft](arithmetic/A04-measurement-unit-conversion/en.md)
+- [Exact conversion vectors](../tests/arithmetic/vectors/measurement-conversion-001.json)
+- [Executable conversion tests](../tests/arithmetic/measurement-conversion.test.mjs)
 
 ### Practical skills pilot
 - [Reusable volume template](skills/templates/practical-skills-volume-template.md)
