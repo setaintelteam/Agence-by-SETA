@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "worksheet_id": "vitalistics.cohort-survival-rate",
+  "version": "1.0.0",
+  "title": "Vitalistics — Synthetic Cohort Proportion",
+  "mode": "offline_deterministic",
+  "description": "Calculate a simple synthetic cohort proportion. This is an arithmetic exercise only; it is not a survival estimator and omits censoring, competing risks and study-design requirements.",
+  "inputs": [
+    { "name": "initial_count", "type": "number", "minimum": 1, "unit": "synthetic subjects" },
+    { "name": "observed_count", "type": "number", "minimum": 0, "unit": "synthetic subjects" }
+  ],
+  "expression": { "op": "percent_of", "args": [{ "input": "observed_count" }, { "input": "initial_count" }] },
+  "output": { "name": "observed_proportion", "unit": "percent", "precision": 2 }
+}

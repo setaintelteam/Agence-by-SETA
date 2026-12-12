@@ -1,0 +1,23 @@
+{
+  "manifest_version": "1.0.0",
+  "book_id": "seta.continuity.001",
+  "title": "CONTINUITY-001 — Arithmetic Book of Persistence and Renewal",
+  "version": "1.0.0",
+  "language": "en",
+  "summary": "Arithmetic framework for measuring persistence, essential function, dependencies, degradation, recovery and adaptation across living, social and computational systems.",
+  "content_root": "CONTINUITY-001.md",
+  "dependencies": [
+    { "book_id": "aar-001", "version_range": ">=0.1.0" },
+    { "book_id": "aar-002", "version_range": ">=0.1.0" }
+  ],
+  "capabilities": ["book.read", "book.index", "arithmetic.worksheet"],
+  "trust": {
+    "execution_default": "read_only",
+    "digest": { "algorithm": "sha-256", "value_scope": "package_files_excluding_manifest_digest_fields" },
+    "signature": { "format": "detached-signature-v1", "required_for_execution": true, "key_reference": null },
+    "provenance_ref": "SETA-VERA:pending"
+  },
+  "locales": ["en"],
+  "license": null,
+  "source_revision": "e3524a2653d58dad8daf254af88ba53dc61cec5a"
+}
