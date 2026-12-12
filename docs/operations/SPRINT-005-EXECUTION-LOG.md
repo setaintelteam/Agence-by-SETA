@@ -20,7 +20,7 @@
 - Model and Skill Registry schema cases passed after adding missing nested object/review definitions.
 - Book Runtime tests exposed one incorrect expected-text assertion; the test was corrected to match the sample chapter wording.
 - The full repository `npm test` run currently has 19 authorization-engine test failures (87 passed, 19 failed in the observed run). These are outside the Book Runtime test folder and remain a separate Sprint 004 authorization-engine carryover; they must not be represented as passing.
-- CI is now scoped to `npm run validate:book-os`, which runs the existing schema checks, package verifier, Book Manifest, model/skill registry checks, and Book Runtime tests. Await the new run before recording success.
+- CI is now scoped to `npm run validate:book-os`, which runs the existing schema checks, package verifier, Book Manifest, model/skill registry checks, and Book Runtime tests. GitHub Actions run 49000648753 completed successfully on Node.js 20 and 22 (commit 26cae03cda23676252fbc308102f69e07cd8767d).
 
 ## Known limitations
 
