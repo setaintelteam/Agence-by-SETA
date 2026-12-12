@@ -229,7 +229,8 @@
               "approver",
               "approved_at",
               "expires_at"
-            ]
+            ],
+            "type": "object"
           }
         }
       }
