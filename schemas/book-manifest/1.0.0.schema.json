@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:seta:schemas:book-manifest:1.0.0",
   "title": "Agence Book Manifest 1.0.0",
+  "$comment": "Validated by scripts/validate-book-manifest.mjs; schema validity does not authenticate signatures.",
   "description": "Machine-readable identity and trust metadata for a portable Agence book package. Manifest validity does not prove package signature authenticity or authorize execution.",
   "type": "object",
   "additionalProperties": false,
