@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "worksheet_id": "social.engagement-rate",
+  "version": "1.0.0",
+  "title": "Social Engagement Rate",
+  "mode": "offline_deterministic",
+  "description": "Calculate the percentage of impressions that resulted in a reaction, comment, or share. Enter counts from a permitted export or use synthetic practice values.",
+  "inputs": [
+    { "name": "impressions", "type": "number", "minimum": 1, "unit": "impressions" },
+    { "name": "reactions", "type": "number", "minimum": 0, "unit": "interactions" },
+    { "name": "comments", "type": "number", "minimum": 0, "unit": "interactions" },
+    { "name": "shares", "type": "number", "minimum": 0, "unit": "interactions" }
+  ],
+  "expression": {
+    "op": "percent_of",
+    "args": [
+      {
+        "op": "add",
+        "args": [
+          { "input": "reactions" },
+          { "input": "comments" },
+          { "input": "shares" }
+        ]
+      },
+      { "input": "impressions" }
+    ]
+  },
+  "output": { "name": "engagement_rate", "unit": "percent", "precision": 2 }
+}
