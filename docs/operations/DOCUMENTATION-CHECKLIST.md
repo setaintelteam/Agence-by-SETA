@@ -276,3 +276,20 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Sprint 006 hosted Registry and Authorization Tests run 49001684363 passed on the same commit.
 - [x] Sprint 006 hosted Task Envelope Tests run 49001684276 passed on the same commit.
 - [x] CI path filters include canonical books/** packages.
+
+## Sprint 009 — Deterministic replay and bounded task graphs
+
+- [x] Canonical JSON and SHA-256 digests for worksheet, inputs and replay output.
+- [x] Execute real worksheet code and compare expected/actual outputs.
+- [x] Explicit REPLAYED_MATCH and REPLAY_MISMATCH outcomes.
+- [x] Bounded local task DAG schema, example and validator.
+- [x] Deterministic topological scheduling and direct dependency value passing.
+- [x] In-memory idempotency and conflict detection.
+- [x] Cooperative cancellation with pending task reporting.
+- [x] Aggregate CI integration and hosted verification (Book-OS 49005132352; Registry 49005132308; Task Envelope 49005132370).
+- [ ] Durable checkpoints and persistent idempotency.
+- [ ] Hard execution isolation and preemptive timeouts.
+- [ ] Retry policy, queue fairness and tenant isolation.
+- [ ] Exact decimal and unit-aware arithmetic.
+- [ ] Book signing, PUSH/SYNC and distributed workers.
+- [ ] Independent formal verifier and validated research model cards.
