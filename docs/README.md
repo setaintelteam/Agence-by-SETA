@@ -81,6 +81,17 @@ This directory contains the operating documentation for Agence by SETA.
 - Workload and scientific reproducibility: [Research Simulation Workloads 001](architecture/RESEARCH-SIMULATION-WORKLOADS-001.md)
 - The local read-only book registry and offline worksheet evaluator have source implementations. PUSH/SYNC, remote execution and provider integrations remain unimplemented.
 
+## Tik.red live intelligence foundation
+- [Tik.red architecture](architecture/TIK-RED-001.md)
+- [Tik.red Sprint 001 plan](operations/TIK-RED-SPRINT-001.md)
+- [Source authorization schema](../schemas/tik-red/source-authorization/1.0.0.schema.json)
+- [Non-identifying observation schema](../schemas/tik-red/observation/1.0.0.schema.json)
+- [Nonsexual task schema](../schemas/tik-red/task/1.0.0.schema.json)
+- [Offline policy and compensation runtime](../src/tik-red/offline-runtime.mjs)
+- [Offline runtime tests](../tests/tik-red-offline-runtime.test.mjs)
+- [Synthetic source fixture](../examples/tik-red/source-authorization-synthetic-1.0.0.json)
+- [Synthetic observation fixture](../examples/tik-red/observation-synthetic-1.0.0.json)
+
 ## Haskell packages
 - [TRINE arithmetic package](../trine/README.md)
 - [SETA-VH-001 package](../seta-vh/README.md)
