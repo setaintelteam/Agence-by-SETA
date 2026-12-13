@@ -142,3 +142,49 @@ INV-010: External execution has idempotency protection and an auditable receipt.
 - U.S. 47 CFR §64.1604: prohibition on certain misleading caller-ID transmissions: https://www.govinfo.gov/content/pkg/CFR-2025-title47-vol3/xhtml/CFR-2025-title47-vol3-subpartP.html
 
 These references are engineering inputs, not legal advice. Confirm current federal, state, and destination-country requirements before enabling external automated calls.
+
+
+## 12. Zero-cost offline arithmetic and Vitalistics invariant
+**Foundational rule:** simulated calls and local automated call flows cost exactly zero in telecommunications charges. They do not use a carrier, DID, SIP trunk, PSTN, paid API, or internet connection.
+
+For any simulated call record:
+```text
+mode = SIMULATION
+carrier_id = null
+external_call_id = null
+pstn_connected = false
+telecom_cost = 0
+currency = USD
+network_dependency = NONE
+```
+
+### Simulation cost function
+`telecom_cost(call) = 0` whenever `call.mode == SIMULATION`.
+This is not an estimate or promotional rate; it is a consequence of not placing a public telephone call. Do not apply carrier tariffs, minute rounding, taxes, or provider fees to simulated calls.
+
+### Resource accounting is separate
+The Vitalistics arithmetic layer may track CPU time, memory, storage, battery, local network usage, and device concurrency for capacity planning. These are resource measurements, not telephone charges. The offline call engine must never invent a monetary fee for them.
+
+### Offline automation scope
+- simulated device-to-device calls;
+- local virtual extensions and test identities;
+- scripted synthetic conversations and IVR;
+- virtual voicemail and call-state transitions;
+- local scheduling, routing, queues, retry simulations, and test campaigns;
+- append-only local event ledger and reproducible arithmetic books.
+
+These are simulated interactions. They do not contact real telephone subscribers. Synthetic voice playback and call-state simulation can operate offline when the required local assets and compute are available.
+
+### Additional acceptance tests
+| Test | Input | Expected |
+|---|---|---|
+| T-011 | Run a simulated call offline | Success; telecom_cost = $0 |
+| T-012 | Run an automated local IVR sequence | Success; telecom_cost = $0 |
+| T-013 | Run local call routing and queue simulation | Success; telecom_cost = $0 |
+| T-014 | Inspect simulation event ledger | No carrier or external call identifiers |
+| T-015 | Attempt carrier API from simulation mode | Blocked by mode isolation |
+| T-016 | Ask simulator to call a real public number while offline | Explain impossible; no false success receipt |
+| T-017 | Track CPU/storage consumption | Resource metrics only; no telecom charge |
+
+### Vitalistics relationship
+Vitalistics measures the simulated communication system as a living computational process: state, signal, time, resource availability, continuity, and outcomes. It may model call traffic and network behavior, but it must preserve the distinction between a simulated event and a real-world communication. Simulation outputs are not evidence that an external call occurred.
