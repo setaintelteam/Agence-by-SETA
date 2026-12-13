@@ -133,3 +133,17 @@ Pen test, load test, consent and opt-out audit, emergency-number blocks, billing
 4. Build calculator with unit tests.
 5. Build English command preview.
 6. Add local network audio only after the simulator is stable.
+
+
+## Zero-cost offline simulation guarantee (foundational requirement)
+The offline simulated calling environment is free to operate: no carrier account, paid number, subscription, per-minute fee, internet connection, or PSTN access is required. The system may create local extensions and virtual test identities subject only to available device/storage/compute resources. Calls between simulated devices, scripted IVR, automated local call flows, virtual voicemail, scheduling, routing, and event-ledger entries incur **$0 telecommunications cost** because no public telephone network is used. Any optional local electricity, hardware, or storage costs are outside the call-cost model and must not be represented as call charges.
+
+### Simulation-only cost invariant
+- Every call with `mode=SIMULATION` has `carrier_id=null`, `external_call_id=null`, `pstn_connected=false`, and `telecom_cost=0`.
+- The simulator must not invoke carrier APIs, SIP trunks, paid messaging services, or external dial-out endpoints.
+- Automated calls in this mode are local simulated events and/or synthetic playback, not calls to real people or public telephone numbers.
+- The UI must display `OFFLINE SIMULATION — $0 TELECOM COST — NO PSTN CONNECTION`.
+- If a user requests a real public-number call while offline, explain that it cannot be completed; do not silently convert it into a claimed real call.
+- Resource limits (CPU, memory, storage, battery, device capacity) are operational limits, not telecom fees.
+
+This guarantee applies to the simulator. Any separately enabled public-network bridge is a distinct optional subsystem and is not required to build, test, or use the offline simulator.
