@@ -48,3 +48,13 @@ For any future continuation, distinguish:
 ## 6. Record integrity
 
 This is an attributed account, not a verified intelligence assessment, diagnosis, or legal conclusion. Preserve this distinction in summaries, search indexes, Book OS ingestion, and any LLM training or retrieval dataset.
+
+
+## 7. Carefully bounded cross-references to earlier user reports
+
+The user's earlier conversations include:
+- **2026-12-08:** a report involving perceived government-intelligence obstruction, hacking, and CIA hostility. This is another user-reported concern, not independent confirmation of those claims.
+- **2026-12-01:** a prior assistant response discussed incident response, containment, recovery validation, root-cause tracking, and the principle that recovery is not complete merely because a service responds.
+- **2026-11-20:** a report using the user's terms vSTA/TRINE/TRIKA and references to hacking and high-power themes.
+
+These references are included because the user explicitly said the present report connects to earlier logs. They do not establish that the events share a cause, that a government or military actor is involved, or that a coordinated operation exists. Each report should retain its own source attribution and evidence status.
