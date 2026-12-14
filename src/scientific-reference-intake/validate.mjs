@@ -10,6 +10,7 @@ export function validateScientificReferenceIntake(registry) {
  const errors=[], ids=new Set();
  for (const r of registry.records) {
   if (ids.has(r.recordId)) errors.push({code:'DUPLICATE_RECORD_ID',id:r.recordId});
+  if (!registry.policy.permittedSourceFamilies.includes(r.sourceFamily)) errors.push({code:'SOURCE_FAMILY_NOT_PERMITTED',id:r.recordId,sourceFamily:r.sourceFamily});
   ids.add(r.recordId);
   if (r.reviewStatus==='reviewed' && (r.review.decision!=='accept' || !r.review.reviewer.trim() || !r.review.reviewedAt)) errors.push({code:'REVIEWED_RECORD_LACKS_ACCEPTANCE',id:r.recordId});
   if (r.reviewStatus!=='reviewed' && r.intendedUse!=='not-approved') errors.push({code:'UNREVIEWED_RECORD_HAS_APPROVED_USE',id:r.recordId});
