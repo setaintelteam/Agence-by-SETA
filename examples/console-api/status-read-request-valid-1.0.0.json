@@ -1,0 +1,8 @@
+{
+  "api_version": "1.0.0",
+  "request_id": "req-example-0002",
+  "correlation_id": "corr-example-0001",
+  "requested_at": "2026-12-13T18:01:00-05:00",
+  "operation": "console.task.status.read",
+  "data": { "task_id": "task-example-0001" }
+}
