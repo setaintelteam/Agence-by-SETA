@@ -334,8 +334,8 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Add checkpoint crash/write/rename failure tests.
 - [ ] Advance Console API and authorization-boundary contracts and negative fixtures.
 - [ ] Advance ATLAS resource envelopes and SF-001 qualification artifacts.
-- [ ] Add Vitalistics/Continuity typed records and synthetic fixtures.
-- [ ] Add Book-OS/agent provenance and handoff validation.
+- [x] Add Vitalistics typed research records and synthetic fixtures; Continuity availability/recovery contracts remain open.
+- [x] Add Book-OS/developer-agent task provenance and handoff schema, role allowlist checks, and independent acceptance validation.
 - [ ] Run tests and hosted CI for the exact implementation commit; record evidence.
 
 **Acceptance:** Sprint 013 remains planned until each implementation and test claim has exact source and verification evidence.
