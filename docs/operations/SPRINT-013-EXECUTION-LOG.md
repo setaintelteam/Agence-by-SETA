@@ -27,8 +27,8 @@ The 40 hours are planned allocations. Actual elapsed engineering time is not mea
 | B — Agence Console | 8 | Untracked | Partial; structural contracts validated |
 | C — ATLAS / SF-001 | 7 | Untracked | Partial; resource schema validated, SF-001 open |
 | D — Vitalistics / Continuity | 7 | Untracked | Partial; research record schema validated |
-| E — Book-OS / intelligence | 5 | Untracked | Planned |
-| F — Security / integration QA / handoff | 3 | Untracked | Planned |
+| E — Book-OS / intelligence | 5 | Untracked | Partial; handoff contract and semantic checks validated |
+| F — Security / integration QA / handoff | 3 | Untracked | Partial; static review and hosted CI evidence recorded |
 | **Total** | **40** | **Untracked** | **Sprint in progress** |
 
 ## Evidence ledger
