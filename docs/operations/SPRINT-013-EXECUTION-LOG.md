@@ -23,7 +23,7 @@ The 40 hours are planned allocations. Actual elapsed engineering time is not mea
 
 | Workstream | Planned hours | Actual hours | Status |
 |---|---:|---|---|
-| A — Reproducible dependencies / checkpoint fault tests | 10 | Untracked | In progress |
+| A — Reproducible dependencies / checkpoint fault tests | 10 | Untracked | Partial; lockfile and initial fault tests verified |
 | B — Agence Console | 8 | Untracked | Partial; structural contracts validated |
 | C — ATLAS / SF-001 | 7 | Untracked | Partial; resource schema validated, SF-001 open |
 | D — Vitalistics / Continuity | 7 | Untracked | Partial; research record schema validated |
@@ -172,7 +172,7 @@ Complete after execution:
 - [x] Retrieved the seven-day workflow artifact and reviewed the lockfile: lockfileVersion 3; direct dependencies remain Ajv 8.17.1 and ajv-formats 3.0.1; all transitive packages have resolved versions and integrity hashes.
 - [x] Committed the npm-generated lockfile to the draft PR branch.
 - [x] Updated all three CI workflows to use `npm ci --ignore-scripts` instead of the no-lockfile install command.
-- [ ] Verify all three workflows pass using the committed lockfile and clean-install path.
+- [x] All three workflows passed using the committed lockfile and `npm ci --ignore-scripts`: Book-OS run `49190098671`, Registry/Authorization run `49190098803`, Task Envelope run `49190098798`.
 - [ ] Confirm the committed lockfile matches the exact npm artifact and inspect any audit advisories before considering dependency changes.
 
 
@@ -180,4 +180,9 @@ Complete after execution:
 
 - [x] Extended `validate-package-manifest.mjs` to require `package-lock.json`, lockfileVersion 3, matching package identity, exact direct devDependency pins, Node engine, and all declared direct dependencies.
 - [x] Committed the preflight check to the draft branch.
-- [ ] Hosted validation of the updated preflight and `npm ci` workflows remains pending; no pass is claimed until the new runs are observed.
+- [x] Hosted validation of the updated preflight and `npm ci` workflows passed; Book-OS aggregate suite reported 168 passed, 0 failed.
+
+
+### Dependency audit note
+
+The clean-install logs reported one moderate-severity npm advisory. No automatic force-fix was applied. Record the exact advisory and affected dependency in a dedicated review before changing versions or lockfile contents.
