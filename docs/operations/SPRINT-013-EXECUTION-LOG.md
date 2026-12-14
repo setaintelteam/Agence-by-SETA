@@ -207,3 +207,15 @@ The clean-install logs reported one moderate-severity npm advisory. No automatic
 - [x] Package preflight confirmed package-lockVersion 3, package identity, Node engine, and exact direct dependency pins match `package.json`.
 - [x] All three workflows passed on implementation commit `e9259e970be71950fd0d7d7ce98ef6adfaacc9f2`: Book-OS `49190278244`, Registry/Authorization `49190278286`, Task Envelope `49190278227`.
 - [ ] Review moderate Ajv advisory `GHSA-2g4f-4pwh-qvx6` (ReDoS when the `$data` option is used; audit output reports affected Ajv versions through 8.17.1 and a fix at 8.20.0). Do not apply `npm audit fix --force` without checking actual option usage and compatibility; current CI is green but the advisory remains open.
+
+
+## S13-D progress — Continuity records
+
+- [x] Added Continuity Record 1.0.0 with explicit system boundary, observation window, essential functions, criticality, eligible/acceptable time, thresholds, evidence, overall status, and RTO/RPO targets versus observed values.
+- [x] Added a synthetic positive fixture and semantic negative fixtures for hidden critical-function failure and an invalid time denominator.
+- [x] Added `npm run validate:continuity-records` to `npm run validate:all`.
+- [x] Added the specification and indexed schema, fixtures and validator.
+- [ ] Obtain hosted CI evidence for the Continuity record validator.
+- [ ] Add semantic start/end ordering, missing-interval and backup/restore exercise tests.
+
+**Boundary:** the record format does not implement monitoring, backup, restore, durable storage or disaster recovery. Synthetic fixtures are not production service guarantees.
