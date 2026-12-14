@@ -307,3 +307,35 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Hard execution isolation, preemptive timeout, remote workers, queue fairness and tenant isolation.
 
 **Acceptance:** checkpoint/recovery is a local single-writer test capability only until crash, concurrency, backup and platform qualification passes.
+
+
+## Sprint 011 — CI recovery and reproducible validation
+
+- [x] Package-manifest preflight added and wired into aggregate validation and all three CI workflows.
+- [x] Checkpoint recovery validation strengthened for duplicate/unknown task records and malformed idempotency entries.
+- [x] Hosted Task Envelope run 49013302244, Book-OS run 49013302239 and Registry/Authorization run 49013302236 passed on code commit b42c5dcf4568c902d7572f0ae7fa421d94f08969.
+- [ ] Generate a genuine npm lockfile and migrate CI to npm ci.
+- [ ] Add injected crash/write/rename failure tests and platform-specific recovery qualification.
+
+## Sprint 012 — Versioned checkpoint contracts and recovery validation
+
+- [x] Versioned task-checkpoint 1.0.0 schema added.
+- [x] Completed task records and idempotency entries bound to the active task graph.
+- [x] Real persisted checkpoint validated by the task-graph validator; negative status, key, tamper and graph-mismatch tests added.
+- [x] Hosted Book-OS run 49017405973, Registry/Authorization run 49017405995 and Task Envelope run 49017406055 passed on commit 11709184501b068664e3032d67f99b79842770d1.
+- [ ] Genuine npm lockfile and npm ci migration.
+- [ ] Crash/write/rename failure injection and backup/recovery qualification.
+- [ ] Multi-process locking or shared persistence remains out of scope until separately designed and tested.
+
+## Sprint 013 — Reproducible recovery, Console and Vitalistics
+
+- [x] Forty-hour plan and execution ledger created and indexed.
+- [ ] Generate and review a genuine npm lockfile in a supported Node/npm environment, or record the blocker.
+- [ ] Add checkpoint crash/write/rename failure tests.
+- [ ] Advance Console API and authorization-boundary contracts and negative fixtures.
+- [ ] Advance ATLAS resource envelopes and SF-001 qualification artifacts.
+- [ ] Add Vitalistics/Continuity typed records and synthetic fixtures.
+- [ ] Add Book-OS/agent provenance and handoff validation.
+- [ ] Run tests and hosted CI for the exact implementation commit; record evidence.
+
+**Acceptance:** Sprint 013 remains planned until each implementation and test claim has exact source and verification evidence.
