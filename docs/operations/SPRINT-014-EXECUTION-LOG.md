@@ -115,3 +115,18 @@ Additional commits:
 - Receipt tests: `bd8bfdc442f43881707e607bb0b1c89ede128b35`
 
 No GitHub Actions run was returned for the registry wiring or receipt-hardening commits. This is not a test pass. Local Node execution remains unavailable in this work session; focused and full-suite validation remain unverified.
+
+
+### Checkpoint fault-injection coverage
+
+Added a narrow I/O seam to `saveTaskCheckpoint` so tests can inject filesystem failures without changing normal production defaults. Added a regression test that:
+- seeds a previously valid checkpoint;
+- injects a write that creates a partial temporary file and then throws;
+- injects a rename failure;
+- checks after each failure that the original checkpoint bytes remain unchanged and no temporary file is left behind.
+
+Commits:
+- Persistence I/O seam: `6b2ddf76ca5d1742e9553f1e9fa464458b55fa5a`
+- Fault-injection regression test: `698629696b29bef3499c017c0d509350c0d3b3db`
+
+**Verification:** tests were authored and committed, but have not been executed. No test-pass claim is made. The failure injection covers synchronous write and rename errors; it does not establish fsync/power-loss durability, concurrent-writer safety, or behavior on every filesystem/platform.
