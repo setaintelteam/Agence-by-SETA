@@ -13,7 +13,7 @@
     "validate:model-skill-catalog": "node scripts/validate-model-skill-catalog.mjs",
     "validate:proof-records": "node scripts/validate-proof-records.mjs",
     "validate:book-os": "npm run validate:book-manifest && npm run validate:model-skill-catalog && npm run validate:arithmetic-books && npm run validate:arithmetic-worksheets && npm run validate:proof-records && npm run validate:computation-runs && npm run validate:task-graph",
-    "validate:all": "npm run validate:package && npm run validate:console-api && npm run validate:schema && npm run validate:registry && npm run validate:agent-registry && npm run validate:book-os && npm test",
+    "validate:all": "npm run validate:package && npm run validate:console-api && npm run validate:atlas-resources && npm run validate:schema && npm run validate:registry && npm run validate:agent-registry && npm run validate:book-os && npm test",
     "validate:agent-registry": "node scripts/validate-developer-agent-role-registry.mjs",
     "validate:arithmetic-books": "node scripts/validate-arithmetic-book-contracts.mjs && node scripts/validate-arithmetic-book-manifests.mjs",
     "validate:arithmetic-worksheets": "node scripts/validate-arithmetic-worksheets.mjs",
@@ -21,7 +21,8 @@
     "validate:proof-and-replay": "npm run validate:proof-records && npm run validate:computation-runs",
     "validate:task-graph": "node scripts/validate-task-graph.mjs && node --test tests/task-engine-persistence.test.mjs",
     "validate:package": "node scripts/validate-package-manifest.mjs",
-    "validate:console-api": "node scripts/validate-console-api-contract.mjs"
+    "validate:console-api": "node scripts/validate-console-api-contract.mjs",
+    "validate:atlas-resources": "node scripts/validate-atlas-resource-envelope.mjs"
   },
   "engines": {
     "node": ">=20"
