@@ -79,7 +79,8 @@
       "then": {
         "properties": {
           "records": {
-            "maxItems": 0
+            "maxItems": 0,
+            "type": "array"
           }
         }
       }
@@ -99,7 +100,8 @@
       "then": {
         "properties": {
           "records": {
-            "minItems": 1
+            "minItems": 1,
+            "type": "array"
           }
         }
       }
