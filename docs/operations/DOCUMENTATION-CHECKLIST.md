@@ -359,6 +359,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Implement runtime enforcement of ATLAS resource budgets.
 - [ ] Qualify an SF-001 durable backend against the full persistence test matrix.
 - [ ] Add Vitalistics dimensional/time-base arithmetic and separate Continuity availability/recovery contracts.
-- [ ] Complete security review, final handoff, and component maturity evidence.
+- [x] Repository-scoped static security review documented.
+- [ ] Independent security review, final handoff, and component maturity evidence.
 
 **Acceptance:** structural schema validation is not runtime enforcement, authenticated authorization, clinical validation, or durable storage qualification. Sprint 013 remains in progress.
