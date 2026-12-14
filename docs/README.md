@@ -24,6 +24,10 @@ This directory contains the operating documentation for Agence by SETA.
 
 ## Architecture
 - [Agence Console API Contract 001](architecture/AGENCE-CONSOLE-API-CONTRACT-001.md)
+- [Console API request schema 1.0.0](../schemas/console-api/request/1.0.0.schema.json)
+- [Console API response schema 1.0.0](../schemas/console-api/response/1.0.0.schema.json)
+- [Console API validator and fixtures](../scripts/validate-console-api-contract.mjs) and [examples](../examples/console-api/); run with `npm run validate:console-api`, included in `npm run validate:all`.
+- [Agence Console API Contract 001](architecture/AGENCE-CONSOLE-API-CONTRACT-001.md)
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [Free and on-device model integration 001](architecture/FREE-AND-ON-DEVICE-MODEL-INTEGRATION-001.md)
