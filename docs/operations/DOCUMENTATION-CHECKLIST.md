@@ -353,7 +353,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Hosted Registry/Authorization run 49189726630 passed.
 - [x] Hosted Task Envelope run 49189726717 passed.
 - [x] Generate and commit a genuine npm lockfile using npm 10.9.9; package preflight checks lockfile version and manifest consistency.
-- [ ] Verify clean installs with `npm ci --ignore-scripts` in all three hosted workflows.
+- [x] Verify clean installs with `npm ci --ignore-scripts` in all three hosted workflows (Book-OS 49190098671; Registry/Authorization 49190098803; Task Envelope 49190098798).
 - [ ] Add checkpoint flush/close/platform crash tests and complete reproducibility work.
 - [ ] Add Console operation-specific payload schemas and deeper authorization/lifecycle integration tests.
 - [ ] Implement runtime enforcement of ATLAS resource budgets.
