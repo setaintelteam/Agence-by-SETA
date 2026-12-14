@@ -64,6 +64,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [Peptide Intelligence implementation slice 001](vitalistics/SETA-PEPTIDE-INTELLIGENCE-IMPLEMENTATION-001.md)
 - [Peptide Intelligence implementation log](vitalistics/SETA-PEPTIDE-INTELLIGENCE-IMPLEMENTATION-LOG.md)
 - [Peptide evidence and provenance model](vitalistics/SETA-PEPTIDE-EVIDENCE-PROVENANCE-001.md)
+- [Peptide Intelligence Sprint 002 plan](vitalistics/SETA-PEPTIDE-INTELLIGENCE-SPRINT-002-PLAN.md)
+- [Peptide Intelligence Sprint 002 execution log](vitalistics/SETA-PEPTIDE-INTELLIGENCE-SPRINT-002-EXECUTION-LOG.md)
 - [Peptide reference registry](../examples/vitalistics/peptide-reference-registry.json)
 - [Peptide record validator](../src/peptide-intelligence/records.mjs)
 - [Peptide provenance schema tests](../tests/peptide-intelligence/record-schema.test.mjs)
