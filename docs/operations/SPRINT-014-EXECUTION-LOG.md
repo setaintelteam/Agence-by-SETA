@@ -75,3 +75,25 @@ Source references:
 ### Updated direction
 
 Reuse the existing task-graph dependency/cycle checks and lifecycle vocabulary. S14-C should add SF-MASTER-specific identity and acceptance invariants around those existing foundations rather than duplicating the graph engine. S14-A remains blocked pending an actual Node >=20/npm execution environment and genuine lockfile generation. No code tests were run during this inspection.
+
+### SF-MASTER registry implementation pass
+
+Added:
+- `schemas/sf-master-task-registry/1.0.0.schema.json` — versioned JSON Schema with task identity, workstream, lifecycle status, dependencies, acceptance criteria, evidence arrays and conditional acceptance-receipt requirement.
+- `examples/sf-master/registry-synthetic-1.0.0.json` — one explicitly synthetic REGISTERED fixture; it is not an official allocated project task.
+- `src/governance/sf-master-registry.mjs` — deterministic task digest, acceptance receipt verification, dependency/cycle/duplicate checks and status summary.
+- `scripts/validate-sf-master-registry.mjs` and `tests/sf-master-registry.test.mjs` — schema and negative/positive validation coverage.
+- `docs/governance/SF-MASTER-REGISTRY-CONTRACT-001.md` — contract, digest limitations and invocation instructions.
+- `package.json` — adds `validate:sf-master-registry` and includes it in `validate:all`.
+- `docs/README.md` — indexes the contract and validation assets.
+
+Commits:
+- Schema: `df0354edacfafd65ff0d60bc52f3494710beb2d6`
+- Synthetic fixture: `badb5adb96a3286d786576d1e6f54fd90ae774ec`
+- Validator script: `297c6a973518e72474c1d12d378a79d9e069b462`
+- Runtime helper: `327eb28ebeaabb4f2221ec08c0b6714ccd3fed27`
+- Tests: `da44bca4fc3bce59304ff4f88c6ff1debdcd015c`
+- npm script wiring: `1c8b5a96ed9721f28e9700fc5faec69103565e6c`
+- Receipt invariant strengthening: `d4ccdbe9621e27ec6a44f9b09328685443d55372`
+
+**Verification status:** source files and workflow wiring are committed, but no Node runtime was executed. The focused test command and full suite remain UNVERIFIED, not PASS. No real task has been accepted and the accepted-task count remains unestablished. Legacy ID reconciliation, semantic duplicate review, immutable receipt storage, and multi-writer persistence remain open.
