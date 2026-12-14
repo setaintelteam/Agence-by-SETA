@@ -64,3 +64,16 @@ Complete after execution:
 - [ ] Add crash/read/flush/close and filesystem/platform-specific tests only after reviewing the current seam and CI evidence.
 
 **Current status:** implementation and test changes are committed on the draft PR branch; the implementation commit is `db25551d3fc1ceb9c3daf26b551ca2f7daead3ec`. The available hosted workflow-run lookup returned no runs for that commit, so tests remain unverified. No merge or production action has occurred.
+
+
+## S13-B progress — Console API contract
+
+- [x] Audited the current reference architecture, task-envelope/lifecycle specifications, identity trust model, operation registry, and authorization decision record.
+- [x] Added [Agence Console API Contract 001](../architecture/AGENCE-CONSOLE-API-CONTRACT-001.md) as an L2, transport-neutral contract.
+- [x] Indexed the contract in the documentation index.
+- [x] Defined logical task submit, validate, status, cancel, result, and evidence operations; common envelopes; error taxonomy; idempotency; privacy; and default-deny boundaries.
+- [ ] Add machine-readable request/response schemas and positive/negative fixtures.
+- [ ] Add or refine local contract validators and tests against the existing authorization/task lifecycle code.
+- [ ] Obtain hosted CI evidence for the combined PR.
+
+**Boundary:** the Console API contract is documentation only. No API server, trusted identity issuer, authoritative approval service, durable audit store, or live dispatch has been implemented.
