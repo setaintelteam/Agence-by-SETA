@@ -25,7 +25,7 @@ test("rejects unresolved dependencies and cycles", () => {
 });
 test("verifies accepted receipt identity, digest and evidence", () => {
   const task = { ...structuredClone(fixture.tasks[0]), status: "ACCEPTED", implementation_refs: ["commit:abc"], test_evidence: ["test:pass"], review_evidence: ["review:approved"] };
-  const receipt = { receipt_id: "sfmr-synthetic-001", task_id: task.task_id, revision: task.revision, task_sha256: "", implementation_refs: task.implementation_refs, test_evidence: task.test_evidence, reviewer: "independent-test-reviewer", reviewed_at: "2026-12-14T12:00:00Z", outcome: "ACCEPTED" };
+  const receipt = { receipt_id: "sfmr-synthetic-001", task_id: task.task_id, revision: task.revision, task_sha256: "", implementation_refs: task.implementation_refs, test_evidence: task.test_evidence, review_evidence: task.review_evidence, reviewer: "independent-test-reviewer", reviewed_at: "2026-12-14T12:00:00Z", outcome: "ACCEPTED" };
   receipt.task_sha256 = taskDigest({ ...task, acceptance_receipt: undefined });
   task.acceptance_receipt = receipt;
   assert.equal(verifyAcceptanceReceipt(task).valid, true);
