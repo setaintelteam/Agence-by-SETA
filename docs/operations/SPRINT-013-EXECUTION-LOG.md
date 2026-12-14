@@ -59,7 +59,7 @@ Complete after execution:
 - [x] Added deterministic partial-write failure coverage: prior checkpoint bytes remain unchanged and the partial temporary file is removed.
 - [x] Added deterministic injected-rename-failure coverage: prior checkpoint bytes remain unchanged and the temporary file is removed.
 - [x] Added interrupted-replacement coverage: an orphaned partial temporary file is ignored and the canonical checkpoint remains readable.
-- [ ] Obtain hosted CI results for the checkpoint fault-injection implementation commit `db25551d3fc1ceb9c3daf26b551ca2f7daead3ec`.
+- [x] Hosted CI passed on implementation commit `bb7481441eadbffcca4eaab3c13ac139554080d7`: Book-OS run `49189458154`, Registry/Authorization run `49189458152`, Task Envelope run `49189458161` — all PASS.
 - [ ] Review test results and address any failures before requesting merge.
 - [ ] Add crash/read/flush/close and filesystem/platform-specific tests only after reviewing the current seam and CI evidence.
 
@@ -87,16 +87,18 @@ Complete after execution:
 - [x] Added `scripts/validate-console-api-contract.mjs` to check the schemas and fixtures with the repository's pinned Ajv dependencies.
 - [x] Added `npm run validate:console-api` and included it in `npm run validate:all`.
 - [x] Indexed the contract, schemas, fixtures, and validator in `docs/README.md`.
-- [ ] Execute the validator and aggregate suite in a supported Node.js environment.
+- [x] Executed `npm run validate:console-api` as part of `npm run validate:all`; Console API positive/negative fixtures passed in hosted CI.
 - [ ] Obtain hosted CI results for the combined PR branch.
 - [ ] Add operation-specific payload schemas and deeper authorization/lifecycle integration tests.
 
 **Boundary:** these are structural contract checks. They do not authenticate callers, verify approvals, persist durable audit events, or enable dispatch.
+
+**Hosted test evidence:** Book-OS aggregate validation ran `npm run validate:all`, including the Console API validator and full Node test suite: 168 tests passed, 0 failed. The focused task persistence suite passed 7 tests, including all three new fault/recovery cases.
 
 
 ## CI feedback and correction
 
 - [x] Hosted Book-OS validation exposed an Ajv strict-mode schema error: the conditional `then.required` declaration for `idempotency_key` needed that property declared within the conditional schema.
 - [x] Corrected the request schema by declaring the conditional property explicitly; strict validation remains enabled.
-- [ ] Re-run all three hosted workflows on the corrected branch head and record final conclusions.
-- [ ] Resolve any further failures without disabling strict validation or weakening the test suite.
+- [x] Re-ran all three hosted workflows after the strict-schema correction; all three completed successfully on the implementation commit above.
+- [x] No further failures remained in the three hosted workflows; strict Ajv validation stayed enabled.
