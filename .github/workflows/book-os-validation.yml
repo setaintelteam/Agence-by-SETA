@@ -38,6 +38,15 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Generate npm lockfile for dependency update
+        run: npm install --package-lock-only --ignore-scripts --no-audit
+      - name: Upload generated lockfile for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: sprint-013-package-lock-ajv-820
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 7
       - name: Run package manifest preflight
         run: node scripts/validate-package-manifest.mjs
       - name: Install pinned JSON Schema validator
