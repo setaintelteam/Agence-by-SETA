@@ -6,6 +6,7 @@ import { runTaskGraph } from "./task-engine.mjs";
 
 const CHECKPOINT_VERSION = "1.0.0";
 const MAX_CHECKPOINT_BYTES = 8 * 1024 * 1024;
+const checkpointFs = { mkdirSync, existsSync, writeFileSync, renameSync, unlinkSync };
 
 function fail(message, code = "INVALID_CHECKPOINT") {
   const error = new Error(message); error.code = code; throw error;
@@ -55,18 +56,18 @@ export function loadTaskCheckpoint(checkpointPath, tasks) {
   return validateEnvelope(parsed, graphDigest(tasks), tasks);
 }
 
-export function saveTaskCheckpoint(checkpointPath, payload) {
+export function saveTaskCheckpoint(checkpointPath, payload, { fsOps = checkpointFs } = {}) {
   const path = resolve(checkpointPath);
   const directory = dirname(path);
-  mkdirSync(directory, { recursive: true });
+  fsOps.mkdirSync(directory, { recursive: true });
   const temp = `${path}.${randomUUID()}.tmp`;
   const data = JSON.stringify(envelope(payload));
   if (Buffer.byteLength(data, "utf8") > MAX_CHECKPOINT_BYTES) fail("Checkpoint exceeds 8 MiB limit");
   try {
-    writeFileSync(temp, data, { encoding: "utf8", mode: 0o600, flag: "wx" });
-    renameSync(temp, path);
+    fsOps.writeFileSync(temp, data, { encoding: "utf8", mode: 0o600, flag: "wx" });
+    fsOps.renameSync(temp, path);
   } finally {
-    if (existsSync(temp)) unlinkSync(temp);
+    if (fsOps.existsSync(temp)) fsOps.unlinkSync(temp);
   }
 }
 
