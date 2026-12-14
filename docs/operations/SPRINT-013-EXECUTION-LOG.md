@@ -215,7 +215,10 @@ The clean-install logs reported one moderate-severity npm advisory. No automatic
 - [x] Added a synthetic positive fixture and semantic negative fixtures for hidden critical-function failure and an invalid time denominator.
 - [x] Added `npm run validate:continuity-records` to `npm run validate:all`.
 - [x] Added the specification and indexed schema, fixtures and validator.
-- [ ] Obtain hosted CI evidence for the Continuity record validator.
+- [x] Hosted Book-OS aggregate validation passed with the Continuity record validator on implementation commit `0f4af82dad3495ac7e846e4676c9622b45ad4413` (run `49190406018`); Registry/Authorization run `49190405987` and Task Envelope run `49190406046` also passed.
 - [ ] Add semantic start/end ordering, missing-interval and backup/restore exercise tests.
 
 **Boundary:** the record format does not implement monitoring, backup, restore, durable storage or disaster recovery. Synthetic fixtures are not production service guarantees.
+
+
+**Latest aggregate evidence:** Book-OS run `49190406018` executed all integrated validators, including Console API, ATLAS, Vitalistics, Continuity and developer-agent handoff; the Node test suite reported 168 passed, 0 failed.
