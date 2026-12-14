@@ -42,5 +42,7 @@ jobs:
         run: node scripts/validate-package-manifest.mjs
       - name: Install pinned JSON Schema validator
         run: npm ci --ignore-scripts
+      - name: Report dependency audit advisories (non-blocking)
+        run: npm audit || true
       - name: Run aggregate validation
         run: npm run validate:all
