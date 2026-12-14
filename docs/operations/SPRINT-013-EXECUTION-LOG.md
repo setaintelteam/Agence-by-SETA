@@ -232,3 +232,12 @@ The initial audit identified Ajv ReDoS advisory `GHSA-2g4f-4pwh-qvx6` for versio
 - [x] Removed temporary lockfile-generation steps; all three workflows now use the committed lockfile and `npm ci --ignore-scripts`.
 - [x] Clean install and aggregate validation passed on final dependency/workflow commit `e6887409ab1c1f94c8b1560272ec001ccb5910c5`: Book-OS run `49190647867`, Registry/Authorization run `49190647894`, Task Envelope run `49190647876`.
 - [x] Book-OS logs report `npm audit` found 0 vulnerabilities; aggregate suite passed 168/168 Node tests.
+
+
+## S13-F progress — static security review
+
+- [x] Reviewed checkpoint failure handling, Console API schemas, ATLAS resource envelope, Vitalistics/Continuity records, developer-agent task contract, package lockfile and CI install steps.
+- [x] Recorded findings and residual architectural risks in [Sprint 013 Static Security Review](../security/SPRINT-013-STATIC-REVIEW.md).
+- [x] Confirmed Ajv 8.20.0 and hosted npm audit reports zero vulnerabilities on the reviewed baseline.
+- [ ] Independent security reviewer sign-off remains pending.
+- [ ] Complete checkpoint platform crash tests, SF-001 durability qualification, runtime authorization/resource enforcement and release handoff.
