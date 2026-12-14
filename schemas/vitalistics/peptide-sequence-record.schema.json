@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://seta.example/schemas/peptide-sequence-record-0.1.0.json",
+  "$id": "https://seta.example/schemas/peptide-sequence-record-0.2.0.json",
   "title": "SETA Peptide Sequence Record",
   "type": "object",
   "additionalProperties": false,
-  "required": ["recordId", "sequence", "alphabet", "length", "source", "evidenceClass"],
+  "required": ["recordId", "sequence", "alphabet", "length", "source", "evidenceClass", "sequenceHashSha256"],
   "properties": {
     "recordId": { "type": "string", "minLength": 1, "maxLength": 128 },
     "sequence": { "type": "string", "minLength": 1, "maxLength": 500, "pattern": "^[ACDEFGHIKLMNPQRSTVWY]+$" },
@@ -17,11 +17,24 @@
       "properties": {
         "sourceType": { "enum": ["public-database", "synthetic-fixture", "user-provided"] },
         "identifier": { "type": "string", "minLength": 1 },
-        "license": { "type": "string", "minLength": 1 }
+        "database": { "type": "string", "minLength": 1 },
+        "accession": { "type": "string", "minLength": 1 },
+        "organism": { "type": "string", "minLength": 1 },
+        "isoform": { "type": "string", "minLength": 1 },
+        "sourceUrl": { "type": "string", "format": "uri" },
+        "license": { "type": "string", "minLength": 1 },
+        "retrievedAt": { "type": "string", "format": "date-time" },
+        "sourceContentHashSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
       }
     },
     "evidenceClass": { "enum": ["reference-sequence", "synthetic-fixture", "user-provided-sequence"] },
-    "retrievedAt": { "type": "string", "format": "date-time" },
-    "contentHashSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
-  }
+    "sequenceHashSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "notes": { "type": "string", "maxLength": 2000 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "source": { "properties": { "sourceType": { "const": "public-database" } }, "required": ["sourceType"] } } },
+      "then": { "properties": { "source": { "required": ["database", "accession", "organism", "sourceUrl", "retrievedAt"] } } }
+    }
+  ]
 }
