@@ -15,8 +15,8 @@
 ## CI findings
 
 - Hosted run 6 installed dependencies successfully but failed during Ajv schema compilation because the conditional schema omitted explicit object types under strict mode.
-- Added explicit types to the conditional public-source schema.
-- A new hosted run for the corrected schema commit is not yet visible; final CI acceptance remains pending.
+- Added explicit object and string types to the public-source conditional. The next hosted run exposed one remaining missing object type in the conditional `then` branch; that was corrected in a follow-up schema commit.
+- A hosted run for the final corrected schema commit is not yet visible; final CI acceptance remains pending.
 
 ## Scientific and governance limits
 
