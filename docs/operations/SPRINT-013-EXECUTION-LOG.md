@@ -77,3 +77,18 @@ Complete after execution:
 - [ ] Obtain hosted CI evidence for the combined PR.
 
 **Boundary:** the Console API contract is documentation only. No API server, trusted identity issuer, authoritative approval service, durable audit store, or live dispatch has been implemented.
+
+
+## S13-B progress — machine-readable Console API contracts
+
+- [x] Added Draft 2020-12 request and response schemas under `schemas/console-api/`.
+- [x] Added positive submit/status fixtures and a negative cancel fixture proving mutating operations require an idempotency key.
+- [x] Added positive accepted-response and negative unknown-outcome fixtures.
+- [x] Added `scripts/validate-console-api-contract.mjs` to check the schemas and fixtures with the repository's pinned Ajv dependencies.
+- [x] Added `npm run validate:console-api` and included it in `npm run validate:all`.
+- [x] Indexed the contract, schemas, fixtures, and validator in `docs/README.md`.
+- [ ] Execute the validator and aggregate suite in a supported Node.js environment.
+- [ ] Obtain hosted CI results for the combined PR branch.
+- [ ] Add operation-specific payload schemas and deeper authorization/lifecycle integration tests.
+
+**Boundary:** these are structural contract checks. They do not authenticate callers, verify approvals, persist durable audit events, or enable dispatch.
