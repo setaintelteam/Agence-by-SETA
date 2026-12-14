@@ -352,7 +352,8 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Hosted Book-OS aggregate validation passed on code commit `e7ded0295354529045df98207041c99daf86d29c`; full suite 168/168 passed.
 - [x] Hosted Registry/Authorization run 49189726630 passed.
 - [x] Hosted Task Envelope run 49189726717 passed.
-- [ ] Generate a genuine npm lockfile and migrate supported CI installs to `npm ci`.
+- [x] Generate and commit a genuine npm lockfile using npm 10.9.9; package preflight checks lockfile version and manifest consistency.
+- [ ] Verify clean installs with `npm ci --ignore-scripts` in all three hosted workflows.
 - [ ] Add checkpoint flush/close/platform crash tests and complete reproducibility work.
 - [ ] Add Console operation-specific payload schemas and deeper authorization/lifecycle integration tests.
 - [ ] Implement runtime enforcement of ATLAS resource budgets.
