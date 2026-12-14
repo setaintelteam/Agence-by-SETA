@@ -18,7 +18,7 @@ export function verifyAcceptanceReceipt(task) {
   if (receipt.task_sha256 !== taskDigest({ ...task, acceptance_receipt: undefined })) return { valid: false, reason: "receipt task digest mismatch" };
   if (receipt.outcome !== "ACCEPTED" || !receipt.reviewer || !receipt.reviewed_at) return { valid: false, reason: "receipt review is incomplete" };
   if (!receipt.implementation_refs?.length || !receipt.test_evidence?.length) return { valid: false, reason: "receipt lacks implementation or test evidence" };
-  if (canonical(receipt.implementation_refs) !== canonical(task.implementation_refs) || canonical(receipt.test_evidence) !== canonical(task.test_evidence)) return { valid: false, reason: "receipt evidence does not match task evidence" };
+  if (!receipt.review_evidence?.length || canonical(receipt.implementation_refs) !== canonical(task.implementation_refs) || canonical(receipt.test_evidence) !== canonical(task.test_evidence) || canonical(receipt.review_evidence) !== canonical(task.review_evidence)) return { valid: false, reason: "receipt evidence does not match task evidence" };
   return { valid: true };
 }
 export function validateRegistryInvariants(registry) {
