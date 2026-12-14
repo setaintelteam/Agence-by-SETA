@@ -1,0 +1,17 @@
+{
+  "registryId": "SETA-SCIENTIFIC-REFERENCE-INTAKE-001",
+  "schemaVersion": "1.0.0",
+  "status": "empty",
+  "records": [],
+  "policy": {
+    "automaticImport": false,
+    "reviewRequired": true,
+    "permittedSourceFamilies": [
+      "NCBI",
+      "UniProt",
+      "Reactome",
+      "peer-reviewed-publication",
+      "user-provided"
+    ]
+  }
+}
