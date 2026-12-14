@@ -50,3 +50,28 @@
 ## Evidence integrity
 
 A plan, issue, documentation commit, or proposed work package is not an implemented task and does not count toward the SF-MASTER accepted-task total. Sprint completion requires reproducible evidence against the acceptance criteria in SPRINT-014-PLAN.md.
+
+### Follow-up source inspection
+
+Fetched and reviewed the existing task lifecycle contract, task-graph schema/runtime, validator, persistence implementation, checkpoint schema, and persistence tests.
+
+Confirmed existing behavior:
+- Task-graph runtime already detects duplicate task IDs, missing dependencies, duplicate dependencies, self-dependencies and dependency cycles.
+- The lifecycle specification already defines RECEIVED, VALIDATED, REJECTED, QUEUED, RUNNING, SUCCEEDED, FAILED, CANCELLED, EXPIRED and REQUIRES_APPROVAL, with permitted transitions and immutable terminal states.
+- The task graph uses a bounded local execution model (maximum 256 tasks) and a local single-writer checkpoint.
+- Checkpoint persistence writes a temporary file and renames it into place. The implementation does not call fsync on the file or containing directory; therefore atomic replacement behavior must not be represented as power-loss durability.
+- Existing persistence tests cover resume, tampering, graph mismatch, invalid records/idempotency entries and retry caps. They do not yet inject failures at temporary-file creation, write, flush/close or rename boundaries.
+- The checkpoint digest is an integrity check, not a cryptographic signature or independent authorization proof.
+
+Source references:
+- specs/agence/SETA-TASK-LIFECYCLE-001.md
+- schemas/task-graph/1.0.0.schema.json
+- src/books/task-engine.mjs
+- scripts/validate-task-graph.mjs
+- src/books/task-engine-persistence.mjs
+- schemas/task-checkpoint/1.0.0.schema.json
+- tests/task-engine-persistence.test.mjs
+
+### Updated direction
+
+Reuse the existing task-graph dependency/cycle checks and lifecycle vocabulary. S14-C should add SF-MASTER-specific identity and acceptance invariants around those existing foundations rather than duplicating the graph engine. S14-A remains blocked pending an actual Node >=20/npm execution environment and genuine lockfile generation. No code tests were run during this inspection.
