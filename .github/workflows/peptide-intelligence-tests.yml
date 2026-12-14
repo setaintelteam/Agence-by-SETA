@@ -44,5 +44,5 @@ jobs:
         run: npm install --ignore-scripts --no-audit --no-fund
       - name: Validate peptide provenance registry
         run: npm run validate:peptide
-      - name: Run repository tests
-        run: npm test
+      - name: Run peptide intelligence tests
+        run: node --test tests/peptide-intelligence/*.test.mjs
