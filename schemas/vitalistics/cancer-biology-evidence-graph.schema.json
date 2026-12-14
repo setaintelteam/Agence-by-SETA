@@ -399,7 +399,19 @@
             "required": [
               "assayType",
               "organism"
-            ]
+            ],
+            "properties": {
+              "assayType": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "organism": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            }
           }
         },
         {
@@ -418,7 +430,17 @@
             "required": [
               "sourceUrl",
               "retrievedAt"
-            ]
+            ],
+            "properties": {
+              "sourceUrl": {
+                "type": "string",
+                "format": "uri"
+              },
+              "retrievedAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
           }
         },
         {
