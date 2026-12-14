@@ -1,42 +1,243 @@
 {
- "$schema":"https://json-schema.org/draft/2020-12/schema",
- "$id":"https://seta.example/schemas/scientific-reference-intake-1.0.0.json",
- "title":"SETA Scientific Reference Intake","type":"object","additionalProperties":false,
- "required":["registryId","schemaVersion","status","records","policy"],
- "properties":{
-  "registryId":{"type":"string","minLength":1,"maxLength":128},
-  "schemaVersion":{"const":"1.0.0"},
-  "status":{"enum":["empty","populated"]},
-  "records":{"type":"array","items":{"$ref":"#/$defs/record"}},
-  "policy":{"type":"object","additionalProperties":false,"required":["automaticImport","reviewRequired","permittedSourceFamilies"],"properties":{
-   "automaticImport":{"const":false},"reviewRequired":{"const":true},
-   "permittedSourceFamilies":{"type":"array","uniqueItems":true,"items":{"enum":["NCBI","UniProt","Reactome","peer-reviewed-publication","user-provided"]}}
-  }}
- },
- "allOf":[
-  {"if":{"properties":{"status":{"const":"empty"}},"required":["status"]},"then":{"properties":{"records":{"maxItems":0}}}},
-  {"if":{"properties":{"status":{"const":"populated"}},"required":["status"]},"then":{"properties":{"records":{"minItems":1}}}}
- ],
- "$defs":{"record":{"type":"object","additionalProperties":false,
-  "required":["recordId","sourceFamily","sourceName","sourceIdentifier","sourceUrl","retrievedAt","license","contentHashSha256","reviewStatus","review","intendedUse","limitations"],
-  "properties":{
-   "recordId":{"type":"string","minLength":1,"maxLength":160},
-   "sourceFamily":{"enum":["NCBI","UniProt","Reactome","peer-reviewed-publication","user-provided"]},
-   "sourceName":{"type":"string","minLength":1,"maxLength":200},
-   "sourceIdentifier":{"type":"string","minLength":1,"maxLength":300},
-   "sourceUrl":{"type":"string","format":"uri"},
-   "retrievedAt":{"type":"string","format":"date-time"},
-   "publicationDate":{"type":"string","format":"date"},
-   "license":{"type":"string","minLength":1,"maxLength":500},
-   "contentHashSha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
-   "reviewStatus":{"enum":["proposed","in-review","reviewed","rejected","superseded"]},
-   "review":{"type":"object","additionalProperties":false,"required":["reviewer","reviewedAt","decision","notes"],"properties":{
-    "reviewer":{"type":"string","minLength":1,"maxLength":160},"reviewedAt":{"type":"string","format":"date-time"},
-    "decision":{"enum":["pending","accept","reject","supersede"]},"notes":{"type":"string","maxLength":2000}
-   }},
-   "intendedUse":{"enum":["identifier-resolution","annotation-context","pathway-context","publication-context","not-approved"]},
-   "limitations":{"type":"array","minItems":1,"items":{"type":"string","minLength":1,"maxLength":1000}},
-   "sourceVersion":{"type":"string","maxLength":200},"supersedesRecordId":{"type":"string","maxLength":160}
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.example/schemas/scientific-reference-intake-1.0.0.json",
+  "title": "SETA Scientific Reference Intake",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "registryId",
+    "schemaVersion",
+    "status",
+    "records",
+    "policy"
+  ],
+  "properties": {
+    "registryId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "status": {
+      "enum": [
+        "empty",
+        "populated"
+      ]
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "automaticImport",
+        "reviewRequired",
+        "permittedSourceFamilies"
+      ],
+      "properties": {
+        "automaticImport": {
+          "const": false
+        },
+        "reviewRequired": {
+          "const": true
+        },
+        "permittedSourceFamilies": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "NCBI",
+              "UniProt",
+              "Reactome",
+              "peer-reviewed-publication",
+              "user-provided"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "empty",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "records": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "populated",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "records": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recordId",
+        "sourceFamily",
+        "sourceName",
+        "sourceIdentifier",
+        "sourceUrl",
+        "retrievedAt",
+        "license",
+        "contentHashSha256",
+        "reviewStatus",
+        "review",
+        "intendedUse",
+        "limitations"
+      ],
+      "properties": {
+        "recordId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "sourceFamily": {
+          "enum": [
+            "NCBI",
+            "UniProt",
+            "Reactome",
+            "peer-reviewed-publication",
+            "user-provided"
+          ]
+        },
+        "sourceName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "sourceIdentifier": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "retrievedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "publicationDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "contentHashSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "reviewStatus": {
+          "enum": [
+            "proposed",
+            "in-review",
+            "reviewed",
+            "rejected",
+            "superseded"
+          ]
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reviewer",
+            "reviewedAt",
+            "decision",
+            "notes"
+          ],
+          "properties": {
+            "reviewer": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            "reviewedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "decision": {
+              "enum": [
+                "pending",
+                "accept",
+                "reject",
+                "supersede"
+              ]
+            },
+            "notes": {
+              "type": "string",
+              "maxLength": 2000
+            }
+          }
+        },
+        "intendedUse": {
+          "enum": [
+            "identifier-resolution",
+            "annotation-context",
+            "pathway-context",
+            "publication-context",
+            "not-approved"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "sourceVersion": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "supersedesRecordId": {
+          "type": "string",
+          "maxLength": 160
+        }
+      }
+    }
   }
- }}
 }
