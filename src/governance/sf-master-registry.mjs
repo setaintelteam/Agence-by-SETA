@@ -8,7 +8,8 @@ const canonical = (value) => {
   return JSON.stringify(value);
 };
 export function taskDigest(task) {
-  return createHash("sha256").update(canonical(task)).digest("hex");
+  const { acceptance_receipt: _receipt, ...payload } = task;
+  return createHash("sha256").update(canonical(payload)).digest("hex");
 }
 export function verifyAcceptanceReceipt(task) {
   const receipt = task?.acceptance_receipt;
@@ -17,6 +18,7 @@ export function verifyAcceptanceReceipt(task) {
   if (receipt.task_sha256 !== taskDigest({ ...task, acceptance_receipt: undefined })) return { valid: false, reason: "receipt task digest mismatch" };
   if (receipt.outcome !== "ACCEPTED" || !receipt.reviewer || !receipt.reviewed_at) return { valid: false, reason: "receipt review is incomplete" };
   if (!receipt.implementation_refs?.length || !receipt.test_evidence?.length) return { valid: false, reason: "receipt lacks implementation or test evidence" };
+  if (canonical(receipt.implementation_refs) !== canonical(task.implementation_refs) || canonical(receipt.test_evidence) !== canonical(task.test_evidence)) return { valid: false, reason: "receipt evidence does not match task evidence" };
   return { valid: true };
 }
 export function validateRegistryInvariants(registry) {
@@ -30,12 +32,16 @@ export function validateRegistryInvariants(registry) {
     if (!STATES.has(task.status)) errors.push("unknown status for " + task.task_id);
     if (task.duplicate_of === task.task_id) errors.push("task cannot duplicate itself: " + task.task_id);
     if (task.supersedes === task.task_id) errors.push("task cannot supersede itself: " + task.task_id);
+    if (task.duplicate_of && task.status !== "REJECTED") errors.push("duplicate record must be REJECTED: " + task.task_id);
     if (task.status === "ACCEPTED" && !verifyAcceptanceReceipt(task).valid) errors.push("invalid acceptance receipt for " + task.task_id + ": " + verifyAcceptanceReceipt(task).reason);
     if (task.status !== "ACCEPTED" && task.acceptance_receipt) errors.push("non-accepted task has an acceptance receipt: " + task.task_id);
   }
   for (const task of tasks) {
     if (!task || typeof task.task_id !== "string") continue;
-    for (const dependency of task.dependencies ?? []) if (!byId.has(dependency)) errors.push("unknown dependency " + dependency + " for " + task.task_id);
+    for (const dependency of task.dependencies ?? []) {
+      if (!byId.has(dependency)) errors.push("unknown dependency " + dependency + " for " + task.task_id);
+      else if (task.status === "ACCEPTED" && byId.get(dependency).status !== "ACCEPTED") errors.push("accepted task has non-accepted dependency " + dependency + " for " + task.task_id);
+    }
     for (const relation of ["duplicate_of", "supersedes"]) if (task[relation] && !byId.has(task[relation])) errors.push("unknown " + relation + " target " + task[relation] + " for " + task.task_id);
   }
   const visiting = new Set();
