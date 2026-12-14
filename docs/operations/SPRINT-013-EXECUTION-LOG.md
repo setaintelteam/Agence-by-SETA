@@ -196,6 +196,14 @@ The clean-install logs reported one moderate-severity npm advisory. No automatic
 - [x] Added negative semantic fixtures for self-approval and role-tool escalation.
 - [x] Added validator checks ensuring task tools are a subset of the role allowlist, role denials are preserved, and the assigned implementer cannot review or accept its own work.
 - [x] Added `npm run validate:agent-task-envelope` to `npm run validate:all` and indexed the specification/schema/fixtures.
-- [ ] Obtain hosted CI evidence for the developer-agent task envelope validator.
+- [x] Hosted Book-OS aggregate validation passed with the developer-agent task envelope validator on implementation commit `e9259e970be71950fd0d7d7ce98ef6adfaacc9f2` (run `49190278244`); Registry/Authorization run `49190278286` and Task Envelope run `49190278227` also passed.
 - [ ] Add immutable task revision binding, lifecycle transition validation, idempotency, and durable task-store requirements to implementation tests.
 - [ ] No agent runtime, parallel swarm, or paid inference is enabled by these contracts.
+
+
+## S13-A clean-install and dependency audit results
+
+- [x] Confirmed all three workflows execute `npm ci --ignore-scripts` against the committed lockfile.
+- [x] Package preflight confirmed package-lockVersion 3, package identity, Node engine, and exact direct dependency pins match `package.json`.
+- [x] All three workflows passed on implementation commit `e9259e970be71950fd0d7d7ce98ef6adfaacc9f2`: Book-OS `49190278244`, Registry/Authorization `49190278286`, Task Envelope `49190278227`.
+- [ ] Review moderate Ajv advisory `GHSA-2g4f-4pwh-qvx6` (ReDoS when the `$data` option is used; audit output reports affected Ajv versions through 8.17.1 and a fix at 8.20.0). Do not apply `npm audit fix --force` without checking actual option usage and compatibility; current CI is green but the advisory remains open.
