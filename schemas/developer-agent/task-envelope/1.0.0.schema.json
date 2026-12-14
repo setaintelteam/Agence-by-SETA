@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:developer-agent-task-envelope:1.0.0",
+  "title": "SETA Developer Agent Task Envelope 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "task_id", "project_id", "objective", "context_refs", "input_artifacts", "acceptance_criteria", "assigned_role", "assigned_agent_id", "allowed_tools", "denied_actions", "workspace_ref", "depends_on", "deadline", "budget", "status", "created_at", "updated_at", "attempt"],
+  "properties": {
+    "contract_version": { "const": "1.0.0" },
+    "task_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "parent_task_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "project_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "objective": { "type": "string", "minLength": 10, "maxLength": 3000 },
+    "context_refs": { "type": "array", "uniqueItems": true, "items": { "type": "string", "format": "uri", "maxLength": 2000 } },
+    "input_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["artifact_id", "sha256", "location_ref"],
+        "properties": {
+          "artifact_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "location_ref": { "type": "string", "format": "uri", "maxLength": 2000 }
+        }
+      }
+    },
+    "acceptance_criteria": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 5, "maxLength": 1000 } },
+    "assigned_role": { "enum": ["lead_developer", "architect", "researcher", "implementer", "tester", "security_reviewer", "documentarian"] },
+    "assigned_agent_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "allowed_tools": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9]*([.][a-z][a-z0-9]*)+$" } },
+    "denied_actions": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9]*([.][a-z][a-z0-9]*)+$" } },
+    "workspace_ref": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "depends_on": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 200 } },
+    "deadline": { "type": "string", "format": "date-time" },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_model_calls", "max_input_tokens", "max_output_tokens", "max_cost_usd", "max_attempts"],
+      "properties": {
+        "max_model_calls": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "max_input_tokens": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+        "max_output_tokens": { "type": "integer", "minimum": 0, "maximum": 200000 },
+        "max_cost_usd": { "type": "number", "minimum": 0 },
+        "max_attempts": { "type": "integer", "minimum": 1, "maximum": 3 }
+      }
+    },
+    "status": { "enum": ["queued", "ready", "running", "review", "accepted", "blocked", "rejected", "cancelled", "failed"] },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "attempt": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "result_summary": { "type": "string", "minLength": 1, "maxLength": 3000 },
+    "output_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["artifact_id", "sha256", "location_ref"],
+        "properties": {
+          "artifact_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "location_ref": { "type": "string", "format": "uri", "maxLength": 2000 }
+        }
+      }
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["test_id", "outcome"],
+        "properties": {
+          "test_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "command": { "type": "string", "minLength": 1, "maxLength": 1000 },
+          "outcome": { "enum": ["passed", "failed", "not_run"] },
+          "evidence_ref": { "type": "string", "format": "uri", "maxLength": 2000 }
+        }
+      }
+    },
+    "evidence_refs": { "type": "array", "uniqueItems": true, "items": { "type": "string", "format": "uri", "maxLength": 2000 } },
+    "risks": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 1000 } },
+    "handoff_to": { "enum": ["lead_developer", "architect", "researcher", "implementer", "tester", "security_reviewer", "documentarian"] },
+    "reviewed_by": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "accepted_by": { "type": "string", "minLength": 1, "maxLength": 200 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "accepted" } }, "required": ["status"] },
+      "then": {
+        "properties": {
+          "result_summary": { "type": "string", "minLength": 1 },
+          "output_artifacts": { "type": "array", "minItems": 1 },
+          "tests": { "type": "array", "minItems": 1 },
+          "reviewed_by": { "type": "string", "minLength": 1 },
+          "accepted_by": { "type": "string", "minLength": 1 }
+        },
+        "required": ["result_summary", "output_artifacts", "tests", "reviewed_by", "accepted_by"]
+      }
+    }
+  ]
+}

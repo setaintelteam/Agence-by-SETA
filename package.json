@@ -13,20 +13,25 @@
     "validate:model-skill-catalog": "node scripts/validate-model-skill-catalog.mjs",
     "validate:proof-records": "node scripts/validate-proof-records.mjs",
     "validate:book-os": "npm run validate:book-manifest && npm run validate:model-skill-catalog && npm run validate:arithmetic-books && npm run validate:arithmetic-worksheets && npm run validate:proof-records && npm run validate:computation-runs && npm run validate:task-graph",
-    "validate:all": "npm run validate:package && npm run validate:schema && npm run validate:registry && npm run validate:agent-registry && npm run validate:book-os && npm test",
+    "validate:all": "npm run validate:package && npm run validate:console-api && npm run validate:atlas-resources && npm run validate:vitalistics-records && npm run validate:continuity-records && npm run validate:schema && npm run validate:registry && npm run validate:agent-registry && npm run validate:agent-task-envelope && npm run validate:book-os && npm test",
     "validate:agent-registry": "node scripts/validate-developer-agent-role-registry.mjs",
     "validate:arithmetic-books": "node scripts/validate-arithmetic-book-contracts.mjs && node scripts/validate-arithmetic-book-manifests.mjs",
     "validate:arithmetic-worksheets": "node scripts/validate-arithmetic-worksheets.mjs",
     "validate:computation-runs": "node scripts/validate-computation-runs.mjs && node --test tests/computation-replay.test.mjs",
     "validate:proof-and-replay": "npm run validate:proof-records && npm run validate:computation-runs",
     "validate:task-graph": "node scripts/validate-task-graph.mjs && node --test tests/task-engine-persistence.test.mjs",
-    "validate:package": "node scripts/validate-package-manifest.mjs"
+    "validate:package": "node scripts/validate-package-manifest.mjs",
+    "validate:console-api": "node scripts/validate-console-api-contract.mjs",
+    "validate:atlas-resources": "node scripts/validate-atlas-resource-envelope.mjs",
+    "validate:vitalistics-records": "node scripts/validate-vitalistics-research-record.mjs",
+    "validate:agent-task-envelope": "node scripts/validate-agent-task-envelope.mjs",
+    "validate:continuity-records": "node scripts/validate-continuity-record.mjs"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
-    "ajv": "8.17.1",
+    "ajv": "8.20.0",
     "ajv-formats": "3.0.1"
   }
 }

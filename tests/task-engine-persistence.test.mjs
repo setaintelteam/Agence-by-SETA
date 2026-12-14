@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { runTaskGraphPersistent, loadTaskCheckpoint } from "../src/books/task-engine-persistence.mjs";
+import { runTaskGraphPersistent, loadTaskCheckpoint, saveTaskCheckpoint } from "../src/books/task-engine-persistence.mjs";
 import { runTaskGraph } from "../src/books/task-engine.mjs";
 import { sha256 } from "../src/books/computation-replay.mjs";
 import { readFileSync as read } from "node:fs";
@@ -95,6 +95,65 @@ test("retries only allowlisted transient errors and caps attempts", () => {
   assert.equal(attempts, 3);
   assert.equal(result.results[0].attempts, 3);
   assert.throws(() => runTaskGraph([task], { maxAttempts: 4 }), /1 to 3/);
+});
+
+
+test("cleans temporary checkpoint after an injected write failure and preserves prior checkpoint", () => {
+  const dir = mkdtempSync(join(tmpdir(), "agence-checkpoint-write-fault-"));
+  const checkpointPath = join(dir, "run.json");
+  const initialPayload = { graph_sha256: sha256([task]), completed: [], idempotency: [] };
+  let tempPath;
+  try {
+    saveTaskCheckpoint(checkpointPath, initialPayload);
+    const before = readFileSync(checkpointPath, "utf8");
+    const fsOps = {
+      mkdirSync,
+      existsSync,
+      writeFileSync(path, data, options) { tempPath = path; writeFileSync(path, data.slice(0, 5), options); throw new Error("INJECTED_WRITE_FAILURE"); },
+      renameSync,
+      unlinkSync
+    };
+    assert.throws(() => saveTaskCheckpoint(checkpointPath, { ...initialPayload, completed: [] }, { fsOps }), /INJECTED_WRITE_FAILURE/);
+    assert.equal(readFileSync(checkpointPath, "utf8"), before);
+    assert.equal(existsSync(tempPath), false);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("cleans temporary checkpoint after an injected rename failure and preserves prior checkpoint", () => {
+  const dir = mkdtempSync(join(tmpdir(), "agence-checkpoint-rename-fault-"));
+  const checkpointPath = join(dir, "run.json");
+  const initialPayload = { graph_sha256: sha256([task]), completed: [], idempotency: [] };
+  let tempPath;
+  try {
+    saveTaskCheckpoint(checkpointPath, initialPayload);
+    const before = readFileSync(checkpointPath, "utf8");
+    const fsOps = {
+      mkdirSync,
+      existsSync,
+      writeFileSync(path, data, options) { tempPath = path; writeFileSync(path, data, options); },
+      renameSync() { throw new Error("INJECTED_RENAME_FAILURE"); },
+      unlinkSync
+    };
+    assert.throws(() => saveTaskCheckpoint(checkpointPath, { ...initialPayload, completed: [] }, { fsOps }), /INJECTED_RENAME_FAILURE/);
+    assert.equal(readFileSync(checkpointPath, "utf8"), before);
+    assert.equal(existsSync(tempPath), false);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+
+test("ignores an orphaned temporary file after an interrupted checkpoint replacement", () => {
+  const dir = mkdtempSync(join(tmpdir(), "agence-checkpoint-interrupted-"));
+  const checkpointPath = join(dir, "run.json");
+  const payload = { graph_sha256: sha256([task]), completed: [], idempotency: [] };
+  const orphanPath = `${checkpointPath}.interrupted.tmp`;
+  try {
+    saveTaskCheckpoint(checkpointPath, payload);
+    writeFileSync(orphanPath, "{partial");
+    const loaded = loadTaskCheckpoint(checkpointPath, [task]);
+    assert.equal(loaded.graph_sha256, payload.graph_sha256);
+    assert.deepEqual(loaded.completed, []);
+    assert.equal(existsSync(orphanPath), true);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 import { executeWorksheetReplay as awaitlessReplay } from "../src/books/computation-replay.mjs";

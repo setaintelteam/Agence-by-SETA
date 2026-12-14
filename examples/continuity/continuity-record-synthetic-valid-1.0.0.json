@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "continuity-synthetic-service-001",
+  "subject_class": "synthetic_system",
+  "system_boundary": "Synthetic offline task service and its local checkpoint file.",
+  "observation_window": {
+    "start_at": "2026-12-13T17:00:00-05:00",
+    "end_at": "2026-12-13T18:00:00-05:00",
+    "eligible_seconds": 3600
+  },
+  "essential_functions": [
+    {
+      "function_id": "checkpoint-integrity",
+      "critical": true,
+      "eligible_seconds": 3600,
+      "acceptable_seconds": 3600,
+      "threshold": 1,
+      "measured_value": 1,
+      "unit": "integrity-pass-ratio",
+      "status": "acceptable",
+      "evidence_ref": "https://example.invalid/seta/continuity/checkpoint-integrity"
+    },
+    {
+      "function_id": "read-latency",
+      "critical": false,
+      "eligible_seconds": 3600,
+      "acceptable_seconds": 3590,
+      "threshold": 250,
+      "measured_value": 270,
+      "unit": "milliseconds",
+      "status": "degraded",
+      "evidence_ref": "https://example.invalid/seta/continuity/read-latency"
+    }
+  ],
+  "overall_status": "degraded",
+  "recovery": {
+    "rto_target_seconds": 300,
+    "rto_observed_seconds": 120,
+    "rpo_target_seconds": 60,
+    "rpo_observed_seconds": 15
+  },
+  "provenance": {
+    "source_kind": "synthetic",
+    "source_ref": "https://example.invalid/seta/continuity/synthetic-service-001",
+    "recorded_at": "2026-12-13T18:00:00-05:00",
+    "recorded_by": "Sprint 013 synthetic fixture"
+  },
+  "limitations": [
+    "Synthetic exercise only; no production service or backup is represented.",
+    "Observed recovery values are fixture values, not service guarantees."
+  ]
+}

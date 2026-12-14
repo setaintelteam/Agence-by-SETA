@@ -3,6 +3,7 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [Sprint 013 static security review](security/SPRINT-013-STATIC-REVIEW.md) — repository-scoped review; independent review pending.
 - [Sprint 013 plan — reproducible recovery, Console and Vitalistics](operations/SPRINT-013-PLAN.md)
 - [Sprint 013 execution log](operations/SPRINT-013-EXECUTION-LOG.md)
 - [Sprint 009 plan — deterministic replay and bounded task graphs](operations/SPRINT-009-PLAN.md)
@@ -23,6 +24,11 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 005 plan](operations/SPRINT-005-PLAN.md)
 
 ## Architecture
+- [Agence Console API Contract 001](architecture/AGENCE-CONSOLE-API-CONTRACT-001.md)
+- [Console API request schema 1.0.0](../schemas/console-api/request/1.0.0.schema.json)
+- [Console API response schema 1.0.0](../schemas/console-api/response/1.0.0.schema.json)
+- [Console API validator and fixtures](../scripts/validate-console-api-contract.mjs) and [examples](../examples/console-api/); run with `npm run validate:console-api`, included in `npm run validate:all`.
+- [Agence Console API Contract 001](architecture/AGENCE-CONSOLE-API-CONTRACT-001.md)
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [Free and on-device model integration 001](architecture/FREE-AND-ON-DEVICE-MODEL-INTEGRATION-001.md)
@@ -58,9 +64,26 @@ This directory contains the operating documentation for Agence by SETA.
 
 ## Developer-agent workforce
 - [Workforce architecture 001](architecture/DEVELOPER-AGENT-WORKFORCE-001.md)
+- [Developer-agent task handoff contract](../specs/developer-agent/AGENT-TASK-HANDOFF-001.md)
+- [Developer-agent task envelope schema 1.0.0](../schemas/developer-agent/task-envelope/1.0.0.schema.json), [synthetic positive/negative fixtures](../examples/developer-agent/), and [validator](../scripts/validate-agent-task-envelope.mjs) — run `npm run validate:agent-task-envelope`; included in `npm run validate:all`.
 - [Role registry schema 1.0.0](../schemas/developer-agent/role-registry/1.0.0.schema.json)
 - [Role registry fixture](../examples/developer-agent/role-registry-1.0.0.json)
 - Validate with npm run validate:agent-registry; included in npm run validate:all.
+
+## ATLAS and SF-001 resource accounting
+- [ATLAS Resource Envelope 001](../specs/atlas/ATLAS-RESOURCE-ENVELOPE-001.md)
+- [ATLAS resource envelope schema 1.0.0](../schemas/atlas/resource-envelope/1.0.0.schema.json)
+- [Synthetic positive/negative fixtures](../examples/atlas/)
+- [ATLAS resource validator](../scripts/validate-atlas-resource-envelope.mjs) — run `npm run validate:atlas-resources`; included in `npm run validate:all`.
+- SF-001 durable persistence remains unqualified; see [the persistence qualification plan](../specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md).
+
+## Vitalistics and Continuity research records
+- [Vitalistics Research Record 001](../specs/vitalistics/VITALISTICS-RESEARCH-RECORD-001.md)
+- [Vitalistics research-record schema 1.0.0](../schemas/vitalistics/research-record/1.0.0.schema.json)
+- [Synthetic positive/negative fixtures](../examples/vitalistics/)
+- [Vitalistics research-record validator](../scripts/validate-vitalistics-research-record.mjs) — run `npm run validate:vitalistics-records`; included in `npm run validate:all`.
+- [VITALISTICS-001](../books/vitalistics/VITALISTICS-001.md) and [CONTINUITY-001](../books/continuity/CONTINUITY-001.md) remain research/documentation baselines.
+- [Continuity Record 001](../specs/continuity/CONTINUITY-RECORD-001.md), [schema 1.0.0](../schemas/continuity/continuity-record/1.0.0.schema.json), [synthetic fixtures](../examples/continuity/), and [validator](../scripts/validate-continuity-record.mjs) — run `npm run validate:continuity-records`; included in `npm run validate:all`.
 
 ## Specifications
 - [Task Envelope 001](../specs/agence/SETA-TASK-ENVELOPE-001.md)

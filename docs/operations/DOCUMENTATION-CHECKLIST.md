@@ -334,8 +334,32 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Add checkpoint crash/write/rename failure tests.
 - [ ] Advance Console API and authorization-boundary contracts and negative fixtures.
 - [ ] Advance ATLAS resource envelopes and SF-001 qualification artifacts.
-- [ ] Add Vitalistics/Continuity typed records and synthetic fixtures.
-- [ ] Add Book-OS/agent provenance and handoff validation.
+- [x] Add Vitalistics typed research records and synthetic fixtures; Continuity availability/recovery contracts remain open.
+- [x] Add Book-OS/developer-agent task provenance and handoff schema, role allowlist checks, and independent acceptance validation.
 - [ ] Run tests and hosted CI for the exact implementation commit; record evidence.
 
 **Acceptance:** Sprint 013 remains planned until each implementation and test claim has exact source and verification evidence.
+
+
+## Sprint 013 — Reproducible recovery, Console and Vitalistics
+
+- [x] Forty-hour plan and execution log created and indexed.
+- [x] Checkpoint partial-write, rename-failure and orphan-temp recovery tests added; focused suite passes 7/7.
+- [x] Console API logical contract, request/response schemas, fixtures and validator added.
+- [x] ATLAS resource envelope schema and positive/negative fixtures added.
+- [x] Vitalistics typed research-record schema and synthetic positive/negative fixtures added.
+- [x] Console API, ATLAS and Vitalistics validators included in `npm run validate:all`.
+- [x] Hosted Book-OS aggregate validation passed on code commit `e7ded0295354529045df98207041c99daf86d29c`; full suite 168/168 passed.
+- [x] Hosted Registry/Authorization run 49189726630 passed.
+- [x] Hosted Task Envelope run 49189726717 passed.
+- [x] Generate and commit a genuine npm lockfile using npm 10.9.9; package preflight checks lockfile version and manifest consistency.
+- [x] Verify clean installs with `npm ci --ignore-scripts` in all three hosted workflows (Book-OS 49190098671; Registry/Authorization 49190098803; Task Envelope 49190098798).
+- [ ] Add checkpoint flush/close/platform crash tests and complete reproducibility work.
+- [ ] Add Console operation-specific payload schemas and deeper authorization/lifecycle integration tests.
+- [ ] Implement runtime enforcement of ATLAS resource budgets.
+- [ ] Qualify an SF-001 durable backend against the full persistence test matrix.
+- [ ] Add Vitalistics dimensional/time-base arithmetic and separate Continuity availability/recovery contracts.
+- [x] Repository-scoped static security review documented.
+- [ ] Independent security review, final handoff, and component maturity evidence.
+
+**Acceptance:** structural schema validation is not runtime enforcement, authenticated authorization, clinical validation, or durable storage qualification. Sprint 013 remains in progress.

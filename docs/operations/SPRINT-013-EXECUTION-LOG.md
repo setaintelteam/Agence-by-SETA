@@ -19,15 +19,17 @@
 
 ## Hour ledger
 
+The 40 hours are planned allocations. Actual elapsed engineering time is not measured by the repository connector, so it is recorded as **untracked**, not estimated.
+
 | Workstream | Planned hours | Actual hours | Status |
-|---|---:|---:|---|
-| A — Reproducible dependencies / checkpoint fault tests | 10 | 0 | Planned |
-| B — Agence Console | 8 | 0 | Planned |
-| C — ATLAS / SF-001 | 7 | 0 | Planned |
-| D — Vitalistics / Continuity | 7 | 0 | Planned |
-| E — Book-OS / intelligence | 5 | 0 | Planned |
-| F — Security / integration QA / handoff | 3 | 0 | Planned |
-| **Total** | **40** | **0** | **Plan only** |
+|---|---:|---|---|
+| A — Reproducible dependencies / checkpoint fault tests | 10 | Untracked | Partial; lockfile and initial fault tests verified |
+| B — Agence Console | 8 | Untracked | Partial; structural contracts validated |
+| C — ATLAS / SF-001 | 7 | Untracked | Partial; resource schema validated, SF-001 open |
+| D — Vitalistics / Continuity | 7 | Untracked | Partial; research record schema validated |
+| E — Book-OS / intelligence | 5 | Untracked | Partial; handoff contract and semantic checks validated |
+| F — Security / integration QA / handoff | 3 | Untracked | Partial; static review and hosted CI evidence recorded |
+| **Total** | **40** | **Untracked** | **Sprint in progress** |
 
 ## Evidence ledger
 
@@ -50,3 +52,192 @@ Complete after execution:
 - Deferred:
 - Exact verification evidence:
 - Next sprint recommendation:
+
+
+## S13-A progress — checkpoint fault-injection tests
+
+- [x] Created draft PR [#34](https://github.com/setaintelteam/Agence-by-SETA/pull/34) from branch `sprint-013/checkpoint-fault-tests`.
+- [x] Added a narrow injectable filesystem-operation seam to `saveTaskCheckpoint`; default behavior continues to use Node's filesystem functions.
+- [x] Added deterministic partial-write failure coverage: prior checkpoint bytes remain unchanged and the partial temporary file is removed.
+- [x] Added deterministic injected-rename-failure coverage: prior checkpoint bytes remain unchanged and the temporary file is removed.
+- [x] Added interrupted-replacement coverage: an orphaned partial temporary file is ignored and the canonical checkpoint remains readable.
+- [x] Hosted CI passed on implementation commit `bb7481441eadbffcca4eaab3c13ac139554080d7`: Book-OS run `49189458154`, Registry/Authorization run `49189458152`, Task Envelope run `49189458161` — all PASS.
+- [ ] Review test results and address any failures before requesting merge.
+- [ ] Add crash/read/flush/close and filesystem/platform-specific tests only after reviewing the current seam and CI evidence.
+
+**Current status:** implementation and test changes are committed on the draft PR branch; the implementation commit is `db25551d3fc1ceb9c3daf26b551ca2f7daead3ec`. The available hosted workflow-run lookup returned no runs for that commit, so tests remain unverified. No merge or production action has occurred.
+
+
+## S13-B progress — Console API contract
+
+- [x] Audited the current reference architecture, task-envelope/lifecycle specifications, identity trust model, operation registry, and authorization decision record.
+- [x] Added [Agence Console API Contract 001](../architecture/AGENCE-CONSOLE-API-CONTRACT-001.md) as an L2, transport-neutral contract.
+- [x] Indexed the contract in the documentation index.
+- [x] Defined logical task submit, validate, status, cancel, result, and evidence operations; common envelopes; error taxonomy; idempotency; privacy; and default-deny boundaries.
+- [ ] Add machine-readable request/response schemas and positive/negative fixtures.
+- [ ] Add or refine local contract validators and tests against the existing authorization/task lifecycle code.
+- [ ] Obtain hosted CI evidence for the combined PR.
+
+**Boundary:** the Console API contract is documentation only. No API server, trusted identity issuer, authoritative approval service, durable audit store, or live dispatch has been implemented.
+
+
+## S13-B progress — machine-readable Console API contracts
+
+- [x] Added Draft 2020-12 request and response schemas under `schemas/console-api/`.
+- [x] Added positive submit/status fixtures and a negative cancel fixture proving mutating operations require an idempotency key.
+- [x] Added positive accepted-response and negative unknown-outcome fixtures.
+- [x] Added `scripts/validate-console-api-contract.mjs` to check the schemas and fixtures with the repository's pinned Ajv dependencies.
+- [x] Added `npm run validate:console-api` and included it in `npm run validate:all`.
+- [x] Indexed the contract, schemas, fixtures, and validator in `docs/README.md`.
+- [x] Executed `npm run validate:console-api` as part of `npm run validate:all`; Console API positive/negative fixtures passed in hosted CI.
+- [ ] Obtain hosted CI results for the combined PR branch.
+- [ ] Add operation-specific payload schemas and deeper authorization/lifecycle integration tests.
+
+**Boundary:** these are structural contract checks. They do not authenticate callers, verify approvals, persist durable audit events, or enable dispatch.
+
+**Hosted test evidence:** Book-OS aggregate validation ran `npm run validate:all`, including the Console API validator and full Node test suite: 168 tests passed, 0 failed. The focused task persistence suite passed 7 tests, including all three new fault/recovery cases.
+
+
+## CI feedback and correction
+
+- [x] Hosted Book-OS validation exposed an Ajv strict-mode schema error: the conditional `then.required` declaration for `idempotency_key` needed that property declared within the conditional schema.
+- [x] Corrected the request schema by declaring the conditional property explicitly; strict validation remains enabled.
+- [x] Re-ran all three hosted workflows after the strict-schema correction; all three completed successfully on the implementation commit above.
+- [x] No further failures remained in the three hosted workflows; strict Ajv validation stayed enabled.
+
+
+## S13-C progress — ATLAS resource accounting
+
+- [x] Audited the SF-001 persistence qualification matrix and SETA-VH-001 virtual allocation model.
+- [x] Added ATLAS Resource Envelope 1.0.0 with explicit CPU, memory, storage, queue, task-count, wall-time and network-egress ceilings.
+- [x] Kept virtual allocation units separate from physical hardware claims and monetary amounts.
+- [x] Added synthetic positive fixture and negative fixtures rejecting physical hardware claims and live execution mode.
+- [x] Added `npm run validate:atlas-resources` and included it in `npm run validate:all`.
+- [x] Indexed the specification, schema, fixtures and validator.
+- [ ] Obtain hosted CI evidence for the new ATLAS validator and aggregate suite.
+- [ ] Add runtime budget enforcement only after locating the owning scheduler boundary and defining measured-versus-requested fields.
+- [ ] Continue SF-001 qualification design for write/read, crash, concurrency, backup/restore and retention.
+
+**Boundary:** the resource envelope is a schema and validation contract. It does not enforce runtime limits, provide a scheduler, reserve physical resources, or qualify durable SF-001 storage.
+
+
+## S13-C hosted verification
+
+- [x] ATLAS resource validator passed as part of `npm run validate:all` on implementation commit `156e8212c237370f675e7ffe1a2bb38f677130ab`.
+- [x] Aggregate Book-OS workflow run `49189605111` passed; log confirms Console API and ATLAS validators both passed and the full Node test suite reported 168 passed, 0 failed.
+- [x] Registry/Authorization workflow run `49189605131` passed.
+- [x] Task Envelope workflow run `49189605116` passed.
+- [ ] Runtime resource-budget enforcement and SF-001 backend qualification remain open; schema validation is not runtime enforcement or durability evidence.
+
+
+## S13-D progress — Vitalistics typed research records
+
+- [x] Added Vitalistics Research Record 1.0.0 schema with value, unit, time basis, evidence class/level, method, uncertainty, context, provenance, and limitations.
+- [x] Restricted subject classes to synthetic models, public aggregates, published references, and environmental samples.
+- [x] Added one synthetic positive fixture and negative fixtures for a missing unit and a disallowed private-record class.
+- [x] Added `npm run validate:vitalistics-records` and included it in `npm run validate:all`.
+- [x] Added the specification and indexed schema, fixtures, and validator.
+- [ ] Obtain hosted CI evidence for the Vitalistics validator and aggregate suite.
+- [ ] Add dimensional compatibility and time-base arithmetic tests; schema validation alone does not perform unit algebra.
+- [ ] Keep Continuity availability/recovery records as a separate contract so its denominators and RTO/RPO semantics are not conflated with biological measurements.
+
+**Boundary:** synthetic schema validation does not establish biological validity, clinical relevance, causal inference, or intervention safety. No personal health data is included in these new fixtures.
+
+
+## S13-D hosted verification
+
+- [x] Vitalistics research-record validator passed as part of `npm run validate:all` on implementation commit `e7ded0295354529045df98207041c99daf86d29c`.
+- [x] Hosted Book-OS aggregate run `49189726669` passed; log confirms Console API, ATLAS resource, and Vitalistics research-record validators passed.
+- [x] Full Node test suite reported 168 passed, 0 failed.
+- [x] Registry/Authorization run `49189726630` passed.
+- [x] Task Envelope run `49189726717` passed.
+- [ ] Add dimensional compatibility/time-base arithmetic tests and separate Continuity availability/recovery contracts.
+
+**Current Sprint 013 result:** Work packages S13-A through S13-D have reviewable artifacts and hosted validation evidence for the defined structural/test scope. S13-A lockfile generation, runtime enforcement, SF-001 backend qualification, deeper authorization integration, Continuity contracts, security review, and final handoff remain open. No implementation has been merged to `main`.
+
+
+## S13-A progress — genuine lockfile generation path
+
+- [x] Confirmed the hosted CI runtime provides Node.js 22 and npm 10.9.9.
+- [x] Added a CI step to generate `package-lock.json` with npm's `--package-lock-only` command and upload it as a short-retention review artifact.
+- [ ] Observe the workflow run and download/review the generated artifact before committing it.
+- [ ] Verify clean installation with `npm ci` before changing the existing install steps in all workflows.
+
+**Boundary:** the lockfile is not yet generated, reviewed, committed, or used by CI. The artifact step has been added to the draft PR branch; completion depends on an observed workflow run and artifact.
+
+
+## S13-A progress — lockfile generated and CI migration proposed
+
+- [x] Generated `package-lock.json` with npm 10.9.9 in the hosted Node.js 22 environment using `npm install --package-lock-only --ignore-scripts --no-audit`.
+- [x] Retrieved the seven-day workflow artifact and reviewed the lockfile: lockfileVersion 3; direct dependencies remain Ajv 8.17.1 and ajv-formats 3.0.1; all transitive packages have resolved versions and integrity hashes.
+- [x] Committed the npm-generated lockfile to the draft PR branch.
+- [x] Updated all three CI workflows to use `npm ci --ignore-scripts` instead of the no-lockfile install command.
+- [x] All three workflows passed using the committed lockfile and `npm ci --ignore-scripts`: Book-OS run `49190098671`, Registry/Authorization run `49190098803`, Task Envelope run `49190098798`.
+- [ ] Confirm the committed lockfile matches the exact npm artifact and inspect any audit advisories before considering dependency changes.
+
+
+## S13-A lockfile consistency preflight
+
+- [x] Extended `validate-package-manifest.mjs` to require `package-lock.json`, lockfileVersion 3, matching package identity, exact direct devDependency pins, Node engine, and all declared direct dependencies.
+- [x] Committed the preflight check to the draft branch.
+- [x] Hosted validation of the updated preflight and `npm ci` workflows passed; Book-OS aggregate suite reported 168 passed, 0 failed.
+
+
+### Dependency audit note
+
+The initial audit identified Ajv ReDoS advisory `GHSA-2g4f-4pwh-qvx6` for versions through 8.17.1 when `$data` is enabled. The dependency was reviewed and upgraded to patched Ajv 8.20.0; the lockfile was regenerated by npm in CI. The later clean-install and explicit `npm audit` logs report 0 vulnerabilities.
+
+
+## S13-E progress — developer-agent task handoff
+
+- [x] Audited the existing Developer-Agent Workforce 001 architecture and seven-role registry.
+- [x] Added Developer Agent Task Envelope 1.0.0 with objective, context/artifact references, acceptance criteria, role, tool allowlists/denials, workspace, dependencies, deadline, model/token/cost/attempt budgets, lifecycle, outputs, tests and evidence.
+- [x] Added a synthetic accepted-task fixture with zero model calls and zero cost.
+- [x] Added negative semantic fixtures for self-approval and role-tool escalation.
+- [x] Added validator checks ensuring task tools are a subset of the role allowlist, role denials are preserved, and the assigned implementer cannot review or accept its own work.
+- [x] Added `npm run validate:agent-task-envelope` to `npm run validate:all` and indexed the specification/schema/fixtures.
+- [x] Hosted Book-OS aggregate validation passed with the developer-agent task envelope validator on implementation commit `e9259e970be71950fd0d7d7ce98ef6adfaacc9f2` (run `49190278244`); Registry/Authorization run `49190278286` and Task Envelope run `49190278227` also passed.
+- [ ] Add immutable task revision binding, lifecycle transition validation, idempotency, and durable task-store requirements to implementation tests.
+- [ ] No agent runtime, parallel swarm, or paid inference is enabled by these contracts.
+
+
+## S13-A clean-install and dependency audit results
+
+- [x] Confirmed all three workflows execute `npm ci --ignore-scripts` against the committed lockfile.
+- [x] Package preflight confirmed package-lockVersion 3, package identity, Node engine, and exact direct dependency pins match `package.json`.
+- [x] All three workflows passed on implementation commit `e9259e970be71950fd0d7d7ce98ef6adfaacc9f2`: Book-OS `49190278244`, Registry/Authorization `49190278286`, Task Envelope `49190278227`.
+- [x] Remediated Ajv advisory `GHSA-2g4f-4pwh-qvx6` by upgrading exact pin to 8.20.0 and regenerating the npm lockfile; clean-install logs and explicit `npm audit` report 0 vulnerabilities.
+
+
+## S13-D progress — Continuity records
+
+- [x] Added Continuity Record 1.0.0 with explicit system boundary, observation window, essential functions, criticality, eligible/acceptable time, thresholds, evidence, overall status, and RTO/RPO targets versus observed values.
+- [x] Added a synthetic positive fixture and semantic negative fixtures for hidden critical-function failure and an invalid time denominator.
+- [x] Added `npm run validate:continuity-records` to `npm run validate:all`.
+- [x] Added the specification and indexed schema, fixtures and validator.
+- [x] Hosted Book-OS aggregate validation passed with the Continuity record validator on implementation commit `0f4af82dad3495ac7e846e4676c9622b45ad4413` (run `49190406018`); Registry/Authorization run `49190405987` and Task Envelope run `49190406046` also passed.
+- [ ] Add semantic start/end ordering, missing-interval and backup/restore exercise tests.
+
+**Boundary:** the record format does not implement monitoring, backup, restore, durable storage or disaster recovery. Synthetic fixtures are not production service guarantees.
+
+
+**Latest aggregate evidence:** Book-OS run `49190406018` executed all integrated validators, including Console API, ATLAS, Vitalistics, Continuity and developer-agent handoff; the Node test suite reported 168 passed, 0 failed.
+
+
+## S13-A security dependency remediation and final clean-install verification
+
+- [x] Reviewed npm audit finding for Ajv ReDoS advisory `GHSA-2g4f-4pwh-qvx6`; upstream advisory identifies the issue in Ajv through 8.17.1 when `$data` is enabled and patched releases begin at 8.18.0. Ajv 8.20.0 release notes confirm current Node 22 support. [Advisory](https://github.com/advisories/GHSA-2g4f-4pwh-qvx6) · [Ajv releases](https://github.com/ajv-validator/ajv/releases).
+- [x] Upgraded exact devDependency pin from Ajv 8.17.1 to 8.20.0.
+- [x] Regenerated `package-lock.json` using npm 10.9.9 in hosted Node 22 CI and committed the resulting lockfile.
+- [x] Removed temporary lockfile-generation steps; all three workflows now use the committed lockfile and `npm ci --ignore-scripts`.
+- [x] Clean install and aggregate validation passed on final dependency/workflow commit `e6887409ab1c1f94c8b1560272ec001ccb5910c5`: Book-OS run `49190647867`, Registry/Authorization run `49190647894`, Task Envelope run `49190647876`.
+- [x] Book-OS logs report `npm audit` found 0 vulnerabilities; aggregate suite passed 168/168 Node tests.
+
+
+## S13-F progress — static security review
+
+- [x] Reviewed checkpoint failure handling, Console API schemas, ATLAS resource envelope, Vitalistics/Continuity records, developer-agent task contract, package lockfile and CI install steps.
+- [x] Recorded findings and residual architectural risks in [Sprint 013 Static Security Review](../security/SPRINT-013-STATIC-REVIEW.md).
+- [x] Confirmed Ajv 8.20.0 and hosted npm audit reports zero vulnerabilities on the reviewed baseline.
+- [ ] Independent security reviewer sign-off remains pending.
+- [ ] Complete checkpoint platform crash tests, SF-001 durability qualification, runtime authorization/resource enforcement and release handoff.

@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "continuity-invalid-hidden-critical-failure",
+  "subject_class": "synthetic_system",
+  "system_boundary": "Synthetic system with a failed critical function.",
+  "observation_window": {
+    "start_at": "2026-12-13T17:00:00-05:00",
+    "end_at": "2026-12-13T18:00:00-05:00",
+    "eligible_seconds": 3600
+  },
+  "essential_functions": [
+    {
+      "function_id": "data-integrity",
+      "critical": true,
+      "eligible_seconds": 3600,
+      "acceptable_seconds": 0,
+      "threshold": 1,
+      "measured_value": 0,
+      "unit": "integrity-pass-ratio",
+      "status": "failed",
+      "evidence_ref": "https://example.invalid/seta/continuity/critical-failure"
+    }
+  ],
+  "overall_status": "acceptable",
+  "recovery": { "rto_target_seconds": 300, "rpo_target_seconds": 60 },
+  "provenance": {
+    "source_kind": "synthetic",
+    "source_ref": "https://example.invalid/seta/continuity/invalid",
+    "recorded_at": "2026-12-13T18:00:00-05:00",
+    "recorded_by": "Sprint 013 synthetic fixture"
+  },
+  "limitations": ["Must fail semantic validation because a critical failure is hidden."]
+}

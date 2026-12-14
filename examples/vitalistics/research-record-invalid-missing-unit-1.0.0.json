@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "vitalistics-invalid-missing-unit",
+  "subject_class": "synthetic_model",
+  "variable": "synthetic_growth_rate",
+  "value": 0.02,
+  "time_basis": "per_day",
+  "evidence_class": "simulation_output",
+  "evidence_level": "E2",
+  "method": "Synthetic fixture deliberately missing its unit.",
+  "uncertainty": { "status": "not_quantified" },
+  "context": {
+    "population_or_system": "Synthetic model",
+    "conditions": "Invalid fixture"
+  },
+  "provenance": {
+    "source_kind": "synthetic",
+    "source_ref": "https://example.invalid/seta/vitalistics/invalid",
+    "recorded_at": "2026-12-13T18:00:00-05:00",
+    "recorded_by": "Sprint 013 synthetic fixture"
+  },
+  "limitations": ["Must fail because unit is missing."]
+}

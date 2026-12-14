@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:continuity-record:1.0.0",
+  "title": "SETA Continuity Record 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "record_id", "subject_class", "system_boundary", "observation_window", "essential_functions", "overall_status", "recovery", "provenance", "limitations"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "record_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "subject_class": { "enum": ["synthetic_system", "public_aggregate_system", "published_reference_system"] },
+    "system_boundary": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "observation_window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_at", "end_at", "eligible_seconds"],
+      "properties": {
+        "start_at": { "type": "string", "format": "date-time" },
+        "end_at": { "type": "string", "format": "date-time" },
+        "eligible_seconds": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "essential_functions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["function_id", "critical", "eligible_seconds", "acceptable_seconds", "threshold", "measured_value", "unit", "status", "evidence_ref"],
+        "properties": {
+          "function_id": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "critical": { "type": "boolean" },
+          "eligible_seconds": { "type": "integer", "minimum": 1 },
+          "acceptable_seconds": { "type": "integer", "minimum": 0 },
+          "threshold": { "type": "number" },
+          "measured_value": { "type": "number" },
+          "unit": { "type": "string", "minLength": 1, "maxLength": 100 },
+          "status": { "enum": ["acceptable", "degraded", "failed", "unknown"] },
+          "evidence_ref": { "type": "string", "format": "uri", "maxLength": 2000 }
+        }
+      }
+    },
+    "overall_status": { "enum": ["acceptable", "degraded", "failed", "unknown"] },
+    "recovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rto_target_seconds", "rpo_target_seconds"],
+      "properties": {
+        "rto_target_seconds": { "type": "integer", "minimum": 0 },
+        "rto_observed_seconds": { "type": "integer", "minimum": 0 },
+        "rpo_target_seconds": { "type": "integer", "minimum": 0 },
+        "rpo_observed_seconds": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_kind", "source_ref", "recorded_at", "recorded_by"],
+      "properties": {
+        "source_kind": { "enum": ["synthetic", "published", "curated"] },
+        "source_ref": { "type": "string", "format": "uri", "maxLength": 2000 },
+        "recorded_at": { "type": "string", "format": "date-time" },
+        "recorded_by": { "type": "string", "minLength": 1, "maxLength": 200 }
+      }
+    },
+    "limitations": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1, "maxLength": 1000 } }
+  }
+}

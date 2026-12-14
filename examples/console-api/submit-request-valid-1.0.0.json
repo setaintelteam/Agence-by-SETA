@@ -1,0 +1,21 @@
+{
+  "api_version": "1.0.0",
+  "request_id": "req-example-0001",
+  "correlation_id": "corr-example-0001",
+  "requested_at": "2026-12-13T18:00:00-05:00",
+  "operation": "console.task.submit",
+  "idempotency_key": "console-submit-example-0001",
+  "data": {
+    "task_envelope": {
+      "envelope_version": "1.0.0",
+      "task_id": "task-example-0001",
+      "task_type": "docs.task.validate",
+      "created_at": "2026-12-13T18:00:00-05:00",
+      "actor": { "principal_id": "example.invalid:principal", "principal_type": "human" },
+      "mode": "test",
+      "authorization": { "decision": "TEST_ONLY", "scope": ["docs.task.validate"] },
+      "idempotency_key": "task-envelope-example-0001",
+      "payload": { "document_ref": "example.invalid/document" }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "vitalistics-synthetic-rate-001",
+  "subject_class": "synthetic_model",
+  "variable": "synthetic_cell_population_growth_rate",
+  "value": 0.02,
+  "unit": "fraction",
+  "time_basis": "per_day",
+  "observed_at": "2026-12-13T18:00:00-05:00",
+  "evidence_class": "simulation_output",
+  "evidence_level": "E2",
+  "method": "Deterministic synthetic worksheet calculation; not a biological measurement.",
+  "uncertainty": {
+    "status": "quantified",
+    "method": "Synthetic input range propagation",
+    "lower_bound": 0.015,
+    "upper_bound": 0.025,
+    "unit": "fraction per day"
+  },
+  "context": {
+    "population_or_system": "Synthetic teaching model with 100 abstract units",
+    "conditions": "Illustrative constant-rate interval; no real organism or patient data.",
+    "sample_size": 100
+  },
+  "provenance": {
+    "source_kind": "synthetic",
+    "source_ref": "https://example.invalid/seta/vitalistics/synthetic-rate-001",
+    "recorded_at": "2026-12-13T18:00:00-05:00",
+    "recorded_by": "Sprint 013 synthetic fixture"
+  },
+  "limitations": [
+    "Synthetic demonstration only.",
+    "Not calibrated or validated against biological observations.",
+    "Not suitable for diagnosis, prognosis, treatment, or intervention decisions."
+  ]
+}

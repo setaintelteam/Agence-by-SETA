@@ -1,0 +1,51 @@
+{
+  "contract_version": "1.0.0",
+  "task_id": "devtask-example-001",
+  "project_id": "agence-by-seta",
+  "objective": "Add a narrow schema validator and test fixtures for an assigned local contract.",
+  "context_refs": ["https://example.invalid/seta/docs/contract-001"],
+  "input_artifacts": [],
+  "acceptance_criteria": [
+    "The schema validates the declared task contract.",
+    "Positive and negative fixtures are checked.",
+    "The validation result is recorded with reproducible evidence."
+  ],
+  "assigned_role": "implementer",
+  "assigned_agent_id": "agent-implementer-01",
+  "allowed_tools": ["workspace.read", "workspace.write", "test.run"],
+  "denied_actions": ["secret.read", "production.deploy", "approval.grant"],
+  "workspace_ref": "branch:sprint-013/agent-task-fixtures",
+  "depends_on": [],
+  "deadline": "2026-12-14T23:00:00Z",
+  "budget": {
+    "max_model_calls": 0,
+    "max_input_tokens": 0,
+    "max_output_tokens": 0,
+    "max_cost_usd": 0,
+    "max_attempts": 2
+  },
+  "status": "accepted",
+  "created_at": "2026-12-13T18:00:00-05:00",
+  "updated_at": "2026-12-13T18:30:00-05:00",
+  "attempt": 1,
+  "result_summary": "The assigned schema and fixture work passed validation.",
+  "output_artifacts": [
+    {
+      "artifact_id": "artifact-schema-001",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "location_ref": "https://example.invalid/seta/artifacts/schema-001"
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "schema-positive-negative",
+      "command": "npm run validate:agent-task-envelope",
+      "outcome": "passed",
+      "evidence_ref": "https://example.invalid/seta/evidence/test-001"
+    }
+  ],
+  "evidence_refs": ["https://example.invalid/seta/evidence/test-001"],
+  "risks": ["Synthetic fixture only; no agent runtime or live execution is implied."],
+  "reviewed_by": "agent-security-reviewer-01",
+  "accepted_by": "agent-lead-01"
+}
