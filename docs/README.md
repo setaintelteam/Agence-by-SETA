@@ -3,6 +3,8 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [Sprint 013 plan — reproducible recovery, Console and Vitalistics](operations/SPRINT-013-PLAN.md)
+- [Sprint 013 execution log](operations/SPRINT-013-EXECUTION-LOG.md)
 - [Sprint 009 plan — deterministic replay and bounded task graphs](operations/SPRINT-009-PLAN.md)
 - [Sprint 009 execution log](operations/SPRINT-009-EXECUTION-LOG.md)
 - [Documentation completion checklist](operations/DOCUMENTATION-CHECKLIST.md)
