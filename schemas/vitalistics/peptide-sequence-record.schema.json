@@ -130,7 +130,8 @@
               "organism",
               "sourceUrl",
               "retrievedAt"
-            ]
+            ],
+            "type": "object"
           }
         }
       }
