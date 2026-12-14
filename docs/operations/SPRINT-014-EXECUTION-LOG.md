@@ -170,3 +170,13 @@ Final CI on commit `9e835a5a96331d2b82f82e1c93916bb70cc231d7`:
 This is the first recorded successful aggregate validation of the SF-MASTER schema and the repository's full `validate:all` chain in this sprint. GitHub Actions used Node v22.23.5 / npm 10.9.9. The npm install step reported one moderate-severity audit finding in the installed dependency set; its advisory identity and impact have not yet been assessed, so this remains an open dependency-review item.
 
 **Current verification boundary:** CI validates the synthetic registry fixture and automated unit tests. There is still no production task registry populated with real project tasks, no accepted task count established, and no claim of production task execution. Checkpoint tests validate injected synchronous write and rename failures; they do not prove fsync durability, power-loss safety, or multi-writer coordination.
+
+
+### Follow-up CI verification on current main
+
+A fresh repository audit on 2026-12-14 confirmed that the current main head is 5f94543d02faba89a9c6f49fee6e0ca765fe7f31 (commit message: “Record verified CI status in SF-MASTER registry contract”). Two additional push-triggered workflows completed successfully against that exact head:
+
+- Task Envelope Tests #545 — SUCCESS: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49416780954
+- Registry and Authorization Tests #444 — SUCCESS: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49416780956
+
+This confirms those two workflow runs passed on the current main commit. It does not replace the earlier explicit aggregate npm run validate:all evidence recorded above, and it does not establish a clean local npm ci run. The current repository tree still has no package-lock.json; genuine lockfile generation and clean-install verification remain open. The current checklist's hosted-CI evidence item is therefore marked present, while reproducible lockfile/clean-install work remains outstanding.

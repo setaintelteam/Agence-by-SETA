@@ -106,7 +106,7 @@
 - [x] Node test command exists in `package.json`.
 - [x] 22 local Node tests are recorded in the Sprint 001 execution log.
 - [x] GitHub Actions workflow exists under `.github/workflows/`.
-- [ ] Confirm GitHub Actions run and preserve run URL/result (workflow now installs pinned Ajv/Ajv Formats and runs schema validation plus Node tests).
+- [x] Confirm GitHub Actions run and preserve run URL/result (verified on main commit 5f94543d02faba89a9c6f49fee6e0ca765fe7f31; Task Envelope Tests #545 and Registry and Authorization Tests #444 both succeeded. See Sprint 014 execution log).
 - [ ] Add schema-standard conformance and coverage reporting.
 - [ ] Add security/dependency scanning and secret scanning review.
 - [ ] Define release tags, changelog, rollback, and release sign-off.
