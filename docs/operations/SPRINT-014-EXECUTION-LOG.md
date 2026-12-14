@@ -97,3 +97,21 @@ Commits:
 - Receipt invariant strengthening: `d4ccdbe9621e27ec6a44f9b09328685443d55372`
 
 **Verification status:** source files and workflow wiring are committed, but no Node runtime was executed. The focused test command and full suite remain UNVERIFIED, not PASS. No real task has been accepted and the accepted-task count remains unestablished. Legacy ID reconciliation, semantic duplicate review, immutable receipt storage, and multi-writer persistence remain open.
+
+### Acceptance receipt hardening
+
+Follow-up review tightened the acceptance gate:
+- ACCEPTED tasks require non-empty implementation, test and review evidence arrays.
+- The receipt must bind all three evidence arrays exactly to the task record, as well as the task ID, revision and deterministic SHA-256 task digest.
+- Duplicate records must be REJECTED; accepted tasks may not depend on tasks in a non-ACCEPTED state.
+- The digest helper excludes the receipt object itself to avoid recursive hashing. It is a content binding only, not a digital signature or trusted identity proof.
+
+Additional commits:
+- Registry contract: `a80652e762406527b4e873561fbe9cce286b528e`
+- Documentation index: `b55d77117006651d991b8d910abd96c33cb35b4e`
+- Execution log: `193836e9ec62028efd911a4f391cdfdd1e052b44`
+- Receipt schema hardening: `6e21f85019d06d32dc30e97ec782cfe85942b1b5`
+- Receipt runtime hardening: `b4c4011980f5fd3d45c803c04bfc6057526b0f2b`
+- Receipt tests: `bd8bfdc442f43881707e607bb0b1c89ede128b35`
+
+No GitHub Actions run was returned for the registry wiring or receipt-hardening commits. This is not a test pass. Local Node execution remains unavailable in this work session; focused and full-suite validation remain unverified.
