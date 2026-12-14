@@ -174,3 +174,10 @@ Complete after execution:
 - [x] Updated all three CI workflows to use `npm ci --ignore-scripts` instead of the no-lockfile install command.
 - [ ] Verify all three workflows pass using the committed lockfile and clean-install path.
 - [ ] Confirm the committed lockfile matches the exact npm artifact and inspect any audit advisories before considering dependency changes.
+
+
+## S13-A lockfile consistency preflight
+
+- [x] Extended `validate-package-manifest.mjs` to require `package-lock.json`, lockfileVersion 3, matching package identity, exact direct devDependency pins, Node engine, and all declared direct dependencies.
+- [x] Committed the preflight check to the draft branch.
+- [ ] Hosted validation of the updated preflight and `npm ci` workflows remains pending; no pass is claimed until the new runs are observed.
