@@ -1,0 +1,25 @@
+name: Scientific Reference Intake Tests
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "schemas/vitalistics/scientific-reference-intake.schema.json"
+      - "examples/vitalistics/scientific-reference-intake-001.json"
+      - "src/scientific-reference-intake/**"
+      - "scripts/validate-scientific-reference-intake.mjs"
+      - "tests/scientific-reference-intake/**"
+      - "package.json"
+      - ".github/workflows/scientific-reference-intake-tests.yml"
+  workflow_dispatch:
+
+jobs:
+  validate-intake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save --no-package-lock ajv@8.17.1 ajv-formats@3.0.1
+      - run: npm run validate:scientific-intake
