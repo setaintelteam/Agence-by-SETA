@@ -134,3 +134,19 @@ Commits:
 ### Runtime availability clarification
 
 A follow-up environment check found Node v22.16.0 and npm 10.9.0 installed in the tool container. The repository working tree is not mounted in that container, and this session has not installed dependencies or reconstructed a checkout. Thus this is runtime availability, not test execution. No tests have run and no passing result is claimed. A push-triggered Actions lookup for the latest execution-log commit returned no workflow runs.
+
+### CI verification and SF-MASTER validation wiring
+
+GitHub Actions runs against commit `6658f96cc3989812b90d73ea43e61500ff488f2c` completed successfully:
+- Task Envelope Tests, run #537: all steps completed successfully, including the repository-wide `npm test` step. This includes the checkpoint persistence tests and SF-MASTER registry unit tests.
+- Registry and Authorization Tests, run #436: all steps completed successfully, including `npm test`.
+
+Run links:
+- https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49416389043
+- https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49416389319
+
+Important scope distinction: those successful runs did **not** explicitly execute `npm run validate:sf-master-registry`, so the SF-MASTER JSON Schema validator script itself was not yet verified by those runs. To close that gap, the Task Envelope Tests workflow now includes a dedicated `npm run validate:sf-master-registry` step after installing the pinned AJV dependencies.
+
+Workflow wiring commit: `afbc60f22b12be8761b2a5276dad43a754ee13ae`.
+
+A new push run (#538) was observed in progress when this log update was prepared. Its final result must be checked before marking SF-MASTER schema validation as passed.
