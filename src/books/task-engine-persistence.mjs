@@ -55,7 +55,8 @@ export function loadTaskCheckpoint(checkpointPath, tasks) {
   return validateEnvelope(parsed, graphDigest(tasks), tasks);
 }
 
-export function saveTaskCheckpoint(checkpointPath, payload) {
+export function saveTaskCheckpoint(checkpointPath, payload, ioOverrides = {}) {
+  const io = { writeFileSync, renameSync, existsSync, unlinkSync, ...ioOverrides };
   const path = resolve(checkpointPath);
   const directory = dirname(path);
   mkdirSync(directory, { recursive: true });
@@ -63,10 +64,10 @@ export function saveTaskCheckpoint(checkpointPath, payload) {
   const data = JSON.stringify(envelope(payload));
   if (Buffer.byteLength(data, "utf8") > MAX_CHECKPOINT_BYTES) fail("Checkpoint exceeds 8 MiB limit");
   try {
-    writeFileSync(temp, data, { encoding: "utf8", mode: 0o600, flag: "wx" });
-    renameSync(temp, path);
+    io.writeFileSync(temp, data, { encoding: "utf8", mode: 0o600, flag: "wx" });
+    io.renameSync(temp, path);
   } finally {
-    if (existsSync(temp)) unlinkSync(temp);
+    if (io.existsSync(temp)) io.unlinkSync(temp);
   }
 }
 
