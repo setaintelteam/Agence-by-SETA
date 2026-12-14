@@ -1,0 +1,42 @@
+name: Peptide Intelligence Tests
+
+on:
+  push:
+    branches:
+      - research/human-canine-vitalistics-ark-online-001
+    paths:
+      - "src/peptide-intelligence/**"
+      - "tests/peptide-intelligence/**"
+      - "schemas/vitalistics/**"
+      - ".github/workflows/peptide-intelligence-tests.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "src/peptide-intelligence/**"
+      - "tests/peptide-intelligence/**"
+      - "schemas/vitalistics/**"
+      - ".github/workflows/peptide-intelligence-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: peptide-intelligence-ci
+  cancel-in-progress: true
+
+jobs:
+  sequence-foundation:
+    name: Sequence foundation / Node.js 22
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run peptide intelligence and repository tests
+        run: npm test
