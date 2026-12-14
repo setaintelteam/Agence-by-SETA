@@ -59,8 +59,8 @@ Complete after execution:
 - [x] Added deterministic partial-write failure coverage: prior checkpoint bytes remain unchanged and the partial temporary file is removed.
 - [x] Added deterministic injected-rename-failure coverage: prior checkpoint bytes remain unchanged and the temporary file is removed.
 - [x] Added interrupted-replacement coverage: an orphaned partial temporary file is ignored and the canonical checkpoint remains readable.
-- [ ] Obtain hosted CI results for PR head `db25551d3fc1ceb9c3daf26b551ca2f7daead3ec`.
+- [ ] Obtain hosted CI results for the checkpoint fault-injection implementation commit `db25551d3fc1ceb9c3daf26b551ca2f7daead3ec`.
 - [ ] Review test results and address any failures before requesting merge.
 - [ ] Add crash/read/flush/close and filesystem/platform-specific tests only after reviewing the current seam and CI evidence.
 
-**Current status:** code and tests are committed to the draft PR branch at `db25551d3fc1ceb9c3daf26b551ca2f7daead3ec`; hosted tests have not yet been observed (the available workflow-run lookup returned no runs). No merge or production action has occurred.
+**Current status:** implementation and test changes are committed on the draft PR branch; the implementation commit is `db25551d3fc1ceb9c3daf26b551ca2f7daead3ec`. The available hosted workflow-run lookup returned no runs for that commit, so tests remain unverified. No merge or production action has occurred.
