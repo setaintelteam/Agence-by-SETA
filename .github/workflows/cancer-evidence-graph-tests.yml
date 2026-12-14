@@ -1,0 +1,52 @@
+name: Cancer Evidence Graph Tests
+
+on:
+  push:
+    branches:
+      - research/human-canine-vitalistics-ark-online-001
+    paths:
+      - "src/cancer-evidence-graph/**"
+      - "tests/cancer-evidence-graph/**"
+      - "schemas/vitalistics/cancer-biology-evidence-graph.schema.json"
+      - "examples/vitalistics/cancer-biology-evidence-graph-001.json"
+      - "scripts/validate-cancer-evidence-graph.mjs"
+      - "package.json"
+      - ".github/workflows/cancer-evidence-graph-tests.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "src/cancer-evidence-graph/**"
+      - "tests/cancer-evidence-graph/**"
+      - "schemas/vitalistics/cancer-biology-evidence-graph.schema.json"
+      - "examples/vitalistics/cancer-biology-evidence-graph-001.json"
+      - "scripts/validate-cancer-evidence-graph.mjs"
+      - "package.json"
+      - ".github/workflows/cancer-evidence-graph-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cancer-evidence-graph-ci
+  cancel-in-progress: true
+
+jobs:
+  evidence-graph:
+    name: Cancer evidence graph / Node.js 22
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install declared dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Validate evidence graph registry
+        run: npm run validate:cancer-graph
+      - name: Run cancer evidence graph tests
+        run: node --test tests/cancer-evidence-graph/*.test.mjs
