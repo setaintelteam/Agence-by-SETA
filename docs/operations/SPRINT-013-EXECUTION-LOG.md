@@ -152,3 +152,13 @@ Complete after execution:
 - [ ] Add dimensional compatibility/time-base arithmetic tests and separate Continuity availability/recovery contracts.
 
 **Current Sprint 013 result:** Work packages S13-A through S13-D have reviewable artifacts and hosted validation evidence for the defined structural/test scope. S13-A lockfile generation, runtime enforcement, SF-001 backend qualification, deeper authorization integration, Continuity contracts, security review, and final handoff remain open. No implementation has been merged to `main`.
+
+
+## S13-A progress — genuine lockfile generation path
+
+- [x] Confirmed the hosted CI runtime provides Node.js 22 and npm 10.9.9.
+- [x] Added a CI step to generate `package-lock.json` with npm's `--package-lock-only` command and upload it as a short-retention review artifact.
+- [ ] Observe the workflow run and download/review the generated artifact before committing it.
+- [ ] Verify clean installation with `npm ci` before changing the existing install steps in all workflows.
+
+**Boundary:** the lockfile is not yet generated, reviewed, committed, or used by CI. The artifact step has been added to the draft PR branch; completion depends on an observed workflow run and artifact.
