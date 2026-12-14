@@ -23,6 +23,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 005 plan](operations/SPRINT-005-PLAN.md)
 
 ## Architecture
+- [Agence Console API Contract 001](architecture/AGENCE-CONSOLE-API-CONTRACT-001.md)
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [Free and on-device model integration 001](architecture/FREE-AND-ON-DEVICE-MODEL-INTEGRATION-001.md)
