@@ -24,6 +24,12 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 004 execution log](operations/SPRINT-004-EXECUTION-LOG.md)
 - [Sprint 005 plan](operations/SPRINT-005-PLAN.md)
 
+## SETA scientific reference intake
+- [Scientific Reference Intake 001](vitalistics/SETA-SCIENTIFIC-REFERENCE-INTAKE-001.md)
+- [Sprint 004 plan](vitalistics/SETA-SCIENTIFIC-REFERENCE-INTAKE-SPRINT-004-PLAN.md) and [execution log](vitalistics/SETA-SCIENTIFIC-REFERENCE-INTAKE-SPRINT-004-EXECUTION-LOG.md)
+- [Intake JSON Schema](../schemas/vitalistics/scientific-reference-intake.schema.json) and [empty registry](../examples/vitalistics/scientific-reference-intake-001.json)
+- [Validator](../src/scientific-reference-intake/validate.mjs), [CLI](../scripts/validate-scientific-reference-intake.mjs), and [tests](../tests/scientific-reference-intake/validation.test.mjs). Run npm run validate:scientific-intake; included in npm run validate:all.
+
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
