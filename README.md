@@ -113,6 +113,10 @@ A maturity claim must link to evidence (commit, test output, integration record,
 | Agence Book-OS | L3 (local read-only slice) | Twelve schema-validated packages, local registry/search, policy-gated PULL, and path/size checks have source and hosted test evidence. Remote PUSH/SYNC, signature verification, model routing, skill execution and production remain open. |
 | Arithmetic worksheet/reference engine | L3 | Offline deterministic worksheet evaluator and bounded BigInt exact-integer reference engine have source and hosted test evidence; no quantum hardware or scientific efficacy claim. |\n| SETA ARK-001 | L1–L2 | Preliminary mechanical, biological, archive, BOM, book-catalogue, and Agence integration documents committed; no physical prototype or preservation qualification exists. |
 
+## Current sprint records
+
+- [Sprint 015 execution log](docs/operations/SPRINT-015-EXECUTION-LOG.md)
+
 ## Contribution and change control
 
 - Keep changes small, reviewable, and committed with descriptive messages.
