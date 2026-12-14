@@ -116,8 +116,8 @@
 
 ## I. Developer and operator documentation
 
-- [ ] Local setup and prerequisites for supported environments.
-- [ ] One-command validation/test instructions.
+- [x] Local setup and prerequisites for supported environments — `docs/operations/LOCAL-DEVELOPMENT-AND-VALIDATION.md` (instructions documented; clean install remains unverified).
+- [x] One-command validation/test instructions — `docs/operations/LOCAL-DEVELOPMENT-AND-VALIDATION.md` (`npm run validate:all`; execution evidence remains separately tracked).
 - [ ] Contribution guide, branching, pull-request, and review rules.
 - [ ] Configuration and secret-management guide (no secrets in repository).
 - [ ] Operator runbooks for failed tasks, stuck tasks, retries, cancellation, and incidents.
@@ -137,7 +137,7 @@
 | Identity and approval authority | Not verified; design work open |
 | Durable SF-001 persistence | Not verified |
 | TRINE Haskell compile | Not verified |
-| CI workflow | Present; hosted run evidence pending |
+| CI workflow | Present; current-main Task Envelope and Registry/Authorization runs succeeded; clean-install and aggregate reproducibility gates remain open |
 | Production deployment | Not established |
 
 ## Change control
@@ -339,3 +339,14 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Run tests and hosted CI for the exact implementation commit; record evidence.
 
 **Acceptance:** Sprint 013 remains planned until each implementation and test claim has exact source and verification evidence.
+
+
+## Sprint 015 — Contributor setup and reproducible validation
+
+- [x] Local setup, supported Node.js baseline, checkout inspection, focused validation commands, and aggregate validation instructions documented in `docs/operations/LOCAL-DEVELOPMENT-AND-VALIDATION.md`.
+- [x] Lockfile policy documented: generate a genuine npm lockfile in a supported checkout; do not hand-author it.
+- [ ] Generate and review `package-lock.json`; migrate CI to `npm ci` only after the lockfile is committed.
+- [ ] Execute `npm run validate:all` from a clean checkout and capture exact runtime versions and output.
+- [ ] Verify the resulting documentation PR's hosted checks before recording a pass.
+
+**Acceptance:** contributor instructions are present, but reproducible installation is not complete until the committed lockfile and clean `npm ci` run are verified. Documentation does not substitute for execution evidence.
