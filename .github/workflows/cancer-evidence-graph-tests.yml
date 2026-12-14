@@ -1,5 +1,6 @@
 name: Cancer Evidence Graph Tests
 # Focused checks for the provenance-first cancer biology graph package.
+# Schema changes are validated with Ajv strict mode.
 
 on:
   push:
