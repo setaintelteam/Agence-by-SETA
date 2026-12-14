@@ -1,0 +1,12 @@
+{
+  "registryId": "SETA-PEPTIDE-REFERENCE-REGISTRY-001",
+  "schemaVersion": "1.0.0",
+  "status": "empty",
+  "records": [],
+  "governance": {
+    "writeMode": "manual-review-only",
+    "defaultAccess": "read-only",
+    "syntheticDataPolicy": "Synthetic fixtures must be labeled and must never be represented as biological observations.",
+    "evidencePolicy": "Predictions and hypotheses must not be stored as experimentally measured reference sequences."
+  }
+}
