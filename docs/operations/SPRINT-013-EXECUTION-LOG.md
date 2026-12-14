@@ -186,3 +186,16 @@ Complete after execution:
 ### Dependency audit note
 
 The clean-install logs reported one moderate-severity npm advisory. No automatic force-fix was applied. Record the exact advisory and affected dependency in a dedicated review before changing versions or lockfile contents.
+
+
+## S13-E progress — developer-agent task handoff
+
+- [x] Audited the existing Developer-Agent Workforce 001 architecture and seven-role registry.
+- [x] Added Developer Agent Task Envelope 1.0.0 with objective, context/artifact references, acceptance criteria, role, tool allowlists/denials, workspace, dependencies, deadline, model/token/cost/attempt budgets, lifecycle, outputs, tests and evidence.
+- [x] Added a synthetic accepted-task fixture with zero model calls and zero cost.
+- [x] Added negative semantic fixtures for self-approval and role-tool escalation.
+- [x] Added validator checks ensuring task tools are a subset of the role allowlist, role denials are preserved, and the assigned implementer cannot review or accept its own work.
+- [x] Added `npm run validate:agent-task-envelope` to `npm run validate:all` and indexed the specification/schema/fixtures.
+- [ ] Obtain hosted CI evidence for the developer-agent task envelope validator.
+- [ ] Add immutable task revision binding, lifecycle transition validation, idempotency, and durable task-store requirements to implementation tests.
+- [ ] No agent runtime, parallel swarm, or paid inference is enabled by these contracts.
