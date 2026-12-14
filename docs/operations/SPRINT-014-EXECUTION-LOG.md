@@ -150,3 +150,23 @@ Important scope distinction: those successful runs did **not** explicitly execut
 Workflow wiring commit: `afbc60f22b12be8761b2a5276dad43a754ee13ae`.
 
 A new push run (#538) was observed in progress when this log update was prepared. Its final result must be checked before marking SF-MASTER schema validation as passed.
+
+
+### SF-MASTER strict-schema fix and final CI verification
+
+The newly added strict AJV validation step initially failed and exposed two schema authoring defects:
+1. The ACCEPTED conditional required `acceptance_receipt` without declaring that property in the conditional's local `properties`.
+2. The conditional used `minItems` on `implementation_refs`, `test_evidence` and `review_evidence` without declaring their local types as arrays.
+
+Both were corrected without disabling AJV strict mode:
+- Conditional receipt declaration: `dd65845aafee87a169aab5fbfd934aef43cbf041`
+- Explicit array types: `9e835a5a96331d2b82f82e1c93916bb70cc231d7`
+
+Final CI on commit `9e835a5a96331d2b82f82e1c93916bb70cc231d7`:
+- Task Envelope Tests #542 — SUCCESS. Dedicated `npm run validate:sf-master-registry`, Task Envelope schema validation, operation registry schema validation, and `npm test` all completed successfully: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49416680828
+- Agence Book-OS Validation #185 — SUCCESS. Aggregate `npm run validate:all` completed successfully: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49416680804
+- Registry and Authorization Tests #441 — SUCCESS: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49416680943
+
+This is the first recorded successful aggregate validation of the SF-MASTER schema and the repository's full `validate:all` chain in this sprint. GitHub Actions used Node v22.23.5 / npm 10.9.9. The npm install step reported one moderate-severity audit finding in the installed dependency set; its advisory identity and impact have not yet been assessed, so this remains an open dependency-review item.
+
+**Current verification boundary:** CI validates the synthetic registry fixture and automated unit tests. There is still no production task registry populated with real project tasks, no accepted task count established, and no claim of production task execution. Checkpoint tests validate injected synchronous write and rename failures; they do not prove fsync durability, power-loss safety, or multi-writer coordination.
