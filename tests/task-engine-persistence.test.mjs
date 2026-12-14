@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { runTaskGraphPersistent, loadTaskCheckpoint } from "../src/books/task-engine-persistence.mjs";
+import { runTaskGraphPersistent, loadTaskCheckpoint, saveTaskCheckpoint } from "../src/books/task-engine-persistence.mjs";
 import { runTaskGraph } from "../src/books/task-engine.mjs";
 import { sha256 } from "../src/books/computation-replay.mjs";
 import { readFileSync as read } from "node:fs";
@@ -17,6 +17,33 @@ const task = {
   expected_output: { output_name: "engagement_rate", value: 10, unit: "percent", precision: 2 },
   resource_bounds: bounds, provenance
 };
+
+
+test("preserves the previous checkpoint and removes temp files after write or rename failures", () => {
+  const dir = mkdtempSync(join(tmpdir(), "agence-checkpoint-fault-"));
+  const checkpointPath = join(dir, "run.json");
+  const originalPayload = { graph_sha256: "a".repeat(64), completed: [], idempotency: [] };
+  const replacementPayload = { ...originalPayload, marker: "replacement" };
+  try {
+    saveTaskCheckpoint(checkpointPath, originalPayload);
+    const originalBytes = readFileSync(checkpointPath, "utf8");
+
+    assert.throws(() => saveTaskCheckpoint(checkpointPath, replacementPayload, {
+      writeFileSync(path, data, options) {
+        writeFileSync(path, data.slice(0, 12), options);
+        throw new Error("injected write failure");
+      }
+    }), /injected write failure/);
+    assert.equal(readFileSync(checkpointPath, "utf8"), originalBytes);
+    assert.deepEqual(readdirSync(dir), ["run.json"]);
+
+    assert.throws(() => saveTaskCheckpoint(checkpointPath, replacementPayload, {
+      renameSync() { throw new Error("injected rename failure"); }
+    }), /injected rename failure/);
+    assert.equal(readFileSync(checkpointPath, "utf8"), originalBytes);
+    assert.deepEqual(readdirSync(dir), ["run.json"]);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
 
 test("persists completed task and resumes without re-executing it", () => {
   const dir = mkdtempSync(join(tmpdir(), "agence-checkpoint-"));
