@@ -339,3 +339,16 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Run tests and hosted CI for the exact implementation commit; record evidence.
 
 **Acceptance:** Sprint 013 remains planned until each implementation and test claim has exact source and verification evidence.
+
+
+## Sprint 015 — Contributor validation and checkpoint recovery
+
+- [x] Contributor setup, supported Node.js baseline, checkout inspection, focused test commands, and aggregate validation instructions documented in PR #40.
+- [x] Checkpoint persistence now exposes injectable file-operation seams for deterministic local tests: exclusive temp creation, partial write, close, and rename.
+- [x] Tests authored for temp-file creation, partial write, close, rename, and interrupted-replacement failures; each asserts preservation of the prior checkpoint and temporary-file cleanup.
+- [x] Persistent-task-execution documentation now describes the write/close/rename sequence and explicitly retains the no-fsync/power-loss limitation.
+- [ ] Observe successful hosted Book-OS Validation on the exact Sprint 015 fault-injection PR head.
+- [ ] Generate a genuine npm lockfile in an authorized Node.js >=20 checkout and verify clean `npm ci`; no lockfile may be fabricated.
+- [ ] Run focused and aggregate validation from a clean checkout and record exact commands, runtime versions, commit and workflow evidence.
+
+**Acceptance:** authored fault-injection tests are not complete until hosted execution succeeds on the exact commit. Local atomic replacement remains distinct from fsync-backed crash durability and from an SF-001 durable database.
