@@ -4,37 +4,136 @@
   "title": "SETA Peptide Sequence Record",
   "type": "object",
   "additionalProperties": false,
-  "required": ["recordId", "sequence", "alphabet", "length", "source", "evidenceClass", "sequenceHashSha256"],
+  "required": [
+    "recordId",
+    "sequence",
+    "alphabet",
+    "length",
+    "source",
+    "evidenceClass",
+    "sequenceHashSha256"
+  ],
   "properties": {
-    "recordId": { "type": "string", "minLength": 1, "maxLength": 128 },
-    "sequence": { "type": "string", "minLength": 1, "maxLength": 500, "pattern": "^[ACDEFGHIKLMNPQRSTVWY]+$" },
-    "alphabet": { "const": "canonical-protein" },
-    "length": { "type": "integer", "minimum": 1, "maximum": 500 },
+    "recordId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "sequence": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "^[ACDEFGHIKLMNPQRSTVWY]+$"
+    },
+    "alphabet": {
+      "const": "canonical-protein"
+    },
+    "length": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500
+    },
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["sourceType", "identifier", "license"],
+      "required": [
+        "sourceType",
+        "identifier",
+        "license"
+      ],
       "properties": {
-        "sourceType": { "enum": ["public-database", "synthetic-fixture", "user-provided"] },
-        "identifier": { "type": "string", "minLength": 1 },
-        "database": { "type": "string", "minLength": 1 },
-        "accession": { "type": "string", "minLength": 1 },
-        "organism": { "type": "string", "minLength": 1 },
-        "isoform": { "type": "string", "minLength": 1 },
-        "sourceUrl": { "type": "string", "format": "uri" },
-        "license": { "type": "string", "minLength": 1 },
-        "retrievedAt": { "type": "string", "format": "date-time" },
-        "sourceContentHashSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+        "sourceType": {
+          "enum": [
+            "public-database",
+            "synthetic-fixture",
+            "user-provided"
+          ]
+        },
+        "identifier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "database": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accession": {
+          "type": "string",
+          "minLength": 1
+        },
+        "organism": {
+          "type": "string",
+          "minLength": 1
+        },
+        "isoform": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retrievedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sourceContentHashSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
       }
     },
-    "evidenceClass": { "enum": ["reference-sequence", "synthetic-fixture", "user-provided-sequence"] },
-    "sequenceHashSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
-    "notes": { "type": "string", "maxLength": 2000 }
+    "evidenceClass": {
+      "enum": [
+        "reference-sequence",
+        "synthetic-fixture",
+        "user-provided-sequence"
+      ]
+    },
+    "sequenceHashSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 2000
+    }
   },
   "allOf": [
     {
-      "if": { "properties": { "source": { "properties": { "sourceType": { "const": "public-database" } }, "required": ["sourceType"] } } },
-      "then": { "properties": { "source": { "required": ["database", "accession", "organism", "sourceUrl", "retrievedAt"] } } }
+      "if": {
+        "properties": {
+          "source": {
+            "properties": {
+              "sourceType": {
+                "const": "public-database",
+                "type": "string"
+              }
+            },
+            "required": [
+              "sourceType"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source": {
+            "required": [
+              "database",
+              "accession",
+              "organism",
+              "sourceUrl",
+              "retrievedAt"
+            ]
+          }
+        }
+      }
     }
   ]
 }
