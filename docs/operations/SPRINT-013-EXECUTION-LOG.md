@@ -117,3 +117,12 @@ Complete after execution:
 - [ ] Continue SF-001 qualification design for write/read, crash, concurrency, backup/restore and retention.
 
 **Boundary:** the resource envelope is a schema and validation contract. It does not enforce runtime limits, provide a scheduler, reserve physical resources, or qualify durable SF-001 storage.
+
+
+## S13-C hosted verification
+
+- [x] ATLAS resource validator passed as part of `npm run validate:all` on implementation commit `156e8212c237370f675e7ffe1a2bb38f677130ab`.
+- [x] Aggregate Book-OS workflow run `49189605111` passed; log confirms Console API and ATLAS validators both passed and the full Node test suite reported 168 passed, 0 failed.
+- [x] Registry/Authorization workflow run `49189605131` passed.
+- [x] Task Envelope workflow run `49189605116` passed.
+- [ ] Runtime resource-budget enforcement and SF-001 backend qualification remain open; schema validation is not runtime enforcement or durability evidence.
