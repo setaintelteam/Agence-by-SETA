@@ -1,42 +1,40 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import Ajv2020 from 'ajv/dist/2020.js';
-import addFormats from 'ajv-formats';
+import { createHash } from 'node:crypto';
+import { validatePeptideRecord } from '../../src/peptide-intelligence/records.mjs';
 
-const schema = JSON.parse(readFileSync(new URL('../../schemas/vitalistics/peptide-sequence-record.schema.json', import.meta.url), 'utf8'));
-const ajv = new Ajv2020({ allErrors: true, strict: true });
-addFormats(ajv, { mode: 'full' });
-const validate = ajv.compile(schema);
+const sequence = 'ACDEFG';
 const validRecord = {
   recordId: 'SYNTHETIC-PEPTIDE-FIXTURE-001',
-  sequence: 'ACDEFG',
+  sequence,
   alphabet: 'canonical-protein',
-  length: 6,
+  length: sequence.length,
   source: {
     sourceType: 'synthetic-fixture',
     identifier: 'test-fixture-001',
     license: 'CC0-1.0'
   },
   evidenceClass: 'synthetic-fixture',
-  sequenceHashSha256: 'a'.repeat(64)
+  sequenceHashSha256: createHash('sha256').update(sequence).digest('hex')
 };
 
 test('accepts a clearly labeled synthetic sequence fixture', () => {
-  assert.equal(validate(validRecord), true, JSON.stringify(validate.errors));
+  assert.equal(validatePeptideRecord(validRecord).valid, true);
 });
 
 test('rejects a sequence with unsupported symbols', () => {
-  assert.equal(validate({ ...validRecord, sequence: 'ACD*FG' }), false);
+  assert.equal(validatePeptideRecord({ ...validRecord, sequence: 'ACD*FG' }).valid, false);
 });
 
-test('rejects an invalid declared length', () => {
-  assert.equal(validate({ ...validRecord, length: 0 }), false);
+test('rejects a declared length that differs from sequence length', () => {
+  const result = validatePeptideRecord({ ...validRecord, length: 5 });
+  assert.equal(result.valid, false);
+  assert.equal(result.errors[0].code, 'SEQUENCE_LENGTH_MISMATCH');
 });
 
 test('requires source license and identifier', () => {
   const { license, ...source } = validRecord.source;
-  assert.equal(validate({ ...validRecord, source }), false);
+  assert.equal(validatePeptideRecord({ ...validRecord, source }).valid, false);
 });
 
 test('requires public database accession and retrieval provenance', () => {
@@ -49,7 +47,7 @@ test('requires public database accession and retrieval provenance', () => {
     },
     evidenceClass: 'reference-sequence'
   };
-  assert.equal(validate(record), false);
+  assert.equal(validatePeptideRecord(record).valid, false);
 });
 
 test('accepts public reference only with explicit provenance fields', () => {
@@ -67,12 +65,18 @@ test('accepts public reference only with explicit provenance fields', () => {
     },
     evidenceClass: 'reference-sequence'
   };
-  assert.equal(validate(record), true, JSON.stringify(validate.errors));
+  assert.equal(validatePeptideRecord(record).valid, true);
 });
 
 test('rejects unknown fields and malformed hashes', () => {
-  assert.equal(validate({ ...validRecord, unreviewedClaim: true }), false);
-  assert.equal(validate({ ...validRecord, sequenceHashSha256: 'not-a-hash' }), false);
+  assert.equal(validatePeptideRecord({ ...validRecord, unreviewedClaim: true }).valid, false);
+  assert.equal(validatePeptideRecord({ ...validRecord, sequenceHashSha256: 'not-a-hash' }).valid, false);
+});
+
+test('rejects a well-formed but incorrect sequence hash', () => {
+  const result = validatePeptideRecord({ ...validRecord, sequenceHashSha256: 'b'.repeat(64) });
+  assert.equal(result.valid, false);
+  assert.equal(result.errors[0].code, 'SEQUENCE_HASH_MISMATCH');
 });
 
 test('requires an ISO date-time for retrieval timestamp', () => {
@@ -80,5 +84,5 @@ test('requires an ISO date-time for retrieval timestamp', () => {
     ...validRecord,
     source: { ...validRecord.source, retrievedAt: 'yesterday' }
   };
-  assert.equal(validate(record), false);
+  assert.equal(validatePeptideRecord(record).valid, false);
 });
