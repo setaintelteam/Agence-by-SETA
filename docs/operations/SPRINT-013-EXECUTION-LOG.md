@@ -126,3 +126,17 @@ Complete after execution:
 - [x] Registry/Authorization workflow run `49189605131` passed.
 - [x] Task Envelope workflow run `49189605116` passed.
 - [ ] Runtime resource-budget enforcement and SF-001 backend qualification remain open; schema validation is not runtime enforcement or durability evidence.
+
+
+## S13-D progress — Vitalistics typed research records
+
+- [x] Added Vitalistics Research Record 1.0.0 schema with value, unit, time basis, evidence class/level, method, uncertainty, context, provenance, and limitations.
+- [x] Restricted subject classes to synthetic models, public aggregates, published references, and environmental samples.
+- [x] Added one synthetic positive fixture and negative fixtures for a missing unit and a disallowed private-record class.
+- [x] Added `npm run validate:vitalistics-records` and included it in `npm run validate:all`.
+- [x] Added the specification and indexed schema, fixtures, and validator.
+- [ ] Obtain hosted CI evidence for the Vitalistics validator and aggregate suite.
+- [ ] Add dimensional compatibility and time-base arithmetic tests; schema validation alone does not perform unit algebra.
+- [ ] Keep Continuity availability/recovery records as a separate contract so its denominators and RTO/RPO semantics are not conflated with biological measurements.
+
+**Boundary:** synthetic schema validation does not establish biological validity, clinical relevance, causal inference, or intervention safety. No personal health data is included in these new fixtures.
