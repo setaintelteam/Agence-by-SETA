@@ -10,18 +10,30 @@
 
 ### Local validation
 
-The isolated module test harness passed 9 tests, 0 failures using Node.js built-in test runner. This was a focused local test of the new module, not a full repository test run and not hosted CI.
+The initial isolated module test harness passed 9 tests, 0 failures using Node.js built-in test runner. This was a focused local test of the new module, not a full repository test run and not hosted CI.
 
-### Open work
+## Increment 002 — evidence provenance contract
 
-- Integrate JSON Schema validation with the repository's existing Ajv validation convention.
+- Extended the sequence-record schema with sequence SHA-256 and explicit public-source metadata.
+- Required database, accession, organism, source URL, and retrieval timestamp for public-database records.
+- Added an intentionally empty reference registry with explicit read-only/manual-review governance.
+- Added Ajv 2020 validation using dependencies already declared by the repository.
+- Added runtime checks for sequence length and SHA-256 consistency.
+- Added duplicate record-ID and duplicate-sequence-hash checks to the registry validator.
+- Added tests for synthetic fixtures, public-source requirements, malformed records, unknown fields, hashes, and timestamps.
+
+### Validation status
+
+Pending repository execution and hosted CI verification. Schema and runtime checks establish record integrity and contract conformance only; they do not verify accessions, licenses, sequence identity against external databases, or biological claims.
+
+## Open work
+
+- Add a reviewed real reference import with source/license verification.
 - Add a CLI/console adapter after the API contract is reviewed.
-- Add reference-sequence import with explicit source/license metadata.
 - Add property-based and independent-reference tests.
 - Review residue mass and pKa assumptions with a qualified peptide chemistry reviewer.
-- Implement structural evidence and model adapters only after benchmark and provenance contracts are established.
+- Implement structural/interaction evidence adapters only after benchmark and provenance contracts are established.
 
 ### Continuous integration
 
-- Added the Peptide Intelligence Tests GitHub Actions workflow for the research branch and pull requests targeting main.
-- The workflow is enabled. A hosted run for this new workflow has not yet been verified; do not treat it as passing until a run is visible.
+The dedicated Peptide Intelligence workflow exists. A hosted run for the new workflow must be observed before CI is marked passing.
