@@ -105,13 +105,16 @@
       "then": {
         "properties": {
           "entities": {
-            "maxItems": 0
+            "maxItems": 0,
+            "type": "array"
           },
           "relationships": {
-            "maxItems": 0
+            "maxItems": 0,
+            "type": "array"
           },
           "evidence": {
-            "maxItems": 0
+            "maxItems": 0,
+            "type": "array"
           }
         }
       }
@@ -130,10 +133,12 @@
       "then": {
         "properties": {
           "entities": {
-            "minItems": 1
+            "minItems": 1,
+            "type": "array"
           },
           "evidence": {
-            "minItems": 1
+            "minItems": 1,
+            "type": "array"
           }
         }
       }
