@@ -92,3 +92,11 @@ Complete after execution:
 - [ ] Add operation-specific payload schemas and deeper authorization/lifecycle integration tests.
 
 **Boundary:** these are structural contract checks. They do not authenticate callers, verify approvals, persist durable audit events, or enable dispatch.
+
+
+## CI feedback and correction
+
+- [x] Hosted Book-OS validation exposed an Ajv strict-mode schema error: the conditional `then.required` declaration for `idempotency_key` needed that property declared within the conditional schema.
+- [x] Corrected the request schema by declaring the conditional property explicitly; strict validation remains enabled.
+- [ ] Re-run all three hosted workflows on the corrected branch head and record final conclusions.
+- [ ] Resolve any further failures without disabling strict validation or weakening the test suite.
