@@ -13,7 +13,11 @@
 
 ## Validation
 
-Pending hosted CI. Local/hosted validation results will be recorded here after execution. The initial registry is empty; all non-empty records in tests are synthetic fixtures and must not be interpreted as biological observations.
+- Hosted GitHub Actions run 7: **success**.
+- Registry validator passed: 0 entities, 0 relationships, 0 evidence records, as intentionally designed.
+- Focused graph test suite: **12 passed, 0 failed**.
+- Initial CI runs exposed strict Ajv schema requirements for conditional array and evidence fields. The schema was corrected with explicit types and local property declarations before the successful run.
+- All non-empty records in tests are synthetic fixtures and must not be interpreted as biological observations.
 
 ## Follow-up
 
