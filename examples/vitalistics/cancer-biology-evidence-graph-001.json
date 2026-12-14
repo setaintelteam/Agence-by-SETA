@@ -1,0 +1,20 @@
+{
+  "graphId": "SETA-CANCER-BIOLOGY-EVIDENCE-GRAPH-001",
+  "schemaVersion": "1.0.0",
+  "status": "empty",
+  "entities": [],
+  "relationships": [],
+  "evidence": [],
+  "provenance": {
+    "datasetClass": "synthetic-fixture",
+    "reviewStatus": "unreviewed",
+    "createdAt": "2026-12-14T00:00:00Z",
+    "notes": "Empty initial registry. No biological claims or external reference records are preloaded."
+  },
+  "limitations": [
+    "An evidence graph organizes sourced claims; it does not establish causality or clinical utility.",
+    "Experimental, curated, predicted, hypothesized, and conflicting evidence must remain distinguishable.",
+    "Synthetic fixtures are software tests, not biological observations.",
+    "No patient-level data or treatment recommendations are permitted in this registry."
+  ]
+}
