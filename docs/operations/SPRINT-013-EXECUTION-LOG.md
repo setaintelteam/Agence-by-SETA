@@ -19,15 +19,17 @@
 
 ## Hour ledger
 
+The 40 hours are planned allocations. Actual elapsed engineering time is not measured by the repository connector, so it is recorded as **untracked**, not estimated.
+
 | Workstream | Planned hours | Actual hours | Status |
-|---|---:|---:|---|
-| A — Reproducible dependencies / checkpoint fault tests | 10 | 0 | Planned |
-| B — Agence Console | 8 | 0 | Planned |
-| C — ATLAS / SF-001 | 7 | 0 | Planned |
-| D — Vitalistics / Continuity | 7 | 0 | Planned |
-| E — Book-OS / intelligence | 5 | 0 | Planned |
-| F — Security / integration QA / handoff | 3 | 0 | Planned |
-| **Total** | **40** | **0** | **Plan only** |
+|---|---:|---|---|
+| A — Reproducible dependencies / checkpoint fault tests | 10 | Untracked | In progress |
+| B — Agence Console | 8 | Untracked | Partial; structural contracts validated |
+| C — ATLAS / SF-001 | 7 | Untracked | Partial; resource schema validated, SF-001 open |
+| D — Vitalistics / Continuity | 7 | Untracked | Partial; research record schema validated |
+| E — Book-OS / intelligence | 5 | Untracked | Planned |
+| F — Security / integration QA / handoff | 3 | Untracked | Planned |
+| **Total** | **40** | **Untracked** | **Sprint in progress** |
 
 ## Evidence ledger
 
