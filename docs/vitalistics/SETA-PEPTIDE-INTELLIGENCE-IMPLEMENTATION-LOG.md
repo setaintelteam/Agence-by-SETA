@@ -20,3 +20,8 @@ The isolated module test harness passed 9 tests, 0 failures using Node.js built-
 - Add property-based and independent-reference tests.
 - Review residue mass and pKa assumptions with a qualified peptide chemistry reviewer.
 - Implement structural evidence and model adapters only after benchmark and provenance contracts are established.
+
+### Continuous integration
+
+- Added the Peptide Intelligence Tests GitHub Actions workflow for the research branch and pull requests targeting main.
+- The workflow is enabled. A hosted run for this new workflow has not yet been verified; do not treat it as passing until a run is visible.
