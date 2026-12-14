@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.example/schemas/peptide-sequence-record-0.1.0.json",
+  "title": "SETA Peptide Sequence Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["recordId", "sequence", "alphabet", "length", "source", "evidenceClass"],
+  "properties": {
+    "recordId": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "sequence": { "type": "string", "minLength": 1, "maxLength": 500, "pattern": "^[ACDEFGHIKLMNPQRSTVWY]+$" },
+    "alphabet": { "const": "canonical-protein" },
+    "length": { "type": "integer", "minimum": 1, "maximum": 500 },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceType", "identifier", "license"],
+      "properties": {
+        "sourceType": { "enum": ["public-database", "synthetic-fixture", "user-provided"] },
+        "identifier": { "type": "string", "minLength": 1 },
+        "license": { "type": "string", "minLength": 1 }
+      }
+    },
+    "evidenceClass": { "enum": ["reference-sequence", "synthetic-fixture", "user-provided-sequence"] },
+    "retrievedAt": { "type": "string", "format": "date-time" },
+    "contentHashSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}
