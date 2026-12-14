@@ -63,6 +63,8 @@ This directory contains the operating documentation for Agence by SETA.
 
 ## Developer-agent workforce
 - [Workforce architecture 001](architecture/DEVELOPER-AGENT-WORKFORCE-001.md)
+- [Developer-agent task handoff contract](../specs/developer-agent/AGENT-TASK-HANDOFF-001.md)
+- [Developer-agent task envelope schema 1.0.0](../schemas/developer-agent/task-envelope/1.0.0.schema.json), [synthetic positive/negative fixtures](../examples/developer-agent/), and [validator](../scripts/validate-agent-task-envelope.mjs) — run `npm run validate:agent-task-envelope`; included in `npm run validate:all`.
 - [Role registry schema 1.0.0](../schemas/developer-agent/role-registry/1.0.0.schema.json)
 - [Role registry fixture](../examples/developer-agent/role-registry-1.0.0.json)
 - Validate with npm run validate:agent-registry; included in npm run validate:all.
