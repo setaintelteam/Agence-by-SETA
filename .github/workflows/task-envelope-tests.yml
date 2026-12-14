@@ -35,8 +35,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Generate npm lockfile for dependency update
-        run: npm install --package-lock-only --ignore-scripts --no-audit
       - name: Run package manifest preflight
         run: node scripts/validate-package-manifest.mjs
       - name: Install pinned JSON Schema validator
