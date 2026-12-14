@@ -74,6 +74,13 @@ This directory contains the operating documentation for Agence by SETA.
 - [ATLAS resource validator](../scripts/validate-atlas-resource-envelope.mjs) — run `npm run validate:atlas-resources`; included in `npm run validate:all`.
 - SF-001 durable persistence remains unqualified; see [the persistence qualification plan](../specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md).
 
+## Vitalistics and Continuity research records
+- [Vitalistics Research Record 001](../specs/vitalistics/VITALISTICS-RESEARCH-RECORD-001.md)
+- [Vitalistics research-record schema 1.0.0](../schemas/vitalistics/research-record/1.0.0.schema.json)
+- [Synthetic positive/negative fixtures](../examples/vitalistics/)
+- [Vitalistics research-record validator](../scripts/validate-vitalistics-research-record.mjs) — run `npm run validate:vitalistics-records`; included in `npm run validate:all`.
+- [VITALISTICS-001](../books/vitalistics/VITALISTICS-001.md) and [CONTINUITY-001](../books/continuity/CONTINUITY-001.md) remain research/documentation baselines.
+
 ## Specifications
 - [Task Envelope 001](../specs/agence/SETA-TASK-ENVELOPE-001.md)
 - [Task Lifecycle 001](../specs/agence/SETA-TASK-LIFECYCLE-001.md)
