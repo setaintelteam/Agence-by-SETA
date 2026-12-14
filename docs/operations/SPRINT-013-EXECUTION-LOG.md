@@ -50,3 +50,16 @@ Complete after execution:
 - Deferred:
 - Exact verification evidence:
 - Next sprint recommendation:
+
+
+## S13-A progress — checkpoint fault-injection tests
+
+- [x] Created draft PR [#34](https://github.com/setaintelteam/Agence-by-SETA/pull/34) from branch `sprint-013/checkpoint-fault-tests`.
+- [x] Added a narrow injectable filesystem-operation seam to `saveTaskCheckpoint`; default behavior continues to use Node's filesystem functions.
+- [x] Added deterministic injected-write-failure coverage: prior checkpoint bytes remain unchanged and no temporary file remains.
+- [x] Added deterministic injected-rename-failure coverage: prior checkpoint bytes remain unchanged and the temporary file is removed.
+- [ ] Obtain hosted CI results for PR head `839a891a08449fde83351dfb6a103dc3138161da`.
+- [ ] Review test results and address any failures before requesting merge.
+- [ ] Add crash/read/flush/close and filesystem/platform-specific tests only after reviewing the current seam and CI evidence.
+
+**Current status:** code and tests are committed to the draft PR branch; hosted tests have not yet been observed. No merge or production action has occurred.
