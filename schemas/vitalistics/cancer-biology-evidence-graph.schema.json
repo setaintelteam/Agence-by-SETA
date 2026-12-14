@@ -95,7 +95,8 @@
       "if": {
         "properties": {
           "status": {
-            "const": "empty"
+            "const": "empty",
+            "type": "string"
           }
         },
         "required": [
@@ -123,7 +124,8 @@
       "if": {
         "properties": {
           "status": {
-            "const": "populated"
+            "const": "populated",
+            "type": "string"
           }
         },
         "required": [
@@ -385,7 +387,8 @@
           "if": {
             "properties": {
               "evidenceClass": {
-                "const": "experimental-measurement"
+                "const": "experimental-measurement",
+                "type": "string"
               }
             },
             "required": [
@@ -403,7 +406,8 @@
           "if": {
             "properties": {
               "sourceType": {
-                "const": "public-database"
+                "const": "public-database",
+                "type": "string"
               }
             },
             "required": [
@@ -421,7 +425,8 @@
           "if": {
             "properties": {
               "sourceType": {
-                "const": "synthetic-fixture"
+                "const": "synthetic-fixture",
+                "type": "string"
               }
             },
             "required": [
@@ -431,10 +436,12 @@
           "then": {
             "properties": {
               "synthetic": {
-                "const": true
+                "const": true,
+                "type": "boolean"
               },
               "evidenceClass": {
-                "const": "synthetic-fixture"
+                "const": "synthetic-fixture",
+                "type": "string"
               }
             }
           }
