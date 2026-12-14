@@ -47,6 +47,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Make task-envelope adapter mapping](architecture/MAKE-TASK-ENVELOPE-ADAPTER-MAPPING.md)
 
 ## Governance
+- [SF-MASTER-001 canonical task registry and acceptance standard](governance/SF-MASTER-001-TASK-REGISTRY-AND-ACCEPTANCE.md)
 - [Identity and authorization trust model](governance/IDENTITY-AUTHORIZATION-TRUST-MODEL-001.md)
 - [Operation and capability registry contract](governance/OPERATION-AND-CAPABILITY-REGISTRY-001.md)
 - [Capability evaluation reference](governance/CAPABILITY-EVALUATION-REFERENCE-001.md)
