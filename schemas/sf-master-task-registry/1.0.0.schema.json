@@ -251,13 +251,16 @@
             ],
             "properties": {
               "implementation_refs": {
-                "minItems": 1
+                "minItems": 1,
+                "type": "array"
               },
               "test_evidence": {
-                "minItems": 1
+                "minItems": 1,
+                "type": "array"
               },
               "review_evidence": {
-                "minItems": 1
+                "minItems": 1,
+                "type": "array"
               },
               "acceptance_receipt": {
                 "type": "object"
