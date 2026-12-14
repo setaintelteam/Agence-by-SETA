@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "continuity-invalid-denominator",
+  "subject_class": "synthetic_system",
+  "system_boundary": "Synthetic system with an invalid time denominator.",
+  "observation_window": {
+    "start_at": "2026-12-13T17:00:00-05:00",
+    "end_at": "2026-12-13T18:00:00-05:00",
+    "eligible_seconds": 3600
+  },
+  "essential_functions": [
+    {
+      "function_id": "availability",
+      "critical": true,
+      "eligible_seconds": 3600,
+      "acceptable_seconds": 3700,
+      "threshold": 0.99,
+      "measured_value": 1,
+      "unit": "availability-ratio",
+      "status": "acceptable",
+      "evidence_ref": "https://example.invalid/seta/continuity/invalid-denominator"
+    }
+  ],
+  "overall_status": "acceptable",
+  "recovery": { "rto_target_seconds": 300, "rpo_target_seconds": 60 },
+  "provenance": {
+    "source_kind": "synthetic",
+    "source_ref": "https://example.invalid/seta/continuity/invalid-denominator",
+    "recorded_at": "2026-12-13T18:00:00-05:00",
+    "recorded_by": "Sprint 013 synthetic fixture"
+  },
+  "limitations": ["Must fail semantic validation because acceptable time exceeds eligible time."]
+}
