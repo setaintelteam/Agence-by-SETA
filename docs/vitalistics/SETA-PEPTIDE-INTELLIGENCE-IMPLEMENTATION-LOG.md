@@ -24,7 +24,7 @@ The initial isolated module test harness passed 9 tests, 0 failures using Node.j
 
 ### Validation status
 
-Pending repository execution and hosted CI verification. Schema and runtime checks establish record integrity and contract conformance only; they do not verify accessions, licenses, sequence identity against external databases, or biological claims.
+The first hosted provenance run installed dependencies and reached Ajv compilation, then exposed a strict-schema typing issue in the public-source conditional. Explicit object and string types were added. A hosted run for the corrected schema commit is still pending. Schema and runtime checks establish record integrity and contract conformance only; they do not verify accessions, licenses, sequence identity against external databases, or biological claims.
 
 ## Open work
 
