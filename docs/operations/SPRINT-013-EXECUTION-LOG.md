@@ -164,3 +164,13 @@ Complete after execution:
 - [ ] Verify clean installation with `npm ci` before changing the existing install steps in all workflows.
 
 **Boundary:** the lockfile is not yet generated, reviewed, committed, or used by CI. The artifact step has been added to the draft PR branch; completion depends on an observed workflow run and artifact.
+
+
+## S13-A progress — lockfile generated and CI migration proposed
+
+- [x] Generated `package-lock.json` with npm 10.9.9 in the hosted Node.js 22 environment using `npm install --package-lock-only --ignore-scripts --no-audit`.
+- [x] Retrieved the seven-day workflow artifact and reviewed the lockfile: lockfileVersion 3; direct dependencies remain Ajv 8.17.1 and ajv-formats 3.0.1; all transitive packages have resolved versions and integrity hashes.
+- [x] Committed the npm-generated lockfile to the draft PR branch.
+- [x] Updated all three CI workflows to use `npm ci --ignore-scripts` instead of the no-lockfile install command.
+- [ ] Verify all three workflows pass using the committed lockfile and clean-install path.
+- [ ] Confirm the committed lockfile matches the exact npm artifact and inspect any audit advisories before considering dependency changes.
