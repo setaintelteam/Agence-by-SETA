@@ -82,6 +82,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Synthetic positive/negative fixtures](../examples/vitalistics/)
 - [Vitalistics research-record validator](../scripts/validate-vitalistics-research-record.mjs) — run `npm run validate:vitalistics-records`; included in `npm run validate:all`.
 - [VITALISTICS-001](../books/vitalistics/VITALISTICS-001.md) and [CONTINUITY-001](../books/continuity/CONTINUITY-001.md) remain research/documentation baselines.
+- [Continuity Record 001](../specs/continuity/CONTINUITY-RECORD-001.md), [schema 1.0.0](../schemas/continuity/continuity-record/1.0.0.schema.json), [synthetic fixtures](../examples/continuity/), and [validator](../scripts/validate-continuity-record.mjs) — run `npm run validate:continuity-records`; included in `npm run validate:all`.
 
 ## Specifications
 - [Task Envelope 001](../specs/agence/SETA-TASK-ENVELOPE-001.md)
