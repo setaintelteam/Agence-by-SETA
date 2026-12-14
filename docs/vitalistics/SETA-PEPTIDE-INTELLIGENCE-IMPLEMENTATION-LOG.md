@@ -36,4 +36,4 @@ The first hosted provenance run installed dependencies and reached Ajv compilati
 
 ### Continuous integration
 
-The dedicated Peptide Intelligence workflow exists. A hosted run for the new workflow must be observed before CI is marked passing.
+The dedicated Peptide Intelligence workflow installs declared dependencies and runs the peptide registry validator plus the focused peptide test directory. Hosted run 9 passed the registry validator but the broader repository `npm test` command reported 23 failures in unrelated authorization, developer-agent, and task-envelope suites (181 tests passed). The workflow was narrowed to the peptide-specific suite so this workstream has a meaningful, scoped gate. Do not interpret that focused CI result as a green full-repository test suite.
