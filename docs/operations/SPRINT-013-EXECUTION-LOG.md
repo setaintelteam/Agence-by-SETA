@@ -102,3 +102,18 @@ Complete after execution:
 - [x] Corrected the request schema by declaring the conditional property explicitly; strict validation remains enabled.
 - [x] Re-ran all three hosted workflows after the strict-schema correction; all three completed successfully on the implementation commit above.
 - [x] No further failures remained in the three hosted workflows; strict Ajv validation stayed enabled.
+
+
+## S13-C progress — ATLAS resource accounting
+
+- [x] Audited the SF-001 persistence qualification matrix and SETA-VH-001 virtual allocation model.
+- [x] Added ATLAS Resource Envelope 1.0.0 with explicit CPU, memory, storage, queue, task-count, wall-time and network-egress ceilings.
+- [x] Kept virtual allocation units separate from physical hardware claims and monetary amounts.
+- [x] Added synthetic positive fixture and negative fixtures rejecting physical hardware claims and live execution mode.
+- [x] Added `npm run validate:atlas-resources` and included it in `npm run validate:all`.
+- [x] Indexed the specification, schema, fixtures and validator.
+- [ ] Obtain hosted CI evidence for the new ATLAS validator and aggregate suite.
+- [ ] Add runtime budget enforcement only after locating the owning scheduler boundary and defining measured-versus-requested fields.
+- [ ] Continue SF-001 qualification design for write/read, crash, concurrency, backup/restore and retention.
+
+**Boundary:** the resource envelope is a schema and validation contract. It does not enforce runtime limits, provide a scheduler, reserve physical resources, or qualify durable SF-001 storage.
