@@ -31,12 +31,12 @@ Run:
 npm run validate:sf-master-registry
 ```
 
-The command validates the schema and synthetic fixture, then runs focused Node tests. It is included in `npm run validate:all`.
+The command validates the schema and synthetic fixture, then runs focused Node tests. It is included in `npm run validate:all` and is also an explicit step in the Task Envelope Tests workflow.
 
 ## Limitations
 
 - No official task IDs have been allocated by the synthetic fixture.
 - No legacy inventory has been reconciled.
 - No independent reviewer has accepted a real project task.
-- The validator has not yet been executed in this environment; code presence is not a passing test.
+- The schema validator, focused registry tests, and aggregate `npm run validate:all` have passed in GitHub Actions on commit `9e835a5a96331d2b82f82e1c93916bb70cc231d7`; future changes still require fresh CI evidence.
 - The current registry is a committed JSON data structure, not a transactional database or multi-writer ledger.
