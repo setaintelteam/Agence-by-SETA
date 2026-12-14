@@ -58,6 +58,18 @@ This directory contains the operating documentation for Agence by SETA.
 - [A02 canonical test vectors](../tests/arithmetic/vectors/four-operations-001.json)
 - [A02 executable arithmetic tests](../tests/arithmetic/four-operations.test.mjs)
 
+
+### SETA Peptide Intelligence and Computational Oncology
+- [Peptide Intelligence implementation specification](../specs/vitalistics/SETA-PEPTIDE-INTELLIGENCE-001.md)
+- [Peptide Intelligence implementation slice 001](vitalistics/SETA-PEPTIDE-INTELLIGENCE-IMPLEMENTATION-001.md)
+- [Peptide Intelligence implementation log](vitalistics/SETA-PEPTIDE-INTELLIGENCE-IMPLEMENTATION-LOG.md)
+- [Cancer Research Simulation specification](vitalistics/SETA-CANCER-RESEARCH-SIMULATION-001.md)
+- [Human Trial Arithmetic and Simulation specification](vitalistics/SETA-HUMAN-TRIAL-SIMULATOR-001.md)
+- [Peptide Synthesis Simulator specification](vitalistics/SETA-PEPTIDE-SYNTHESIS-SIMULATOR-001.md)
+- [Peptide sequence-record JSON Schema](../schemas/vitalistics/peptide-sequence-record.schema.json)
+- [Offline peptide sequence engine](../src/peptide-intelligence/sequence.mjs)
+- [Peptide sequence engine tests](../tests/peptide-intelligence/sequence.test.mjs)
+
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
