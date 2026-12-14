@@ -16,7 +16,7 @@
 
 - Hosted run 6 installed dependencies successfully but failed during Ajv schema compilation because the conditional schema omitted explicit object types under strict mode.
 - Added explicit object and string types to the public-source conditional. The next hosted run exposed one remaining missing object type in the conditional `then` branch; that was corrected in a follow-up schema commit.
-- The registry validator then passed on hosted run 9. The subsequent whole-repository `npm test` step reported 23 failures in other suites (authorization decision semantics, developer-agent role schema, and task-envelope schema), with 181 tests passing. Those failures are outside the peptide workstream and were not changed in this sprint. The dedicated workflow is now scoped to the peptide test directory plus the peptide registry validator; hosted verification of that focused command is pending.
+- The registry validator passed on hosted run 9. The broader repository `npm test` step reported 23 failures in other suites (authorization decision semantics, developer-agent role schema, and task-envelope schema), with 181 tests passing. Those failures are outside the peptide workstream and were not changed in this sprint. The workflow was scoped to the peptide test directory plus the peptide registry validator. Hosted run 10 then passed dependency installation, registry validation, and all 18 peptide tests with zero failures. Sprint 002 acceptance criteria for this scoped package are met; the full repository test suite remains a separate follow-up.
 
 ## Scientific and governance limits
 
