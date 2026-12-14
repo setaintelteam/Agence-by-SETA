@@ -67,6 +67,13 @@ This directory contains the operating documentation for Agence by SETA.
 - [Role registry fixture](../examples/developer-agent/role-registry-1.0.0.json)
 - Validate with npm run validate:agent-registry; included in npm run validate:all.
 
+## ATLAS and SF-001 resource accounting
+- [ATLAS Resource Envelope 001](../specs/atlas/ATLAS-RESOURCE-ENVELOPE-001.md)
+- [ATLAS resource envelope schema 1.0.0](../schemas/atlas/resource-envelope/1.0.0.schema.json)
+- [Synthetic positive/negative fixtures](../examples/atlas/)
+- [ATLAS resource validator](../scripts/validate-atlas-resource-envelope.mjs) — run `npm run validate:atlas-resources`; included in `npm run validate:all`.
+- SF-001 durable persistence remains unqualified; see [the persistence qualification plan](../specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md).
+
 ## Specifications
 - [Task Envelope 001](../specs/agence/SETA-TASK-ENVELOPE-001.md)
 - [Task Lifecycle 001](../specs/agence/SETA-TASK-LIFECYCLE-001.md)
