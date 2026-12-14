@@ -114,7 +114,7 @@ Additional commits:
 - Receipt runtime hardening: `b4c4011980f5fd3d45c803c04bfc6057526b0f2b`
 - Receipt tests: `bd8bfdc442f43881707e607bb0b1c89ede128b35`
 
-No GitHub Actions run was returned for the registry wiring or receipt-hardening commits. This is not a test pass. Local Node execution remains unavailable in this work session; focused and full-suite validation remain unverified.
+No GitHub Actions run was returned for the registry wiring or receipt-hardening commits. This is not a test pass. A Node/npm runtime is available in the tool container (Node v22.16.0, npm 10.9.0), but the repository checkout and its installed dependencies are not mounted there. Therefore the focused and full-suite commands have still not been executed; validation remains unverified.
 
 
 ### Checkpoint fault-injection coverage
@@ -130,3 +130,7 @@ Commits:
 - Fault-injection regression test: `698629696b29bef3499c017c0d509350c0d3b3db`
 
 **Verification:** tests were authored and committed, but have not been executed. No test-pass claim is made. The failure injection covers synchronous write and rename errors; it does not establish fsync/power-loss durability, concurrent-writer safety, or behavior on every filesystem/platform.
+
+### Runtime availability clarification
+
+A follow-up environment check found Node v22.16.0 and npm 10.9.0 installed in the tool container. The repository working tree is not mounted in that container, and this session has not installed dependencies or reconstructed a checkout. Thus this is runtime availability, not test execution. No tests have run and no passing result is claimed. A push-triggered Actions lookup for the latest execution-log commit returned no workflow runs.
