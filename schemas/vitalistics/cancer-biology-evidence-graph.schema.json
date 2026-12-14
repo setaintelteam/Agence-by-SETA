@@ -1,0 +1,440 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.example/schemas/cancer-biology-evidence-graph-1.0.0.json",
+  "title": "SETA Cancer Biology Evidence Graph",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "graphId",
+    "schemaVersion",
+    "status",
+    "entities",
+    "relationships",
+    "evidence",
+    "provenance",
+    "limitations"
+  ],
+  "properties": {
+    "graphId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "status": {
+      "enum": [
+        "empty",
+        "populated"
+      ]
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entity"
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "datasetClass",
+        "reviewStatus",
+        "createdAt"
+      ],
+      "properties": {
+        "datasetClass": {
+          "enum": [
+            "synthetic-fixture",
+            "reviewed-public-reference",
+            "mixed-reviewed"
+          ]
+        },
+        "reviewStatus": {
+          "enum": [
+            "unreviewed",
+            "in-review",
+            "reviewed"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "empty"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entities": {
+            "maxItems": 0
+          },
+          "relationships": {
+            "maxItems": 0
+          },
+          "evidence": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "populated"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entities": {
+            "minItems": 1
+          },
+          "evidence": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "identifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "namespace",
+        "identifier"
+      ],
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identifier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entityId",
+        "entityType",
+        "label",
+        "organism",
+        "identifiers",
+        "attributes"
+      ],
+      "properties": {
+        "entityId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "entityType": {
+          "enum": [
+            "gene",
+            "protein",
+            "pathway",
+            "cancer-context",
+            "tissue-context",
+            "cell-state"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "organism": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "identifiers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relationshipId",
+        "subjectId",
+        "predicate",
+        "objectId",
+        "evidenceIds",
+        "claim"
+      ],
+      "properties": {
+        "relationshipId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "subjectId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "predicate": {
+          "enum": [
+            "encodes",
+            "participates-in",
+            "associated-with",
+            "altered-in",
+            "expressed-in",
+            "context-of",
+            "supports",
+            "contradicts"
+          ]
+        },
+        "objectId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidenceIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidenceId",
+        "evidenceClass",
+        "sourceType",
+        "sourceIdentifier",
+        "license",
+        "modelSystem",
+        "limitations",
+        "synthetic"
+      ],
+      "properties": {
+        "evidenceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "evidenceClass": {
+          "enum": [
+            "experimental-measurement",
+            "curated-annotation",
+            "computational-prediction",
+            "mechanistic-hypothesis",
+            "conflicting-or-unresolved",
+            "synthetic-fixture"
+          ]
+        },
+        "sourceType": {
+          "enum": [
+            "publication",
+            "public-database",
+            "synthetic-fixture",
+            "user-provided"
+          ]
+        },
+        "sourceIdentifier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publicationDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "retrievedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sourceContentHashSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "assayType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "modelSystem": {
+          "enum": [
+            "in-vitro",
+            "cell-line",
+            "organoid",
+            "animal-model",
+            "human-observational",
+            "human-interventional",
+            "in-silico",
+            "unknown"
+          ]
+        },
+        "organism": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "tissueContext": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "cohortContext": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "synthetic": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "evidenceClass": {
+                "const": "experimental-measurement"
+              }
+            },
+            "required": [
+              "evidenceClass"
+            ]
+          },
+          "then": {
+            "required": [
+              "assayType",
+              "organism"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceType": {
+                "const": "public-database"
+              }
+            },
+            "required": [
+              "sourceType"
+            ]
+          },
+          "then": {
+            "required": [
+              "sourceUrl",
+              "retrievedAt"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "sourceType": {
+                "const": "synthetic-fixture"
+              }
+            },
+            "required": [
+              "sourceType"
+            ]
+          },
+          "then": {
+            "properties": {
+              "synthetic": {
+                "const": true
+              },
+              "evidenceClass": {
+                "const": "synthetic-fixture"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
