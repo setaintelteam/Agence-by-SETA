@@ -1,0 +1,21 @@
+{
+  "contract_version": "1.0.0",
+  "task_id": "devtask-invalid-tool-escalation",
+  "project_id": "agence-by-seta",
+  "objective": "Demonstrate that a task cannot expand the assigned role tool permissions.",
+  "context_refs": [],
+  "input_artifacts": [],
+  "acceptance_criteria": ["Tools must be a subset of the assigned role allowlist."],
+  "assigned_role": "implementer",
+  "assigned_agent_id": "agent-implementer-02",
+  "allowed_tools": ["workspace.read", "workspace.write", "test.run", "production.deploy"],
+  "denied_actions": ["secret.read", "production.deploy", "approval.grant"],
+  "workspace_ref": "branch:invalid-tool-escalation",
+  "depends_on": [],
+  "deadline": "2026-12-14T23:00:00Z",
+  "budget": { "max_model_calls": 0, "max_input_tokens": 0, "max_output_tokens": 0, "max_cost_usd": 0, "max_attempts": 1 },
+  "status": "review",
+  "created_at": "2026-12-13T18:00:00-05:00",
+  "updated_at": "2026-12-13T18:30:00-05:00",
+  "attempt": 1
+}
