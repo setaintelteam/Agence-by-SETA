@@ -161,3 +161,12 @@ test("rejects request bodies larger than 64 KiB", async () => {
   assert.equal(response.status, 413);
   assert.equal(body.error.code, "REQUEST_TOO_LARGE");
 });
+
+
+test("rejects unsupported HTTP methods and advertises allowed methods", async () => {
+  const response = await fetch(baseUrl + "/health", { method: "PUT" });
+  const body = await response.json();
+  assert.equal(response.status, 405);
+  assert.equal(response.headers.get("allow"), "GET, POST");
+  assert.equal(body.error.code, "METHOD_NOT_ALLOWED");
+});
