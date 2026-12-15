@@ -358,7 +358,8 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] TRINE/TRIKA shared conformance plan, machine-readable vectors, Draft 2020-12 schema and strict Ajv validator added — `specs/trine/TRINE-TRIKA-CONFORMANCE-PLAN-001.md`, `examples/trine-trika/`, `schemas/trine-trika/`, and `scripts/validate-trine-trika-vectors.mjs`; compiler/parser execution remains open.
 - [x] Add deterministic fixture smoke tests for ATLAS, SF-001, balanced-ternary vectors and K3 truth tables — `tests/sprint-018-fixtures.test.mjs` (hosted aggregate run #200 passed on the earlier fixture-only commit; latest schema/validator changes require a new run).
 - [x] Add formal Draft 2020-12 JSON Schemas and standalone Ajv validator for Sprint 018 ATLAS and SF-001 fixtures — `schemas/atlas/resource-envelope/`, `schemas/sf-001/qualification-fixture/`, and `scripts/validate-sprint-018-fixtures.mjs`; wired into `npm run validate:all`.
-- [ ] Execute latest focused schema validation and aggregate CI after the strict-schema correction; execute language vectors against a compiled/reference implementation.
+- [x] Hosted Task Envelope, Registry/Authorization and Agence Book-OS aggregate validation passed on code/test commit `7e78c5f5c594541aa4177b9bfe5064781e16147b` (runs `49441755314`, `49441755275`, `49441755355`).
+- [ ] TRINE Haskell reference build/test workflow `49441755356` remains in progress; no compiler/runtime pass claimed until completion.
 - [ ] Add API compatibility, queue transition, cancellation and security negative tests.
 - [x] Hosted aggregate validation (`npm run validate:all`) passed on Sprint 018 code/test commit `3aed280796bfd564ab209ef3337f4f70dd418502`, run #200: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49441305805; later changes to the execution log are documentation-only.
 - [ ] Run additional focused tests after formal ATLAS/SF-001 schemas and runtime conformance implementations are added.
