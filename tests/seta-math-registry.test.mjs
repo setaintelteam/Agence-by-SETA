@@ -33,12 +33,12 @@ test("records maturity structurally without treating it as proof of implementati
 });
 
 test("registers RESONA and proposed complex/spectral engines without overstating maturity", () => {
-  const resonа = fixture.languages.find((item) => item.id === "RESONA");
+  const resona = fixture.languages.find((item) => item.id === "RESONA");
   const complex = fixture.arithmetic_systems.find((item) => item.id === "AR-CPLX");
   const spectral = fixture.arithmetic_systems.find((item) => item.id === "AR-SPEC");
-  assert.ok(resonа);
-  assert.equal(resonа.status, "proposed");
-  assert.deepEqual(resonа.depends_on, ["AR-CPLX", "AR-SPEC", "AR-VEC", "AR-CHECK"]);
+  assert.ok(resona);
+  assert.equal(resona.status, "proposed");
+  assert.deepEqual(resona.depends_on, ["AR-CPLX", "AR-SPEC", "AR-VEC", "AR-CHECK"]);
   assert.equal(complex.status, "proposed");
   assert.equal(spectral.status, "proposed");
 });
