@@ -213,3 +213,11 @@ test("console client renders untrusted service/task values as text, not HTML", a
   assert.match(script, /replaceChildren/);
   assert.doesNotMatch(script, /\.innerHTML\s*=/);
 });
+
+
+test("console responses are not cached and suppress referrer leakage", async () => {
+  const response = await get("/console");
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("cache-control"), "no-store");
+  assert.equal(response.headers.get("referrer-policy"), "no-referrer");
+});
