@@ -12,6 +12,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Agence agent orchestration contract](../governance/AGENCE-AGENT-ORCHESTRATION-CONTRACT-001.md)
 - [Agence audit and provenance event contract](../governance/AGENCE-AUDIT-PROVENANCE-EVENT-CONTRACT-001.md)
 - [Identity and authorization trust model](../governance/IDENTITY-AUTHORIZATION-TRUST-MODEL-001.md)
+- [SETA VERA identity provider boundary](../governance/SETA-VERA-IDENTITY-PROVIDER-BOUNDARY-001.md)
 - [Sprint 025 plan — Agence beta hardening](operations/SPRINT-025-PLAN.md)
 - [Sprint 025 execution log](operations/SPRINT-025-EXECUTION-LOG.md)
 - [Sprint 024 plan — Agence beta qualification and release](operations/SPRINT-024-PLAN.md)
