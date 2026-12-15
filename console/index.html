@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101c2b">
+  <title>Agence by SETA — Local Console</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1420;--panel:#142235;--line:#29405a;--text:#edf4fb;--muted:#a8b8ca;--accent:#79b9e8;--good:#83d6ae;--warn:#f2ca83}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1420,#14263a 60%,#0d1b2a);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    main{max-width:1100px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+    h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.05;margin:4px 0 8px;letter-spacing:-.04em}.eyebrow{color:var(--accent);font-size:.78rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
+    p{color:var(--muted);margin:.4rem 0}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--warn);font-size:.8rem;white-space:nowrap}
+    .notice{margin:22px 0;padding:14px 16px;border:1px solid #725c35;background:#302819;border-radius:12px;color:#f8dfb2}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+    .panel{background:rgba(20,34,53,.94);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+    h2{font-size:1.1rem;margin:0 0 12px}h3{font-size:1rem;margin:0 0 4px}.value{font-size:1.35rem;font-weight:750}.muted{color:var(--muted);font-size:.88rem}
+    .service{padding:12px 0;border-top:1px solid var(--line)}.service:first-child{border-top:0}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+    .tag{font-size:.72rem;border:1px solid var(--line);padding:2px 8px;border-radius:999px;color:var(--muted)}
+    button{border:0;border-radius:10px;padding:11px 16px;background:var(--accent);color:#081522;font-weight:750;font-size:.95rem;cursor:pointer}
+    button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}button:disabled{opacity:.55;cursor:wait}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.secondary{background:transparent;border:1px solid var(--line);color:var(--text)}
+    pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#09121c;border:1px solid var(--line);border-radius:10px;padding:12px;color:#c9e4f8;font-size:.8rem;max-height:260px;overflow:auto}
+    .status{font-weight:700}.ok{color:var(--good)}.error{color:#ffb4a8}footer{margin-top:24px;color:var(--muted);font-size:.82rem}
+  </style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div><div class="eyebrow">SETA · Agence</div><h1>Local operator console</h1><p>Inspect declared services and validate synthetic test tasks.</p></div>
+    <div class="pill">LOCAL ONLY · TEST ONLY · NO DISPATCH</div>
+  </header>
+  <div class="notice"><strong>Developer preview:</strong> this console is loopback-only. Task records are held in process memory and disappear when the server stops. A validated task is not executed; every accepted task is marked <code>NOT_DISPATCHED</code>.</div>
+  <section class="grid" aria-label="System status">
+    <article class="panel"><h2>Console health</h2><div id="health" class="value">Checking…</div><p id="health-detail" class="muted">Connecting to local API</p></article>
+    <article class="panel"><h2>Task records</h2><div id="task-count" class="value">—</div><p class="muted">In-memory records in this server process</p></article>
+    <article class="panel"><h2>Execution boundary</h2><div class="value">NOT_DISPATCHED</div><p class="muted">No live execution or external actions are available.</p></article>
+  </section>
+  <section class="panel">
+    <h2>SETA service catalogue</h2><div id="services" aria-live="polite"><p class="muted">Loading service declarations…</p></div>
+  </section>
+  <section class="grid">
+    <article class="panel">
+      <h2>Submit synthetic test task</h2>
+      <p class="muted">Creates a new TEST_ONLY documentation-validation envelope. It does not run the requested operation.</p>
+      <div class="actions"><button id="submit-task">Validate test envelope</button><button id="refresh" class="secondary">Refresh status</button></div>
+      <p id="submit-status" class="status" role="status" aria-live="polite">Ready.</p>
+      <pre id="task-result">No task submitted in this session.</pre>
+    </article>
+    <article class="panel">
+      <h2>Recent task records</h2><div id="tasks"><p class="muted">Loading task records…</p></div>
+    </article>
+  </section>
+  <footer>Agence by SETA · beta preview · API: <code>127.0.0.1</code> · No credentials or personal data should be entered here.</footer>
+</main>
+<script src="/console/app.js" defer></script>
+</body>
+</html>
