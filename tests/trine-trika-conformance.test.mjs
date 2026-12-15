@@ -83,3 +83,9 @@ test("fixture continues to distinguish design vectors from compiler/runtime proo
   assert.equal(fixture.trine_tam.status, "semantics_incomplete");
   assert.equal(fixture.trika.status, "semantics_incomplete");
 });
+
+test("TRINE/TRIKA schema rejects malformed structure and invalid TAM declarations", () => {
+  assert.equal(validate({ ...fixture, unexpected_field: true }), false);
+  assert.equal(validate({ ...fixture, trine_tam: { ...fixture.trine_tam, word_width_trits: 26 } }), false);
+  assert.equal(validate({ ...fixture, trika: { ...fixture.trika, required_unresolved_decisions: ["ownership", "ownership"] } }), false);
+});
