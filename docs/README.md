@@ -44,6 +44,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Agence Book-OS 001](architecture/BOOK-OS-001.md)
 - [Book catalogue and expansion roadmap 001](architecture/BOOK-CATALOG-ROADMAP-001.md)
 - [AAR-001–AAR-012 detailed development plan 001](architecture/AAR-DEVELOPMENT-PLAN-001.md)
+- [AAR-013 Balanced Ternary Mathematics package](../books/aar-013/README.md)
 - [Tik.red live webcam intelligence 001](architecture/TIK-RED-001.md)
 - [Arithmetic Social Book API 001](architecture/ARITHMETIC-SOCIAL-BOOK-API-001.md)
 - [Book Calculator Internet Runtime 001](architecture/BOOK-CALCULATOR-INTERNET-RUNTIME-001.md)
