@@ -20,5 +20,5 @@ for (const item of fixture.cases) {
 const duplicate = structuredClone(fixture);
 duplicate.cases.push(structuredClone(duplicate.cases[0]));
 assert.equal(validate(duplicate), true, "schema permits IDs uniqueness only through semantic validation");
-assert.equal(new Set(duplicate.cases.map((item) => item.case_id)).size, duplicate.cases.length, false);
+assert.notEqual(new Set(duplicate.cases.map((item) => item.case_id)).size, duplicate.cases.length);
 console.log(`Validated ${fixture.cases.length} arithmetic benchmark cases and exact reference outputs.`);
