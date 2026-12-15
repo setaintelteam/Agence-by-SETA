@@ -28,7 +28,7 @@ Turn the existing provider adapter contract and JSON Schema into a reusable, tes
 - Enforce result identity/mode binding, timestamp order, success shape and no automatic retry for unknown outcomes.
 - Add pure replay classification: reuse a known prior result, reject key conflicts, or require reconciliation for ambiguous outcomes.
 - Add recursive exact-value redaction for explicitly supplied secret strings.
-- Add a synthetic read-only reference descriptor, CLI validator, focused tests and CI workflow.
+- Add versioned reference lookup input/output schemas, synthetic payload fixtures, a read-only reference descriptor, CLI validator, focused tests and CI workflow.
 
 ## Remaining work packages
 1. Audit all schema branches and add negative schema fixtures for every required field.
