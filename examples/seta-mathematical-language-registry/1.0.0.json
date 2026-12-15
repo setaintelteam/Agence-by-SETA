@@ -234,12 +234,14 @@
       "name": "Decimal engine",
       "domain": "base-ten arithmetic",
       "purpose": "Money-safe decimal coefficient and scale operations with explicit rounding.",
-      "status": "proposed",
+      "status": "tested",
       "dependencies": [
         "AR-INT"
       ],
       "precision_policy": "No binary float money path; currency and rounding policy explicit.",
-      "evidence": []
+      "evidence": [
+        "Sprint 021 DECIMA reference engine and hosted validation run 49454820999"
+      ]
     },
     {
       "id": "AR-FIX",
@@ -270,13 +272,15 @@
       "name": "Interval engine",
       "domain": "bounded numerical arithmetic",
       "purpose": "Propagate guaranteed enclosures and uncertainty bounds.",
-      "status": "proposed",
+      "status": "implemented_unverified",
       "dependencies": [
-        "AR-FLOAT",
+        "AR-DEC",
         "AR-CHECK"
       ],
       "precision_policy": "Outward rounding required for guaranteed enclosures; otherwise label estimates.",
-      "evidence": []
+      "evidence": [
+        "Sprint 021 INTERVA reference implementation and regression tests; hosted validation pending"
+      ]
     },
     {
       "id": "AR-UNIT",
