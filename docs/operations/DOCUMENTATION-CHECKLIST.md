@@ -521,3 +521,14 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Obtain successful CI on latest Sprint 021 branch head.
 - [ ] Reconcile TRIKA K3 standalone evaluator with existing TRINE K3 reference and adopt one canonical implementation.
 - [ ] Integrate TRINE parser and fix<18,9> reference after PR #43 integration; do not duplicate their source files.
+
+
+## Sprint 021 continuation — DECIMA exact decimal engine
+
+- [x] Implement BigInt coefficient/scale decimal representation with strict parsing and formatting.
+- [x] Implement exact addition, subtraction, multiplication, comparison and explicit normalization.
+- [x] Implement explicit-scale division with toward-zero, floor, ceiling, half-up and half-even rounding.
+- [x] Add scale/input bounds and reject implicit scale loss.
+- [x] Add regression tests, architecture note, npm command and GitHub Actions validation.
+- [ ] Obtain successful hosted CI on the current branch head.
+- [ ] Add typed currency/minor-unit wrapper only after currency identity and jurisdictional rounding requirements are specified.
