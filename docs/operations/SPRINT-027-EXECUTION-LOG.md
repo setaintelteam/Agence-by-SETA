@@ -19,7 +19,7 @@
 - On implementation SHA `47f850cd2602d25a50908b17a59101fabe3e5060`, Task Envelope Tests passed: `npm test` reported **207 passed, 0 failed**.
 - On workflow-qualified SHA `050f981cf14c9d99553bdae09929d2267d4799fc`, Task Envelope Tests and Registry and Authorization Tests both passed.
 - Agence Beta Clean Install run [#49509048058](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49509048058) passed on that same SHA: lockfile generation, clean `npm ci --ignore-scripts --no-audit --no-fund`, and `npm run validate:all` all succeeded; aggregate suite reported **207 passed, 0 failed**.
-- The current branch head includes documentation-only updates after the validated implementation/workflow candidate. No runtime code changed after the passing checks.
+- The current branch head includes documentation and workflow-only updates after the validated implementation candidate. No runtime code changed after the passing checks. The PR-specific clean-validation workflow uses read-only repository permissions; the write-enabled lockfile workflow remains push-only.
 - No local test execution is claimed.
 - The current prototype is process-memory only; it is not SF-001 persistence, an immutable audit archive, or production-grade audit infrastructure.
 
