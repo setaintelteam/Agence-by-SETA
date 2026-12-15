@@ -3,6 +3,8 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [Sprint 020 plan — Funding and Partner Intelligence](operations/SPRINT-020-PLAN.md)
+- [Sprint 020 execution log](operations/SPRINT-020-EXECUTION-LOG.md)
 - [Sprint 014 plan — evidence-backed task lifecycle and reproducible engineering](operations/SPRINT-014-PLAN.md)
 - [Sprint 014 execution log](operations/SPRINT-014-EXECUTION-LOG.md)
 - [Sprint 017 funding intelligence execution log](operations/SPRINT-017-EXECUTION-LOG.md)
@@ -26,6 +28,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 005 plan](operations/SPRINT-005-PLAN.md)
 
 ## SETA institutional growth and funding
+- [Funding Partner Directory 001](architecture/FUNDING-PARTNER-DIRECTORY-001.md)
+- [Funding Partner Directory schema 1.0.0](../schemas/funding-partner-directory/1.0.0.schema.json), [synthetic fixture](../examples/funding/partner-directory-synthetic-1.0.0.json), [validator](../scripts/validate-funding-partner-directory.mjs), and [tests](../tests/funding-partner-directory.test.mjs); run `npm run validate:funding-partners`.
 - [Institutional Growth & Research Master Plan 001](strategy/SETA-INSTITUTIONAL-GROWTH-MASTER-PLAN-001.md)
 - [Agence Multi-Agent Operating Model 001](operations/AGENCE-MULTI-AGENT-OPERATING-MODEL-001.md)
 - [GPT Business, API Budget & Revenue Incentive Plan 001](finance/SETA-GPT-BUSINESS-AND-REVENUE-INCENTIVE-PLAN-001.md)
