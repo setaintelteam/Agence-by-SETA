@@ -68,3 +68,11 @@
 3. Independently reproduce skill candidates and approve only rights-cleared, evidence-backed capabilities.
 4. Run real pinned candidate models and import their outputs into SAIP-001.
 5. TRINE/TRIKA arithmetic curriculum and tool-use capability evaluation.
+
+## Training-data rights and contamination controls
+
+- Added `schemas/training-data-eligibility/1.0.0.schema.json` for source provenance, purpose-specific rights, consent, privacy, contamination and human review.
+- Added deterministic evaluator in `src/training/data-eligibility.mjs`; unknown evidence routes to review, prohibited rights/confirmed contamination/sensitive data deny.
+- Added synthetic-only fixture, validator and positive/negative tests.
+- Added `npm run validate:training-data-eligibility` to `validate:all` and the registry/authorization workflow.
+- No real dataset was approved or used; the fixture is synthetic and the evaluator is not legal advice or production DLP.
