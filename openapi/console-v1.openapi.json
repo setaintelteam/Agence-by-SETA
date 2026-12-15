@@ -73,7 +73,7 @@
         "tags": ["Tasks"],
         "operationId": "acceptTestTask",
         "summary": "Validate and record a TEST_ONLY task without dispatch",
-        "description": "Accepts only simulation or test mode and authorization.decision TEST_ONLY. Valid requests are recorded in memory and transition to VALIDATED. No task is queued, dispatched, or executed. Request bodies are limited to 65,536 bytes.",
+        "description": "Accepts only simulation or test mode and authorization.decision TEST_ONLY. Valid requests are recorded in memory and transition to VALIDATED. No task is queued, dispatched, or executed; this API never dispatches tasks. Request bodies are limited to 65,536 bytes.",
         "requestBody": {
           "required": true,
           "content": {
