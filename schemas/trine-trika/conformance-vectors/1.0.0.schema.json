@@ -54,22 +54,12 @@
           {
             "required": [
               "expected_integer"
-            ],
-            "not": {
-              "required": [
-                "expected"
-              ]
-            }
+            ]
           },
           {
             "required": [
               "expected"
-            ],
-            "not": {
-              "required": [
-                "expected_integer"
-              ]
-            }
+            ]
           }
         ]
       }
