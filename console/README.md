@@ -1,26 +1,39 @@
 # Agence by SETA — Operator Console Beta
 
-**Maturity:** Hosted read-only preview deployed; local test API remains L4 with automated tests. The hosted UI is a preview, not a production control plane.
+**Maturity:** Hosted read-only preview deployed and browser-smoke-tested. The local Node.js API remains a developer/test surface, not a production control plane.
 
 ## Hosted beta preview
 
-- Console: https://agence-by-seta-console.pages.dev
-- Current deployment: https://acdb9b5c.agence-by-seta-console.pages.dev
-- Static hosting: Cloudflare Pages project `agence-by-seta-console`.
+- Canonical console: https://agence-by-seta-console.pages.dev
+- Verified deployment: https://96446d24.agence-by-seta-console.pages.dev
+- Cloudflare Pages project: `agence-by-seta-console`
 - API: https://agence-beta-api-001.setaintelteam.workers.dev
-- Registry storage: existing D1 binding `DB` on the Agence API Worker.
+- Registry storage: existing D1 database `agence-beta-core-001`
 
-The hosted UI reads only the existing `GET /health`, `GET /api/services`, and `GET /api/builds` endpoints. The API allows browser requests only from the hosted console origins. The hosted console is intentionally read-only: no task submission, agent dispatch, external operation, member-data access, credential entry, or production authorization is available.
+The hosted UI reads only `GET /health`, `GET /api/services`, and `GET /api/builds`. The API reads the existing service/build registry tables. Browser access is limited by CORS to HTTPS origins under this Pages project. The hosted console is read-only: no task submission, agent dispatch, external operation, member-data access, credential entry, or production authorization is available.
 
-**Deployment source:** the first hosted deployment was uploaded directly from the `sprint-024/agence-beta-release` branch at commit `bba646f3224903d04e064a145cd50b5b0d25a8fe`. Cloudflare's Git integration did not complete, so the Pages project is not currently connected for automatic Git deployments. New commits do not publish automatically; a deployment must be uploaded again until Git integration or a protected deployment workflow is configured.
+### Deployment correction and verification
+
+The first direct-upload deployment returned HTTP 404 when opened in a browser. The cause was an incorrect Pages asset manifest: it used unprefixed paths and a hash computed from raw file bytes. The corrected deployment uses slash-prefixed paths and the Cloudflare-compatible SHA-256 hash of the Base64-encoded file content plus its extension, truncated to 32 hexadecimal characters. The corrected deployment is `96446d24`.
+
+Browser verification of the canonical and versioned URLs confirmed:
+- HTML document returns HTTP 200.
+- `/app.js` loads successfully.
+- `/health`, `/api/services`, and `/api/builds` each return HTTP 200.
+- The page renders API health as HEALTHY, 5 service records, and 22 build records.
+- No uncaught browser JavaScript errors were observed in the smoke test.
+
+### Deployment workflow status
+
+This is a Cloudflare Pages Direct Upload project, not a Git-connected Pages project. The initial attempt to create it with Git integration did not complete; the successful project was created as Direct Upload. Cloudflare documents that a Direct Upload project cannot later be switched to Git integration. To obtain automatic Git deployments, create a separate Git-integrated Pages project; alternatively, retain this project and automate Direct Upload from a protected CI workflow. No GitHub deployment secret has been added, and future pushes do not automatically publish to this project.
 
 ## What is implemented
 
 - Static browser operator console served by Cloudflare Pages.
 - Live, read-only status and registry data from the existing Cloudflare Worker and D1 database.
 - Service catalogue and registered build records.
-- Restricted cross-origin API access for the console host.
-- Existing local Node.js console and its TEST_ONLY task-envelope validation remain available for developer testing.
+- Restricted cross-origin API access for the Pages project.
+- Existing local Node.js console and TEST_ONLY task-envelope validation remain available for developer testing.
 
 ## What is deliberately not implemented
 
@@ -46,7 +59,7 @@ The smoke command starts an ephemeral loopback server, exercises health/catalogu
 
 ## Local operator console
 
-Start the server with `npm run console:dev`, then open `http://127.0.0.1:8787/console` in a browser on the same machine. The local page displays service-catalogue declarations, local health, in-memory task records, and a button that submits a synthetic TEST_ONLY envelope. The local UI is served by the same loopback-only process and uses same-origin API requests. It does not add authentication or remote access; do not expose the port to a network.
+Start the server with `npm run console:dev`, then open `http://127.0.0.1:8787/console` in a browser on the same machine. The local page is a developer preview only. Its in-memory task intake and TEST_ONLY behavior are exercised by the smoke test and local API; they are not exposed by the hosted console. Do not expose the local server port to a network.
 
 ## Hosted API contract
 
@@ -84,7 +97,7 @@ The service catalogue is a declaration, not a runtime discovery system. Each ser
 
 ## Next production milestones
 
-1. Connect Cloudflare Pages to the Git repository or configure a protected deployment workflow with scoped credentials.
+1. Decide whether to keep this Direct Upload project and add a protected GitHub Actions deployment, or create a separate Git-integrated Pages project.
 2. Select and integrate an identity provider and server-side role/scope authorization before adding any write-capable console actions.
 3. Implement a qualified SF-001 storage adapter with read-after-write, idempotency, isolation, backup, and recovery tests.
 4. Add a versioned adapter registry and Make adapter only after numeric operation/mode/permission mappings are resolved.
