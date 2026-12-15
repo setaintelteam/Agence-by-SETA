@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "seta-funding-partners-001",
+  "partners": [
+    {
+      "partner_id": "sfp-synthetic-research-institute",
+      "organization_name": "Synthetic Research Institute — fictional fixture",
+      "organization_type": "RESEARCH_INSTITUTE",
+      "geography": "United States — synthetic example",
+      "capability_tags": ["computational biology", "research software validation"],
+      "focus_areas": ["healthy aging methods", "reproducible research"],
+      "relationship_status": "DISCOVERED",
+      "contact_permission": "NONE",
+      "public_organization_url": "https://example.org/synthetic-research-institute",
+      "evidence": [
+        {
+          "evidence_type": "OTHER",
+          "source_url": "https://example.org/synthetic-research-institute",
+          "recorded_at": "2026-12-15T00:00:00Z",
+          "summary": "Fictional test record only; not a real organization or partner lead."
+        }
+      ],
+      "last_reviewed_at": "2026-12-15T00:00:00Z",
+      "next_action": "Replace this synthetic fixture with a source-verified organization record before operational use.",
+      "limitations": ["Fictional example; no affiliation, relationship, contact, or endorsement is asserted."]
+    }
+  ]
+}
