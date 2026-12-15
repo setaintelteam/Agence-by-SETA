@@ -252,3 +252,9 @@ These are documentation/contract items, not production capability completions.
 - Added tests for the signed 18-digit coefficient bounds, decimal normalization, malformed/excess-precision input, positive/negative rounding ties, division-by-zero and overflow.
 - This implements the proposed decimal fixed-point interpretation as an experimental reference only. It does not make the proposal normative; owner approval of precision, rounding and serialization semantics is still required.
 - Latest CI for this new module/test block is pending.
+## Work block 14 — safe LLM language-proposal envelope
+
+- Added `schemas/llm/trine-trika-proposal/0.1.0.schema.json` defining a versioned, non-executable model proposal with language/version, exact source text and SHA-256 digest, claimed effects, requested capabilities, model/prompt provenance and separate host-validation state.
+- Added a synthetic proposal fixture and `tests/llm-trine-trika-proposal.test.mjs` to validate the schema, recompute the source digest and reject execution authority, unregistered effects and malformed digests.
+- The schema hard-codes `execution_authorized: false`. A model may propose source and explain its expected effects; only independent host validators and the existing Agence authorization boundary can advance a proposal.
+- This is a safe interchange contract, not a connected model provider, fine-tuning pipeline or executable LLM agent.
