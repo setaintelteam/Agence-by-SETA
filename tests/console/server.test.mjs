@@ -203,3 +203,13 @@ test("rejects unsupported HTTP methods with an explicit Allow header", async () 
   assert.equal(response.headers.get("allow"), "GET, POST");
   assert.equal(body.error.code, "METHOD_NOT_ALLOWED");
 });
+
+
+test("console client renders untrusted service/task values as text, not HTML", async () => {
+  const response = await get("/console/app.js");
+  const script = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(script, /textContent/);
+  assert.match(script, /replaceChildren/);
+  assert.doesNotMatch(script, /\.innerHTML\s*=/);
+});
