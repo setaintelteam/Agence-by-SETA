@@ -100,6 +100,8 @@ jobs:
         run: npm run validate:interva
       - name: Validate VECTRA decimal vector and matrix operations
         run: npm run validate:vectra
+      - name: Validate MODULA modular arithmetic
+        run: npm run validate:modula
       - name: Validate arithmetic candidate submissions
         run: npm run validate:arithmetic-candidate
       - name: Validate mission access policy
