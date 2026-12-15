@@ -53,3 +53,20 @@
 3. After the checkpoint tests pass, design crash/recovery qualification for platform-specific durability, backup/restore, and single-writer assumptions without implying a durable SF-001 backend.
 
 No hours are added to the cumulative 40-hour ledger without measured execution evidence.
+
+
+## Work block 3 — reproducibility gate re-check (2026-12-14)
+
+- Re-inspected repository metadata, open issues/PRs, branch list, recent commits, PR #41 head and workflow evidence before continuing.
+- Repository default branch is `main`; repository permissions report `push: true`. PR #41 remains open and draft on `sprint-015/checkpoint-fault-injection`, head `de43b4454499bc3bf2ab1f0454cfdf007c0eebff`.
+- Exact-head hosted evidence: [Agence Book-OS Validation run #189](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49433761784), run ID `49433761784`, completed `success`. Job `Book-OS, model, skill and core validation` completed successfully, including its `Run aggregate validation` step. The workflow is configured to execute `npm run validate:all`.
+- Runtime probe in this execution environment: `node --version` returned `v22.16.0`; `npm --version` returned `10.9.2`; `git --version` returned `2.47.3`.
+- Checkout attempt: `git clone --filter=blob:none https://github.com/setaintelteam/Agence-by-SETA.git /tmp/Agence-by-SETA` failed with exit status 128: `Could not resolve host: github.com`. No repository working tree was created; no local project tests were run.
+- Lockfile feasibility probe used a temporary package manifest matching the repository's name/version/type/engine and pinned direct dependencies (`ajv@8.17.1`, `ajv-formats@3.0.1`), then ran `npm install --package-lock-only --ignore-scripts --offline`. It failed with `ENOTCACHED` because npm's local cache has no cached response for `https://registry.npmjs.org/ajv`. No lockfile was generated or copied into the repository.
+- Conclusion: the Node/npm runtime is available, but this environment cannot currently obtain the repository checkout or missing registry metadata. Genuine lockfile generation and clean `npm ci` remain blocked; do not migrate CI to `npm ci` or claim local test results.
+- No external services, paid resources, production deployment, or live execution were used. No hours were booked: elapsed engineering time is not instrumented, and cumulative verified hours remain unmeasured.
+
+### Next task
+
+1. Resume the lockfile task only when an authorized checkout and npm registry/cache access are available; generate the lockfile with npm, inspect it, and run clean `npm ci`.
+2. Until then, preserve the exact-head hosted CI evidence above and proceed only with independent, documentation-first tasks whose source files can be inspected and tested without inventing repository state.
