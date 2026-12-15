@@ -3,11 +3,14 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import Ajv2020 from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const fixture = readJson("../examples/llm/trine-trika-proposal-synthetic-0.1.0.json");
 const schema = readJson("../schemas/llm/trine-trika-proposal/0.1.0.schema.json");
-const validate = new Ajv2020({ allErrors: true, strict: true }).compile(schema);
+const ajv = new Ajv2020({ allErrors: true, strict: true });
+addFormats(ajv);
+const validate = ajv.compile(schema);
 
 test("LLM language proposal fixture is structurally valid and non-executable", () => {
   assert.equal(validate(fixture), true, JSON.stringify(validate.errors));
