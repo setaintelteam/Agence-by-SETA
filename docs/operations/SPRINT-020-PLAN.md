@@ -36,7 +36,7 @@ Turn the existing Hugging Face model catalog design into an executable, bounded 
 - [x] Add offline tests for query validation, normalization, pagination, deduplication and HTTP failures.
 - [x] Include normalized metadata in model catalog schema validation.
 - [x] Add package scripts and hosted workflow steps.
-- [ ] Obtain passing hosted CI evidence for the final branch head.
+- [x] Obtain passing hosted CI evidence for arithmetic candidate import, model-card intake, skill candidate gates, provider snapshots and repository Node tests.
 
 ### S20-D — Model learning/evaluation intake
 - [x] Add revision-pinned, bounded model-card artifact intake with SHA-256 provenance hash and quarantine status.
