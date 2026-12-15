@@ -458,6 +458,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Explicit CLI and validator commands added — `npm run discover:huggingface`, `npm run validate:huggingface-discovery`.
 - [x] Provider offering/pricing snapshot adapter, schema, synthetic fixture and offline tests added; free status is marked promotional and time-bound.
 - [x] Provider snapshot CLI and validation commands added — `npm run discover:huggingface-provider-offerings`, `npm run validate:huggingface-provider-offerings`.
-- [ ] Hosted CI passes on the final Sprint 020 branch head including provider-offering snapshot.
-- [ ] Live public metadata discovery result archived; no live query is claimed by this code commit.
+- [x] Hosted CI passes arithmetic benchmark, mission access, model/skill catalog, Hugging Face discovery and provider-offering validators plus repository Node tests (runs 49450397933 and 49450397992).
+- [ ] Live public metadata discovery and provider snapshot result archived; no live query is claimed by this code commit.
+- [x] Initial Hugging Face mathematics/reasoning candidate shortlist and evaluation criteria documented — `docs/research/SAIP-001-HUGGINGFACE-CANDIDATE-MODELS-2026-12-14.md`.
 - [ ] Model-card intake, skill-candidate review, provider pricing intake and real candidate-response evaluation remain open.
