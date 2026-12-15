@@ -28,3 +28,4 @@ jobs:
           node-version: "20"
       - run: npm install --no-package-lock --ignore-scripts
       - run: node --test tests/sci-assessment-contract.test.mjs
+      - run: npm test
