@@ -42,6 +42,11 @@ export function formatBalancedTernary(input) {
   return digits.reverse().join("");
 }
 
+export function negateBalancedTernary(input) {
+  const value = parseBalancedTernary(input);
+  return formatBalancedTernary(-value);
+}
+
 export function addBalancedTernary(left, right) {
   return formatBalancedTernary(parseBalancedTernary(left) + parseBalancedTernary(right));
 }
