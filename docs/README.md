@@ -4,6 +4,9 @@ This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
 - [Agence 0.1.0-beta.1 draft release notes](releases/AGENCE-0.1.0-BETA.1-DRAFT.md)
+- [Agence beta rollback and recovery notes](releases/AGENCE-BETA-ROLLBACK-AND-RECOVERY.md)
+- [Sprint 025 plan — Agence beta hardening](operations/SPRINT-025-PLAN.md)
+- [Sprint 025 execution log](operations/SPRINT-025-EXECUTION-LOG.md)
 - [Sprint 024 plan — Agence beta qualification and release](operations/SPRINT-024-PLAN.md)
 - [Sprint 024 execution log](operations/SPRINT-024-EXECUTION-LOG.md)
 - [Sprint 014 plan — evidence-backed task lifecycle and reproducible engineering](operations/SPRINT-014-PLAN.md)
