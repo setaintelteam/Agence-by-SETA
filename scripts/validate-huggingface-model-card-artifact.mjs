@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
@@ -11,6 +12,8 @@ const ajv = new Ajv2020({ allErrors: true, strict: true });
 addFormats(ajv);
 const validate = ajv.compile(schema);
 assert.equal(validate(fixture), true, JSON.stringify(validate.errors));
+assert.equal(fixture.content_bytes, Buffer.byteLength(fixture.content, "utf8"));
+assert.equal(fixture.content_sha256, createHash("sha256").update(fixture.content, "utf8").digest("hex"));
 const fakeFetch = async () => ({
   ok: true, status: 200, headers: { get: () => "text/markdown" },
   text: async () => "# Test card"
