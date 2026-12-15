@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:mission-access-request:1.0.0",
+  "title": "SETA Mission Access Request 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["request_version", "request_id", "requested_capability", "principal_authorized", "consent_confirmed", "license_status", "safety_gate", "safeguards_status", "data_class", "resources_available", "mission"],
+  "properties": {
+    "request_version": { "const": "1.0.0" },
+    "request_id": { "type": "string", "pattern": "^[a-z][a-z0-9._-]{2,99}$" },
+    "requested_capability": { "enum": ["research_agent", "extended_model_context", "multi_model_evaluation", "isolated_simulation", "reserved_compute", "private_knowledge_base"] },
+    "principal_authorized": { "type": "boolean" },
+    "consent_confirmed": { "type": "boolean" },
+    "license_status": { "enum": ["compatible", "review_required", "restricted", "unknown"] },
+    "safety_gate": { "enum": ["clear", "review_required", "blocked"] },
+    "safeguards_status": { "enum": ["satisfied", "review_required", "insufficient"] },
+    "data_class": { "enum": ["public", "internal", "confidential", "restricted"] },
+    "resources_available": { "type": "boolean" },
+    "mission": {
+      "type": "object", "additionalProperties": false,
+      "required": ["public_benefit_score", "feasibility_score", "evidence_quality_score", "risk_score", "review_status", "evidence_refs"],
+      "properties": {
+        "public_benefit_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "feasibility_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "evidence_quality_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "risk_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "review_status": { "enum": ["unreviewed", "in_review", "approved", "rejected"] },
+        "evidence_refs": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 1000 } }
+      }
+    }
+  }
+}
