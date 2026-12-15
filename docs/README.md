@@ -6,6 +6,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [SETA Resonance Intelligence 001](architecture/SETA-RESONANCE-INTELLIGENCE-001.md)
 - [SETA Resonance Evidence Register 001](research/SETA-RESONANCE-EVIDENCE-REGISTER-001.md)
 - [SRI-001 benchmark protocol](../specs/resonance/SRI-001-BENCHMARK-PROTOCOL.md)
+- [RESONA reference operations](../src/resonance/reference.mjs), [synthetic vectors](../examples/resonance/synthetic-signal-vectors-0.1.0.json), and [tests](../tests/resonance/reference.test.mjs); run `npm run validate:resonance-reference`.
 - [Sprint 022 plan](operations/SPRINT-022-PLAN.md) and [execution log](operations/SPRINT-022-EXECUTION-LOG.md)
 - [SETA Mathematical Language Family 001](architecture/SETA-MATHEMATICAL-LANGUAGE-FAMILY-001.md)
 - [SETA Arithmetic Systems Catalog 001](architecture/SETA-ARITHMETIC-SYSTEMS-CATALOG-001.md)
