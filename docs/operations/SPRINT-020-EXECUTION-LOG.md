@@ -31,6 +31,14 @@
 - Offline tests inject fake fetch responses; no live Hub request has yet been executed from this branch.
 - Hugging Face model cards and publisher-provided tags remain untrusted inputs. Skill extraction and card review are not implemented yet.
 
+## Model-card and skill-candidate intake
+
+- Added revision-pinned, size-bounded model-card intake with SHA-256 content hash and explicit `untrusted_quarantined` state.
+- Added a synthetic model-card artifact fixture and validator that checks byte count and hash consistency.
+- Added model skill candidate schema with observable behaviors, acceptance criteria, model-card hash provenance, evidence status, license review, human review and training-rights gates.
+- Publisher-reported skill claims remain quarantined and evaluation-only. Training reuse requires independent verification, compatible license review, human approval and explicit training-data rights approval.
+- This is an intake and governance foundation; no model card was fetched live and no skill has been extracted from a real model in this session.
+
 ## Candidate response import
 
 - Added `schemas/arithmetic-benchmark-candidate/1.0.0.schema.json` and a clearly synthetic submission fixture.
