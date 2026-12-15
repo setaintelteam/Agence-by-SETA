@@ -22,7 +22,8 @@
     "validate:task-graph": "node scripts/validate-task-graph.mjs && node --test tests/task-engine-persistence.test.mjs",
     "validate:package": "node scripts/validate-package-manifest.mjs",
     "validate:sf-master-registry": "node scripts/validate-sf-master-registry.mjs && node --test tests/sf-master-registry.test.mjs",
-    "validate:funding-opportunities": "node scripts/validate-funding-opportunity-register.mjs && node --test tests/funding-opportunity-register.test.mjs"
+    "validate:funding-opportunities": "node scripts/validate-funding-opportunity-register.mjs && node --test tests/funding-opportunity-register.test.mjs && npm run validate:funding-partners",
+    "validate:funding-partners": "node scripts/check-funding-partner-directory.mjs && node --test tests/funding-partner-directory.test.mjs"
   },
   "engines": {
     "node": ">=20"
