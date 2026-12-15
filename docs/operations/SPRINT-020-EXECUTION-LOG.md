@@ -36,3 +36,10 @@
 ## Boundaries
 
 No external outreach, partner contact collection, grant submission, legal eligibility determination, paid infrastructure, or live provider action occurred. Synthetic records are not real partner leads.
+
+## Pull request and integration status
+
+- Draft PR: https://github.com/setaintelteam/Agence-by-SETA/pull/47
+- Head at this checkpoint: `bfa25ff9d62c715a20ecb76a9e1e3e70ba9cce69`.
+- GitHub Actions lookup returned no runs and the commit status is pending with zero statuses; validation remains unverified.
+- The branch is currently 10 commits behind `main` and GitHub reports mergeability as false. Reconcile with the current main branch and rerun CI before review or merge.
