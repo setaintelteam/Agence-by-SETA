@@ -64,6 +64,6 @@ test("fetches only the fixed router endpoint and normalizes offers", async () =>
 
 test("rejects provider catalog HTTP errors, oversized responses and invalid payloads", async () => {
   await assert.rejects(fetchProviderOfferings({ fetchImpl: async () => response({}, false, 429) }), /huggingface_router_http_429/);
-  await assert.rejects(fetchProviderOfferings({ fetchImpl: async () => response({ data: [] }), maxBytes: 1024 }), /provider_catalog_response_too_large/);
+  await assert.rejects(fetchProviderOfferings({ fetchImpl: async () => ({ ok: true, status: 200, text: async () => "x".repeat(1025) }), maxBytes: 1024 }), /provider_catalog_response_too_large/);
   await assert.rejects(fetchProviderOfferings({ fetchImpl: async () => response({ models: [] }) }), /invalid_provider_catalog_payload/);
 });
