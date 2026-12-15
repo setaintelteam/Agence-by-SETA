@@ -21,6 +21,7 @@ on:
       - "src/arithmetic/candidate-submission.mjs"
       - "scripts/validate-arithmetic-candidate.mjs"
       - "scripts/evaluate-arithmetic-candidate.mjs"
+      - "scripts/validate-arithmetic-candidate.mjs"
       - "src/providers/huggingface/**"
       - "tests/providers/**"
       - "schemas/huggingface-discovery-result/**"
