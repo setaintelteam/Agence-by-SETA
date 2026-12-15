@@ -85,6 +85,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [TRINE/TRIKA shared conformance plan 001](../specs/trine/TRINE-TRIKA-CONFORMANCE-PLAN-001.md)
 - [TRINE-002 proposed core semantic decisions](../specs/trine/TRINE-002-PROPOSED-CORE-SEMANTICS.md) — review proposal, not normative.
 - [TRIKA-002 proposed effect/capability/isolation model](../specs/trika/TRIKA-002-PROPOSED-EFFECT-CAPABILITY-ISOLATION.md) — review proposal, not normative.
+- [TRIKA-003 host capability bridge](../specs/trika/TRIKA-003-HOST-CAPABILITY-BRIDGE.md) — maps static effect analysis to Agence's existing authorization boundary.
+- [Experimental TRIKA effect-graph checker](../src/trika/effect-checker.mjs) and [tests](../tests/trika-effect-checker.test.mjs); this is static metadata analysis, not a full compiler or runtime gate.
 - [TRINE/TRIKA conformance vector schema](../schemas/trine-trika/conformance-vectors/1.0.0.schema.json), [validator](../scripts/validate-trine-trika-vectors.mjs) and [expanded reference tests](../tests/trine-trika-conformance.test.mjs); run `npm run validate:trine-trika`; included in `npm run validate:all`.
 - [Experimental TRINE arithmetic reference module](../src/trine/proposed-reference.mjs) implements BigInt balanced-ternary encode/decode, bounded TAM words, K3 operators and the proposed integer-division rule. It is not a parser/compiler or production runtime.
 - [TRINE/TRIKA conformance vectors](../examples/trine-trika/conformance-vectors-1.0.0.json)
