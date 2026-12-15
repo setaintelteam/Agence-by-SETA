@@ -77,6 +77,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [SF-001 synthetic qualification protocol 001](../specs/sf-001/SF-001-SYNTHETIC-QUALIFICATION-PROTOCOL-001.md)
 - [SF-001 synthetic qualification fixture](../examples/sf-001/synthetic-qualification-smoke-1.0.0.json)
 - [ATLAS bounded virtual resource envelope 001](../specs/atlas/ATLAS-RESOURCE-ENVELOPE-001.md)
+- [ATLAS synthetic resource-envelope fixture](../examples/atlas/resource-envelope-synthetic-1.0.0.json)
+- [Sprint 018 fixture smoke tests](../tests/sprint-018-fixtures.test.mjs)
 - [TRINE/TRIKA shared conformance plan 001](../specs/trine/TRINE-TRIKA-CONFORMANCE-PLAN-001.md)
 - [TRINE/TRIKA conformance vectors](../examples/trine-trika/conformance-vectors-1.0.0.json)
 - [SETA-VH-001 virtual allocation engine](../specs/sreek-os/SETA-VH-001.md)
