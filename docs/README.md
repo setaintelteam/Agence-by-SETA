@@ -10,6 +10,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 009 plan — deterministic replay and bounded task graphs](operations/SPRINT-009-PLAN.md)
 - [Sprint 009 execution log](operations/SPRINT-009-EXECUTION-LOG.md)
 - [Documentation completion checklist](operations/DOCUMENTATION-CHECKLIST.md)
+- [SETA platform expansion checklist 001](operations/SETA-PLATFORM-EXPANSION-CHECKLIST-001.md)
+- [SETA research mission portfolio 001](operations/SETA-RESEARCH-MISSION-PORTFOLIO-001.md)
 - [Sprint 007 plan — proof records and continuous discovery](operations/SPRINT-007-PLAN.md)
 - [Sprint 007 execution log](operations/SPRINT-007-EXECUTION-LOG.md)
 - [Sprint 008 plan — computation replay and proof execution](operations/SPRINT-008-PLAN.md)
@@ -29,6 +31,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [Free and on-device model integration 001](architecture/FREE-AND-ON-DEVICE-MODEL-INTEGRATION-001.md)
 - [Agence reference architecture 001](architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md)
+- [SETA platform integration roadmap 001](architecture/SETA-PLATFORM-INTEGRATION-ROADMAP-001.md)
+- [TRINE/TRIKA, LLM and vGPU execution plan 001](architecture/TRINE-TRIKA-LLM-AND-VGPU-EXECUTION-PLAN-001.md)
 - [Agence Book-OS 001](architecture/BOOK-OS-001.md)
 - [Tik.red live webcam intelligence 001](architecture/TIK-RED-001.md)
 - [Arithmetic Social Book API 001](architecture/ARITHMETIC-SOCIAL-BOOK-API-001.md)
@@ -62,6 +66,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Skills Registry Contract 001](governance/SKILLS-REGISTRY-CONTRACT-001.md)
 - [SETA VERA Provenance and Preservation Contract 001](governance/SETA-VERA-PROVENANCE-CONTRACT-001.md)
 - [Agence Threat Model 001](governance/THREAT-MODEL-001.md)
+- [SETA platform security and trust plan 001](governance/SETA-PLATFORM-SECURITY-AND-TRUST-PLAN-001.md)
 - [SETA Security Operations and Incident Response 001](governance/SECURITY-OPERATIONS-AND-INCIDENT-RESPONSE-001.md)
 
 ## Developer-agent workforce
