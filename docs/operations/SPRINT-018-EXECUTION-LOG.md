@@ -138,7 +138,7 @@ These are documentation/contract items, not production capability completions.
 - The independent Node test suite passed on commit `7e78c5f5c594541aa4177b9bfe5064781e16147b` before the module was added; CI for the module commit is pending.
 - Updated the docs index and master checklist to distinguish the new reference module from compiler/runtime completion.
 
-## Work block 5 — TRINE/TRIKA schema hardening and hosted regression
+## Work block 7 — TRINE/TRIKA schema hardening and hosted regression
 
 - Added a strict Draft 2020-12 schema and validator for the shared TRINE/TRIKA vector fixture, plus tests for signed balanced-ternary encode/decode round trips, declared vectors, invalid trits, the exact 27-trit signed range, complete K3 tables and unverified-language status.
 - Added `npm run validate:trine-trika` to the aggregate validation command.
@@ -151,7 +151,7 @@ These are documentation/contract items, not production capability completions.
 - TRINE Arithmetic Reference Tests / ID `49441755356` is still IN_PROGRESS on the same commit; GHC/Cabal setup is in progress. No compile/test pass is claimed until it completes.
 - No local project tests were run. The observed test evidence is hosted GitHub Actions only.
 
-## Work block 7 — TRIKA effect analysis and authorization bridge
+## Work block 8 — TRIKA effect analysis and authorization bridge
 
 - Added `src/trika/effect-checker.mjs`, an experimental static call-graph checker that propagates transitive effects to a fixed point, rejects unknown effects/callees, rejects pure functions with effects, requires transitive declarations and verifies effect-to-capability declarations.
 - Added `tests/trika-effect-checker.test.mjs` for pure/effectful functions, transitive propagation, missing capabilities, unknown effects/callees, duplicate declarations and malformed function metadata.
@@ -159,3 +159,13 @@ These are documentation/contract items, not production capability completions.
 - Reused the existing authorization evaluator rather than creating a second competing policy engine. It already checks verified principal evidence, trusted issuer, exact resource and mode scope, validity windows, explicit deny precedence and all-required-capability matching.
 - The bridge contract prohibits model-supplied identity/grant evidence and preserves fail-closed behavior. Runtime revocation checks and actual host-side side-effect enforcement remain open.
 - Updated the docs index and master checklist. New checker and bridge are experimental/proposed and do not certify TRIKA compiler or sandbox maturity.
+
+## Work block 9 — aggregate verification of expanded reference implementations
+
+- On code/test commit `4a7be2483ef7e8eda6c530ce62e4f8c4e5dab4c3`, Task Envelope Tests run #569 / ID `49441919549` completed SUCCESS. The Node test suite reported **197 tests, 197 passed, 0 failed**: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49441919549.
+- Registry and Authorization Tests run #467 / ID `49441919570` completed SUCCESS: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49441919570.
+- Agence Book-OS Validation run #226 / ID `49441919567` completed SUCCESS, including `npm run validate:all`: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49441919567.
+- These runs include the experimental TRINE BigInt arithmetic reference, expanded TRINE/TRIKA tests, TRIKA static effect checker and tests, ATLAS/SF-001 schema validation and the Sprint 018 fixture tests.
+- The Haskell TRINE Arithmetic Reference Tests workflow #12 / ID `49441919507` remains IN_PROGRESS on the same code/test commit while GHC/Cabal setup proceeds. No Haskell compile/test pass is claimed.
+- Subsequent branch changes through this execution-log update are documentation/checklist-only; no source or test files were changed after the successful Node/aggregate runs.
+- No local project tests were run. All pass claims above refer to hosted GitHub Actions only.
