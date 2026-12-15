@@ -29,7 +29,7 @@
 - [ ] Component-level diagrams and sequence diagrams for intake, validation, authorization, dispatch, execution, result, and audit.
 - [x] Initial architecture decision register artifact — `docs/architecture/DECISION-REGISTER-001.md` (decisions remain open).
 - [ ] Runtime/deployment decision record, including explicit alternatives and selection rationale.
-- [ ] Queue, retry, timeout, cancellation, concurrency, and idempotency architecture.
+- [x] Queue, retry, timeout, cancellation, concurrency, and idempotency architecture — `docs/architecture/AGENCE-QUEUE-RETRY-CANCELLATION-001.md` (design contract; runtime implementation remains open).
 - [ ] Failure-mode and dependency map.
 
 **Acceptance:** architecture is internally consistent; each runtime component has inputs, outputs, trust boundary, failure behavior, and evidence requirements.
@@ -40,8 +40,8 @@
 - [x] Task Lifecycle v1 specification — `specs/agence/SETA-TASK-LIFECYCLE-001.md`.
 - [x] Task Envelope JSON Schema and test fixture — `schemas/task-envelope/` and `examples/task-envelope/`.
 - [x] Local validator and lifecycle helper exist — `src/task-envelope/`.
-- [ ] OpenAPI/API surface specification for service endpoints and error responses.
-- [ ] Versioning, compatibility, deprecation, and migration policy for all public contracts.
+- [x] API surface and stable error-response specification — `docs/architecture/AGENCE-API-ERROR-COMPATIBILITY-001.md` (contract proposal; machine-generated OpenAPI and production routes remain open).
+- [x] Initial versioning, compatibility, deprecation, and migration policy — `docs/architecture/AGENCE-API-ERROR-COMPATIBILITY-001.md` (apply per contract; implementation and compatibility CI remain open).
 - [x] Initial operation/capability registry contract — `docs/governance/OPERATION-AND-CAPABILITY-REGISTRY-001.md` (proposal only; no legacy numeric meanings assigned).
 - [x] Draft operation-registry JSON Schema and proposed fixture — `schemas/operation-registry/` and `examples/operation-registry/` (structural checks only; Ajv conformance and negative fixtures open).
 - [ ] Approved task-type catalogue and reviewed numeric compatibility mappings.
@@ -61,7 +61,7 @@
 - [ ] Human approval workflow, approver authority, expiry, and revocation.
 - [ ] Threat model, abuse cases, data classification, privacy, and retention policy.
 - [ ] Audit event schema, integrity/provenance strategy, and access policy.
-- [ ] Incident response and security review checklist.
+- [x] Incident response phases, severity model and readiness checklist — `docs/governance/SECURITY-OPERATIONS-AND-INCIDENT-RESPONSE-001.md` (operational rehearsal and staffed response remain open).
 
 **Acceptance:** no caller-supplied assertion is treated as verified identity or approval; every privileged operation has a traceable policy decision and audit evidence.
 
@@ -86,7 +86,7 @@
 - [ ] Retention, backup, restore, export, deletion, and disaster-recovery procedures.
 - [x] SF-001 persistence qualification plan — `specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md`.
 - [ ] Qualification suite proving write/read integrity, durability, recovery, concurrency, and auditability.
-- [ ] Clear distinction between virtual storage model, local test fixtures, and a verified durable backend.
+- [x] Explicit distinction between synthetic fixtures, virtual resources and verified physical/durable capabilities — `specs/sf-001/SF-001-SYNTHETIC-QUALIFICATION-PROTOCOL-001.md` and `specs/atlas/ATLAS-RESOURCE-ENVELOPE-001.md` (no backend or hardware is certified).
 
 **Acceptance:** persistence is called durable only after repeatable write/read/recovery tests pass against a named backend.
 
@@ -96,7 +96,7 @@
 - [x] TRIKA language baseline is preserved under `specs/trika/`.
 - [x] Initial Haskell balanced-ternary/TAM package and Cabal test suite exist under `trine/`.
 - [ ] GHC/Cabal compile and test evidence.
-- [ ] TRINE/TRIKA interoperability and conformance fixtures.
+- [x] Initial shared TRINE/TRIKA conformance vectors and negative-case plan — `specs/trine/TRINE-TRIKA-CONFORMANCE-PLAN-001.md` and `examples/trine-trika/conformance-vectors-1.0.0.json` (not yet executed by a parser/compiler).
 - [ ] Explicit language/toolchain version and license decision (no license is selected on the user's behalf).
 
 **Acceptance:** language claims are tied to executable conformance tests; uncompiled code is clearly marked unverified.
@@ -339,3 +339,18 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Run tests and hosted CI for the exact implementation commit; record evidence.
 
 **Acceptance:** Sprint 013 remains planned until each implementation and test claim has exact source and verification evidence.
+
+
+## Sprint 018 — platform contracts and checklist advancement
+
+- [x] Sprint 018 40-hour ceiling plan and workstream acceptance gates created — `docs/operations/SPRINT-018-PLAN.md`.
+- [x] Agence API surface, stable error taxonomy, contract versioning and migration rules documented — `docs/architecture/AGENCE-API-ERROR-COMPATIBILITY-001.md`.
+- [x] Queue lifecycle, admission, idempotency, retries, cancellation and ambiguous-outcome semantics documented — `docs/architecture/AGENCE-QUEUE-RETRY-CANCELLATION-001.md`; distributed runtime remains open.
+- [x] Security incident response, severity, evidence preservation and readiness checklist documented — `docs/governance/SECURITY-OPERATIONS-AND-INCIDENT-RESPONSE-001.md`; operational rehearsal remains open.
+- [x] ATLAS bounded virtual resource envelope and simulation/hardware claim boundaries documented — `specs/atlas/ATLAS-RESOURCE-ENVELOPE-001.md`; schema, scheduler and hardware verification remain open.
+- [x] SF-001 synthetic qualification protocol and smoke fixture added — `specs/sf-001/SF-001-SYNTHETIC-QUALIFICATION-PROTOCOL-001.md` and `examples/sf-001/synthetic-qualification-smoke-1.0.0.json`; backend execution and qualification remain open.
+- [x] TRINE/TRIKA shared conformance plan and machine-readable design vectors added — `specs/trine/TRINE-TRIKA-CONFORMANCE-PLAN-001.md` and `examples/trine-trika/conformance-vectors-1.0.0.json`; compiler/parser execution remains open.
+- [ ] Add schemas and automated validators for Sprint 018 ATLAS and SF-001 fixtures; execute the language vectors against a reference implementation.
+- [ ] Add API compatibility, queue transition, cancellation and security negative tests.
+- [ ] Run aggregate validation and relevant hosted workflows for the exact Sprint 018 implementation commit; documentation-only changes are not test evidence.
+- [ ] Complete independent architecture/security review and resolve open design decisions without assuming vendor, identity issuer, database or deployment choices.
