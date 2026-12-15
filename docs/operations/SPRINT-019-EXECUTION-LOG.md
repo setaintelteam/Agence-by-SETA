@@ -19,15 +19,16 @@
 1. Reuse the repository's exact BigInt integer and balanced-ternary reference engine.
 2. Candidate records require an immutable-looking revision string (minimum length); this is a reproducibility guard, not cryptographic proof that the provider revision exists.
 3. Candidate tracks are explicitly limited to base model, model plus arithmetic tools, and model plus independent verifier.
-4. Candidate responses are scored by exact structural equality. Omitted answers count as failures; duplicate and unknown case IDs are rejected.
+4. Candidate responses are scored by exact structural equality. Omitted answers count as failures; duplicate and unknown case IDs are rejected. The suite schema also constrains operand counts and categories by operation.
 5. Reference conformance is separate from model evaluation. The reference run proves the local arithmetic implementation matches the pinned fixture, not that an LLM has been evaluated.
 6. Fixture data is synthetic and contains no user data.
 
 ## Verification status
 
-- Repository branch tree and file integration are to be checked after commits.
+- Required schema, fixture, runner, tests and validator paths were confirmed in the branch tree.
+- Draft PR opened: https://github.com/setaintelteam/Agence-by-SETA/pull/49 (base: Sprint 018 foundation branch).
 - Tests have been authored but have not been executed in this tool session.
-- Hosted CI must be inspected after the final commit. No pass is claimed until a successful run is observed.
+- No workflow run or commit status was returned for the branch at last inspection. CI is pending; no pass is claimed.
 
 ## Carry-forward
 
