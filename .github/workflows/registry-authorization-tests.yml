@@ -16,6 +16,11 @@ on:
       - "scripts/validate-arithmetic-benchmark-suite.mjs"
       - "src/arithmetic/**"
       - "tests/arithmetic/**"
+      - "schemas/arithmetic-benchmark-candidate/**"
+      - "examples/arithmetic-benchmarks/candidate-submission-*.json"
+      - "src/arithmetic/candidate-submission.mjs"
+      - "scripts/validate-arithmetic-candidate.mjs"
+      - "scripts/evaluate-arithmetic-candidate.mjs"
       - "src/providers/huggingface/**"
       - "tests/providers/**"
       - "schemas/huggingface-discovery-result/**"
@@ -55,6 +60,8 @@ jobs:
         run: npm run validate:registry
       - name: Validate arithmetic benchmark suite
         run: npm run validate:arithmetic-benchmarks
+      - name: Validate arithmetic candidate submissions
+        run: npm run validate:arithmetic-candidate
       - name: Validate mission access policy
         run: npm run validate:mission-access
       - name: Validate model and skill catalogs
