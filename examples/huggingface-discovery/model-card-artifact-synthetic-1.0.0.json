@@ -5,8 +5,8 @@
   "source_revision": "0123456789abcdef0123456789abcdef01234567",
   "source_url": "https://huggingface.co/example-org/example-model/raw/0123456789abcdef0123456789abcdef01234567/README.md",
   "content_type": "text/markdown; charset=utf-8",
-  "content_bytes": 41,
-  "content_sha256": "5a1d2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8",
+  "content_bytes": 49,
+  "content_sha256": "196bfd2c9512f64ff011cd767a3bf7750ada41c61e69a02f9cf005651a8a6b3e",
   "observed_at": "2026-12-14T20:00:00.000Z",
   "trust_state": "untrusted_quarantined",
   "content": "# Synthetic example model card. Not a real model."
