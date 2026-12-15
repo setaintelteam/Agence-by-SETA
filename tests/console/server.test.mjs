@@ -161,3 +161,24 @@ test("rejects request bodies larger than 64 KiB", async () => {
   assert.equal(response.status, 413);
   assert.equal(body.error.code, "REQUEST_TOO_LARGE");
 });
+
+
+test("serves the local operator console with restrictive browser security headers", async () => {
+  const response = await get("/console");
+  const html = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type"), /text\/html/);
+  assert.equal(response.headers.get("x-frame-options"), "DENY");
+  assert.match(response.headers.get("content-security-policy"), /default-src 'self'/);
+  assert.match(html, /Local operator console/);
+  assert.match(html, /NOT_DISPATCHED/);
+});
+
+test("serves the console client script from the same origin", async () => {
+  const response = await get("/console/app.js");
+  const script = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type"), /javascript/);
+  assert.match(script, /TEST_ONLY/);
+  assert.match(script, /NOT_DISPATCHED/);
+});
