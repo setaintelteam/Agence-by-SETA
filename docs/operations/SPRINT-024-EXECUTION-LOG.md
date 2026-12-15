@@ -49,15 +49,32 @@ A recent Book-OS validation run also succeeded on a different commit. It must no
 - Updated `console/README.md` with the smoke command and its scope.
 - These changes are committed on the sprint branch. GitHub Actions is running against the updated PR head; no pass is claimed until results complete.
 
+## Verification update — 2026-12-15
+
+The source/test tree at commit `77c7bffcc4a2fff55ee6a9d2304a29d86f15b53b` passed all three hosted workflows:
+
+- [Task Envelope Tests](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49494967526) — success.
+- [Registry and Authorization Tests](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49494967521) — success.
+- [Book-OS, model, skill and core validation](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49494967628) — success; aggregate `npm run validate:all` executed.
+
+The aggregate job log confirms:
+- `console.seta smoke test passed: loopback, health, catalogue, TEST_ONLY intake, replay, lookup, and live-mode denial.`
+- The two new Console negative-path tests passed: APPROVED authorization is rejected in test mode, and request bodies above 64 KiB are rejected.
+- Full Node test suite: 180 passed, 0 failed.
+
+After that verification, the branch received documentation-only release-note/index/log updates. The Console test file was restored to the exact tested blob; the package manifest, smoke script, and Console source remain the same as the verified tree. No unverified additional test change is retained.
+
+A draft release-note artifact now exists at `docs/releases/AGENCE-0.1.0-BETA.1-DRAFT.md`. It explicitly says NOT RELEASED and lists remaining release gates.
+
 ## Execution ledger
 
 | Work package | Status | Evidence / blocker |
 |---|---|---|
 | WP0 baseline and scope | IN PROGRESS | Issue #61 and branch created |
-| WP1 console safety and negative tests | OPEN | Existing 10 HTTP tests reviewed; additional gap analysis required |
-| WP2 quickstart and smoke procedure | IN PROGRESS | README updated; repeatable smoke script added; clean-run evidence pending |
-| WP3 reproducible validation | OPEN | Lockfile/clean install unresolved; exact-SHA CI required |
-| WP4 beta packaging and release review | OPEN | No release tag or publication authorized |
+| WP1 console safety and negative tests | VERIFIED FOR CURRENT LOCAL BETA SCOPE | Hosted aggregate validation passed; TEST_ONLY boundary and 64 KiB body limit negative tests passed |
+| WP2 quickstart and smoke procedure | VERIFIED | README quickstart, curl example, and smoke script added; hosted smoke execution passed |
+| WP3 reproducible validation | PARTIAL | Hosted aggregate validation passed on verified source/test tree; genuine lockfile and clean npm ci remain unresolved |
+| WP4 beta packaging and release review | IN PROGRESS | Draft release notes prepared; licensing/dependency review and human release approval remain open |
 
 ## Decisions and limitations
 
@@ -70,11 +87,10 @@ A recent Book-OS validation run also succeeded on a different commit. It must no
 
 ## Next actions
 
-1. Add missing negative-path tests and/or a deterministic smoke procedure.
-2. Improve the Console quickstart with exact commands and sample request.
-3. Inspect the beta candidate's dependency and lockfile state.
-4. Run focused tests and aggregate validation in CI.
-5. Record exact candidate SHA and workflow results.
-6. Request human review before tagging or publishing beta.1.
+1. Resolve or formally accept the genuine lockfile/clean-install limitation for this preview.
+2. Review dependency and licensing metadata before distribution.
+3. Complete beta limitations, rollback/recovery, and release checklist review.
+4. Obtain maintainer approval for the exact beta scope.
+5. Only then decide whether to publish beta.1 or retain a controlled preview.
 
 No cumulative sprint hours are claimed.
