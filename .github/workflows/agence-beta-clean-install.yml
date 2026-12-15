@@ -5,7 +5,7 @@ on:
     branches:
       - sprint-024/agence-beta-release
       - sprint-025/agence-beta-hardening
-      - sprint-026/agence-integration-beta-finalization
+      - sprint-026/agence-integration-beta-finalization\n      - sprint-027/audit-event-runtime-conformance
     paths:
       - "package.json"
       - "scripts/**"
