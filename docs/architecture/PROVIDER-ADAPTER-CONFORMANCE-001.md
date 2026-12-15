@@ -3,21 +3,29 @@
 **Status:** L3 validator and synthetic conformance tests; no external provider is certified.
 
 ## Scope
-This implementation operationalizes the existing Provider Adapter Contract 001. It validates adapter descriptors, performs deterministic invocation preflight, and checks normalized result consistency. It does not call provider APIs or execute adapter code.
+Operationalizes Provider Adapter Contract 1.0.0. The package validates adapter descriptors, performs deterministic invocation preflight, classifies replay/idempotency outcomes, redacts explicitly supplied secret values from diagnostic structures, and checks normalized result consistency. It does not call provider APIs or execute provider SDK code.
 
 ## Conformance checks
 - Shared JSON Schema validation for descriptor, invocation and result records.
-- Exact adapter ID/version binding.
-- Operation allowlisting and declared execution-mode enforcement.
+- Adapter ID/version binding and operation allowlisting.
+- Declared mode enforcement; simulation support is mandatory.
 - Required capability subset check.
-- Required idempotency-key check.
+- Required idempotency-key check; write-capable descriptors must declare scoped idempotency.
 - Deadline rejection before dispatch.
 - Result task/adapter/version/mode binding and timestamp ordering.
 - Successful results require an output object and no error.
-- An ambiguous outcome must not be automatically retryable; reconcile before retry.
+- An ambiguous result cannot be automatically retried.
+- Duplicate invocation with a matching known prior result reuses that result; mismatched keys are rejected; ambiguous prior outcomes require reconciliation.
+- Explicitly supplied secret strings are redacted recursively from diagnostic values before logging.
+
+## Idempotency boundary
+The replay classifier is a pure decision helper. It does not persist keys, coordinate concurrent workers, reserve a key atomically, or prove that a provider honored idempotency. Those guarantees require a durable, concurrency-safe idempotency store and provider-specific verification.
+
+## Diagnostics boundary
+Redaction only replaces exact secret strings supplied to the function. It cannot discover unknown credentials, protect secrets encoded or transformed in other ways, or replace structured logging allowlists and secret-manager controls. Do not put secrets in task envelopes or diagnostics in the first place.
 
 ## Safety boundary
-The committed fixture is synthetic and read-only, with simulation/test modes only. No credentials, network access, provider SDK, live mode, or external side effect is present. A passing contract test certifies only the fixture and validator behavior, not a real provider, identity system, authorization issuer, timeout enforcement, cancellation delivery, rate limiting, or downstream completion.
+The committed descriptor is synthetic and read-only, with simulation/test modes only. No credentials, network access, provider SDK, live mode, or external side effect is present. Passing tests certify only validator behavior and synthetic contract fixtures—not a real provider, identity system, authorization issuer, timeout enforcement, cancellation delivery, rate limiting, or downstream completion.
 
 ## Remaining adapter certification work
-A real adapter requires separate source review and provider-specific conformance tests for input/output schemas, health checks, timeout/cancellation behavior, rate-limit handling, duplicate invocation, outcome reconciliation, secret redaction, licensing and operational monitoring. Live write adapters require the maturity and approval gates in the base contract.
+A real adapter requires source review and provider-specific tests for input/output schemas, health checks, timeout/cancellation delivery, rate-limit handling, duplicate invocation, outcome reconciliation, log minimization, licensing and monitoring. Live write adapters require the maturity and approval gates in the base contract.
