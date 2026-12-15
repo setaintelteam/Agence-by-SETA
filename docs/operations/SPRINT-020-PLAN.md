@@ -42,7 +42,7 @@ Turn the existing Hugging Face model catalog design into an executable, bounded 
 - [ ] Add model-card artifact intake with bounded size and provenance hash.
 - [ ] Add skill-candidate schema separating observed behavior from inferred capability.
 - [ ] Add dataset/license compatibility review and contamination controls.
-- [ ] Add provider offering/pricing observation schema for free vs metered inference.
+- [x] Add provider offering/pricing observation schema for current free-promotion vs metered inference.
 - [ ] Add candidate-response import path into SAIP-001 benchmark runner.
 - [ ] Run a real, bounded public metadata discovery and archive the dated result.
 
