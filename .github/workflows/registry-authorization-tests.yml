@@ -94,6 +94,8 @@ jobs:
         run: npm run validate:trika-k3
       - name: Validate DECIMA exact decimal arithmetic
         run: npm run validate:decima
+      - name: Validate INTERVA bounded interval arithmetic
+        run: npm run validate:interva
       - name: Validate arithmetic candidate submissions
         run: npm run validate:arithmetic-candidate
       - name: Validate mission access policy
