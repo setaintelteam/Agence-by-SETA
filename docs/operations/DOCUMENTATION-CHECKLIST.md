@@ -440,3 +440,8 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Add mission decision schema and fail-closed evaluator in a separate work block.
 
 **Scope note:** this is a deterministic arithmetic conformance harness. It does not yet query LLM APIs, download models, measure general intelligence, or prove scientific claims. Candidate responses must be supplied as pinned JSON records.
+
+
+- [x] Mission access request schema, synthetic fixture and fail-closed evaluator added — `schemas/mission-access-request/`, `examples/mission-access/`, `src/authorization/mission-access-evaluator.mjs`.
+- [x] Mission access negative tests and validation command added — `tests/authorization/mission-access-evaluator.test.mjs`, `npm run validate:mission-access`.
+- [ ] Hosted CI passes the mission-access and arithmetic benchmark suites on the final Sprint 019 head.
