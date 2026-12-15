@@ -585,5 +585,12 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Implement matrix-vector and matrix-matrix multiplication with shape checks.
 - [x] Add tests, architecture note, npm validation and GitHub Actions wiring.
 - [x] Register AR-VEC as implemented_unverified with DECIMA dependency and evidence.
-- [ ] Obtain hosted CI evidence for VECTRA on current PR head.
+- [x] Hosted CI run 49455698906 passed VECTRA validation and aggregate 276/276 tests; final PR-head rerun remains a merge gate.
 - [ ] Expand to higher-rank tensors, explicit dtype/device metadata and deterministic kernels only after core shape and precision contracts are reviewed.
+
+
+## Sprint 021 VECTRA hosted evidence
+
+- [x] Registry/Authorization run 49455698906 — all Sprint 021 validators passed; 276/276 aggregate tests.
+- [x] Task Envelope run 49455698931 — success.
+- [x] AR-VEC maturity updated to tested with CI evidence.
