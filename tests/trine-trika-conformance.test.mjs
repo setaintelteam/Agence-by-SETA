@@ -89,3 +89,9 @@ test("TRINE/TRIKA schema rejects malformed structure and invalid TAM declaration
   assert.equal(validate({ ...fixture, trine_tam: { ...fixture.trine_tam, word_width_trits: 26 } }), false);
   assert.equal(validate({ ...fixture, trika: { ...fixture.trika, required_unresolved_decisions: ["ownership", "ownership"] } }), false);
 });
+
+test("each balanced-ternary vector has exactly one expected-result form", () => {
+  for (const vector of fixture.balanced_ternary) {
+    assert.equal(Number.isInteger(vector.expected_integer) !== (vector.expected === "REJECT_LEXICAL"), true, vector.id);
+  }
+});
