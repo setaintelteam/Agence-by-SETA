@@ -58,3 +58,13 @@ No tests are claimed passed until the exact branch head has a successful hosted 
 - TRIKA K3 evaluator is a bounded standalone reference implementation. Sprint 018 PR #43 already contains K3 operators inside the experimental TRINE reference module plus TRIKA effect/visibility checkers and a TRINE expression parser. These sibling-branch artifacts must be reconciled before merge; Sprint 021 does not claim those PR #43 files are integrated.
 - CI workflow path filters and explicit steps now include MIR and TRIKA checks. The maturity regression expectation has been corrected after hosted CI exposed that it still expected acceptance without evidence.
 - A successful hosted run on the latest branch head has not yet been observed.
+
+
+## Sprint 021 — DECIMA reference engine block
+
+- Implemented `src/arithmetic/decima.mjs` using BigInt coefficient/scale representation; no JavaScript Number is used for decimal arithmetic.
+- Added strict decimal parsing, exact addition/subtraction/multiplication, comparison, explicit normalization, and division with mandatory target scale and five explicit rounding modes.
+- Added a bounded 18-digit fractional scale and 1,000-digit coefficient budget. Multiplication refuses implicit scale reduction; division uses bounded wider intermediates and explicit rounding.
+- Added tests covering large values beyond JavaScript safe integer range, strict parsing, scale behavior, exact arithmetic, half-even/half-up ties, negative floor/ceiling and divide-by-zero.
+- Added DECIMA architecture note, npm validation command, aggregate validation hook and GitHub Actions step/path filter.
+- This is a numeric primitive, not a currency/ledger system; no financial posting or production integration.
