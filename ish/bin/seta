@@ -1,0 +1,143 @@
+#!/bin/sh
+# AGENCE by SETA — iSH Edition
+# POSIX shell entry point. Read-only by default.
+set -eu
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
+BLUE=''
+RESET=''
+if [ -t 1 ]; then
+  BLUE='\033[1;34m'
+  RESET='\033[0m'
+fi
+
+banner() {
+  printf '%b\n' "$BLUE"
+  cat <<'ART'
+   ╔══════════════════════════════════════════════╗
+   ║                                              ║
+   ║          A G E N C E   by   S E T A          ║
+   ║                                              ║
+   ║              S R E E K   F O R C E S         ║
+   ║                                              ║
+   ║   BOOK OS · ATLAS · CONSOLE · INTELLIGENCE   ║
+   ║                                              ║
+   ╚══════════════════════════════════════════════╝
+ART
+  printf '%b\n' "$RESET"
+}
+
+help_text() {
+  cat <<'HELP'
+AGENCE by SETA — iSH Edition
+
+Usage: seta [command]
+
+  (none)       Show the SETA landing screen
+  help         Show this help
+  status       Show local project/runtime status
+  books        Open the Book OS catalogue index
+  engines      Show the intelligence-engine registry
+  atlas        Show ATLAS integration status
+  console      Show SETA Console integration status
+  arithmetic   Show SETA Arithmetic / TRINE / TRIKA entry points
+  validate     Run npm run validate:all (Node.js 20+ required)
+
+This interface is read-only by default. Remote models and services
+require separately configured, tested adapters and credentials.
+HELP
+}
+
+file_or_note() {
+  label=$1
+  path=$2
+  printf '\n%s\n' "$label"
+  if [ -f "$ROOT/$path" ]; then
+    printf '  %s\n' "$ROOT/$path"
+  else
+    printf '  Not present at expected path: %s\n' "$path"
+  fi
+}
+
+status() {
+  printf 'Edition: iSH portable shell interface\n'
+  printf 'Repository: %s\n' "$ROOT"
+  printf 'Shell: %s\n' "${SHELL:-unknown}"
+  printf 'Architecture: %s\n' "$(uname -m 2>/dev/null || printf unknown)"
+  printf 'OS: %s\n' "$(uname -s 2>/dev/null || printf unknown)"
+  if command -v node >/dev/null 2>&1; then
+    printf 'Node.js: %s\n' "$(node --version)"
+  else
+    printf 'Node.js: not installed (shell interface remains available)\n'
+  fi
+  if command -v npm >/dev/null 2>&1; then
+    printf 'npm: %s\n' "$(npm --version)"
+  else
+    printf 'npm: not installed\n'
+  fi
+  printf '\nRuntime claims: local shell only; no GPU or remote model execution implied.\n'
+}
+
+books() {
+  file_or_note 'BOOK OS — catalogue and architecture' 'docs/architecture/BOOK-CATALOG-ROADMAP-001.md'
+  file_or_note 'Book OS — core architecture' 'docs/architecture/BOOK-OS-001.md'
+  file_or_note 'Book OS — documentation index' 'docs/README.md'
+}
+
+engines() {
+  file_or_note 'Intelligence engine inventory' 'ish/config/engines.json'
+  file_or_note 'Provider adapter contract' 'docs/architecture/PROVIDER-ADAPTER-CONTRACT-001.md'
+  file_or_note 'Free and on-device model integration' 'docs/architecture/FREE-AND-ON-DEVICE-MODEL-INTEGRATION-001.md'
+  printf '\nRegistry entries describe intended integration points; they do not imply live provider connections.\n'
+}
+
+atlas() {
+  file_or_note 'ATLAS / Agence architecture' 'docs/architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md'
+  file_or_note 'Simulation and virtual allocation specification' 'specs/sreek-os/SETA-VH-001.md'
+  printf '\nATLAS status: inspect source and evidence before treating any service as operational.\n'
+}
+
+console() {
+  file_or_note 'SETA Console documentation' 'console/README.md'
+  if [ -f "$ROOT/src/console/start.mjs" ]; then
+    printf 'Local Console source: present. Start separately with: cd "%s" && npm run console:dev\n' "$ROOT"
+  else
+    printf 'Local Console source: not found at expected entry point.\n'
+  fi
+  printf 'No hosted Console endpoint is assumed.\n'
+}
+
+arithmetic() {
+  file_or_note 'TRINE language baseline' 'specs/trine/README.md'
+  file_or_note 'TRIKA language baseline' 'specs/trika/README.md'
+  file_or_note 'Balanced-ternary reference engine' 'examples/balanced-ternary/README.md'
+  file_or_note 'Arithmetic book series' 'docs/architecture/ARITHMETIC-BOOK-SERIES-001.md'
+}
+
+validate() {
+  if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
+    printf 'Validation needs Node.js 20+ and npm.\n' >&2
+    exit 2
+  fi
+  major=$(node -p 'Number(process.versions.node.split(".")[0])')
+  if [ "$major" -lt 20 ]; then
+    printf 'Node.js 20+ required; found %s.\n' "$(node --version)" >&2
+    exit 2
+  fi
+  cd "$ROOT"
+  npm run validate:all
+}
+
+banner
+case "${1:-}" in
+  '') help_text ;;
+  help|-h|--help) help_text ;;
+  status) status ;;
+  books) books ;;
+  engines) engines ;;
+  atlas) atlas ;;
+  console) console ;;
+  arithmetic) arithmetic ;;
+  validate) validate ;;
+  *) printf 'Unknown command: %s\n\n' "$1" >&2; help_text; exit 2 ;;
+esac
