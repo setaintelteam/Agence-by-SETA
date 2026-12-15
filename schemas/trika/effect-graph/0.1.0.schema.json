@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.invalid/schemas/trika/effect-graph/0.1.0",
+  "title": "TRIKA Effect Graph 0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "fixture_id",
+    "status",
+    "functions",
+    "effect_to_capability"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "fixture_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "status": {
+      "const": "synthetic_test_only"
+    },
+    "functions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "purity",
+          "effects",
+          "calls",
+          "capabilities"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+          },
+          "purity": {
+            "enum": [
+              "pure",
+              "effectful"
+            ]
+          },
+          "effects": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "state.read",
+                "state.write",
+                "storage.read",
+                "storage.write",
+                "network.connect",
+                "network.send",
+                "clock.read",
+                "random.read",
+                "model.infer",
+                "compute.allocate",
+                "process.spawn",
+                "secret.use",
+                "identity.assert"
+              ]
+            }
+          },
+          "calls": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            }
+          },
+          "capabilities": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9._-]*$"
+            }
+          }
+        }
+      }
+    },
+    "effect_to_capability": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "state.read",
+          "state.write",
+          "storage.read",
+          "storage.write",
+          "network.connect",
+          "network.send",
+          "clock.read",
+          "random.read",
+          "model.infer",
+          "compute.allocate",
+          "process.spawn",
+          "secret.use",
+          "identity.assert"
+        ]
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9._-]*$"
+      }
+    }
+  }
+}
