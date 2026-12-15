@@ -150,3 +150,12 @@ These are documentation/contract items, not production capability completions.
 - The Book-OS run completed the aggregate `npm run validate:all` step successfully. The test and registry workflows also completed successfully.
 - TRINE Arithmetic Reference Tests / ID `49441755356` is still IN_PROGRESS on the same commit; GHC/Cabal setup is in progress. No compile/test pass is claimed until it completes.
 - No local project tests were run. The observed test evidence is hosted GitHub Actions only.
+
+## Work block 7 — TRIKA effect analysis and authorization bridge
+
+- Added `src/trika/effect-checker.mjs`, an experimental static call-graph checker that propagates transitive effects to a fixed point, rejects unknown effects/callees, rejects pure functions with effects, requires transitive declarations and verifies effect-to-capability declarations.
+- Added `tests/trika-effect-checker.test.mjs` for pure/effectful functions, transitive propagation, missing capabilities, unknown effects/callees, duplicate declarations and malformed function metadata.
+- Added `specs/trika/TRIKA-003-HOST-CAPABILITY-BRIDGE.md` mapping the proposed TRIKA effect model to the repository's existing `evaluateCapabilityRequest` and decision-record validator. It explicitly separates static analysis, authoritative authorization and host-side runtime enforcement.
+- Reused the existing authorization evaluator rather than creating a second competing policy engine. It already checks verified principal evidence, trusted issuer, exact resource and mode scope, validity windows, explicit deny precedence and all-required-capability matching.
+- The bridge contract prohibits model-supplied identity/grant evidence and preserves fail-closed behavior. Runtime revocation checks and actual host-side side-effect enforcement remain open.
+- Updated the docs index and master checklist. New checker and bridge are experimental/proposed and do not certify TRIKA compiler or sandbox maturity.
