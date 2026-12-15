@@ -21,7 +21,7 @@ test("VECTRA vector addition and dot product are exact DECIMA operations", () =>
   const a = vector([d("1.2"), d("2.3")]);
   const b = vector([d("3.4"), d("4.5")]);
   assert.deepEqual(values(addVectors(a, b)), ["4.6", "6.8"]);
-  assert.equal(f(dotProduct(a, b)), "14.49");
+  assert.equal(f(dotProduct(a, b)), "14.43");
 });
 
 test("VECTRA scalar multiplication preserves exact decimal scale", () => {
