@@ -26,7 +26,7 @@ Inventory the arithmetic domains needed by SETA LLMs, scientific books, simulati
 | AR-PROB | Probability/statistics | Distributions, estimators, sampling and statistical summaries | Proposed |
 | AR-CALC | Calculus/differential | Differentiation, integration and numerical ODE/PDE solvers | Proposed |
 | AR-OPT | Optimization | Constraints, objective functions and optimization algorithms | Proposed |
-| AR-MOD | Modular/number theory | Modular arithmetic, gcd, congruences and finite domains | Proposed |
+| AR-MOD | Modular/number theory | Modular arithmetic, gcd, congruences and finite domains | Implemented reference; hosted tests pending |
 | AR-GEO | Geometry/spatial | Coordinate geometry, transformations and geometric predicates | Proposed |
 | AR-PROOF | Proof/verification | Invariants and independently checked formal proofs | Lean pilot on separate Sprint 008 PR #27 |
 | AR-CHECK | Independent recalculation | Cross-engine recomputation and discrepancy reporting | Proposed |
