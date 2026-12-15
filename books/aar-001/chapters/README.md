@@ -10,6 +10,8 @@ Numeric conventions, units, precision and reference vectors.
 
 ## Contents
 
+0. [Chapter 01 — The Arithmetic Engine: Purpose, Scope and Contract](01-arithmetic-engine-purpose.md) — draft.
+
 1. Number systems
 2. Units and dimensional analysis
 3. Precision, rounding and overflow
