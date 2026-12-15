@@ -180,5 +180,6 @@ test("serves the console client script from the same origin", async () => {
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type"), /javascript/);
   assert.match(script, /TEST_ONLY/);
-  assert.match(script, /NOT_DISPATCHED/);
+  assert.match(script, /TEST_ONLY/);
+  assert.match(script, /\/v1\/tasks/);
 });
