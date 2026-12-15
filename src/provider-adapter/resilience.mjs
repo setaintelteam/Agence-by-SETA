@@ -63,3 +63,37 @@ export function checkAdapterVersionCompatibility({ actual, minimum, maximum = nu
   if (policy==="same-major" && a[0]!==min[0]) return { compatible:false,reason:"major_version_mismatch" };
   return { compatible:true,reason:"compatible" };
 }
+
+
+/**
+ * Deadline-aware retry classification. This is a pure decision function:
+ * it never sleeps, dispatches a retry, or sends a cancellation signal.
+ * now_ms/deadline_ms and retry_delay_ms are caller-supplied monotonic-clock
+ * values in the same unit (milliseconds).
+ */
+export function classifyProviderRetryWithinDeadline({
+  normalizedError, attempt = 1, maxAttempts = 3, idempotencyGuaranteed = false,
+  now_ms, deadline_ms, retry_delay_ms, cancellation_state = "not_requested"
+}) {
+  if (!Number.isFinite(now_ms) || !Number.isFinite(deadline_ms) || deadline_ms <= now_ms)
+    return { action: "do_not_retry", reason: "invalid_or_expired_deadline" };
+  if (!["not_requested", "unsupported", "requested", "pending", "acknowledged"].includes(cancellation_state))
+    return { action: "do_not_retry", reason: "invalid_cancellation_state" };
+  if (["requested", "pending", "acknowledged"].includes(cancellation_state))
+    return { action: "do_not_retry", reason: cancellation_state === "acknowledged"
+      ? "cancellation_acknowledged" : "cancellation_in_progress" };
+
+  const base = classifyProviderRetry({ normalizedError, attempt, maxAttempts, idempotencyGuaranteed });
+  if (base.action === "do_not_retry" || base.action === "defer_for_reconciliation") return base;
+
+  const delay = base.action === "retry_after_delay" ? base.delay_ms : retry_delay_ms;
+  if (!Number.isFinite(delay) || !Number.isInteger(delay) || delay < 0)
+    return { action: "do_not_retry", reason: "retry_delay_unavailable" };
+  const remaining = deadline_ms - now_ms;
+  if (delay >= remaining)
+    return { action: "do_not_retry", reason: "retry_delay_exceeds_remaining_deadline",
+      remaining_deadline_ms: remaining, delay_ms: delay };
+
+  return { ...base, delay_ms: delay, remaining_deadline_ms: remaining,
+    deadline_checked: true, cancellation_state };
+}
