@@ -1,6 +1,6 @@
 # Persistent Task Execution and Recovery 001
 
-**Status:** Sprint 010 local implementation candidate; Sprint 015 fault-injection tests added, hosted verification pending.  
+**Status:** Sprint 010 local implementation candidate; Sprint 015 fault-injection tests added and hosted Book-OS Validation passed on PR head `6cd511d27015467b8f008b0278ec2f69b41550f0` ([run #187](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49417589592)).  
 **Posture:** offline, single-process, local filesystem, test-only. No new service or paid infrastructure.
 
 ## Checkpoint model
