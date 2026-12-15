@@ -11,6 +11,8 @@
 - Confirmed loopback-only binding, production-mode refusal, 64 KiB request-body ceiling, TEST_ONLY-only task intake, ephemeral memory, and no external dispatch.
 - Added `openapi/console-v1.openapi.json`.
 - Added `docs/architecture/CONSOLE-API-CONTRACT-001.md`.
+- Added `src/console/openapi-contract.mjs`, `scripts/validate-console-openapi.mjs`, and `tests/console-openapi.test.mjs`.
+- Added `npm run validate:console-openapi` and wired it into `validate:all`.
 - No application source or dependency changes.
 
 ## Pull request
