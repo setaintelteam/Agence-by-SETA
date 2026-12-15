@@ -89,3 +89,14 @@ test("rejects reused acceptance receipt IDs and excludes them from accepted tota
   assert.ok(result.errors.some((error) => error.includes("duplicate acceptance receipt_id")));
   assert.equal(summarizeRegistry(registry).accepted, 0);
 });
+
+test("does not count accepted records without a receipt identifier", () => {
+  const task = acceptedTask();
+  delete task.acceptance_receipt.receipt_id;
+  const registry = { schema_version: "1.0.0", registry_id: "sf-master-001", tasks: [task] };
+  assert.equal(verifyAcceptanceReceipt(task).valid, false);
+  const summary = summarizeRegistry(registry);
+  assert.equal(summary.counts.ACCEPTED, 1);
+  assert.equal(summary.accepted, 0);
+  assert.equal(summary.reconciliation_valid, false);
+});
