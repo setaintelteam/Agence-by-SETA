@@ -178,3 +178,12 @@ These are documentation/contract items, not production capability completions.
 - Expanded tests for precedence, parentheses, unary operators, division semantics, malformed literals, unterminated literals, trailing tokens and divide-by-zero.
 - This is a parser/evaluator for one expression subset only. It is not a full language parser, type checker, compiler, IR lowering or TAM virtual machine.
 - Updated documentation index and master checklist to record the limited maturity boundary.
+## Hosted verification checkpoint — TRINE/TRIKA reference and parser subset
+
+- GitHub Actions workflow: **Agence Book-OS Validation**, run #49442078569.
+- Tested commit: `d3dac96f970688516bcbc352be29f370edca8021`.
+- Result: **SUCCESS**. Aggregate `npm run validate:all` completed, and Node's test runner reported 199 tests passed, 0 failed.
+- The 199-test suite included the strict TRINE/TRIKA fixture schema, BigInt balanced-ternary/TAM/K3 reference tests, TRINE expression parser tests, and TRIKA static effect-checker tests present on that commit.
+- Run URL: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49442078569.
+- This verifies the JavaScript reference modules and test suite on the tested commit only. It does not certify a full TRINE/TRIKA compiler, TAM VM, sandbox or production runtime.
+- The separate GHC/Cabal workflow is still pending; no Haskell compilation claim is made in this checkpoint.
