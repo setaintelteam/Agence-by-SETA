@@ -6,6 +6,10 @@ const schema = JSON.parse(readFileSync(new URL("../../schemas/provider-adapter/1
 const ajv = new Ajv2020({ allErrors: true, strict: true });
 addFormats(ajv, { mode: "full" });
 const validateContract = ajv.compile(schema);
+const inputSchema = JSON.parse(readFileSync(new URL("../../schemas/provider-adapter/reference-lookup-input/1.0.0.schema.json", import.meta.url), "utf8"));
+const outputSchema = JSON.parse(readFileSync(new URL("../../schemas/provider-adapter/reference-lookup-output/1.0.0.schema.json", import.meta.url), "utf8"));
+const validateReferenceInputSchema = ajv.compile(inputSchema);
+const validateReferenceOutputSchema = ajv.compile(outputSchema);
 
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -18,6 +22,16 @@ function schemaErrors(value) {
     path: error.instancePath,
     message: error.message ?? "Contract schema validation failed."
   }));
+}
+
+export function validateReferenceLookupInput(value) {
+  const valid = validateReferenceInputSchema(value);
+  return { valid: Boolean(valid), errors: valid ? [] : (validateReferenceInputSchema.errors ?? []).map((e) => ({ path: e.instancePath, message: e.message ?? "Invalid reference input." })) };
+}
+
+export function validateReferenceLookupOutput(value) {
+  const valid = validateReferenceOutputSchema(value);
+  return { valid: Boolean(valid), errors: valid ? [] : (validateReferenceOutputSchema.errors ?? []).map((e) => ({ path: e.instancePath, message: e.message ?? "Invalid reference output." })) };
 }
 
 export function validateProviderAdapterContract(value) {
