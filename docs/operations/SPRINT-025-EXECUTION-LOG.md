@@ -3,7 +3,7 @@
 **Date:** 2026-12-15  
 **Branch:** `sprint-025/agence-beta-hardening`  
 **Tracking:** [Issue #63](https://github.com/setaintelteam/Agence-by-SETA/issues/63)  
-**Status:** Active; baseline synchronized and two additional Console regression tests committed. Sprint 025 exact-candidate clean-install and aggregate validation passed on `6fcc1b5a4f0d52ee3d025d1e8266d92e3af3aca9` in run [#49502098892](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49502098892). Node.js 22, clean `npm ci`, `npm run validate:all`, Console smoke test, and all 186 Node tests passed. The exact-candidate run is the authoritative verification record.
+**Status:** Active; baseline synchronized and four additional Console regression tests committed. Sprint 025 exact-candidate clean-install and aggregate validation passed on `6fcc1b5a4f0d52ee3d025d1e8266d92e3af3aca9` in run [#49502098892](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49502098892). Node.js 22, clean `npm ci`, `npm run validate:all`, Console smoke test, and all 186 Node tests passed. The exact-candidate run is the authoritative verification record.
 
 ## Kickoff baseline
 
@@ -46,7 +46,7 @@
 | WP0 baseline and change control | COMPLETE | Issue #63 and branch created from exact SHA |
 | WP1 browser operator workflow | VERIFIED FOR LOCAL PREVIEW | UI/server/security review completed; duplicate-ID, 405, safe-DOM, cache, and referrer tests included; Console smoke test passed on exact candidate `6fcc1b5` in run #49502098892 |
 | WP2 exact-SHA validation | VERIFIED | `npm run validate:all` passed on exact candidate `6fcc1b5`; 186 tests passed, 0 failed; smoke test passed; run #49502098892 |
-| WP3 clean-install reproducibility | VERIFIED ON SPRINT 024 BASELINE; SPRINT 025 RECHECK PENDING | Node.js 22; genuine lockfile generation, clean `npm ci`, and aggregate validation succeeded in run #49501218452 on commit `ecb569fbf572c8bc2eca937706ff3ad0f6e7d0e4`; lockfile committed at `d4a6b37045b9a6fd32df783041a5170c5afc2a79`. Sprint 025 branch-specific workflow is now configured.
+| WP3 clean-install reproducibility | VERIFIED ON EXACT SPRINT 025 CODE CANDIDATE | Node.js 22; `npm ci --ignore-scripts --no-audit --no-fund` and aggregate validation passed on `6fcc1b5` in run #49502098892; the lockfile was already current.
 | WP4 release governance | PARTIAL / RELEASE BLOCKED | Rollback/recovery guide added and release notes updated. Repository metadata has no declared license and no root `LICENSE` file; redistribution remains blocked pending owner license/IP decision. Human release approval remains outstanding. |
 
 ## Next actions
