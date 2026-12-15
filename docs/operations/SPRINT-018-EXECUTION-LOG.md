@@ -207,3 +207,9 @@ These are documentation/contract items, not production capability completions.
 - The integrated scope now explicitly covers Agence, ATLAS, Console, SF-001, model lifecycle, training versus inference compute profiles, virtual resource scheduling, scientific R&D missions and security/trust dependencies.
 - Indexed the documents in `docs/README.md` and linked the expansion crosswalk from the master documentation checklist.
 - These documents are planning artifacts; they do not represent completed model hosting, distributed GPU scheduling, production identity, durable storage, or validated scientific outcomes.
+## Work block 10 — vGPU and VRAM resource-boundary tests
+
+- Extended `seta-vh/test/Main.hs` with explicit negative vGPU/VRAM rejection, over-capacity virtual GPU count rejection, over-capacity VRAM rejection, exact-capacity reservation and release/reconciliation assertions.
+- The tests exercise existing six-dimensional virtual resource accounting (vCPU, RAM, vGPU count, vRAM, storage and network) without asserting physical device allocation.
+- Extended `.github/workflows/trine-arithmetic-tests.yml` so the same ephemeral GHC/Cabal runner also builds and tests the SETA-VH package using its local Cabal project with the TRINE dependency.
+- The exact updated Haskell workflow run is pending; no Haskell build/test pass is claimed yet.
