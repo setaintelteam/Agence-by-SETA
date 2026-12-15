@@ -1,0 +1,73 @@
+{
+  "concepts": [
+    {
+      "schema_version": "1.0.0",
+      "concept_id": "sec-agence-research-operations-001",
+      "title": "Agence Research Operations: evidence-first research workflow infrastructure",
+      "workstream": "AGENCE_RESEARCH_OPERATIONS",
+      "status": "PROPOSED",
+      "objective": "Develop a software-only workflow for small research teams to organize literature sources, structured tasks, review decisions, reproducibility evidence, and proposal artifacts with clear human approval boundaries.",
+      "scope": {
+        "research_mode": "SOFTWARE_ONLY",
+        "included": ["Versioned research task and evidence records", "Read-only source intake and reviewer handoffs", "Deterministic validation of structured records"],
+        "excluded": ["Autonomous external communications or submissions", "Unreviewed execution of code or consequential actions", "Paid infrastructure or production deployment"]
+      },
+      "deliverables": ["Requirements and threat-model update", "Synthetic demonstration dataset", "Reproducible validation and evaluation report"],
+      "methods": ["Define user workflows and acceptance tests", "Implement offline schemas and deterministic validators", "Evaluate provenance completeness and reviewer workload using synthetic cases"],
+      "data_policy": { "data_classes": ["PUBLIC", "SYNTHETIC"], "personal_data": "NONE", "provenance_required": true, "retention": "Retain synthetic fixtures in repository; no personal data collection in this concept." },
+      "ethics_review": "NOT_APPLICABLE_SOFTWARE_ONLY",
+      "partner_ids": [],
+      "owner": "SETA research operations",
+      "budget_status": "NO_SPEND_AUTHORIZED",
+      "evidence_requirements": ["Schema and negative-test results", "Threat model and permission matrix", "Reviewer evaluation with documented limitations"],
+      "next_gate": "Complete architecture review and obtain an independent software/security reviewer before any pilot.",
+      "limitations": ["Proposal only; no deployed agent workforce, customer commitment, grant award, or production service is asserted."]
+    },
+    {
+      "schema_version": "1.0.0",
+      "concept_id": "sec-vitalistics-methods-001",
+      "title": "Vitalistics: reproducible methods for public aging and longevity data",
+      "workstream": "VITALISTICS_METHODS",
+      "status": "PROPOSED",
+      "objective": "Create transparent computational methods for describing and comparing public, de-identified aging and longevity datasets, with explicit uncertainty, provenance, and limits on interpretation.",
+      "scope": {
+        "research_mode": "PUBLIC_DATA_ANALYSIS",
+        "included": ["Public aggregate datasets and published methods", "Data dictionaries, quality checks, and reproducible descriptive analyses", "Independent domain review and uncertainty reporting"],
+        "excluded": ["Patient-specific inference or clinical recommendations", "Human or animal experimentation", "Treatment, peptide, or intervention efficacy claims"]
+      },
+      "deliverables": ["Dataset inclusion and licensing protocol", "Reproducible descriptive-analysis notebook specification", "Methods and limitations report"],
+      "methods": ["Inventory public sources and licenses", "Assess missingness, cohort definitions, and measurement comparability", "Publish descriptive results with uncertainty and independent review"],
+      "data_policy": { "data_classes": ["PUBLIC", "SYNTHETIC"], "personal_data": "NONE", "provenance_required": true, "retention": "Use only approved public aggregate or synthetic data; retain source/license metadata." },
+      "ethics_review": "NOT_APPLICABLE_SOFTWARE_ONLY",
+      "partner_ids": [],
+      "owner": "SETA Vitalistics workstream",
+      "budget_status": "NO_SPEND_AUTHORIZED",
+      "evidence_requirements": ["Source and license register", "Reproducible analysis tests", "Independent methods review", "Explicit non-clinical interpretation statement"],
+      "next_gate": "Secure a qualified aging-science methods reviewer and confirm dataset licenses before analysis begins.",
+      "limitations": ["Not a clinical study, diagnostic tool, treatment evaluation, or evidence of extended human lifespan."]
+    },
+    {
+      "schema_version": "1.0.0",
+      "concept_id": "sec-space-earth-observation-001",
+      "title": "Space and Earth Observation: open-data analytics demonstrator",
+      "workstream": "SPACE_EARTH_OBSERVATION",
+      "status": "PROPOSED",
+      "objective": "Build a reproducible software demonstrator that analyzes selected open Earth-observation or astronomy datasets and records data lineage, processing assumptions, and uncertainty.",
+      "scope": {
+        "research_mode": "PUBLIC_DATA_ANALYSIS",
+        "included": ["Publicly accessible datasets with documented licenses", "Offline or bounded analysis pipelines", "Reproducibility and quality metrics"],
+        "excluded": ["Flight hardware, spacecraft command, instrument control, and safety-critical operations", "Restricted or export-controlled data without authorization", "Claims of validated operational mission capability"]
+      },
+      "deliverables": ["Dataset and license decision record", "Reproducible baseline pipeline", "Data-quality and uncertainty report"],
+      "methods": ["Select one open dataset and document its provenance", "Define a bounded analytical question", "Build and test a deterministic processing baseline"],
+      "data_policy": { "data_classes": ["PUBLIC", "SYNTHETIC"], "personal_data": "NONE", "provenance_required": true, "retention": "Store only permitted public samples or references and their license metadata." },
+      "ethics_review": "NOT_APPLICABLE_SOFTWARE_ONLY",
+      "partner_ids": [],
+      "owner": "SETA space and Earth-observation workstream",
+      "budget_status": "NO_SPEND_AUTHORIZED",
+      "evidence_requirements": ["Dataset provenance and license record", "Reproducible processing tests", "Independent domain review", "Known limitations and uncertainty report"],
+      "next_gate": "Choose one open dataset and obtain domain review before claiming scientific findings.",
+      "limitations": ["Software demonstrator only; no instrument, satellite, flight, or operational system integration."]
+    }
+  ]
+}
