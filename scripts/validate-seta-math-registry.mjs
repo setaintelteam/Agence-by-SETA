@@ -23,6 +23,7 @@ export function validateMathRegistry(value) {
     if (systemIds.has(item.id)) errors.push(`duplicate arithmetic system id: ${item.id}`);
     systemIds.add(item.id);
   }
+  for (const id of languageIds) if (systemIds.has(id)) errors.push(`identifier is shared by language and arithmetic system: ${id}`);
   const known = new Set([...languageIds, ...systemIds]);
   for (const item of value?.languages ?? []) {
     for (const dependency of item.depends_on ?? []) if (!known.has(dependency)) errors.push(`${item.id}: unresolved dependency ${dependency}`);
