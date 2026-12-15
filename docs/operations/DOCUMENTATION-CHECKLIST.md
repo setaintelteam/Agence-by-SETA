@@ -557,6 +557,14 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Implement interval division with outward rounding and zero-containing denominator rejection.
 - [x] Add interval tests, architecture note, npm validation and CI wiring.
 - [x] Update registry maturity and dependency metadata for AR-DEC and AR-INTV.
-- [ ] Obtain hosted CI evidence for INTERVA on the current PR head.
+- [x] Hosted CI verified INTERVA arithmetic and 269 aggregate tests passed; final PR-head rerun remains a merge gate.
 - [ ] Extend INTERVA with exact rational endpoints after RATIO branch reconciliation.
 - [ ] Add uncertainty/provenance envelope for scientific quantities without conflating intervals with probabilities.
+
+
+## Sprint 021 hosted evidence — 2026-12-15
+
+- [x] Registry/Authorization workflow run 49455106252 — all Sprint 021 validation steps passed; aggregate Node suite 269/269.
+- [x] Task Envelope workflow run 49455106340 — success.
+- [x] AR-DEC and AR-INTV maturity recorded as tested with hosted evidence.
+- [ ] Re-run checks on final PR head after registry maturity assertion update and documentation changes.
