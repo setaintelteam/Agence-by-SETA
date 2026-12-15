@@ -509,3 +509,15 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Implement TRINE parser/typed expression evaluator and conformance suite.
 - [ ] Implement explicit MIR conversion matrix and round-trip tests.
 
+
+
+## Sprint 021 continuation — MIR conversion policy and TRINE/TRIKA reconciliation
+
+- [x] Define exact-only, conditional, approximation-only and unsupported conversion classes.
+- [x] Enforce an explicit source/destination pair matrix in the MIR request validator.
+- [x] Add tests for exact, conditional, approximate and unsupported conversion pairs.
+- [x] Document money/scientific unit precision constraints and value-level engine obligations.
+- [x] Record reconciliation dependency with existing Sprint 018 TRINE/TRIKA code in PR #43.
+- [ ] Obtain successful CI on latest Sprint 021 branch head.
+- [ ] Reconcile TRIKA K3 standalone evaluator with existing TRINE K3 reference and adopt one canonical implementation.
+- [ ] Integrate TRINE parser and fix<18,9> reference after PR #43 integration; do not duplicate their source files.
