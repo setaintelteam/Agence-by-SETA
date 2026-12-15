@@ -1,0 +1,122 @@
+{
+  "fixture_version": "1.0.0",
+  "book_id": "aar-013",
+  "notation": {
+    "negative_one": "T",
+    "zero": "0",
+    "positive_one": "1"
+  },
+  "division_convention": "truncation_toward_zero",
+  "conversions": [
+    {
+      "decimal": "-27",
+      "balanced": "T000"
+    },
+    {
+      "decimal": "-8",
+      "balanced": "T01"
+    },
+    {
+      "decimal": "-1",
+      "balanced": "T"
+    },
+    {
+      "decimal": "0",
+      "balanced": "0"
+    },
+    {
+      "decimal": "1",
+      "balanced": "1"
+    },
+    {
+      "decimal": "2",
+      "balanced": "1T"
+    },
+    {
+      "decimal": "4",
+      "balanced": "11"
+    },
+    {
+      "decimal": "5",
+      "balanced": "1TT"
+    },
+    {
+      "decimal": "8",
+      "balanced": "10T"
+    },
+    {
+      "decimal": "27",
+      "balanced": "1000"
+    }
+  ],
+  "multiplication": [
+    {
+      "left": "1T",
+      "right": "11",
+      "result": "10T"
+    },
+    {
+      "left": "1TT",
+      "right": "1T",
+      "result": "101"
+    },
+    {
+      "left": "10T",
+      "right": "11",
+      "result": "11TT"
+    }
+  ],
+  "division": [
+    {
+      "dividend": "100",
+      "divisor": "11",
+      "quotient": "1T",
+      "remainder": "1"
+    },
+    {
+      "dividend": "T01",
+      "divisor": "11",
+      "quotient": "T1",
+      "remainder": "0"
+    },
+    {
+      "dividend": "100",
+      "divisor": "T1",
+      "quotient": "TT",
+      "remainder": "1"
+    },
+    {
+      "dividend": "T01",
+      "divisor": "1T",
+      "quotient": "T1",
+      "remainder": "T"
+    }
+  ],
+  "fixed_width": [
+    {
+      "width": 1,
+      "minimum": "-1",
+      "maximum": "1"
+    },
+    {
+      "width": 2,
+      "minimum": "-4",
+      "maximum": "4"
+    },
+    {
+      "width": 3,
+      "minimum": "-13",
+      "maximum": "13"
+    },
+    {
+      "width": 4,
+      "minimum": "-40",
+      "maximum": "40"
+    },
+    {
+      "width": 5,
+      "minimum": "-121",
+      "maximum": "121"
+    }
+  ]
+}
