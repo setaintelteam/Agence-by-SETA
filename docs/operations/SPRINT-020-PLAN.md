@@ -39,8 +39,8 @@ Turn the existing Hugging Face model catalog design into an executable, bounded 
 - [ ] Obtain passing hosted CI evidence for the final branch head.
 
 ### S20-D — Model learning/evaluation intake
-- [ ] Add model-card artifact intake with bounded size and provenance hash.
-- [ ] Add skill-candidate schema separating observed behavior from inferred capability.
+- [x] Add revision-pinned, bounded model-card artifact intake with SHA-256 provenance hash and quarantine status.
+- [x] Add skill-candidate schema separating publisher claims, reproduced observations and independently verified behavior.
 - [ ] Add dataset/license compatibility review and contamination controls.
 - [x] Add provider offering/pricing observation schema for current free-promotion vs metered inference.
 - [x] Add versioned candidate-response submission schema, synthetic fixture, semantic timestamp validation and evaluation CLI.
