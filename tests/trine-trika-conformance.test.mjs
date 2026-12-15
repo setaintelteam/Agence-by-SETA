@@ -2,6 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import Ajv2020 from "ajv/dist/2020.js";
+import {
+  TAM_MAX, TAM_MIN, encodeBalancedTernary, decodeBalancedTernary,
+  toTAMWord, fromTAMWord, tamAdd, tamMultiply,
+  k3And, k3Or, k3Not, divideInteger
+} from "../src/trine/proposed-reference.mjs";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const fixture = readJson("../examples/trine-trika/conformance-vectors-1.0.0.json");
@@ -94,4 +99,47 @@ test("each balanced-ternary vector has exactly one expected-result form", () => 
   for (const vector of fixture.balanced_ternary) {
     assert.equal(Number.isInteger(vector.expected_integer) !== (vector.expected === "REJECT_LEXICAL"), true, vector.id);
   }
+});
+
+test("experimental TRINE module round-trips signed integers using bigint", () => {
+  for (let value = -10000n; value <= 10000n; value += 1n) {
+    assert.equal(decodeBalancedTernary(encodeBalancedTernary(value)), value);
+  }
+  assert.equal(encodeBalancedTernary(0n), "0");
+  assert.throws(() => decodeBalancedTernary("00"), /leading zero/);
+  assert.throws(() => decodeBalancedTernary("x"), /invalid/);
+  assert.throws(() => encodeBalancedTernary(1), /bigint/);
+});
+
+test("experimental TRINE TAM words enforce exact 27-trit signed range", () => {
+  assert.equal(TAM_MAX, 3812798742493n);
+  assert.equal(TAM_MIN, -3812798742493n);
+  assert.equal(fromTAMWord(toTAMWord(TAM_MAX)), TAM_MAX);
+  assert.equal(fromTAMWord(toTAMWord(TAM_MIN)), TAM_MIN);
+  assert.equal(toTAMWord(0n).length, 27);
+  assert.throws(() => toTAMWord(TAM_MAX + 1n), /overflow/);
+  assert.throws(() => toTAMWord(TAM_MIN - 1n), /overflow/);
+  assert.throws(() => fromTAMWord("0"), /exactly 27/);
+  assert.throws(() => tamAdd(toTAMWord(TAM_MAX), toTAMWord(1n)), /overflow/);
+  assert.equal(fromTAMWord(tamAdd(toTAMWord(4n), toTAMWord(-7n))), -3n);
+  assert.equal(fromTAMWord(tamMultiply(toTAMWord(-6n), toTAMWord(7n))), -42n);
+});
+
+test("experimental TRINE K3 operations match every declared truth-table cell", () => {
+  const values = ["FALSE", "UNKNOWN", "TRUE"];
+  for (const left of values) {
+    assert.equal(k3Not(left), fixture.kleene_k3.not[left]);
+    for (const right of values) {
+      assert.equal(k3And(left, right), fixture.kleene_k3.and[left][right]);
+      assert.equal(k3Or(left, right), fixture.kleene_k3.or[left][right]);
+    }
+  }
+  assert.throws(() => k3And("TRUE", "MAYBE"), /K3 value/);
+});
+
+test("experimental TRINE division proposal is deterministic for signed operands", () => {
+  assert.deepEqual(divideInteger(-7n, 3n), { quotient: -2n, remainder: -1n });
+  assert.deepEqual(divideInteger(7n, -3n), { quotient: -2n, remainder: 1n });
+  assert.deepEqual(divideInteger(-7n, -3n), { quotient: 2n, remainder: -1n });
+  assert.throws(() => divideInteger(1n, 0n), /division by zero/);
 });
