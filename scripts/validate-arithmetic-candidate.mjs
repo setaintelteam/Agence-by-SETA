@@ -23,6 +23,6 @@ assert.equal(report.total_cases, 9);
 assert.equal(report.passed_cases, 9);
 assert.equal(report.accuracy, 1);
 const bad = structuredClone(candidate);
-bad.model.revision = "deadbeef";
+bad.model.revision = "main";
 assert.equal(validate(bad), false);
 console.log("Arithmetic candidate submission schema and evaluator integration passed.");
