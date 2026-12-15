@@ -42,13 +42,20 @@ A recent Book-OS validation run also succeeded on a different commit. It must no
 - Inspected repository root, Console source, Console tests, package scripts, documentation checklist, open pull requests, and recent workflow runs.
 - Defined beta.1 as a local-only, TEST_ONLY developer beta; production and autonomous agent execution are excluded.
 
+## Implementation update
+
+- Added `scripts/smoke-console.mjs`, a dependency-free smoke run that starts the API on an ephemeral loopback port and verifies health, service catalogue, TEST_ONLY intake, idempotent replay, task lookup, and live-mode denial.
+- Added `npm run smoke:console` and wired it into `npm run validate:all`.
+- Updated `console/README.md` with the smoke command and its scope.
+- These changes are committed on the sprint branch. GitHub Actions is running against the updated PR head; no pass is claimed until results complete.
+
 ## Execution ledger
 
 | Work package | Status | Evidence / blocker |
 |---|---|---|
 | WP0 baseline and scope | IN PROGRESS | Issue #61 and branch created |
 | WP1 console safety and negative tests | OPEN | Existing 10 HTTP tests reviewed; additional gap analysis required |
-| WP2 quickstart and smoke procedure | OPEN | Existing README requires beta-focused review |
+| WP2 quickstart and smoke procedure | IN PROGRESS | README updated; repeatable smoke script added; clean-run evidence pending |
 | WP3 reproducible validation | OPEN | Lockfile/clean install unresolved; exact-SHA CI required |
 | WP4 beta packaging and release review | OPEN | No release tag or publication authorized |
 
