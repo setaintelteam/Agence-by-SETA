@@ -5,6 +5,7 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
     branches:
       - sprint-026/agence-integration-beta-finalization
+      - sprint-027/audit-event-runtime-conformance
     paths:
       - "package.json"
       - "scripts/**"
