@@ -16,10 +16,10 @@ Inventory the arithmetic domains needed by SETA LLMs, scientific books, simulati
 | AR-INT | Exact integer | Arbitrary-precision signed integer operations | Reference engine in Sprint 019 branch |
 | AR-BAL3 | Balanced ternary | Canonical balanced-ternary encode/decode and arithmetic | Reference engine in Sprint 019 branch |
 | AR-RAT | Rational | Reduced numerator/denominator exact arithmetic | Prototype on separate Sprint 011 PR #29 |
-| AR-DEC | Decimal | Base-10 coefficient/scale and explicit rounding | Proposed |
+| AR-DEC | Decimal | Base-10 coefficient/scale and explicit rounding | Tested on Sprint 021 branch; hosted validation evidence recorded in registry |
 | AR-FIX | Fixed point | Scaled integer arithmetic and overflow policy | Prototype on separate Sprint 018 PR #43 |
 | AR-FLOAT | Floating point | Approximate numerical operations and error policy | Proposed |
-| AR-INTV | Interval | Outward-rounded enclosures and bound propagation | Proposed |
+| AR-INTV | Interval | Outward-rounded enclosures and bound propagation | Implemented, hosted tests pending |
 | AR-UNIT | Dimensional units | Unit-aware quantities and conversions; current SI subset limited | Prototype on separate Sprint 011 PR #29 |
 | AR-VEC | Vector/tensor | Shape-aware array and tensor operations | Proposed |
 | AR-SYM | Symbolic | Expression trees, simplification and equivalence obligations | Proposed |
