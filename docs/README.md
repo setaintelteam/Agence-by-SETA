@@ -53,6 +53,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [SF-MASTER machine-readable task registry contract 1.0.0](governance/SF-MASTER-REGISTRY-CONTRACT-001.md)
 - [SF-MASTER task registry schema](../schemas/sf-master-task-registry/1.0.0.schema.json), [synthetic fixture](../examples/sf-master/registry-synthetic-1.0.0.json), [validator](../scripts/validate-sf-master-registry.mjs) and [tests](../tests/sf-master-registry.test.mjs); run npm run validate:sf-master-registry; included in validate:all.
 - [SF-MASTER-001 canonical task registry and acceptance standard](governance/SF-MASTER-001-TASK-REGISTRY-AND-ACCEPTANCE.md)
+- [SF-MASTER legacy identifier inventory 001 — partial, not reconciled](governance/SF-MASTER-LEGACY-ID-INVENTORY-001.md)
 - [Identity and authorization trust model](governance/IDENTITY-AUTHORIZATION-TRUST-MODEL-001.md)
 - [Operation and capability registry contract](governance/OPERATION-AND-CAPABILITY-REGISTRY-001.md)
 - [Capability evaluation reference](governance/CAPABILITY-EVALUATION-REFERENCE-001.md)
