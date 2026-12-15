@@ -3,7 +3,7 @@
 **Status:** Draft only — not released  
 **Target date:** 2026-12-15  
 **Candidate scope:** Local developer beta for `console.seta`  
-**Tracking:** [Sprint 024 / Issue #61](https://github.com/setaintelteam/Agence-by-SETA/issues/61)
+**Tracking:** [Sprint 024 / Issue #61](https://github.com/setaintelteam/Agence-by-SETA/issues/61) · [Sprint 025 / Issue #63](https://github.com/setaintelteam/Agence-by-SETA/issues/63)
 
 ## What this beta is
 
@@ -32,15 +32,22 @@ A local-only developer preview of the Agence task-intake and service-catalogue f
 
 ## Quick start
 
-Requires Node.js 20 or later and repository dependencies installed.
+Requires Node.js 20 or later and repository dependencies installed from the committed lockfile.
 
 ```sh
+npm ci
 npm test
 npm run smoke:console
 npm run console:dev
 ```
 
 The API listens at `http://127.0.0.1:8787` by default. Keep it on the local machine; do not expose the port publicly.
+
+## Packaging and distribution gate
+
+- A genuine npm lockfile has been generated in GitHub Actions with Node.js 22; clean `npm ci` and aggregate validation passed in run [49501218452](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49501218452) on the Sprint 024 baseline. Sprint 025 must still qualify its exact candidate SHA.
+- The GitHub repository metadata currently reports no license, and no root `LICENSE` file is present. Do not publish a redistributable package or grant third-party reuse rights until the repository owner selects and records a license/IP policy.
+- [Rollback and recovery notes](AGENCE-BETA-ROLLBACK-AND-RECOVERY.md) describe stopping the local process, ephemeral-data loss, and source rollback. This is not production disaster recovery.
 
 ## Release evidence — pending
 
