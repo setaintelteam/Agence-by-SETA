@@ -88,8 +88,8 @@
     {
       "dividend": "T01",
       "divisor": "1T",
-      "quotient": "T1",
-      "remainder": "T"
+      "quotient": "TT",
+      "remainder": "0"
     }
   ],
   "fixed_width": [
@@ -117,6 +117,40 @@
       "width": 5,
       "minimum": "-121",
       "maximum": "121"
+    }
+  ],
+  "addition": [
+    {
+      "left": "1T",
+      "right": "11",
+      "result": "1T0"
+    },
+    {
+      "left": "1T",
+      "right": "1T",
+      "result": "11"
+    },
+    {
+      "left": "1TT",
+      "right": "1TT",
+      "result": "101"
+    }
+  ],
+  "subtraction": [
+    {
+      "left": "11",
+      "right": "1T",
+      "result": "1T"
+    },
+    {
+      "left": "1T",
+      "right": "11",
+      "result": "T1"
+    },
+    {
+      "left": "1TT",
+      "right": "1T",
+      "result": "10"
     }
   ]
 }
