@@ -40,7 +40,7 @@
 - [x] Task Lifecycle v1 specification — `specs/agence/SETA-TASK-LIFECYCLE-001.md`.
 - [x] Task Envelope JSON Schema and test fixture — `schemas/task-envelope/` and `examples/task-envelope/`.
 - [x] Local validator and lifecycle helper exist — `src/task-envelope/`.
-- [ ] OpenAPI/API surface specification for service endpoints and error responses.
+- [x] Initial console.seta API surface contract — OpenAPI 3.1 at `openapi/console-v1.openapi.json`; implementation alignment note at `docs/architecture/CONSOLE-API-CONTRACT-001.md`. Automated OpenAPI validation and endpoint contract tests remain open.
 - [ ] Versioning, compatibility, deprecation, and migration policy for all public contracts.
 - [x] Initial operation/capability registry contract — `docs/governance/OPERATION-AND-CAPABILITY-REGISTRY-001.md` (proposal only; no legacy numeric meanings assigned).
 - [x] Draft operation-registry JSON Schema and proposed fixture — `schemas/operation-registry/` and `examples/operation-registry/` (structural checks only; Ajv conformance and negative fixtures open).
@@ -425,3 +425,17 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Obtain independent domain review for each concept before approval or activation.
 
 **Acceptance:** partner and concept records are schema-valid and semantically conservative. No partner is represented as committed, no concept is represented as funded or active, and regulated research remains blocked pending applicable independent review and authorization.
+
+
+## Sprint 023 — console.seta API contract
+
+- [x] Inspect current local console implementation and record endpoint/request/response behavior.
+- [x] Add OpenAPI 3.1 contract for the current loopback-only development API — `openapi/console-v1.openapi.json`.
+- [x] Document security, persistence, dispatch, and operational limitations — `docs/architecture/CONSOLE-API-CONTRACT-001.md`.
+- [x] Add a no-new-dependency OpenAPI JSON/reference validator and wire it into `validate:all` — `src/console/openapi-contract.mjs`, `scripts/validate-console-openapi.mjs`.
+- [x] Add static OpenAPI contract tests for required routes, local schema references, and the no-dispatch response boundary — `tests/console-openapi.test.mjs`.
+- [ ] Execute the validator and tests in hosted CI on the exact final PR head.
+- [ ] Add automated endpoint-response tests that compare live local server responses with the OpenAPI schemas.
+- [ ] Complete product requirements and release gates before any remote/production API exposure.
+
+**Acceptance:** the contract matches the implementation; test-only intake is not described as execution; no authentication, durable storage, or production readiness is implied.

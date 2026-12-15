@@ -1,0 +1,262 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "console.seta Local Development API",
+    "version": "1.0.0",
+    "summary": "Contract for the existing loopback-only, ephemeral development API.",
+    "description": "This specification describes the current local development implementation, not a production control plane. The server binds to 127.0.0.1, refuses NODE_ENV=production, stores tasks and idempotency records in process memory, and never dispatches external work. No authentication or production authorization service is implemented."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8787",
+      "description": "Default local-only development listener. PORT may change the port."
+    }
+  ],
+  "tags": [
+    { "name": "Meta" },
+    { "name": "Services" },
+    { "name": "Tasks" }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "tags": ["Meta"],
+        "operationId": "getApiIndex",
+        "summary": "Read API entrypoint links and maturity boundary",
+        "responses": {
+          "200": {
+            "description": "API entrypoint metadata.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ApiIndex" } } }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": ["Meta"],
+        "operationId": "getHealth",
+        "summary": "Read local process health and explicit limitations",
+        "responses": {
+          "200": {
+            "description": "The local process is responding. This is not a production readiness or dependency-health assertion.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Health" } } }
+          }
+        }
+      }
+    },
+    "/v1/services": {
+      "get": {
+        "tags": ["Services"],
+        "operationId": "listServices",
+        "summary": "List the static repository service catalogue",
+        "responses": {
+          "200": {
+            "description": "Static declarations; no live service health probes are performed.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ServiceList" } } }
+          }
+        }
+      }
+    },
+    "/v1/tasks": {
+      "get": {
+        "tags": ["Tasks"],
+        "operationId": "listLocalTasks",
+        "summary": "List tasks accepted by this process",
+        "responses": {
+          "200": {
+            "description": "Process-local task records. Records disappear when the process stops.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/TaskList" } } }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Tasks"],
+        "operationId": "acceptTestTask",
+        "summary": "Validate and record a TEST_ONLY task without dispatch",
+        "description": "Accepts only simulation or test mode and authorization.decision TEST_ONLY. Valid requests are recorded in memory and transition to VALIDATED. No task is queued, dispatched, or executed; this API never dispatches tasks. Request bodies are limited to 65,536 bytes.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "../schemas/task-envelope/1.0.0.schema.json" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "A new task was validated and recorded in memory; execution_status is NOT_DISPATCHED.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/TaskAcceptance" } } }
+          },
+          "200": {
+            "description": "An exact idempotent replay returned the existing in-memory task; no dispatch occurred.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/TaskReplay" } } }
+          },
+          "400": {
+            "description": "Invalid JSON or task envelope validation failure.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          },
+          "403": {
+            "description": "Live mode or non-TEST_ONLY authorization is not accepted.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          },
+          "409": {
+            "description": "Idempotency key or task identifier conflicts with an existing process-local record.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          },
+          "413": {
+            "description": "Request body exceeds the 65,536-byte limit.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          },
+          "415": {
+            "description": "Content-Type is not application/json.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          },
+          "500": {
+            "description": "Unexpected internal or lifecycle error.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          }
+        }
+      }
+    },
+    "/v1/tasks/{task_id}": {
+      "parameters": [
+        {
+          "name": "task_id",
+          "in": "path",
+          "required": true,
+          "description": "Task identifier exactly as accepted in the envelope.",
+          "schema": { "type": "string", "minLength": 1, "maxLength": 200 }
+        }
+      ],
+      "get": {
+        "tags": ["Tasks"],
+        "operationId": "getLocalTask",
+        "summary": "Read one process-local task",
+        "responses": {
+          "200": {
+            "description": "Task record found in this process.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/TaskDetail" } } }
+          },
+          "404": {
+            "description": "No matching task exists in this process.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApiIndex": {
+        "type": "object",
+        "required": ["service", "api_version", "documentation", "health", "services", "tasks", "production_ready"],
+        "properties": {
+          "service": { "const": "console.seta" },
+          "api_version": { "const": "v1" },
+          "documentation": { "type": "string" },
+          "health": { "const": "/health" },
+          "services": { "const": "/v1/services" },
+          "tasks": { "const": "/v1/tasks" },
+          "production_ready": { "const": false }
+        },
+        "additionalProperties": false
+      },
+      "Health": {
+        "type": "object",
+        "required": ["service", "status", "environment", "storage", "production_ready", "external_dispatch"],
+        "properties": {
+          "service": { "const": "console.seta" },
+          "status": { "const": "ok" },
+          "environment": { "const": "local-development" },
+          "storage": { "const": "ephemeral-memory" },
+          "production_ready": { "const": false },
+          "external_dispatch": { "const": false }
+        },
+        "additionalProperties": false
+      },
+      "ServiceList": {
+        "type": "object",
+        "required": ["items", "count", "source", "live_health_probed"],
+        "properties": {
+          "items": { "type": "array", "items": { "type": "object" } },
+          "count": { "type": "integer", "minimum": 0 },
+          "source": { "const": "static-repository-catalogue" },
+          "live_health_probed": { "const": false }
+        },
+        "additionalProperties": false
+      },
+      "TaskRecord": {
+        "type": "object",
+        "required": ["task_id", "task_type", "envelope", "status", "events", "received_at", "execution_status", "storage"],
+        "properties": {
+          "task_id": { "type": "string" },
+          "task_type": { "type": "string" },
+          "envelope": { "$ref": "../schemas/task-envelope/1.0.0.schema.json" },
+          "status": { "const": "VALIDATED" },
+          "events": { "type": "array", "items": { "type": "object" } },
+          "received_at": { "type": "string", "format": "date-time" },
+          "execution_status": { "const": "NOT_DISPATCHED" },
+          "storage": { "const": "ephemeral-memory" }
+        },
+        "additionalProperties": false
+      },
+      "TaskList": {
+        "type": "object",
+        "required": ["items", "count", "storage"],
+        "properties": {
+          "items": { "type": "array", "items": { "$ref": "#/components/schemas/TaskRecord" } },
+          "count": { "type": "integer", "minimum": 0 },
+          "storage": { "const": "ephemeral-memory" }
+        },
+        "additionalProperties": false
+      },
+      "TaskAcceptance": {
+        "type": "object",
+        "required": ["task", "replayed", "execution_status"],
+        "properties": {
+          "task": { "$ref": "#/components/schemas/TaskRecord" },
+          "replayed": { "const": false },
+          "execution_status": { "const": "NOT_DISPATCHED" }
+        },
+        "additionalProperties": false
+      },
+      "TaskReplay": {
+        "type": "object",
+        "required": ["task", "replayed", "execution_status"],
+        "properties": {
+          "task": { "$ref": "#/components/schemas/TaskRecord" },
+          "replayed": { "const": true },
+          "execution_status": { "const": "NOT_DISPATCHED" }
+        },
+        "additionalProperties": false
+      },
+      "TaskDetail": {
+        "type": "object",
+        "required": ["task", "storage"],
+        "properties": {
+          "task": { "$ref": "#/components/schemas/TaskRecord" },
+          "storage": { "const": "ephemeral-memory" }
+        },
+        "additionalProperties": false
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": ["code", "message", "details"],
+            "properties": {
+              "code": { "type": "string" },
+              "message": { "type": "string" },
+              "details": { "type": "array", "items": {} },
+              "correlation_id": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
