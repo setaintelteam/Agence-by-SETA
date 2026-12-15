@@ -18,6 +18,15 @@ on:
       - "examples/arithmetic-benchmarks/**"
       - "scripts/validate-arithmetic-benchmark-suite.mjs"
       - "src/arithmetic/**"
+      - "src/logic/**"
+      - "src/math/**"
+      - "tests/math/**"
+      - "tests/logic/**"
+      - "schemas/seta-mathematical-language-registry/**"
+      - "examples/seta-mathematical-language-registry/**"
+      - "schemas/math-operation-request/**"
+      - "examples/math-operation-request/**"
+      - "scripts/validate-seta-math-registry.mjs"
       - "tests/arithmetic/**"
       - "schemas/arithmetic-benchmark-candidate/**"
       - "examples/arithmetic-benchmarks/candidate-submission-*.json"
@@ -79,6 +88,20 @@ jobs:
         run: npm run validate:registry
       - name: Validate arithmetic benchmark suite
         run: npm run validate:arithmetic-benchmarks
+      - name: Validate SETA mathematical language registry
+        run: npm run validate:seta-math-registry
+      - name: Validate typed SETA mathematical operation envelope
+        run: npm run validate:math-operation-envelope
+      - name: Validate TRIKA K3 reference semantics
+        run: npm run validate:trika-k3
+      - name: Validate DECIMA exact decimal arithmetic
+        run: npm run validate:decima
+      - name: Validate INTERVA bounded interval arithmetic
+        run: npm run validate:interva
+      - name: Validate VECTRA decimal vector and matrix operations
+        run: npm run validate:vectra
+      - name: Validate MODULA modular arithmetic
+        run: npm run validate:modula
       - name: Validate arithmetic candidate submissions
         run: npm run validate:arithmetic-candidate
       - name: Validate mission access policy

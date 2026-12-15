@@ -481,3 +481,141 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Reference K3 NOT/AND/OR/material implication and 30-case benchmark added — src/arithmetic/kleene-k3.mjs, examples/arithmetic-benchmarks/trine-kleene-k3-1.0.0.json.
 - [x] SAIP-001 benchmark runner and candidate scoring extended to K3 cases.
 - [ ] TAM arithmetic/word operations, fixed-point money and TRIKA static safety conformance remain open.
+
+## Sprint 021 — SETA mathematical language family and arithmetic systems
+
+- [x] SETA Mathematical Language Family 001 architecture and shared MIR contract drafted — `docs/architecture/SETA-MATHEMATICAL-LANGUAGE-FAMILY-001.md`.
+- [x] SETA Arithmetic Systems Catalog 001 inventories 17 arithmetic/proof engines with precision policy — `docs/architecture/SETA-ARITHMETIC-SYSTEMS-CATALOG-001.md`.
+- [x] Versioned language/arithmetic registry schema and fixture added — `schemas/seta-mathematical-language-registry/`, `examples/seta-mathematical-language-registry/`.
+- [x] Registry validator and regression tests added — `scripts/validate-seta-math-registry.mjs`, `tests/seta-math-registry.test.mjs`.
+- [x] npm validation command and aggregate validation hook added — `npm run validate:seta-math-registry`.
+- [x] Documentation index updated.
+- [ ] Run focused validator/tests on the exact branch head.
+- [ ] Obtain hosted aggregate CI evidence and independent review.
+- [ ] Reconcile separate draft PRs #27, #29, #43, #49 and #50 before claiming all foundations are integrated.
+- [ ] Add per-language specifications, MIR schema, conversion tests and domain-specific arithmetic conformance suites.
+
+**Acceptance:** registry and documents are present; implementation maturity remains as recorded in the machine-readable fixture. No proposed language is described as a completed compiler, and no hardware speedup or production deployment is claimed.
+
+
+## Sprint 021 — SETA mathematical language family and arithmetic systems
+
+- [x] SETA Mathematical Language Family 001 architecture and shared MIR contract drafted — `docs/architecture/SETA-MATHEMATICAL-LANGUAGE-FAMILY-001.md`.
+- [x] SETA Arithmetic Systems Catalog 001 inventories 17 arithmetic/proof engines with precision policy — `docs/architecture/SETA-ARITHMETIC-SYSTEMS-CATALOG-001.md`.
+- [x] Versioned language/arithmetic registry schema and synthetic fixture added — `schemas/seta-mathematical-language-registry/`, `examples/seta-mathematical-language-registry/`.
+- [x] Registry validator and regression tests added — `scripts/validate-seta-math-registry.mjs`, `tests/seta-math-registry.test.mjs`.
+- [x] Typed MIR request schema, synthetic fixture, semantic validator and tests added — `schemas/math-operation-request/`, `examples/math-operation-request/`, `src/arithmetic/math-operation-envelope.mjs`, `tests/arithmetic/math-operation-envelope.test.mjs`.
+- [x] npm validation commands and aggregate validation hooks added — `npm run validate:seta-math-registry`, `npm run validate:math-operation-envelope`.
+- [x] Documentation index and GitHub Actions workflow wiring updated.
+- [ ] Re-run focused validators/tests and aggregate CI on the corrective branch head; latest observed run exposed two new test defects that have since been corrected.
+- [ ] Reconcile separate draft PRs #27, #29, #43, #49 and #50 before claiming all foundations are integrated.
+- [ ] Add per-language specifications, MIR conversion tests and domain-specific arithmetic conformance suites.
+
+**Acceptance:** architecture and contracts are present; maturity remains as recorded in the machine-readable fixture. Proposed DSLs are not completed compilers. No hardware speedup or production deployment is claimed.
+
+
+## Sprint 021 continuation — TRIKA K3 logic
+
+- [x] Correct maturity regression to require evidence for production-qualified status.
+- [x] Specify Strong Kleene FALSE/UNKNOWN/TRUE semantics, operator tables and fail-closed authorization boundary — `docs/architecture/TRIKA-K3-LOGIC-SEMANTICS-001.md`.
+- [x] Implement pure TRIKA K3 reference evaluator — `src/logic/trika-k3.mjs`.
+- [x] Add exhaustive operator and authorization tests — `tests/logic/trika-k3.test.mjs`.
+- [x] Wire TRIKA validation into npm aggregate and GitHub Actions.
+- [ ] Verify latest hosted CI run.
+- [ ] Implement TRINE parser/typed expression evaluator and conformance suite.
+- [ ] Implement explicit MIR conversion matrix and round-trip tests.
+
+
+
+## Sprint 021 continuation — MIR conversion policy and TRINE/TRIKA reconciliation
+
+- [x] Define exact-only, conditional, approximation-only and unsupported conversion classes.
+- [x] Enforce an explicit source/destination pair matrix in the MIR request validator.
+- [x] Add tests for exact, conditional, approximate and unsupported conversion pairs.
+- [x] Document money/scientific unit precision constraints and value-level engine obligations.
+- [x] Record reconciliation dependency with existing Sprint 018 TRINE/TRIKA code in PR #43.
+- [ ] Obtain successful CI on latest Sprint 021 branch head.
+- [ ] Reconcile TRIKA K3 standalone evaluator with existing TRINE K3 reference and adopt one canonical implementation.
+- [ ] Integrate TRINE parser and fix<18,9> reference after PR #43 integration; do not duplicate their source files.
+
+
+## Sprint 021 continuation — DECIMA exact decimal engine
+
+- [x] Implement BigInt coefficient/scale decimal representation with strict parsing and formatting.
+- [x] Implement exact addition, subtraction, multiplication, comparison and explicit normalization.
+- [x] Implement explicit-scale division with toward-zero, floor, ceiling, half-up and half-even rounding.
+- [x] Add scale/input bounds and reject implicit scale loss.
+- [x] Add regression tests, architecture note, npm command and GitHub Actions validation.
+- [ ] Obtain successful hosted CI on the current branch head.
+- [ ] Add typed currency/minor-unit wrapper only after currency identity and jurisdictional rounding requirements are specified.
+
+
+## Sprint 021 continuation — INTERVA interval engine
+
+- [x] Implement DECIMA-backed closed interval type and ordered endpoint validation.
+- [x] Implement interval addition, subtraction, multiplication, containment, intersection and width.
+- [x] Implement interval division with outward rounding and zero-containing denominator rejection.
+- [x] Add interval tests, architecture note, npm validation and CI wiring.
+- [x] Update registry maturity and dependency metadata for AR-DEC and AR-INTV.
+- [x] Hosted CI verified INTERVA arithmetic and 269 aggregate tests passed; final PR-head rerun remains a merge gate.
+- [ ] Extend INTERVA with exact rational endpoints after RATIO branch reconciliation.
+- [ ] Add uncertainty/provenance envelope for scientific quantities without conflating intervals with probabilities.
+
+
+## Sprint 021 hosted evidence — 2026-12-15
+
+- [x] Registry/Authorization workflow run 49455106252 — all Sprint 021 validation steps passed; aggregate Node suite 269/269.
+- [x] Task Envelope workflow run 49455106340 — success.
+- [x] AR-DEC and AR-INTV maturity recorded as tested with hosted evidence.
+- [ ] Re-run checks on final PR head after registry maturity assertion update and documentation changes.
+
+
+## Sprint 021 final verification — PR #55
+
+- [x] Registry/Authorization run 49455198132 — success; all Sprint 021 validators passed and aggregate suite 269/269.
+- [x] Task Envelope run 49455198171 — success.
+- [x] PR #55 clean-base comparison: 42 commits ahead, 0 behind; GitHub reports mergeable.
+- [ ] Human review and reconciliation with Sprint 018 PR #43 before merge.
+
+
+## Sprint 021 continuation — VECTRA linear algebra
+
+- [x] Implement DECIMA-backed non-empty vector and rectangular matrix types.
+- [x] Implement vector addition, scalar multiplication, dot product, transpose and matrix addition.
+- [x] Implement matrix-vector and matrix-matrix multiplication with shape checks.
+- [x] Add tests, architecture note, npm validation and GitHub Actions wiring.
+- [x] Register AR-VEC as implemented_unverified with DECIMA dependency and evidence.
+- [x] Hosted CI run 49455698906 passed VECTRA validation and aggregate 276/276 tests; final PR-head rerun remains a merge gate.
+- [ ] Expand to higher-rank tensors, explicit dtype/device metadata and deterministic kernels only after core shape and precision contracts are reviewed.
+
+
+## Sprint 021 VECTRA hosted evidence
+
+- [x] Registry/Authorization run 49455698906 — all Sprint 021 validators passed; 276/276 aggregate tests.
+- [x] Task Envelope run 49455698931 — success.
+- [x] AR-VEC maturity updated to tested with CI evidence.
+
+
+## Sprint 021 continuation — MODULA number theory
+
+- [x] Implement canonical modular residue normalization and modular arithmetic.
+- [x] Implement gcd, exponentiation by squaring and extended-Euclidean modular inverse.
+- [x] Implement linear congruence solving with explicit no-solution result.
+- [x] Add tests, architecture note, registry entry, npm validation and CI step.
+- [x] Hosted CI run 49456007626 passed MODULA tests; aggregate suite 284/284.
+- [ ] Add Chinese Remainder Theorem composition and independently checked number-theory fixtures.
+- [ ] Keep cryptographic algorithms out of scope until a dedicated threat model and review exist.
+
+
+## MODULA hosted evidence
+
+- [x] Registry/Authorization run 49456007626 — success; 284/284 aggregate tests.
+- [x] Task Envelope run 49456007571 — success.
+- [x] AR-MOD maturity updated to tested with CI evidence.
+
+
+## Sprint 021 final MODULA verification
+
+- [x] Registry/Authorization run 49456170169 — success; registry, MIR, TRIKA K3, DECIMA, INTERVA, VECTRA and MODULA validators passed; 284/284 aggregate tests.
+- [x] Task Envelope run 49456170136 — success.
+- [x] AR-MOD maturity recorded as tested with hosted evidence.

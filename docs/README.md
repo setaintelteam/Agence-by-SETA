@@ -3,6 +3,16 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [MODULA Modular Arithmetic and Congruences 001](architecture/MODULA-MODULAR-ARITHMETIC-001.md), [reference engine](../src/math/modula.mjs) and [tests](../tests/math/modula.test.mjs); run npm run validate:modula.
+- [VECTRA Decimal Vector and Matrix Operations 001](architecture/VECTRA-DECIMAL-VECTOR-MATRIX-001.md), [reference engine](../src/math/vectra.mjs) and [tests](../tests/math/vectra.test.mjs); run npm run validate:vectra.
+- [INTERVA Bounded Decimal Interval Arithmetic 001](architecture/INTERVA-BOUNDED-INTERVAL-ARITHMETIC-001.md), [reference engine](../src/arithmetic/interva.mjs) and [tests](../tests/arithmetic/interva.test.mjs); run npm run validate:interva.
+- [Sprint 021 plan](operations/SPRINT-021-PLAN.md) and [execution log](operations/SPRINT-021-EXECUTION-LOG.md)
+- [SETA Arithmetic Systems Catalog 001](architecture/SETA-ARITHMETIC-SYSTEMS-CATALOG-001.md)
+- [TRIKA K3 Logic Semantics 001](architecture/TRIKA-K3-LOGIC-SEMANTICS-001.md), [reference evaluator](../src/logic/trika-k3.mjs) and [exhaustive tests](../tests/logic/trika-k3.test.mjs); run npm run validate:trika-k3.
+- [SETA Mathematical Intermediate Representation request schema](../schemas/math-operation-request/1.0.0.schema.json), [synthetic request](../examples/math-operation-request/add-large-integer-synthetic-1.0.0.json), [validator](../src/arithmetic/math-operation-envelope.mjs) and [tests](../tests/arithmetic/math-operation-envelope.test.mjs); run npm run validate:math-operation-envelope.
+- [SETA Mathematical Language Family 001](architecture/SETA-MATHEMATICAL-LANGUAGE-FAMILY-001.md)
+- [SETA Numeric Conversion Policy 001](architecture/SETA-NUMERIC-CONVERSION-POLICY-001.md) defines exact-only, conditional, approximation-only and unsupported domain pairs.
+- [DECIMA Exact Decimal Arithmetic 001](architecture/DECIMA-EXACT-DECIMAL-ARITHMETIC-001.md), [reference engine](../src/arithmetic/decima.mjs) and [tests](../tests/arithmetic/decima.test.mjs); run npm run validate:decima.
 - [Sprint 020 plan — Hugging Face model discovery](operations/SPRINT-020-PLAN.md)
 - [Sprint 020 execution log](operations/SPRINT-020-EXECUTION-LOG.md)
 - [Hugging Face discovery implementation 001](architecture/HUGGING-FACE-DISCOVERY-IMPLEMENTATION-001.md)
