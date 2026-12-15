@@ -54,7 +54,7 @@
       "type": "array",
       "maxItems": 500,
       "items": {
-        "$ref": "../model-catalog/1.0.0.schema.json"
+        "$ref": "urn:seta:schemas:model-catalog-record:1.0.0"
       }
     },
     "truncation_reason": {
