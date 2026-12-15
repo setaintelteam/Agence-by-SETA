@@ -70,7 +70,7 @@ A signed balanced-ternary word of n trits represents values from -(3^n-1)/2 thro
 | 1T | 11 | add | 1T0 | 6 |
 | 1T | 1T | add | 11 | 4 |
 | 11 | 1T | subtract | 1T | 2 |
-| 1TT | 1TT | add | 1T11 | 10 |
+| 1TT | 1TT | add | 101 | 10 |
 | 10T | — | negate | T01 | -8 |
 
 These are starter examples; independently verify each before treating the table as normative.
