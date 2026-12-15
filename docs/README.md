@@ -3,8 +3,11 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [Sprint 019 plan — offline arithmetic benchmark runner](operations/SPRINT-019-PLAN.md)
+- [Sprint 019 execution log](operations/SPRINT-019-EXECUTION-LOG.md)
 - [SAIP-001 Arithmetic Intelligence Program](architecture/SETA-ARITHMETIC-INTELLIGENCE-PROGRAM-001.md)
 - [Model Evaluation and Arithmetic Benchmarks 001](architecture/MODEL-EVALUATION-AND-ARITHMETIC-BENCHMARKS-001.md)
+- [Arithmetic benchmark suite schema](../schemas/arithmetic-benchmark-suite/1.0.0.schema.json), [synthetic fixture](../examples/arithmetic-benchmarks/core-integer-balanced-ternary-1.0.0.json), [runner](../src/arithmetic/benchmark-runner.mjs), and [tests](../tests/arithmetic/benchmark-runner.test.mjs); run npm run validate:arithmetic-benchmarks.
 - [Mission-Based Capability Access 001](governance/MISSION-BASED-CAPABILITY-ACCESS-001.md)
 - [Sprint 018 plan — SAIP-001 foundation](operations/SPRINT-018-PLAN.md)
 - [Sprint 018 execution log](operations/SPRINT-018-EXECUTION-LOG.md)
