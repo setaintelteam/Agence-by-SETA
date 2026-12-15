@@ -31,6 +31,14 @@
 - Offline tests inject fake fetch responses; no live Hub request has yet been executed from this branch.
 - Hugging Face model cards and publisher-provided tags remain untrusted inputs. Skill extraction and card review are not implemented yet.
 
+## Candidate response import
+
+- Added `schemas/arithmetic-benchmark-candidate/1.0.0.schema.json` and a clearly synthetic submission fixture.
+- Added semantic run-window validation, pinned revision syntax and a candidate evaluation CLI.
+- Added `npm run validate:arithmetic-candidate` and `npm run evaluate:arithmetic-candidate`.
+- Candidate records distinguish the base-model, arithmetic-tools and independent-verifier tracks and capture deployment, prompt, decoding, usage and cost metadata.
+- The fixture is not a real model evaluation; no model has been run by Agence yet.
+
 ## Candidate model research
 
 - Added `docs/research/SAIP-001-HUGGINGFACE-CANDIDATE-MODELS-2026-12-14.md` with a five-model research shortlist: Qwen2.5-Math-1.5B, Qwen3-4B-Thinking-2507, Qwen3-30B-A3B-Thinking-2507, FirstPrinciplesLabs/quark and DeepSeek-Math-V2.
