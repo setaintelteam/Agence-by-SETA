@@ -1,0 +1,31 @@
+{
+  "kind": "adapter_descriptor",
+  "adapter_id": "seta.reference.readonly",
+  "adapter_version": "1.0.0",
+  "provider_id": "seta.synthetic-reference-fixture",
+  "supported_operations": [
+    "reference.lookup"
+  ],
+  "required_capabilities": [
+    "reference.read"
+  ],
+  "supported_modes": [
+    "simulation",
+    "test"
+  ],
+  "input_schema_id": "urn:seta:schemas:reference-lookup-input:1.0.0",
+  "output_schema_id": "urn:seta:schemas:reference-lookup-output:1.0.0",
+  "side_effect_class": "read_only",
+  "idempotency": {
+    "required": false,
+    "scope": "none"
+  },
+  "timeout_ms": 5000,
+  "cancellation": true,
+  "health_check": "local_static",
+  "error_codes": [
+    "INPUT_INVALID",
+    "REFERENCE_NOT_FOUND",
+    "PROVIDER_UNAVAILABLE"
+  ]
+}
