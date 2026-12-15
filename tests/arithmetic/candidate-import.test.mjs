@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { evaluateArithmeticBenchmark } from "../../src/arithmetic/benchmark-runner.mjs";
+import { assertCandidateRunWindow } from "../../src/arithmetic/candidate-submission.mjs";
 
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), "utf8"));
 const schema = await readJson("../../schemas/arithmetic-benchmark-candidate/1.0.0.schema.json");
@@ -37,7 +38,7 @@ test("rejects floating model revisions and invalid track names", () => {
 test("candidate run timestamps cannot be reversed", () => {
   const reversed = structuredClone(candidate);
   reversed.run.completed_at = "2026-12-14T19:00:00.000Z";
-  assert.ok(Date.parse(reversed.run.completed_at) < Date.parse(reversed.run.started_at));
+  assert.throws(() => assertCandidateRunWindow(reversed), /candidate_run_time_order_invalid/);
 });
 
 test("runner rejects duplicate or unknown response IDs", () => {
