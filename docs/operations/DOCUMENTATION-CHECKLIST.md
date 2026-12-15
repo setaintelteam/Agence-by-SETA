@@ -125,12 +125,12 @@
 
 ## I. Developer and operator documentation
 
-- [ ] Local setup and prerequisites for supported environments.
-- [ ] One-command validation/test instructions.
-- [ ] Contribution guide, branching, pull-request, and review rules.
-- [ ] Configuration and secret-management guide (no secrets in repository).
+- [x] Initial local setup and prerequisites documented — `docs/operations/DEVELOPER-SETUP-AND-CONTRIBUTION-001.md`; clean install remains blocked pending genuine lockfile and `npm ci` qualification.
+- [x] One-command validation/test instructions documented — same guide; exact commands and CI/local evidence distinctions included.
+- [x] Contribution guide, branching, pull-request and review rules documented — same guide.
+- [x] Configuration and secret-management guide documented — same guide; no secrets required for validation workflows.
 - [ ] Operator runbooks for failed tasks, stuck tasks, retries, cancellation, and incidents.
-- [ ] Troubleshooting guide and known limitations.
+- [x] Initial known blockers and troubleshooting boundaries documented — `docs/operations/DEVELOPER-SETUP-AND-CONTRIBUTION-001.md`; comprehensive operator troubleshooting runbook remains open.
 
 **Acceptance:** a new contributor can set up, run tests, make a safe change, and submit a reviewable pull request without undocumented access or assumptions.
 
