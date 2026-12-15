@@ -19,6 +19,10 @@ on:
       - "scripts/validate-arithmetic-benchmark-suite.mjs"
       - "src/arithmetic/**"
       - "tests/arithmetic/**"
+      - "schemas/seta-mathematical-language-registry/**"
+      - "examples/seta-mathematical-language-registry/**"
+      - "scripts/validate-seta-math-registry.mjs"
+      - "tests/seta-math-registry.test.mjs"
       - "schemas/arithmetic-benchmark-candidate/**"
       - "examples/arithmetic-benchmarks/candidate-submission-*.json"
       - "src/arithmetic/candidate-submission.mjs"
@@ -73,6 +77,8 @@ jobs:
         run: npm run validate:registry
       - name: Validate arithmetic benchmark suite
         run: npm run validate:arithmetic-benchmarks
+      - name: Validate SETA mathematical language registry
+        run: npm run validate:seta-math-registry
       - name: Validate arithmetic candidate submissions
         run: npm run validate:arithmetic-candidate
       - name: Validate mission access policy

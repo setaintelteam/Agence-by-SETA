@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "SETA-MIR-SYNTHETIC-ADD-001",
+  "source": {
+    "language_id": "BINARA",
+    "language_version": "0.1.0"
+  },
+  "operation": "add",
+  "numeric_domain": "integer",
+  "operands": [
+    {
+      "domain": "integer",
+      "value": "9007199254740993"
+    },
+    {
+      "domain": "integer",
+      "value": "7"
+    }
+  ],
+  "result_type": "integer",
+  "precision": {
+    "mode": "exact",
+    "rounding": "not_applicable",
+    "overflow": "reject"
+  },
+  "budget": {
+    "max_steps": 1000,
+    "max_input_chars": 4096,
+    "max_output_bytes": 8192
+  },
+  "effect": "pure",
+  "capabilities": [],
+  "verification": {
+    "level": "recalculate",
+    "required": true
+  }
+}

@@ -1,0 +1,413 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "SETA-MATH-REGISTRY-001",
+  "updated_at": "2026-12-14",
+  "languages": [
+    {
+      "id": "TRINE",
+      "name": "TRINE",
+      "kind": "language",
+      "domain": "balanced-ternary arithmetic",
+      "purpose": "Express signed balanced-ternary values and typed arithmetic operations.",
+      "status": "prototype_on_parallel_branch",
+      "depends_on": [
+        "AR-INT",
+        "AR-BAL3"
+      ],
+      "evidence": [
+        "Agence-by-SETA PR #43"
+      ]
+    },
+    {
+      "id": "TRIKA",
+      "name": "TRIKA",
+      "kind": "logic_language",
+      "domain": "three-valued logic and effects",
+      "purpose": "Represent TRUE, FALSE and UNKNOWN with explicit effects and capability boundaries.",
+      "status": "prototype_on_parallel_branch",
+      "depends_on": [
+        "AR-CHECK"
+      ],
+      "evidence": [
+        "Agence-by-SETA PR #43"
+      ]
+    },
+    {
+      "id": "BINARA",
+      "name": "BINARA",
+      "kind": "compatibility_profile",
+      "domain": "binary interoperability",
+      "purpose": "Define bit-level interchange and hardware ABI compatibility without replacing binary hardware ecosystems.",
+      "status": "proposed",
+      "depends_on": [
+        "AR-INT"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "DECIMA",
+      "name": "DECIMA",
+      "kind": "language",
+      "domain": "decimal arithmetic",
+      "purpose": "Represent base-ten quantities with explicit scale, currency and rounding semantics.",
+      "status": "proposed",
+      "depends_on": [
+        "AR-INT"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "RATIO",
+      "name": "RATIO",
+      "kind": "language",
+      "domain": "rational arithmetic",
+      "purpose": "Express exact fractions using canonical arbitrary-precision numerator and denominator values.",
+      "status": "prototype_on_parallel_branch",
+      "depends_on": [
+        "AR-INT"
+      ],
+      "evidence": [
+        "Agence-by-SETA PR #29"
+      ]
+    },
+    {
+      "id": "INTERVA",
+      "name": "INTERVA",
+      "kind": "language",
+      "domain": "interval arithmetic",
+      "purpose": "Represent guaranteed numeric enclosures and propagate bounds and uncertainty.",
+      "status": "proposed",
+      "depends_on": [
+        "AR-FLOAT",
+        "AR-CHECK"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "VECTRA",
+      "name": "VECTRA",
+      "kind": "language",
+      "domain": "vector and tensor mathematics",
+      "purpose": "Express shape-safe vector, matrix and tensor operations for scientific and ML workloads.",
+      "status": "proposed",
+      "depends_on": [
+        "AR-FLOAT",
+        "AR-INT"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "SYMBOLA",
+      "name": "SYMBOLA",
+      "kind": "language",
+      "domain": "symbolic mathematics",
+      "purpose": "Represent algebraic expressions and explicit symbolic equivalence obligations.",
+      "status": "proposed",
+      "depends_on": [
+        "AR-CHECK"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "STOCHA",
+      "name": "STOCHA",
+      "kind": "language",
+      "domain": "probability and statistics",
+      "purpose": "Express probability distributions, estimators, sampling and stochastic processes.",
+      "status": "proposed",
+      "depends_on": [
+        "AR-FLOAT",
+        "AR-CHECK"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "DIMEN",
+      "name": "DIMEN",
+      "kind": "language",
+      "domain": "dimensional quantities",
+      "purpose": "Represent physical quantities with units, dimensions and validated conversions.",
+      "status": "prototype_on_parallel_branch",
+      "depends_on": [
+        "AR-RAT"
+      ],
+      "evidence": [
+        "Agence-by-SETA PR #29"
+      ]
+    },
+    {
+      "id": "MODULA",
+      "name": "MODULA",
+      "kind": "language",
+      "domain": "modular arithmetic and number theory",
+      "purpose": "Express residue classes, congruences and bounded number-theory operations.",
+      "status": "proposed",
+      "depends_on": [
+        "AR-INT"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "GEOMETRA",
+      "name": "GEOMETRA",
+      "kind": "language",
+      "domain": "geometry and spatial computation",
+      "purpose": "Express coordinates, transformations, geometric predicates and spatial relationships.",
+      "status": "proposed",
+      "depends_on": [
+        "AR-FLOAT",
+        "AR-UNIT"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "CALCULA",
+      "name": "CALCULA",
+      "kind": "language",
+      "domain": "calculus and differential equations",
+      "purpose": "Express derivatives, integrals and numerical differential-equation methods with error policies.",
+      "status": "proposed",
+      "depends_on": [
+        "AR-FLOAT",
+        "AR-INTV",
+        "AR-SYM"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "OPTIMA",
+      "name": "OPTIMA",
+      "kind": "language",
+      "domain": "optimization and constraints",
+      "purpose": "Express objective functions, feasible regions, constraints and convergence criteria.",
+      "status": "proposed",
+      "depends_on": [
+        "AR-FLOAT",
+        "AR-CHECK"
+      ],
+      "evidence": []
+    }
+  ],
+  "arithmetic_systems": [
+    {
+      "id": "AR-INT",
+      "name": "Exact integer engine",
+      "domain": "integer arithmetic",
+      "purpose": "Arbitrary-precision signed integer operations and canonical serialization.",
+      "status": "tested",
+      "dependencies": [],
+      "precision_policy": "Exact integer semantics; reject malformed values and enforce explicit input bounds.",
+      "evidence": [
+        "Sprint 019 reference engine and benchmark PR #49"
+      ]
+    },
+    {
+      "id": "AR-BAL3",
+      "name": "Balanced ternary engine",
+      "domain": "balanced ternary",
+      "purpose": "Canonical balanced-ternary encode/decode and reference arithmetic.",
+      "status": "tested",
+      "dependencies": [
+        "AR-INT"
+      ],
+      "precision_policy": "Exact integer round trips; canonical trit alphabet and explicit range/serialization rules.",
+      "evidence": [
+        "Sprint 019 reference engine and benchmark PR #49"
+      ]
+    },
+    {
+      "id": "AR-RAT",
+      "name": "Rational engine",
+      "domain": "exact fractions",
+      "purpose": "Canonical reduced numerator and denominator with exact arithmetic and comparison.",
+      "status": "prototype_on_parallel_branch",
+      "dependencies": [
+        "AR-INT"
+      ],
+      "precision_policy": "Exact BigInt numerator and denominator; zero denominator rejected; bounds required.",
+      "evidence": [
+        "Sprint 011 PR #29"
+      ]
+    },
+    {
+      "id": "AR-DEC",
+      "name": "Decimal engine",
+      "domain": "base-ten arithmetic",
+      "purpose": "Money-safe decimal coefficient and scale operations with explicit rounding.",
+      "status": "proposed",
+      "dependencies": [
+        "AR-INT"
+      ],
+      "precision_policy": "No binary float money path; currency and rounding policy explicit.",
+      "evidence": []
+    },
+    {
+      "id": "AR-FIX",
+      "name": "Fixed-point engine",
+      "domain": "scaled integer arithmetic",
+      "purpose": "Scaled integer operations with explicit scale and overflow behavior.",
+      "status": "prototype_on_parallel_branch",
+      "dependencies": [
+        "AR-INT"
+      ],
+      "precision_policy": "Exact scaled integer representation; every rescale and rounding step explicit.",
+      "evidence": [
+        "Sprint 018 TRINE prototype PR #43"
+      ]
+    },
+    {
+      "id": "AR-FLOAT",
+      "name": "Floating-point engine",
+      "domain": "approximate numerical arithmetic",
+      "purpose": "Approximate numerical operations with documented dtype and error behavior.",
+      "status": "proposed",
+      "dependencies": [],
+      "precision_policy": "Declare format, rounding, NaN/Infinity policy and error tolerance.",
+      "evidence": []
+    },
+    {
+      "id": "AR-INTV",
+      "name": "Interval engine",
+      "domain": "bounded numerical arithmetic",
+      "purpose": "Propagate guaranteed enclosures and uncertainty bounds.",
+      "status": "proposed",
+      "dependencies": [
+        "AR-FLOAT",
+        "AR-CHECK"
+      ],
+      "precision_policy": "Outward rounding required for guaranteed enclosures; otherwise label estimates.",
+      "evidence": []
+    },
+    {
+      "id": "AR-UNIT",
+      "name": "Dimensional units engine",
+      "domain": "physical quantities and units",
+      "purpose": "Validate dimensions and convert supported units using exact factors where available.",
+      "status": "prototype_on_parallel_branch",
+      "dependencies": [
+        "AR-RAT"
+      ],
+      "precision_policy": "Unit registry versioned; unsupported units and dimension mismatches rejected.",
+      "evidence": [
+        "Sprint 011 PR #29; limited SI subset only"
+      ]
+    },
+    {
+      "id": "AR-VEC",
+      "name": "Vector and tensor engine",
+      "domain": "linear algebra and tensors",
+      "purpose": "Shape-aware vector, matrix and tensor operations.",
+      "status": "proposed",
+      "dependencies": [
+        "AR-FLOAT",
+        "AR-INT"
+      ],
+      "precision_policy": "Record dtype, shape, precision, device and deterministic execution settings.",
+      "evidence": []
+    },
+    {
+      "id": "AR-SYM",
+      "name": "Symbolic engine",
+      "domain": "symbolic algebra",
+      "purpose": "Transform expression trees and check declared algebraic equivalence obligations.",
+      "status": "proposed",
+      "dependencies": [
+        "AR-INT",
+        "AR-RAT"
+      ],
+      "precision_policy": "Preserve exact symbolic forms; simplification rules and assumptions are versioned.",
+      "evidence": []
+    },
+    {
+      "id": "AR-PROB",
+      "name": "Probability and statistics engine",
+      "domain": "statistics and stochastic models",
+      "purpose": "Evaluate distributions, estimators and stochastic summaries.",
+      "status": "proposed",
+      "dependencies": [
+        "AR-FLOAT",
+        "AR-CHECK"
+      ],
+      "precision_policy": "Seed and algorithm recorded; distinguish exact probabilities from numerical estimates.",
+      "evidence": []
+    },
+    {
+      "id": "AR-CALC",
+      "name": "Calculus and differential engine",
+      "domain": "calculus and differential equations",
+      "purpose": "Evaluate derivatives, integrals and numerical differential equations.",
+      "status": "proposed",
+      "dependencies": [
+        "AR-FLOAT",
+        "AR-INTV",
+        "AR-SYM"
+      ],
+      "precision_policy": "Declare method, step size, convergence criteria and error estimate.",
+      "evidence": []
+    },
+    {
+      "id": "AR-OPT",
+      "name": "Optimization engine",
+      "domain": "constrained optimization",
+      "purpose": "Solve declared objective and constraint systems.",
+      "status": "proposed",
+      "dependencies": [
+        "AR-FLOAT",
+        "AR-CHECK"
+      ],
+      "precision_policy": "Report feasibility, tolerance, convergence and optimality status separately.",
+      "evidence": []
+    },
+    {
+      "id": "AR-MOD",
+      "name": "Modular and number-theory engine",
+      "domain": "modular arithmetic",
+      "purpose": "Compute residues, congruences, gcd and related number-theory operations.",
+      "status": "proposed",
+      "dependencies": [
+        "AR-INT"
+      ],
+      "precision_policy": "Exact integer semantics with explicit modulus constraints.",
+      "evidence": []
+    },
+    {
+      "id": "AR-GEO",
+      "name": "Geometry and spatial engine",
+      "domain": "computational geometry",
+      "purpose": "Evaluate geometric predicates and coordinate transformations.",
+      "status": "proposed",
+      "dependencies": [
+        "AR-FLOAT",
+        "AR-UNIT"
+      ],
+      "precision_policy": "Coordinate reference system, units and tolerance must be explicit.",
+      "evidence": []
+    },
+    {
+      "id": "AR-PROOF",
+      "name": "Formal proof verifier",
+      "domain": "formal mathematics",
+      "purpose": "Check scoped proof artifacts against a declared kernel and axiom set.",
+      "status": "prototype_on_parallel_branch",
+      "dependencies": [
+        "AR-INT"
+      ],
+      "precision_policy": "Only kernel-accepted propositions are proof-checked; scope, axioms and source revision recorded.",
+      "evidence": [
+        "Sprint 008 Lean pilot PR #27; build evidence pending"
+      ]
+    },
+    {
+      "id": "AR-CHECK",
+      "name": "Independent arithmetic verifier",
+      "domain": "cross-engine verification",
+      "purpose": "Recompute outputs, check invariants and report disagreements independently.",
+      "status": "proposed",
+      "dependencies": [
+        "AR-INT"
+      ],
+      "precision_policy": "Use a distinct implementation or proof route where practical; never self-certify the originating engine.",
+      "evidence": []
+    }
+  ]
+}
