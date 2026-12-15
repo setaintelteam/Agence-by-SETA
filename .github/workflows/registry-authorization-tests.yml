@@ -16,6 +16,13 @@ on:
       - "scripts/validate-arithmetic-benchmark-suite.mjs"
       - "src/arithmetic/**"
       - "tests/arithmetic/**"
+      - "src/providers/huggingface/**"
+      - "tests/providers/**"
+      - "schemas/huggingface-discovery-result/**"
+      - "examples/huggingface-discovery/**"
+      - "schemas/model-catalog/**"
+      - "scripts/validate-huggingface-discovery.mjs"
+      - "scripts/validate-model-skill-catalog.mjs"
       - "schemas/operation-registry/**"
       - "examples/operation-registry/**"
       - "scripts/validate-operation-registry-schema.mjs"
@@ -46,5 +53,9 @@ jobs:
         run: npm run validate:arithmetic-benchmarks
       - name: Validate mission access policy
         run: npm run validate:mission-access
+      - name: Validate model and skill catalogs
+        run: npm run validate:model-skill-catalog
+      - name: Validate Hugging Face metadata discovery
+        run: npm run validate:huggingface-discovery
       - name: Run unit and policy tests
         run: npm test
