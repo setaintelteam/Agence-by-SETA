@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-14  
 **Branch:** `sprint/020-huggingface-model-discovery`  
-**Status:** Implementation committed; final hosted CI evidence pending.
+**Status:** Implementation committed; hosted CI for the discovery schema and initial adapter passed; final provider-offering changes are awaiting their own CI run.
 
 ## Implemented
 
@@ -33,13 +33,13 @@
 
 ## Validation
 
-- [ ] Hosted CI passes on the final branch head.
+- [ ] Hosted CI passes on the final branch head including provider-offering schema, validator and tests.
 - [ ] Live public metadata discovery run archived with timestamp and request parameters.
 - [ ] Model card intake and provider price observation remain carry-forward tasks.
 
 ## Carry-forward
 
-1. Provider-specific pricing/availability intake for free and metered options.
+1. Archive a real, dated metadata and provider-offering snapshot; the CLI exists but has not yet been run live.
 2. Model card content capture with bounded payloads and provenance hashes.
 3. Skill-candidate extraction with evidence links and human review.
 4. Real model candidate response import and SAIP benchmark evaluation.
