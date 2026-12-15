@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   validateProviderAdapterContract,
+  validateReferenceLookupInput,
+  validateReferenceLookupOutput,
   preflightProviderAdapterInvocation,
   validateProviderAdapterResult,
   validateProviderAdapterDescriptor,
@@ -19,6 +21,8 @@ const invocation = {
   operation: "reference.lookup", mode: "simulation", input: { accession: "SYNTHETIC-001" },
   granted_capabilities: ["reference.read"], idempotency_key: null, deadline: "2026-12-14T21:00:00Z"
 };
+const inputFixture = JSON.parse(readFileSync(new URL("../../examples/provider-adapter/reference-lookup-input.synthetic.json", import.meta.url), "utf8"));
+const outputFixture = JSON.parse(readFileSync(new URL("../../examples/provider-adapter/reference-lookup-output.synthetic.json", import.meta.url), "utf8"));
 const result = {
   kind: "adapter_result", task_id: invocation.task_id, adapter_id: descriptor.adapter_id,
   adapter_version: descriptor.adapter_version, outcome: "succeeded", mode_used: "simulation",
@@ -113,4 +117,20 @@ test("nested diagnostic strings redact explicitly supplied secrets", () => {
   assert.deepEqual(redactProviderAdapterDiagnostics(value, ["abc123"]), {
     message: "token=[REDACTED]", nested: ["[REDACTED]", { detail: "safe" }]
   });
+});
+
+test("synthetic reference lookup input matches its versioned payload schema", () => {
+  assert.equal(validateReferenceLookupInput(inputFixture).valid, true);
+  assert.equal(validateReferenceLookupInput({ ...inputFixture, source_family: "UNKNOWN" }).valid, false);
+});
+
+test("reference lookup output requires provenance for every returned record", () => {
+  assert.equal(validateReferenceLookupOutput(outputFixture).valid, true);
+  const incomplete = { ...outputFixture, found: true, records: [{ source_identifier: "X" }] };
+  assert.equal(validateReferenceLookupOutput(incomplete).valid, false);
+});
+
+test("not-found reference result must not carry records", () => {
+  const invalid = { ...outputFixture, records: [{ source_identifier: "X", source_url: "https://example.org/x", retrieved_at: "2026-12-14T20:00:00Z", license: "synthetic", content_hash_sha256: "a".repeat(64) }] };
+  assert.equal(validateReferenceLookupOutput(invalid).valid, false);
 });
