@@ -36,6 +36,7 @@ Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” T
 - [Agence agent orchestration contract](docs/governance/AGENCE-AGENT-ORCHESTRATION-CONTRACT-001.md)
 - [Agence audit and provenance event contract](docs/governance/AGENCE-AUDIT-PROVENANCE-EVENT-CONTRACT-001.md)
 - [Identity and authorization trust model](docs/governance/IDENTITY-AUTHORIZATION-TRUST-MODEL-001.md)
+- [SETA VERA identity provider boundary](docs/governance/SETA-VERA-IDENTITY-PROVIDER-BOUNDARY-001.md)
 - [Agence beta rollback and recovery notes](docs/releases/AGENCE-BETA-ROLLBACK-AND-RECOVERY.md)
 - [console.seta foundation](console/README.md)
 - [Agence Book-OS 001](docs/architecture/BOOK-OS-001.md)
