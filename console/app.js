@@ -1,88 +1,60 @@
+const API_BASE = "https://agence-beta-api-001.setaintelteam.workers.dev";
 const $ = id => document.getElementById(id);
-async function api(path, options) {
-  const response = await fetch(path, options);
+async function api(path) {
+  const response = await fetch(API_BASE + path, { headers: { accept: "application/json" } });
   const data = await response.json();
-  if (!response.ok) throw new Error(data?.error?.message || "Request failed (" + response.status + ")");
+  if (!response.ok) throw new Error(data?.error || "API request failed (" + response.status + ")");
   return data;
 }
 function node(tag, className, text) {
   const el = document.createElement(tag);
   if (className) el.className = className;
-  if (text !== undefined) el.textContent = text;
+  if (text !== undefined && text !== null) el.textContent = String(text);
   return el;
 }
 async function refresh() {
+  const health = $("health");
+  health.textContent = "Checking…";
+  health.className = "value";
   try {
-    const [health, catalogue, tasks] = await Promise.all([
-      api("/health"), api("/v1/services"), api("/v1/tasks")
-    ]);
-    $("health").textContent = health.status.toUpperCase();
-    $("health").className = "value ok";
-    $("health-detail").textContent = health.storage + " · production ready: " + health.production_ready;
-    $("task-count").textContent = String(tasks.count);
-    const services = $("services");
-    services.replaceChildren();
-    catalogue.items.forEach(item => {
+    const [status, services, builds] = await Promise.all([api("/health"), api("/api/services"), api("/api/builds")]);
+    health.textContent = String(status.status || "unknown").toUpperCase();
+    health.className = "value ok";
+    $("health-detail").textContent = (status.database || "database status unavailable") + " · " + (status.mode || "read-only");
+    $("build-count").textContent = String(builds.length);
+    const serviceList = $("services");
+    serviceList.replaceChildren();
+    if (!services.length) serviceList.append(node("p", "muted", "No service declarations returned."));
+    services.forEach(item => {
       const row = node("article", "service");
-      row.append(node("h3", "", item.name));
-      row.append(node("p", "muted", item.evidence));
+      row.append(node("h3", "", item.title || item.service_id));
+      row.append(node("p", "muted", item.purpose || item.notes || "No description recorded."));
       const meta = node("div", "meta");
-      meta.append(node("span", "tag", item.service_id));
-      meta.append(node("span", "tag", item.maturity));
-      meta.append(node("span", "tag", item.availability));
+      [item.service_id, item.platform, item.status].filter(Boolean).forEach(value => meta.append(node("span", "tag", value)));
       row.append(meta);
-      row.append(node("p", "muted", "Limitations: " + item.limitations));
-      services.append(row);
+      if (item.endpoint) row.append(node("p", "muted", "Endpoint: " + item.endpoint));
+      serviceList.append(row);
     });
-    const list = $("tasks");
-    list.replaceChildren();
-    if (!tasks.items.length) list.append(node("p", "muted", "No tasks accepted in this process yet."));
-    tasks.items.slice().reverse().slice(0, 8).forEach(task => {
+    const buildList = $("builds");
+    buildList.replaceChildren();
+    if (!builds.length) buildList.append(node("p", "muted", "No registered build records returned."));
+    builds.slice().reverse().forEach(item => {
       const row = node("article", "service");
-      row.append(node("h3", "", task.task_id));
-      row.append(node("p", "muted", task.task_type + " · " + task.status));
-      row.append(node("span", "tag", task.execution_status));
-      list.append(row);
+      row.append(node("h3", "", item.title || item.build_id));
+      row.append(node("p", "muted", item.area || "Unclassified area"));
+      const meta = node("div", "meta");
+      [item.build_id, item.contract_state, item.implementation_state, item.test_state].filter(Boolean).forEach(value => meta.append(node("span", "tag", value)));
+      row.append(meta);
+      if (item.notes) row.append(node("p", "muted", item.notes));
+      buildList.append(row);
     });
+    $("last-updated").textContent = "Updated " + new Date().toLocaleString();
   } catch (error) {
-    $("health").textContent = "Unavailable";
-    $("health").className = "value error";
+    health.textContent = "Unavailable";
+    health.className = "value error";
     $("health-detail").textContent = error.message;
+    $("last-updated").textContent = "Refresh after the API is reachable.";
   }
 }
-$("submit-task").addEventListener("click", async () => {
-  const button = $("submit-task");
-  button.disabled = true;
-  $("submit-status").textContent = "Submitting TEST_ONLY envelope…";
-  try {
-    const id = "SETA-TASK-LOCAL-" + Date.now();
-    const envelope = {
-      envelope_version: "1.0.0",
-      task_id: id,
-      task_type: "seta.docs.validate",
-      created_at: new Date().toISOString(),
-      actor: { principal_id: "LOCAL-DEVELOPER-TEST", principal_type: "human" },
-      mode: "test",
-      authorization: { decision: "TEST_ONLY", scope: ["docs.validate"] },
-      idempotency_key: id,
-      payload: { target: "repository-documentation", operation: "validate-schema-and-links" },
-      correlation_id: "AGENCE-LOCAL-CONSOLE"
-    };
-    const result = await api("/v1/tasks", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(envelope)
-    });
-    $("submit-status").textContent = "Envelope validated locally. No operation was dispatched.";
-    $("submit-status").className = "status ok";
-    $("task-result").textContent = JSON.stringify(result, null, 2);
-    await refresh();
-  } catch (error) {
-    $("submit-status").textContent = error.message;
-    $("submit-status").className = "status error";
-  } finally {
-    button.disabled = false;
-  }
-});
 $("refresh").addEventListener("click", refresh);
 refresh();
