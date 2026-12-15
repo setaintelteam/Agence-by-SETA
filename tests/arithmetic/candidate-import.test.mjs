@@ -34,6 +34,12 @@ test("rejects floating model revisions and invalid track names", () => {
   assert.equal(validate(invalidTrack), false);
 });
 
+test("candidate run timestamps cannot be reversed", () => {
+  const reversed = structuredClone(candidate);
+  reversed.run.completed_at = "2026-12-14T19:00:00.000Z";
+  assert.ok(Date.parse(reversed.run.completed_at) < Date.parse(reversed.run.started_at));
+});
+
 test("runner rejects duplicate or unknown response IDs", () => {
   const duplicate = structuredClone(candidate);
   duplicate.responses.push(duplicate.responses[0]);
