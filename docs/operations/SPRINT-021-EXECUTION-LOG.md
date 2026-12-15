@@ -114,3 +114,12 @@ No tests are claimed passed until the exact branch head has a successful hosted 
 - Aggregate Node suite reported **276 passed, 0 failed**.
 - Task Envelope run `49455698931` completed SUCCESS.
 - AR-VEC is now marked `tested` with hosted evidence in the machine-readable registry.
+
+
+## Sprint 021 — MODULA number-theory block
+
+- Implemented arbitrary-precision modular residue normalization, modular addition/subtraction/multiplication, gcd, exponentiation by squaring, modular inverse and linear congruence solving.
+- Enforced BigInt-only inputs, positive modulus and non-negative exponent; unsatisfiable congruences return null and non-invertible values fail explicitly.
+- Added focused tests, architecture note, registry entry, npm command and GitHub Actions validation step.
+- AR-MOD is marked implemented_unverified pending hosted validation.
+- No cryptographic key generation, primality certification or production cryptography claims.
