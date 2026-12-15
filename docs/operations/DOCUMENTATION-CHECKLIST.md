@@ -496,3 +496,16 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Add per-language specifications, MIR conversion tests and domain-specific arithmetic conformance suites.
 
 **Acceptance:** architecture and contracts are present; maturity remains as recorded in the machine-readable fixture. Proposed DSLs are not completed compilers. No hardware speedup or production deployment is claimed.
+
+
+## Sprint 021 continuation — TRIKA K3 logic
+
+- [x] Correct maturity regression to require evidence for production-qualified status.
+- [x] Specify Strong Kleene FALSE/UNKNOWN/TRUE semantics, operator tables and fail-closed authorization boundary — `docs/architecture/TRIKA-K3-LOGIC-SEMANTICS-001.md`.
+- [x] Implement pure TRIKA K3 reference evaluator — `src/logic/trika-k3.mjs`.
+- [x] Add exhaustive operator and authorization tests — `tests/logic/trika-k3.test.mjs`.
+- [x] Wire TRIKA validation into npm aggregate and GitHub Actions.
+- [ ] Verify latest hosted CI run.
+- [ ] Implement TRINE parser/typed expression evaluator and conformance suite.
+- [ ] Implement explicit MIR conversion matrix and round-trip tests.
+
