@@ -83,6 +83,9 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 018 fixture smoke tests](../tests/sprint-018-fixtures.test.mjs)
 - [Sprint 018 fixture schema validator](../scripts/validate-sprint-018-fixtures.mjs) — run with `npm run validate:sprint-018-fixtures`; included in `npm run validate:all`.
 - [TRINE/TRIKA shared conformance plan 001](../specs/trine/TRINE-TRIKA-CONFORMANCE-PLAN-001.md)
+- [TRINE-002 proposed core semantic decisions](../specs/trine/TRINE-002-PROPOSED-CORE-SEMANTICS.md) — review proposal, not normative.
+- [TRIKA-002 proposed effect/capability/isolation model](../specs/trika/TRIKA-002-PROPOSED-EFFECT-CAPABILITY-ISOLATION.md) — review proposal, not normative.
+- [TRINE/TRIKA conformance vector schema](../schemas/trine-trika/conformance-vectors/1.0.0.schema.json), [validator](../scripts/validate-trine-trika-vectors.mjs) and [expanded reference tests](../tests/trine-trika-conformance.test.mjs); run `npm run validate:trine-trika`; included in `npm run validate:all`.
 - [TRINE/TRIKA conformance vectors](../examples/trine-trika/conformance-vectors-1.0.0.json)
 - [SETA-VH-001 virtual allocation engine](../specs/sreek-os/SETA-VH-001.md)
 - [SETA ARK-001 preservation tablet package](../specs/ark/README.md)
