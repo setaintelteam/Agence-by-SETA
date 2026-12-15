@@ -1,0 +1,46 @@
+# Sprint 017 — SF-MASTER verified acceptance counting
+
+**Status:** IN PROGRESS — bounded implementation submitted for hosted verification  
+**Mode:** TEST_ONLY; repository-only  
+**Spending:** none  
+**Planned programme cap:** 40 hours; no hours booked by this entry  
+**Verified cumulative elapsed engineering hours:** not measured
+
+## Work block 1 — prevent unverified acceptance totals
+
+### Baseline
+- Inspected the current default branch, open issues and pull requests, recent commit history, branch list, package.json, Sprint 014 plan/log, SF-MASTER governance standard, schema, synthetic fixture, validator, runtime helper and tests.
+- Confirmed the existing registry validator and schema are already wired into npm run validate:all; do not recreate them.
+- Confirmed the SF-MASTER standard treats GitHub issue numbers, commit SHAs, workflow IDs and Make scenario IDs as evidence references, not canonical task IDs.
+- Confirmed legacy task-ID reconciliation remains open. No official IDs or accepted real project tasks were allocated by this work block.
+
+### Defect addressed
+The previous summarizeRegistry returned counts.ACCEPTED as the accepted total without first checking whether the complete registry reconciled. A malformed acceptance receipt or duplicate identity could therefore leave a misleading accepted count visible even while invariant validation failed.
+
+### Changes
+- Updated src/governance/sf-master-registry.mjs so summary output retains raw lifecycle counts but reports accepted: 0 unless the complete registry passes invariant reconciliation.
+- Added duplicate acceptance-receipt-ID detection to registry invariants.
+- Added reconciliation_valid and reconciliation_errors to summary output for explicit diagnostic state.
+- Added tests for one valid accepted task, an invalid digest that must not count, and reused receipt IDs that must not count.
+- Updated docs/governance/SF-MASTER-REGISTRY-CONTRACT-001.md to document conservative count semantics.
+
+### Repository commits
+- Runtime helper: 0a3f65d00b6f92120e0e14dab339802d77c0bdad
+- Tests: eff101eda38217ada637fd428d824897655c1f7d
+- Contract: 5b70b444fb60e98e98ac6d7603b9ec24b0499288
+
+### Verification
+- No local Node/npm project tests were run in this work block.
+- Hosted CI has not yet been observed for the final branch head; authored tests and successful file writes are not test passes.
+- Required focused command: npm run validate:sf-master-registry.
+- Required aggregate command: npm run validate:all.
+- Confirm exact tested commit and workflow results before closing this work block.
+
+### Remaining blockers and next work
+1. Obtain successful focused and aggregate hosted CI on the exact PR head.
+2. Continue legacy ID inventory and semantic duplicate review only from source records that can be inspected; do not infer canonical IDs from issue/PR numbers.
+3. Define a committed, reviewable acceptance-receipt archive/index before claiming receipt immutability.
+4. Keep package-lock/clean npm ci unresolved until genuine npm-generated metadata and clean install evidence exist.
+5. No real task acceptance total or 1.5-million target progress percentage is established.
+
+No production services, Make scenarios, paid APIs, external writes, personal health data, or deployment were used. No hours are claimed; elapsed time is not instrumented.
