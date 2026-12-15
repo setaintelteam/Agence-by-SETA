@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-14  
 **Branch:** `sprint/020-huggingface-model-discovery`  
-**Status:** Implementation committed; hosted CI for the discovery schema and initial adapter passed; final provider-offering changes are awaiting their own CI run.
+**Status:** Discovery and provider-offering adapters implemented; hosted CI passed on code commit `3d5fbedd5cd86be6a55cf065a7b45d8d56e5ef99`.
 
 ## Implemented
 
@@ -31,10 +31,17 @@
 - Offline tests inject fake fetch responses; no live Hub request has yet been executed from this branch.
 - Hugging Face model cards and publisher-provided tags remain untrusted inputs. Skill extraction and card review are not implemented yet.
 
+## Candidate model research
+
+- Added `docs/research/SAIP-001-HUGGINGFACE-CANDIDATE-MODELS-2026-12-14.md` with a five-model research shortlist: Qwen2.5-Math-1.5B, Qwen3-4B-Thinking-2507, Qwen3-30B-A3B-Thinking-2507, FirstPrinciplesLabs/quark and DeepSeek-Math-V2.
+- The shortlist distinguishes publisher-reported claims from SETA measurements, notes license review and compute/access constraints, and proposes the first evaluation matrix.
+
 ## Validation
 
-- [ ] Hosted CI passes on the final branch head including provider-offering schema, validator and tests.
-- [ ] Live public metadata discovery run archived with timestamp and request parameters.
+- [x] GitHub Actions passed arithmetic benchmark, mission access, model/skill catalog, Hugging Face metadata discovery, provider offering schema/validator, and repository Node test suite.
+- Registry/authorization run: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49450397933
+- Repository Node test run: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49450397992
+- [ ] Live public metadata discovery and provider snapshot archived with timestamp and request parameters; CLI exists but has not been executed live from this session.
 - [ ] Model card intake and provider price observation remain carry-forward tasks.
 
 ## Carry-forward
