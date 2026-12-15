@@ -347,7 +347,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Checkpoint persistence now exposes injectable file-operation seams for deterministic local tests: exclusive temp creation, partial write, close, and rename.
 - [x] Tests authored for temp-file creation, partial write, close, rename, and interrupted-replacement failures; each asserts preservation of the prior checkpoint and temporary-file cleanup.
 - [x] Persistent-task-execution documentation now describes the write/close/rename sequence and explicitly retains the no-fsync/power-loss limitation.
-- [ ] Observe successful hosted Book-OS Validation on the exact Sprint 015 fault-injection PR head.
+- [x] Observe successful hosted Book-OS Validation on exact PR head `6cd511d27015467b8f008b0278ec2f69b41550f0` — [run #187](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49417589592), aggregate validation succeeded.
 - [ ] Generate a genuine npm lockfile in an authorized Node.js >=20 checkout and verify clean `npm ci`; no lockfile may be fabricated.
 - [ ] Run focused and aggregate validation from a clean checkout and record exact commands, runtime versions, commit and workflow evidence.
 
