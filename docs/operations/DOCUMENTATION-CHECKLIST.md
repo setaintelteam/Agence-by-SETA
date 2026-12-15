@@ -370,3 +370,25 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Establish grant-compliant accounting, procurement, timekeeping, reporting, and cost-share controls.
 
 **Acceptance:** each application is tied to a confirmed eligible applicant, a live sponsor notice, a bounded research or manufacturing project, credible technical evidence, qualified personnel/partners, and an auditable budget. No award or eligibility is assumed.
+
+
+## Sprint 016 — Institutional growth, multi-agent operations, and commercial funding model
+
+- [x] Institutional Growth & Research Master Plan created — `docs/strategy/SETA-INSTITUTIONAL-GROWTH-MASTER-PLAN-001.md`.
+- [x] Research portfolio and division activation gates defined across AI, manufacturing, robotics, space, observation, longevity, cancer/molecular research, peptide/biotechnology, nanotechnology/materials, energy, agriculture, ocean/climate, medical technology, cybersecurity, education, and scientific instruments.
+- [x] Amazon-, Google-, and SpaceX/Tesla-inspired operating principles translated into a capital-disciplined SETA playbook; no scale or capability equivalence claimed.
+- [x] Multi-agent operating model, role separation, risk tiers, human approval gates, provenance and security controls documented — `docs/operations/AGENCE-MULTI-AGENT-OPERATING-MODEL-001.md`.
+- [x] GPT Business/API budget and human contributor revenue-incentive framework documented — `docs/finance/SETA-GPT-BUSINESS-AND-REVENUE-INCENTIVE-PLAN-001.md`.
+- [x] Dated funding opportunity watchlist created with DOE Fall 2026 and NASA Appendix 27A leads — `docs/funding/SETA-OPPORTUNITY-WATCHLIST-2026-12-14.md`.
+- [ ] Confirm legal applicant, ownership/control, EIN, UEI/SAM.gov, Grants.gov roles and SBIR eligibility.
+- [ ] Verify DOE topic fit and eligibility before the December 16, 2026 deadline; do not submit if readiness or eligibility cannot be established.
+- [ ] Map NASA Appendix 27A to one exact topic and secure a qualified technical partner before the January 20, 2027 deadline.
+- [ ] Appoint human leads for the first three active workstreams; other divisions remain portfolio concepts.
+- [ ] Select first paying customer segment and conduct documented discovery interviews.
+- [ ] Implement agent-role/task schemas, per-task budget limits, sandbox/branch isolation, reviewer handoff, and audit evidence.
+- [ ] Decide whether to adopt one ChatGPT Business Standard seat; no purchase is authorized by the plan.
+- [ ] Approve API hard cap and verify any eligible API credit benefit before enabling paid usage.
+- [ ] Review human contributor bonus/revenue allocation framework with legal and accounting advisers.
+- [ ] Build structured funding opportunity and partner registers.
+
+**Acceptance:** Sprint 016 planning artifacts are committed. No agents are claimed deployed, no Business subscription or API spend is activated, no grant application is submitted, no partner is committed, and no compensation agreement is adopted until the open gates are evidenced.
