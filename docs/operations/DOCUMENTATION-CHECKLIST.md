@@ -473,3 +473,11 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Privacy, consent, protected benchmark split, contamination and human review gates documented — `docs/governance/TRAINING-DATA-RIGHTS-AND-CONTAMINATION-001.md`.
 - [ ] Hosted CI passes on the final Sprint 020 head.
 - [ ] Real data admission remains closed pending artifact-specific rights evidence and review.
+
+
+## TRINE/TRIKA — Strong Kleene K3 conformance
+
+- [x] Canonical mapping of balanced trits to false/unknown/true specified — specs/trine/TRINE-TRIKA-KLEENE-K3-CONFORMANCE-001.md.
+- [x] Reference K3 NOT/AND/OR/material implication and 30-case benchmark added — src/arithmetic/kleene-k3.mjs, examples/arithmetic-benchmarks/trine-kleene-k3-1.0.0.json.
+- [x] SAIP-001 benchmark runner and candidate scoring extended to K3 cases.
+- [ ] TAM arithmetic/word operations, fixed-point money and TRIKA static safety conformance remain open.
