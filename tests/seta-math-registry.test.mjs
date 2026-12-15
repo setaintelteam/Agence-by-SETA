@@ -50,9 +50,9 @@ test("records DECIMA and INTERVA engine maturity with evidence", () => {
   assert.equal(interva.evidence.length > 0, true);
 });
 
-test("records VECTRA linear algebra as implemented but not yet hosted-tested", () => {
+test("records VECTRA linear algebra as tested with hosted evidence", () => {
   const vectra = fixture.arithmetic_systems.find((item) => item.id === "AR-VEC");
-  assert.equal(vectra.status, "implemented_unverified");
+  assert.equal(vectra.status, "tested");
   assert.equal(vectra.dependencies.includes("AR-DEC"), true);
   assert.equal(vectra.evidence.length > 0, true);
 });
