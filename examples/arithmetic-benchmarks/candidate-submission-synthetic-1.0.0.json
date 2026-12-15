@@ -1,0 +1,72 @@
+{
+  "candidate_version": "1.0.0",
+  "benchmark_id": "seta.arithmetic.core-integer-balanced-ternary",
+  "benchmark_version": "1.0.0",
+  "model": {
+    "model_id": "synthetic/arithmetic-fixture-model",
+    "revision": "0123456789abcdef0123456789abcdef01234567",
+    "source_platform": "other",
+    "source_url": "https://example.org/models/arithmetic-fixture-model"
+  },
+  "track": "base_model",
+  "run": {
+    "run_kind": "synthetic_fixture",
+    "deployment_mode": "local_runtime",
+    "provider": null,
+    "runtime": "synthetic-reference-fixture",
+    "quantization": null,
+    "prompt_template_id": "saip-001.arithmetic-json.v1",
+    "temperature": 0,
+    "top_p": 1,
+    "max_output_tokens": 1024,
+    "started_at": "2026-12-14T20:00:00.000Z",
+    "completed_at": "2026-12-14T20:00:01.000Z",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_ms": 1000,
+    "cost_usd": 0
+  },
+  "responses": [
+    {
+      "case_id": "INT.ADD.LARGE",
+      "output": "9007199254741000"
+    },
+    {
+      "case_id": "INT.MULTIPLY.LARGE",
+      "output": "121932631112635269"
+    },
+    {
+      "case_id": "INT.SUBTRACT.NEGATIVE",
+      "output": "-7"
+    },
+    {
+      "case_id": "INT.DIVIDE.TRUNCATE",
+      "output": {
+        "operation": "divide",
+        "quotient": "-3",
+        "remainder": "-2",
+        "division_semantics": "truncation_toward_zero"
+      }
+    },
+    {
+      "case_id": "TERNARY.ENCODE.ZERO",
+      "output": "0"
+    },
+    {
+      "case_id": "TERNARY.ENCODE.POSITIVE",
+      "output": "+00--++0-+-+0-0-00"
+    },
+    {
+      "case_id": "TERNARY.ENCODE.NEGATIVE",
+      "output": "-00++--0+-+-0+0+00"
+    },
+    {
+      "case_id": "TERNARY.DECODE.POSITIVE",
+      "output": "123456789"
+    },
+    {
+      "case_id": "TERNARY.DECODE.NEGATIVE",
+      "output": "-123456789"
+    }
+  ]
+}

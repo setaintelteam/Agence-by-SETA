@@ -1,0 +1,40 @@
+{
+  "snapshot_version": "1.0.0",
+  "source": "huggingface_inference_router",
+  "pricing_unit": "USD per 1 million tokens",
+  "observed_at": "2026-12-14T20:00:00.000Z",
+  "model_count": 1,
+  "offer_count": 1,
+  "offers": [{
+    "model_id": "example-org/example-model",
+    "provider_id": "example-provider",
+    "provider_name": "Example Provider",
+    "status": "live",
+    "current_is_free": true,
+    "cost_class": "promotional_free",
+    "pricing": {
+      "input_usd_per_million_tokens": 0,
+      "output_usd_per_million_tokens": 0,
+      "cached_input_read_usd_per_million_tokens": null,
+      "cached_input_write_usd_per_million_tokens": null
+    },
+    "context_length": 32000,
+    "max_completion_tokens": 4000,
+    "supports_tools": true,
+    "supports_structured_output": true,
+    "supported_parameters": ["tools", "temperature"],
+    "quantization": "fp8",
+    "first_token_latency_ms": 300,
+    "throughput_tokens_per_second": 60,
+    "uptime_last_day_percent": 99.9,
+    "input_modalities": ["text"],
+    "output_modalities": ["text"],
+    "reasoning": {
+      "mandatory": false,
+      "default_enabled": true,
+      "supported_efforts": ["low", "high"],
+      "default_effort": "high"
+    },
+    "observed_at": "2026-12-14T20:00:00.000Z"
+  }]
+}

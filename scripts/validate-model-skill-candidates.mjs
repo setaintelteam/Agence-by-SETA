@@ -1,0 +1,23 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import Ajv2020 from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
+
+const schema = JSON.parse(readFileSync(new URL("../schemas/model-skill-candidate/1.0.0.schema.json", import.meta.url), "utf8"));
+const fixture = JSON.parse(readFileSync(new URL("../examples/model-skill-candidates/publisher-claim-quarantined-1.0.0.json", import.meta.url), "utf8"));
+const ajv = new Ajv2020({ allErrors: true, strict: true });
+addFormats(ajv);
+const validate = ajv.compile(schema);
+assert.equal(validate(fixture), true, JSON.stringify(validate.errors));
+const unverifiedApproval = structuredClone(fixture);
+unverifiedApproval.lifecycle_state = "approved";
+unverifiedApproval.human_review_status = "approved";
+unverifiedApproval.license.review_status = "reviewed_compatible";
+assert.equal(validate(unverifiedApproval), false);
+const unauthorizedTraining = structuredClone(fixture);
+unauthorizedTraining.reuse_policy = "training_candidate";
+assert.equal(validate(unauthorizedTraining), false);
+const prohibitedTraining = structuredClone(fixture);
+prohibitedTraining.training_data_rights = "prohibited";
+assert.equal(validate(prohibitedTraining), false);
+console.log("Model skill candidate provenance, quarantine and reuse-gate checks passed.");

@@ -10,6 +10,7 @@ const modelSchema = readJson("schemas/model-catalog/1.0.0.schema.json");
 const skillSchema = readJson("schemas/skill-registry/1.0.0.schema.json");
 const modelFixture = readJson("examples/model-catalog/huggingface-metadata-only.json");
 const skillFixture = readJson("examples/skill-registry/sample-reader.json");
+const hfDiscoveryFixture = readJson("examples/huggingface-discovery/metadata-only-result-synthetic-1.0.0.json");
 const validateModel = ajv.compile(modelSchema);
 const validateSkill = ajv.compile(skillSchema);
 let failures = 0;
@@ -23,6 +24,7 @@ function expect(validator, name, value, expected) {
 }
 
 expect(validateModel, "metadata-only Hugging Face model fixture", modelFixture, true);
+expect(validateModel, "normalized Hub record with expanded metadata", hfDiscoveryFixture.records[0], true);
 expect(validateModel, "reject approved model without pinned revision and reviewed license", { ...modelFixture, lifecycle_state: "approved" }, false);
 expect(validateModel, "reject unsupported deployment mode", { ...modelFixture, deployment_mode: "automatic" }, false);
 expect(validateModel, "reject missing task", { ...modelFixture, tasks: [] }, false);

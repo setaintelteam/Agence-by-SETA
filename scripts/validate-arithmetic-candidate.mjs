@@ -1,0 +1,28 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import Ajv2020 from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
+import { evaluateArithmeticBenchmark } from "../src/arithmetic/benchmark-runner.mjs";
+import { assertCandidateRunWindow } from "../src/arithmetic/candidate-submission.mjs";
+
+const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+const schema = readJson("../schemas/arithmetic-benchmark-candidate/1.0.0.schema.json");
+const candidate = readJson("../examples/arithmetic-benchmarks/candidate-submission-synthetic-1.0.0.json");
+const suite = readJson("../examples/arithmetic-benchmarks/core-integer-balanced-ternary-1.0.0.json");
+const ajv = new Ajv2020({ allErrors: true, strict: true });
+addFormats(ajv);
+const validate = ajv.compile(schema);
+assert.equal(validate(candidate), true, JSON.stringify(validate.errors));
+assert.equal(assertCandidateRunWindow(candidate), true);
+assert.ok(Date.parse(candidate.run.completed_at) >= Date.parse(candidate.run.started_at));
+const reversed = structuredClone(candidate);
+reversed.run.completed_at = "2026-12-14T19:00:00.000Z";
+assert.throws(() => assertCandidateRunWindow(reversed), /candidate_run_time_order_invalid/);
+const report = evaluateArithmeticBenchmark(suite, candidate);
+assert.equal(report.total_cases, 9);
+assert.equal(report.passed_cases, 9);
+assert.equal(report.accuracy, 1);
+const bad = structuredClone(candidate);
+bad.model.revision = "main";
+assert.equal(validate(bad), false);
+console.log("Arithmetic candidate submission schema and evaluator integration passed.");

@@ -34,3 +34,8 @@
 ## Status boundary
 
 This document preserves the agreed baseline. It does not claim that a TRIKA compiler, runtime, or secure isolation mechanism exists.
+
+
+## K3 reference implementation update
+
+TRIKA shares the Strong Kleene K3 operator semantics documented in ../trine/TRINE-TRIKA-KLEENE-K3-CONFORMANCE-001.md. This does not yet implement TRIKA visibility enforcement, ownership, type checking, or isolation.

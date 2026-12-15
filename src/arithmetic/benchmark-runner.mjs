@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 import { executeIntegerOperation, toBalancedTernary, fromBalancedTernary } from "./reference-engine.mjs";
+import { k3Not, k3And, k3Or, k3Implies } from "./kleene-k3.mjs";
 
 function deepEqual(left, right) {
   return isDeepStrictEqual(left, right);
@@ -49,6 +50,14 @@ export function executeReferenceCase(item) {
       return toBalancedTernary(item.input[0]);
     case "from_balanced_ternary":
       return fromBalancedTernary(item.input[0]);
+    case "k3_not":
+      return k3Not(item.input[0]);
+    case "k3_and":
+      return k3And(item.input[0], item.input[1]);
+    case "k3_or":
+      return k3Or(item.input[0], item.input[1]);
+    case "k3_implies":
+      return k3Implies(item.input[0], item.input[1]);
     default:
       throw new RangeError("unsupported_benchmark_operation");
   }

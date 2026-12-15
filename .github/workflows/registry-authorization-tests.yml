@@ -1,4 +1,7 @@
-name: Registry and Authorization Tests
+name: Registry, Authorization and Model Intelligence Tests
+
+# This workflow intentionally validates provider metadata, arithmetic submissions and skill provenance.
+# Ajv strict mode is retained to catch underspecified conditional schema branches.
 
 on:
   push:
@@ -16,6 +19,38 @@ on:
       - "scripts/validate-arithmetic-benchmark-suite.mjs"
       - "src/arithmetic/**"
       - "tests/arithmetic/**"
+      - "schemas/arithmetic-benchmark-candidate/**"
+      - "examples/arithmetic-benchmarks/candidate-submission-*.json"
+      - "src/arithmetic/candidate-submission.mjs"
+      - "scripts/validate-arithmetic-candidate.mjs"
+      - "scripts/evaluate-arithmetic-candidate.mjs"
+      - "scripts/validate-arithmetic-candidate.mjs"
+      - "src/providers/huggingface/**"
+      - "tests/providers/**"
+      - "schemas/huggingface-discovery-result/**"
+      - "examples/huggingface-discovery/**"
+      - "schemas/model-catalog/**"
+      - "scripts/validate-huggingface-discovery.mjs"
+      - "scripts/validate-model-skill-catalog.mjs"
+      - "src/providers/huggingface/provider-offerings.mjs"
+      - "tests/providers/huggingface-provider-offerings.test.mjs"
+      - "schemas/huggingface-provider-offerings/**"
+      - "scripts/validate-huggingface-provider-offerings.mjs"
+      - "src/providers/huggingface/model-card-intake.mjs"
+      - "tests/providers/huggingface-model-card-intake.test.mjs"
+      - "schemas/huggingface-model-card-artifact/**"
+      - "examples/huggingface-discovery/model-card-artifact-*.json"
+      - "scripts/validate-huggingface-model-card-artifact.mjs"
+      - "schemas/model-skill-candidate/**"
+      - "examples/model-skill-candidates/**"
+      - "scripts/validate-model-skill-candidates.mjs"
+      - "tests/providers/model-skill-candidate.test.mjs"
+      - "schemas/training-data-eligibility/**"
+      - "examples/training-data-eligibility/**"
+      - "src/training/**"
+      - "tests/training/**"
+      - "scripts/validate-training-data-eligibility.mjs"
+      - "docs/governance/TRAINING-DATA-RIGHTS-AND-CONTAMINATION-001.md"
       - "schemas/operation-registry/**"
       - "examples/operation-registry/**"
       - "scripts/validate-operation-registry-schema.mjs"
@@ -44,7 +79,21 @@ jobs:
         run: npm run validate:registry
       - name: Validate arithmetic benchmark suite
         run: npm run validate:arithmetic-benchmarks
+      - name: Validate arithmetic candidate submissions
+        run: npm run validate:arithmetic-candidate
       - name: Validate mission access policy
         run: npm run validate:mission-access
+      - name: Validate model and skill catalogs
+        run: npm run validate:model-skill-catalog
+      - name: Validate Hugging Face metadata discovery
+        run: npm run validate:huggingface-discovery
+      - name: Validate Hugging Face provider offerings
+        run: npm run validate:huggingface-provider-offerings
+      - name: Validate pinned Hugging Face model card intake
+        run: npm run validate:huggingface-model-card-artifact
+      - name: Validate model skill candidate quarantine and reuse gates
+        run: npm run validate:model-skill-candidates
+      - name: Validate training data rights and contamination gates
+        run: npm run validate:training-data-eligibility
       - name: Run unit and policy tests
         run: npm test

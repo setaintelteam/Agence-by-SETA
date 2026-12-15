@@ -1,0 +1,340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:model-skill-candidate:1.0.0",
+  "title": "SETA External Model Skill Candidate 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "candidate_version",
+    "candidate_id",
+    "skill",
+    "source",
+    "evidence",
+    "license",
+    "reuse_policy",
+    "training_data_rights",
+    "human_review_status",
+    "lifecycle_state"
+  ],
+  "properties": {
+    "candidate_version": {
+      "const": "1.0.0"
+    },
+    "candidate_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{2,99}$"
+    },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skill_id",
+        "name",
+        "domain",
+        "description",
+        "observable_behaviors",
+        "acceptance_criteria"
+      ],
+      "properties": {
+        "skill_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9._-]{2,99}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "domain": {
+          "enum": [
+            "arithmetic",
+            "algebra",
+            "geometry",
+            "probability",
+            "formal_proof",
+            "coding",
+            "data_analysis",
+            "retrieval",
+            "planning",
+            "tool_use",
+            "science",
+            "multimodal",
+            "language",
+            "safety",
+            "other"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "observable_behaviors": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 500
+          }
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform",
+        "model_id",
+        "revision",
+        "model_card_url",
+        "model_card_sha256"
+      ],
+      "properties": {
+        "platform": {
+          "const": "huggingface"
+        },
+        "model_id": {
+          "type": "string",
+          "pattern": "^[^/]+/[^/]+$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{7,64}$"
+        },
+        "model_card_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "model_card_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "verification_status",
+          "source_ref",
+          "excerpt",
+          "observed_at",
+          "reviewer_ref"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "publisher_claim",
+              "benchmark_claim",
+              "reproduced_observation",
+              "independent_verification",
+              "code_artifact"
+            ]
+          },
+          "verification_status": {
+            "enum": [
+              "publisher_reported",
+              "unverified",
+              "reproduced",
+              "independently_verified",
+              "rejected"
+            ]
+          },
+          "source_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "excerpt": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reviewer_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200
+          }
+        }
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identifier",
+        "review_status"
+      ],
+      "properties": {
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        },
+        "review_status": {
+          "enum": [
+            "unknown",
+            "review_required",
+            "reviewed_compatible",
+            "restricted"
+          ]
+        }
+      }
+    },
+    "reuse_policy": {
+      "enum": [
+        "evaluation_only",
+        "training_candidate",
+        "not_reusable"
+      ]
+    },
+    "training_data_rights": {
+      "enum": [
+        "unknown",
+        "review_required",
+        "approved",
+        "prohibited"
+      ]
+    },
+    "human_review_status": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ]
+    },
+    "lifecycle_state": {
+      "enum": [
+        "quarantined",
+        "candidate",
+        "approved",
+        "rejected"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "lifecycle_state": {
+            "const": "approved"
+          }
+        },
+        "required": [
+          "lifecycle_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "human_review_status": {
+            "const": "approved"
+          },
+          "license": {
+            "properties": {
+              "review_status": {
+                "const": "reviewed_compatible"
+              }
+            },
+            "required": [
+              "review_status"
+            ],
+            "type": "object"
+          },
+          "evidence": {
+            "contains": {
+              "properties": {
+                "verification_status": {
+                  "const": "independently_verified"
+                }
+              },
+              "required": [
+                "verification_status"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "reuse_policy": {
+            "const": "training_candidate"
+          }
+        },
+        "required": [
+          "reuse_policy"
+        ]
+      },
+      "then": {
+        "properties": {
+          "lifecycle_state": {
+            "const": "approved"
+          },
+          "human_review_status": {
+            "const": "approved"
+          },
+          "training_data_rights": {
+            "const": "approved"
+          },
+          "license": {
+            "properties": {
+              "review_status": {
+                "const": "reviewed_compatible"
+              }
+            },
+            "required": [
+              "review_status"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "training_data_rights": {
+            "const": "prohibited"
+          }
+        },
+        "required": [
+          "training_data_rights"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reuse_policy": {
+            "const": "not_reusable"
+          }
+        }
+      }
+    }
+  ]
+}

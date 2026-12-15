@@ -1,0 +1,26 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import Ajv2020 from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
+import { evaluateTrainingDataEligibility } from "../src/training/data-eligibility.mjs";
+
+const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+const schema = readJson("../schemas/training-data-eligibility/1.0.0.schema.json");
+const fixture = readJson("../examples/training-data-eligibility/synthetic-approved-training-record-1.0.0.json");
+const ajv = new Ajv2020({ allErrors: true, strict: true });
+addFormats(ajv);
+const validate = ajv.compile(schema);
+assert.equal(validate(fixture), true, JSON.stringify(validate.errors));
+assert.equal(evaluateTrainingDataEligibility(fixture).decision, "allow");
+const publicOnly = structuredClone(fixture);
+publicOnly.rights = { basis: "unknown", evaluation: "approved", training: "unknown" };
+assert.equal(validate(publicOnly), true);
+assert.equal(evaluateTrainingDataEligibility(publicOnly).decision, "review");
+const contaminated = structuredClone(fixture);
+contaminated.contamination.status = "confirmed";
+assert.equal(validate(contaminated), true);
+assert.equal(evaluateTrainingDataEligibility(contaminated).decision, "deny");
+const invalid = structuredClone(fixture);
+invalid.source.sha256 = "not-a-hash";
+assert.equal(validate(invalid), false);
+console.log("Training-data rights, privacy, contamination and review gates passed.");

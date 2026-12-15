@@ -446,3 +446,38 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Mission access negative tests and validation command added — `tests/authorization/mission-access-evaluator.test.mjs`, `npm run validate:mission-access`.
 - [x] Registry/authorization workflow configured to run arithmetic benchmark and mission-access validators.
 - [x] Hosted arithmetic benchmark and mission-access validators passed in GitHub Actions; full Node test suite also passed (runs 49449397594 and 49449397428).
+
+
+## Sprint 020 — Hugging Face model discovery and evaluation intake
+
+- [x] Hugging Face official model-list API mapped to the existing catalog contract; metadata and inference pricing are explicitly separate.
+- [x] Fixed-origin, bounded, read-only discovery adapter committed — `src/providers/huggingface/hub-discovery.mjs`.
+- [x] Normalized Hub metadata added to Model Catalog 1.0.0 schema.
+- [x] Discovery result schema and synthetic fixture committed — `schemas/huggingface-discovery-result/`, `examples/huggingface-discovery/`.
+- [x] Offline pagination, deduplication, normalization and HTTP failure tests added — `tests/providers/huggingface-hub-discovery.test.mjs`.
+- [x] Explicit CLI and validator commands added — `npm run discover:huggingface`, `npm run validate:huggingface-discovery`.
+- [x] Provider offering/pricing snapshot adapter, schema, synthetic fixture and offline tests added; free status is marked promotional and time-bound.
+- [x] Provider snapshot CLI and validation commands added — `npm run discover:huggingface-provider-offerings`, `npm run validate:huggingface-provider-offerings`.
+- [x] Hosted CI passes arithmetic benchmark and candidate import, mission access, model/skill catalog, Hugging Face discovery, provider offerings, model-card intake and skill candidate gates plus repository Node tests (runs 49451248417 and 49451248514).
+- [ ] Live public metadata discovery and provider snapshot result archived; no live query is claimed by this code commit.
+- [x] Initial Hugging Face mathematics/reasoning candidate shortlist and evaluation criteria documented — `docs/research/SAIP-001-HUGGINGFACE-CANDIDATE-MODELS-2026-12-14.md`.
+- [x] Pinned model-card artifact intake with hash and quarantine status implemented.
+- [x] Model skill candidate schema and license/rights/human-verification reuse gates implemented.
+- [ ] Live model-card fetch, independent skill reproduction, dated live provider pricing snapshot and real candidate-response evaluation remain open.
+
+
+## Sprint 020 — Training-data rights and contamination
+
+- [x] Purpose-specific evaluation/training rights record and schema added — `schemas/training-data-eligibility/`.
+- [x] Fail-closed eligibility evaluator and positive/negative tests added — `src/training/data-eligibility.mjs`, `tests/training/`.
+- [x] Privacy, consent, protected benchmark split, contamination and human review gates documented — `docs/governance/TRAINING-DATA-RIGHTS-AND-CONTAMINATION-001.md`.
+- [ ] Hosted CI passes on the final Sprint 020 head.
+- [ ] Real data admission remains closed pending artifact-specific rights evidence and review.
+
+
+## TRINE/TRIKA — Strong Kleene K3 conformance
+
+- [x] Canonical mapping of balanced trits to false/unknown/true specified — specs/trine/TRINE-TRIKA-KLEENE-K3-CONFORMANCE-001.md.
+- [x] Reference K3 NOT/AND/OR/material implication and 30-case benchmark added — src/arithmetic/kleene-k3.mjs, examples/arithmetic-benchmarks/trine-kleene-k3-1.0.0.json.
+- [x] SAIP-001 benchmark runner and candidate scoring extended to K3 cases.
+- [ ] TAM arithmetic/word operations, fixed-point money and TRIKA static safety conformance remain open.

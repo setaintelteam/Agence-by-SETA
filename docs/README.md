@@ -3,11 +3,20 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [Sprint 020 plan — Hugging Face model discovery](operations/SPRINT-020-PLAN.md)
+- [Sprint 020 execution log](operations/SPRINT-020-EXECUTION-LOG.md)
+- [Hugging Face discovery implementation 001](architecture/HUGGING-FACE-DISCOVERY-IMPLEMENTATION-001.md)
+- [SAIP-001 Hugging Face candidate model research shortlist](research/SAIP-001-HUGGINGFACE-CANDIDATE-MODELS-2026-12-14.md)
+- [Provider pricing and capability snapshot adapter](../src/providers/huggingface/provider-offerings.mjs), [schema](../schemas/huggingface-provider-offerings/1.0.0.schema.json), [tests](../tests/providers/huggingface-provider-offerings.test.mjs), and [CLI](../scripts/discover-huggingface-provider-offerings.mjs). Run npm run validate:huggingface-provider-offerings; opt-in live snapshot: npm run discover:huggingface-provider-offerings.
+- [Pinned model-card intake](../src/providers/huggingface/model-card-intake.mjs), [artifact schema](../schemas/huggingface-model-card-artifact/1.0.0.schema.json), and [CLI](../scripts/intake-huggingface-model-card.mjs). Run npm run validate:huggingface-model-card-artifact.
+- [Model skill candidate schema](../schemas/model-skill-candidate/1.0.0.schema.json), [quarantined synthetic fixture](../examples/model-skill-candidates/publisher-claim-quarantined-1.0.0.json), and [validator](../scripts/validate-model-skill-candidates.mjs). Run npm run validate:model-skill-candidates.
+- [Hugging Face metadata discovery adapter](../src/providers/huggingface/hub-discovery.mjs), [result schema](../schemas/huggingface-discovery-result/1.0.0.schema.json), [offline tests](../tests/providers/huggingface-hub-discovery.test.mjs), and [CLI](../scripts/discover-huggingface-models.mjs). Run npm run validate:huggingface-discovery; opt-in live metadata search: npm run discover:huggingface -- --search math.
 - [Sprint 019 plan — offline arithmetic benchmark runner](operations/SPRINT-019-PLAN.md)
 - [Sprint 019 execution log](operations/SPRINT-019-EXECUTION-LOG.md)
 - [SAIP-001 Arithmetic Intelligence Program](architecture/SETA-ARITHMETIC-INTELLIGENCE-PROGRAM-001.md)
 - [Model Evaluation and Arithmetic Benchmarks 001](architecture/MODEL-EVALUATION-AND-ARITHMETIC-BENCHMARKS-001.md)
 - [Arithmetic benchmark suite schema](../schemas/arithmetic-benchmark-suite/1.0.0.schema.json), [synthetic fixture](../examples/arithmetic-benchmarks/core-integer-balanced-ternary-1.0.0.json), [runner](../src/arithmetic/benchmark-runner.mjs), and [tests](../tests/arithmetic/benchmark-runner.test.mjs); run npm run validate:arithmetic-benchmarks.
+- [Candidate submission schema](../schemas/arithmetic-benchmark-candidate/1.0.0.schema.json), [synthetic candidate fixture](../examples/arithmetic-benchmarks/candidate-submission-synthetic-1.0.0.json), [candidate evaluator](../scripts/evaluate-arithmetic-candidate.mjs), and [tests](../tests/arithmetic/candidate-import.test.mjs); run npm run validate:arithmetic-candidate. Evaluate a supplied candidate with npm run evaluate:arithmetic-candidate -- candidate.json.
 - [Mission-Based Capability Access 001](governance/MISSION-BASED-CAPABILITY-ACCESS-001.md)
 - [Mission access request schema](../schemas/mission-access-request/1.0.0.schema.json), [synthetic fixture](../examples/mission-access/approved-synthetic-request-1.0.0.json), [fail-closed evaluator](../src/authorization/mission-access-evaluator.mjs), and [tests](../tests/authorization/mission-access-evaluator.test.mjs); run npm run validate:mission-access.
 - [Sprint 018 plan — SAIP-001 foundation](operations/SPRINT-018-PLAN.md)
@@ -145,3 +154,7 @@ Use L0–L6 maturity levels from the repository README and attach evidence to ev
 - [Model Catalog Fixture](../examples/model-catalog/huggingface-metadata-only.json)
 - [Skill Registry Fixture](../examples/skill-registry/sample-reader.json)
 - Validate with npm run validate:model-skill-catalog; included in npm run validate:all.
+
+- [Training data rights and contamination governance 001](governance/TRAINING-DATA-RIGHTS-AND-CONTAMINATION-001.md) — `npm run validate:training-data-eligibility`.
+
+- TRINE/TRIKA Strong Kleene K3 conformance 001 — ../specs/trine/TRINE-TRIKA-KLEENE-K3-CONFORMANCE-001.md; 30-case executable logic benchmark.

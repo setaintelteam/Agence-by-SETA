@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:huggingface-model-card-artifact:1.0.0",
+  "title": "SETA Hugging Face Model Card Artifact 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["artifact_version", "artifact_kind", "source_model_id", "source_revision", "source_url", "content_type", "content_bytes", "content_sha256", "observed_at", "trust_state", "content"],
+  "properties": {
+    "artifact_version": { "const": "1.0.0" },
+    "artifact_kind": { "const": "model_card_markdown" },
+    "source_model_id": { "type": "string", "pattern": "^[^/]+/[^/]+$" },
+    "source_revision": { "type": "string", "pattern": "^[a-fA-F0-9]{7,64}$" },
+    "source_url": { "type": "string", "format": "uri" },
+    "content_type": { "type": ["string", "null"], "maxLength": 200 },
+    "content_bytes": { "type": "integer", "minimum": 0, "maximum": 262144 },
+    "content_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "trust_state": { "const": "untrusted_quarantined" },
+    "content": { "type": "string", "maxLength": 262144 }
+  }
+}

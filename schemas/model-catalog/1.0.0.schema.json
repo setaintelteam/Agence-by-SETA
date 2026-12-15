@@ -4,59 +4,282 @@
   "title": "Agence Model Catalog Record 1.0.0",
   "type": "object",
   "additionalProperties": false,
-  "required": ["record_version", "model_id", "source", "revision", "tasks", "modalities", "license", "deployment_mode", "lifecycle_state", "observed_at"],
+  "required": [
+    "record_version",
+    "model_id",
+    "source",
+    "revision",
+    "tasks",
+    "modalities",
+    "license",
+    "deployment_mode",
+    "lifecycle_state",
+    "observed_at"
+  ],
   "properties": {
-    "record_version": { "const": "1.0.0" },
-    "model_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._/-]{2,199}$" },
+    "record_version": {
+      "const": "1.0.0"
+    },
+    "model_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._/-]{2,199}$"
+    },
     "source": {
-      "type": "object", "additionalProperties": false,
-      "required": ["platform", "source_model_id"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform",
+        "source_model_id"
+      ],
       "properties": {
-        "platform": { "enum": ["huggingface", "other"] },
-        "source_model_id": { "type": "string", "minLength": 1, "maxLength": 300 },
-        "source_url": { "type": "string", "format": "uri" }
+        "platform": {
+          "enum": [
+            "huggingface",
+            "other"
+          ]
+        },
+        "source_model_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        }
       }
     },
-    "revision": { "type": ["string", "null"], "minLength": 1, "maxLength": 200 },
-    "tasks": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,99}$" } },
-    "modalities": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["text", "image", "audio", "video", "multimodal", "embedding", "tabular", "code"] } },
+    "revision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9._-]{1,99}$"
+      }
+    },
+    "modalities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "text",
+          "image",
+          "audio",
+          "video",
+          "multimodal",
+          "embedding",
+          "tabular",
+          "code"
+        ]
+      }
+    },
     "license": {
-      "type": "object", "additionalProperties": false,
-      "required": ["identifier", "review_status"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identifier",
+        "review_status"
+      ],
       "properties": {
-        "identifier": { "type": ["string", "null"], "maxLength": 200 },
-        "review_status": { "enum": ["review_required", "reviewed_compatible", "restricted", "unknown"] }
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        },
+        "review_status": {
+          "enum": [
+            "review_required",
+            "reviewed_compatible",
+            "restricted",
+            "unknown"
+          ]
+        }
       }
     },
-    "deployment_mode": { "enum": ["metadata_only", "hosted_provider", "dedicated_endpoint", "local_runtime"] },
-    "lifecycle_state": { "enum": ["discovered", "review_required", "evaluated", "approved", "suspended", "retired"] },
+    "deployment_mode": {
+      "enum": [
+        "metadata_only",
+        "hosted_provider",
+        "dedicated_endpoint",
+        "local_runtime"
+      ]
+    },
+    "lifecycle_state": {
+      "enum": [
+        "discovered",
+        "review_required",
+        "evaluated",
+        "approved",
+        "suspended",
+        "retired"
+      ]
+    },
     "evaluation": {
-      "type": ["object", "null"], "additionalProperties": false,
-      "required": ["suite_id", "suite_version", "result_ref", "evaluated_at"],
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "suite_id",
+        "suite_version",
+        "result_ref",
+        "evaluated_at"
+      ],
       "properties": {
-        "suite_id": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "suite_version": { "type": "string", "minLength": 1, "maxLength": 40 },
-        "result_ref": { "type": "string", "minLength": 1, "maxLength": 1000 },
-        "evaluated_at": { "type": "string", "format": "date-time" }
+        "suite_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "suite_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "result_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "evaluated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
       }
     },
-    "observed_at": { "type": "string", "format": "date-time" }
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "author",
+        "pipeline_tag",
+        "downloads",
+        "likes",
+        "gated",
+        "library_name",
+        "tags",
+        "modality_confidence",
+        "inference_provider_mapping",
+        "last_modified"
+      ],
+      "properties": {
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        },
+        "pipeline_tag": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 100
+        },
+        "downloads": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "likes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "gated": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "library_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 100
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "modality_confidence": {
+          "enum": [
+            "declared",
+            "inferred",
+            "unknown"
+          ]
+        },
+        "inference_provider_mapping": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "last_modified": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    }
   },
   "allOf": [
     {
       "if": {
         "type": "object",
-        "properties": { "lifecycle_state": { "const": "approved" } },
-        "required": ["lifecycle_state"]
+        "properties": {
+          "lifecycle_state": {
+            "const": "approved"
+          }
+        },
+        "required": [
+          "lifecycle_state"
+        ]
       },
       "then": {
         "type": "object",
         "properties": {
-          "revision": { "type": "string", "minLength": 7 },
+          "revision": {
+            "type": "string",
+            "minLength": 7
+          },
           "license": {
             "type": "object",
-            "properties": { "review_status": { "const": "reviewed_compatible" } },
-            "required": ["review_status"]
+            "properties": {
+              "review_status": {
+                "const": "reviewed_compatible"
+              }
+            },
+            "required": [
+              "review_status"
+            ]
           }
         }
       }

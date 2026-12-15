@@ -35,3 +35,8 @@ This document preserves the agreed baseline. It does not claim that a compiler, 
 ## Initial implementation package
 
 A first Haskell reference arithmetic package is available under `/trine`. It includes balanced-ternary integer conversion and arithmetic, a bounded 27-trit TAM word type, overflow rejection, and a Cabal test suite. The package has not yet been compiled because GHC/Cabal are unavailable in the current environment. This is not a TRINE compiler or complete TAM runtime.
+
+
+## K3 reference implementation update
+
+The shared Strong Kleene K3 reference kernel and 30-case benchmark are specified in TRINE-TRIKA-KLEENE-K3-CONFORMANCE-001.md. This establishes executable operator semantics only; it is not a TRINE compiler or TAM runtime.

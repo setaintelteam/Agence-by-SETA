@@ -1,0 +1,13 @@
+{
+  "artifact_version": "1.0.0",
+  "artifact_kind": "model_card_markdown",
+  "source_model_id": "example-org/example-model",
+  "source_revision": "0123456789abcdef0123456789abcdef01234567",
+  "source_url": "https://huggingface.co/example-org/example-model/raw/0123456789abcdef0123456789abcdef01234567/README.md",
+  "content_type": "text/markdown; charset=utf-8",
+  "content_bytes": 49,
+  "content_sha256": "196bfd2c9512f64ff011cd767a3bf7750ada41c61e69a02f9cf005651a8a6b3e",
+  "observed_at": "2026-12-14T20:00:00.000Z",
+  "trust_state": "untrusted_quarantined",
+  "content": "# Synthetic example model card. Not a real model."
+}

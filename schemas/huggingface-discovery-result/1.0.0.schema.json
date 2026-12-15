@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:huggingface-discovery-result:1.0.0",
+  "title": "SETA Hugging Face Metadata Discovery Result 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "discovery_version",
+    "source",
+    "deployment_mode",
+    "observed_at",
+    "pages_fetched",
+    "model_count",
+    "truncated",
+    "truncation_reason",
+    "next_page_url",
+    "records"
+  ],
+  "properties": {
+    "discovery_version": {
+      "const": "1.0.0"
+    },
+    "source": {
+      "const": "huggingface_hub"
+    },
+    "deployment_mode": {
+      "const": "metadata_only"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "pages_fetched": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "model_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 500
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "next_page_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "records": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "allOf": [
+          {
+            "$ref": "urn:seta:schemas:model-catalog-record:1.0.0"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "deployment_mode": {
+                "const": "metadata_only"
+              },
+              "lifecycle_state": {
+                "const": "discovered"
+              }
+            },
+            "required": [
+              "deployment_mode",
+              "lifecycle_state"
+            ]
+          }
+        ]
+      }
+    },
+    "truncation_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "record_limit",
+        "page_limit",
+        null
+      ]
+    }
+  }
+}
