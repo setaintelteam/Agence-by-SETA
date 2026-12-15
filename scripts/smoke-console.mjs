@@ -21,6 +21,16 @@ async function request(path, options) {
 }
 
 try {
+  const consoleResponse = await request("/console");
+  assert.equal(consoleResponse.status, 200);
+  assert.match(consoleResponse.headers.get("content-security-policy"), /default-src 'self'/);
+  const consoleHtml = await consoleResponse.text();
+  assert.match(consoleHtml, /Local operator console/);
+
+  const clientResponse = await request("/console/app.js");
+  assert.equal(clientResponse.status, 200);
+  assert.match(clientResponse.headers.get("content-type"), /javascript/);
+
   const healthResponse = await request("/health");
   assert.equal(healthResponse.status, 200);
   const health = await healthResponse.json();
