@@ -101,11 +101,11 @@
 - [x] Draft TRINE core-semantics proposal — `specs/trine/TRINE-002-PROPOSED-CORE-SEMANTICS.md` (review required; not normative).
 - [x] Draft TRIKA effect/capability/isolation proposal — `specs/trika/TRIKA-002-PROPOSED-EFFECT-CAPABILITY-ISOLATION.md` (review required; not normative).
 - [x] TRIKA-to-Agence host capability bridge contract — `specs/trika/TRIKA-003-HOST-CAPABILITY-BRIDGE.md` (integration design only; host enforcement remains open).
-- [x] Experimental TRIKA static effect-graph checker and tests — `src/trika/effect-checker.mjs` and `tests/trika-effect-checker.test.mjs` (not a parser/type checker; CI evidence pending).
-- [x] Draft 2020-12 schema and Ajv validator for TRINE/TRIKA conformance fixture — `schemas/trine-trika/` and `scripts/validate-trine-trika-vectors.mjs` (CI execution pending).
-- [x] Expanded independent Node reference tests for balanced-ternary round trips, 27-trit range boundaries and K3 truth-table completeness — `tests/trine-trika-conformance.test.mjs` (not compiler/parser conformance).
-- [x] Experimental BigInt TRINE arithmetic reference module — `src/trine/proposed-reference.mjs` (proposed semantics only; not a parser/compiler/TAM runtime).
-- [x] Minimal TRINE integer-expression grammar proposal and experimental parser — `specs/trine/TRINE-003-MINIMAL-EXPRESSION-GRAMMAR-PROPOSAL.md` and `src/trine/expression-parser.mjs` (subset only; no declarations, type checker, compiler or TAM execution).
+- [x] Experimental TRIKA static effect-graph checker and tests — `src/trika/effect-checker.mjs` and `tests/trika-effect-checker.test.mjs` (static effect analysis tests passed in aggregate CI run [#49442078569](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49442078569); not a parser/type checker).
+- [x] Draft 2020-12 schema and Ajv validator for TRINE/TRIKA conformance fixture — `schemas/trine-trika/` and `scripts/validate-trine-trika-vectors.mjs` (aggregate CI passed on commit `d3dac96f970688516bcbc352be29f370edca8021`; run [#49442078569](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49442078569)).
+- [x] Expanded independent Node reference tests for balanced-ternary round trips, 27-trit range boundaries and K3 truth-table completeness — `tests/trine-trika-conformance.test.mjs` (199 Node tests passed in aggregate CI run [#49442078569](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49442078569); not compiler/parser conformance).
+- [x] Experimental BigInt TRINE arithmetic reference module — `src/trine/proposed-reference.mjs` (proposed semantics only; reference tests passed in aggregate CI run [#49442078569](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49442078569); not a compiler/TAM runtime).
+- [x] Minimal TRINE integer-expression grammar proposal and experimental parser — `specs/trine/TRINE-003-MINIMAL-EXPRESSION-GRAMMAR-PROPOSAL.md` and `src/trine/expression-parser.mjs` (subset tests passed in aggregate CI run [#49442078569](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49442078569); no declarations, type checker, compiler or TAM execution).
 - [ ] Explicit language/toolchain version and license decision (no license is selected on the user's behalf).
 
 **Acceptance:** language claims are tied to executable conformance tests; uncompiled code is clearly marked unverified.
