@@ -26,7 +26,7 @@ test("VECTRA vector addition and dot product are exact DECIMA operations", () =>
 
 test("VECTRA scalar multiplication preserves exact decimal scale", () => {
   const result = scaleVector(vector([d("1.5"), d("-2")]), d("0.2"));
-  assert.deepEqual(values(result), ["0.30", "-0.2"]);
+  assert.deepEqual(values(result), ["0.30", "-0.4"]);
 });
 
 test("VECTRA transpose and matrix addition preserve dimensions", () => {
@@ -47,6 +47,6 @@ test("VECTRA matrix-vector and matrix-matrix products are shape checked", () => 
 });
 
 test("VECTRA rejects malformed matrix and vector operands", () => {
-  assert.throws(() => vectorShape([d("1"), "2"]), /vector/);
+  assert.throws(() => vectorShape([d("1"), "2"]), /DECIMA values/);
   assert.throws(() => matrixShape([[d("1")], [d("2"), d("3")]]), /rectangular/);
 });
