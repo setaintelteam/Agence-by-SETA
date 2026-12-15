@@ -377,4 +377,4 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Pure deadline-aware retry classifier added; retry delay must fit strictly within the remaining task deadline.
 - [x] Cancellation requested/pending/acknowledged states block retry; unsupported cancellation is not mistaken for a completed cancellation.
 - [x] Negative tests cover expired/malformed deadlines, missing delay, deadline exhaustion, cancellation, side-effect ambiguity and attempt exhaustion.
-- [x] Hosted focused and aggregate CI passed on implementation head `ad4c04b4b6ebe09508b8f37ab2691849fa602073` (runs 49448024269, 49448024178, 49448024205, 49448024291); final documentation head still requires verification.
+- [x] Hosted focused and aggregate CI passed on implementation head `ad4c04b4b6ebe09508b8f37ab2691849fa602073` (runs 49448024269, 49448024178, 49448024205, 49448024291); final documentation head `b2c70f5a414c2573aabdc3b42382bc8a54912fd5` also passed all four hosted checks (runs 49448092795, 49448092839, 49448092784, 49448092741).
