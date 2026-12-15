@@ -8,6 +8,7 @@ on:
       - "examples/provider-adapter/**"
       - "src/provider-adapter/**"
       - "scripts/validate-provider-adapter.mjs"
+      - "scripts/validate-provider-adapter-schema-registry.mjs"
       - "tests/provider-adapter/**"
       - "package.json"
       - ".github/workflows/provider-adapter-conformance.yml"
