@@ -24,7 +24,8 @@ export function validateProviderAdapterDescriptor(descriptor) {
   if (!isRecord(descriptor) || descriptor.kind !== "adapter_descriptor") {
     return { valid: false, errors: [{ code: "DESCRIPTOR_REQUIRED" }] };
   }
-  return { valid: true, errors: [] , schemaErrors: schemaErrors(descriptor) };
+  const errors = schemaErrors(descriptor);
+  return { valid: errors.length === 0, errors };
 }
 
 export function validateProviderAdapterContract(value) {
@@ -68,7 +69,7 @@ export function validateProviderAdapterResult({ descriptor, invocation, result }
   if (result.adapter_version !== descriptor.adapter_version) errors.push({ code: "RESULT_VERSION_MISMATCH" });
   if (result.mode_used !== invocation.mode) errors.push({ code: "RESULT_MODE_MISMATCH" });
   if (Date.parse(result.completed_at) < Date.parse(result.started_at)) errors.push({ code: "RESULT_TIME_ORDER_INVALID" });
-  if (result.outcome === "succeeded" && (result.error !== null || !isRecord(result.output))) {
+  if (result.outcome === "succeeded" && ((result.error !== null && result.error !== undefined) || !isRecord(result.output))) {
     errors.push({ code: "SUCCESS_RESULT_SHAPE_INVALID" });
   }
   if (result.outcome === "outcome_unknown" && result.retryable) {
