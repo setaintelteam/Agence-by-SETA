@@ -54,12 +54,18 @@
           {
             "required": [
               "expected_integer"
-            ]
+            ],
+            "properties": {
+              "expected": false
+            }
           },
           {
             "required": [
               "expected"
-            ]
+            ],
+            "properties": {
+              "expected_integer": false
+            }
           }
         ]
       }
