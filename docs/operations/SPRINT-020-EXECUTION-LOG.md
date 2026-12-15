@@ -42,3 +42,5 @@ The changes are committed to this branch, but no hosted workflow result has been
 - The classifier is pure: it does not sleep, schedule, dispatch, or signal cancellation. The caller must supply a trustworthy clock/deadline and an explicit delay for backoff.
 - Added focused positive and negative tests for deadline fit, deadline exhaustion, malformed timing, missing delay, cancellation states, unsupported cancellation, ambiguous side effects, attempt limits, and rate-limit delays.
 - Exact-head hosted CI verification for this block is pending; no test pass is claimed yet.
+
+- Hosted verification on deadline-aware implementation head `ad4c04b4b6ebe09508b8f37ab2691849fa602073`: Provider Adapter Resilience run 49448024269, Provider Adapter Conformance run 49448024178, Task Envelope Tests run 49448024205, and Registry and Authorization Tests run 49448024291 all completed successfully. This evidence applies to that exact head; the subsequent documentation evidence commit requires its own exact-head verification.
