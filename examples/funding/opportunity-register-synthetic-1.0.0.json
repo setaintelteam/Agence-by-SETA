@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "seta-funding-opportunities-001",
+  "opportunities": [
+    {
+      "opportunity_id": "sfo-doe-fall-2026-sbir",
+      "sponsor": "U.S. Department of Energy",
+      "programme": "Fall 2026 SBIR/STTR Phase I",
+      "official_url": "https://www.energy.gov/technologycommercialization/doe-small-business-innovation-research-sbir-and-small-business",
+      "notice_status": "LEAD",
+      "fit_status": "POTENTIAL",
+      "applicant_types": [
+        "FOR_PROFIT_SMALL_BUSINESS",
+        "UNKNOWN"
+      ],
+      "geography": "United States",
+      "topic_fit": "Potential fit only if an exact DOE topic supports energy-data analytics, grid software, or cybersecurity and the applicant meets small-business rules.",
+      "deadline_status": "UNVERIFIED",
+      "award_range": "Verify in current official notice",
+      "eligibility_notes": [
+        "Applicant legal form, ownership/control, registrations, topic match and principal investigator rules are not verified."
+      ],
+      "compliance_flags": [
+        "IP_DATA_RIGHTS",
+        "SECURITY_REVIEW"
+      ],
+      "partner_needs": [
+        "Qualified energy or cybersecurity technical lead if required by the selected topic."
+      ],
+      "required_artifacts": [
+        "Exact topic match",
+        "Applicant eligibility evidence",
+        "Technical aims and work plan",
+        "Costed budget",
+        "Required registrations"
+      ],
+      "owner": "SETA funding lead — unassigned",
+      "last_verified_at": "2026-12-14T00:00:00Z",
+      "verification_evidence": [
+        "Initial official-programme lead recorded; solicitation and deadline must be checked before action."
+      ],
+      "next_action": "Open the current official solicitation, verify topic-specific dates and applicant rules, then record a documented go/no-go decision.",
+      "decision": "PENDING",
+      "limitations": [
+        "Lead record only. No eligibility, topic fit, application readiness or award is established."
+      ]
+    },
+    {
+      "opportunity_id": "sfo-nasa-appendix-27a-2027",
+      "sponsor": "National Aeronautics and Space Administration",
+      "programme": "SBIR/STTR Phase I Appendix 27A",
+      "official_url": "https://www.nasa.gov/sbir_sttr/",
+      "notice_status": "LEAD",
+      "fit_status": "UNASSESSED",
+      "applicant_types": [
+        "FOR_PROFIT_SMALL_BUSINESS",
+        "UNKNOWN"
+      ],
+      "geography": "United States",
+      "topic_fit": "Potential manufacturing, space-power or data/software subcontract fit only after an exact Appendix 27A topic and qualified technical partner are identified.",
+      "deadline_status": "UNVERIFIED",
+      "award_range": "Verify in current Appendix 27A",
+      "eligibility_notes": [
+        "Verify current appendix, small-business requirements, topic restrictions, registrations and principal investigator rules."
+      ],
+      "compliance_flags": [
+        "IP_DATA_RIGHTS",
+        "SECURITY_REVIEW",
+        "EXPORT_CONTROL"
+      ],
+      "partner_needs": [
+        "Topic-qualified aerospace, manufacturing, materials or power-system engineering partner as applicable."
+      ],
+      "required_artifacts": [
+        "Exact subtopic mapping",
+        "Applicant eligibility evidence",
+        "Technical lead and partner plan",
+        "Work plan and budget",
+        "Submission package"
+      ],
+      "owner": "SETA funding lead — unassigned",
+      "last_verified_at": "2026-12-14T00:00:00Z",
+      "verification_evidence": [
+        "NASA programme landing page recorded; exact Appendix 27A notice not yet reviewed."
+      ],
+      "next_action": "Retrieve Appendix 27A and map the proposed deliverable to one exact subtopic before deciding whether to pursue.",
+      "decision": "PENDING",
+      "limitations": [
+        "Lead record only. Do not infer deadline or eligibility from the programme landing page."
+      ]
+    }
+  ]
+}
