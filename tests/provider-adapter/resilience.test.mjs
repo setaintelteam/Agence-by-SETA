@@ -59,3 +59,88 @@ test("normalized error schema accepts the synthetic rate-limit fixture and rejec
   assert.equal(validate(fixture), true);
   assert.equal(validate({ ...fixture, retry_after_ms: 300001 }), false);
 });
+
+
+import { classifyProviderRetryWithinDeadline } from "../../src/provider-adapter/resilience.mjs";
+const safeTransient = normalizeProviderError({ status: 503, effect_state: "known_no_effect" });
+
+test("deadline-aware retry permits a delay that fits inside the remaining deadline", () => {
+  assert.deepEqual(classifyProviderRetryWithinDeadline({
+    normalizedError: safeTransient, idempotencyGuaranteed: true,
+    now_ms: 1000, deadline_ms: 5000, retry_delay_ms: 1000
+  }), {
+    action: "retry_with_backoff", reason: "transient_error_and_idempotency_guaranteed",
+    delay_ms: 1000, remaining_deadline_ms: 4000, deadline_checked: true,
+    cancellation_state: "not_requested"
+  });
+});
+
+test("retry is denied when its delay consumes the remaining deadline", () => {
+  const result = classifyProviderRetryWithinDeadline({
+    normalizedError: safeTransient, idempotencyGuaranteed: true,
+    now_ms: 1000, deadline_ms: 2000, retry_delay_ms: 1000
+  });
+  assert.equal(result.reason, "retry_delay_exceeds_remaining_deadline");
+});
+
+test("expired or malformed deadlines fail closed", () => {
+  assert.equal(classifyProviderRetryWithinDeadline({
+    normalizedError: safeTransient, now_ms: 10, deadline_ms: 10
+  }).reason, "invalid_or_expired_deadline");
+  assert.equal(classifyProviderRetryWithinDeadline({
+    normalizedError: safeTransient, now_ms: "10", deadline_ms: 100
+  }).reason, "invalid_or_expired_deadline");
+});
+
+test("missing or malformed backoff delay fails closed", () => {
+  assert.equal(classifyProviderRetryWithinDeadline({
+    normalizedError: safeTransient, idempotencyGuaranteed: true,
+    now_ms: 0, deadline_ms: 1000
+  }).reason, "retry_delay_unavailable");
+});
+
+test("pending and acknowledged cancellation block retries", () => {
+  for (const state of ["requested", "pending", "acknowledged"]) {
+    const result = classifyProviderRetryWithinDeadline({
+      normalizedError: safeTransient, idempotencyGuaranteed: true,
+      now_ms: 0, deadline_ms: 1000, retry_delay_ms: 10,
+      cancellation_state: state
+    });
+    assert.equal(result.action, "do_not_retry");
+    assert.equal(result.reason, state === "acknowledged"
+      ? "cancellation_acknowledged" : "cancellation_in_progress");
+  }
+});
+
+test("unsupported cancellation does not imply cancellation occurred", () => {
+  const result = classifyProviderRetryWithinDeadline({
+    normalizedError: safeTransient, idempotencyGuaranteed: true,
+    now_ms: 0, deadline_ms: 1000, retry_delay_ms: 10,
+    cancellation_state: "unsupported"
+  });
+  assert.equal(result.action, "retry_with_backoff");
+});
+
+test("deadline-aware policy retains side-effect and attempt-budget gates", () => {
+  const ambiguous = normalizeProviderError({ status: 503, effect_state: "effect_possible" });
+  assert.equal(classifyProviderRetryWithinDeadline({
+    normalizedError: ambiguous, idempotencyGuaranteed: true,
+    now_ms: 0, deadline_ms: 1000, retry_delay_ms: 10
+  }).reason, "side_effect_state_not_proven_absent");
+  assert.equal(classifyProviderRetryWithinDeadline({
+    normalizedError: safeTransient, idempotencyGuaranteed: true, attempt: 3, maxAttempts: 3,
+    now_ms: 0, deadline_ms: 1000, retry_delay_ms: 10
+  }).reason, "attempt_budget_exhausted");
+});
+
+test("rate-limit delay is checked against the same task deadline", () => {
+  const limited = normalizeProviderError({
+    status: 429, retry_after_ms: 1500, effect_state: "known_no_effect"
+  });
+  assert.equal(classifyProviderRetryWithinDeadline({
+    normalizedError: limited, now_ms: 1000, deadline_ms: 3000
+  }).delay_ms, 1500);
+  assert.equal(classifyProviderRetryWithinDeadline({
+    normalizedError: limited, now_ms: 1000, deadline_ms: 2000
+  }).reason, "retry_delay_exceeds_remaining_deadline");
+});
