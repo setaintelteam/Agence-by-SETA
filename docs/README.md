@@ -75,10 +75,13 @@ This directory contains the operating documentation for Agence by SETA.
 - [Task Lifecycle 001](../specs/agence/SETA-TASK-LIFECYCLE-001.md)
 - [SF-001 persistence qualification plan](../specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md)
 - [SF-001 synthetic qualification protocol 001](../specs/sf-001/SF-001-SYNTHETIC-QUALIFICATION-PROTOCOL-001.md)
+- [SF-001 qualification fixture schema 1.0.0](../schemas/sf-001/qualification-fixture/1.0.0.schema.json)
 - [SF-001 synthetic qualification fixture](../examples/sf-001/synthetic-qualification-smoke-1.0.0.json)
 - [ATLAS bounded virtual resource envelope 001](../specs/atlas/ATLAS-RESOURCE-ENVELOPE-001.md)
+- [ATLAS resource-envelope schema 1.0.0](../schemas/atlas/resource-envelope/1.0.0.schema.json)
 - [ATLAS synthetic resource-envelope fixture](../examples/atlas/resource-envelope-synthetic-1.0.0.json)
 - [Sprint 018 fixture smoke tests](../tests/sprint-018-fixtures.test.mjs)
+- [Sprint 018 fixture schema validator](../scripts/validate-sprint-018-fixtures.mjs) — run with `npm run validate:sprint-018-fixtures`; included in `npm run validate:all`.
 - [TRINE/TRIKA shared conformance plan 001](../specs/trine/TRINE-TRIKA-CONFORMANCE-PLAN-001.md)
 - [TRINE/TRIKA conformance vectors](../examples/trine-trika/conformance-vectors-1.0.0.json)
 - [SETA-VH-001 virtual allocation engine](../specs/sreek-os/SETA-VH-001.md)
