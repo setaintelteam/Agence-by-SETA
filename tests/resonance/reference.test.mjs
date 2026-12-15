@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { dftReal, dominantFrequency, phaseDifference, wrapPhase } from "../../src/resonance/reference.mjs";
+
+const vectors = JSON.parse(readFileSync(new URL("../../examples/resonance/synthetic-signal-vectors-0.1.0.json", import.meta.url), "utf8"));
 
 const closeTo = (actual, expected, tolerance = 1e-10) => {
   assert.ok(Math.abs(actual - expected) <= tolerance, `expected ${actual} ≈ ${expected}`);
@@ -54,4 +57,21 @@ test("rejects malformed samples and invalid sample rates", () => {
   assert.throws(() => dftReal([1, Infinity]), /finite number/);
   assert.throws(() => dominantFrequency([1, 0], 0), /positive/);
   assert.throws(() => dominantFrequency([1, 0], Number.NaN), /finite number/);
+});
+
+test("synthetic signal vectors agree with the reference transform", () => {
+  for (const signal of vectors.signals) {
+    const spectrum = dftReal(signal.samples);
+    if (signal.expected_dc_real !== undefined) closeTo(spectrum[0].real, signal.expected_dc_real);
+    if (signal.expected_non_dc_magnitudes) {
+      signal.expected_non_dc_magnitudes.forEach((expected, index) => closeTo(spectrum[index + 1].magnitude, expected));
+    }
+    if (signal.expected_peak_bin !== undefined) {
+      const peak = dominantFrequency(signal.samples, signal.sampling_rate_hz);
+      assert.equal(peak.bin, signal.expected_peak_bin, signal.id);
+      closeTo(peak.frequencyHz, signal.expected_peak_frequency_hz);
+      closeTo(peak.magnitude, signal.expected_peak_magnitude);
+      if (signal.expected_peak_phase_radians !== undefined) closeTo(peak.phase, signal.expected_peak_phase_radians);
+    }
+  }
 });
