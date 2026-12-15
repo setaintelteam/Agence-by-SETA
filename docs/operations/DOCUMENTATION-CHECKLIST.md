@@ -409,3 +409,19 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Add official notice snapshot/version history and reviewer sign-off.
 
 **Acceptance:** Sprint 017 remains implementation-committed but not fully validated until targeted tests and aggregate CI pass on the exact final code. Funding leads remain unverified; no submission is authorized.
+
+
+## Sprint 020 — funding and partner intelligence
+
+- [x] Repaired malformed escaped-newline source in the funding opportunity test suite; hosted execution remains pending.
+- [x] Added organization-level funding partner directory schema 1.0.0 and a clearly fictional fixture.
+- [x] Added provenance fields, relationship states and separate contact-permission states.
+- [x] Added fail-closed rules: written-permission evidence for AUTHORIZED, AUTHORIZED for ACTIVE, and no active outreach state after DECLINED/WITHDRAWN.
+- [x] Added duplicate-ID, permission, personal-field and URL validation tests.
+- [x] Added `npm run validate:funding-partners` to the funding validation path already included in `validate:all`.
+- [ ] Obtain hosted focused and aggregate CI passes for the exact Sprint 020 head.
+- [ ] Add structured concept-note records and schema.
+- [ ] Add official notice snapshots, version history and reviewer sign-off.
+- [ ] Conduct human review of partner-fit rubric before any outreach.
+
+**Boundary:** this directory is not a CRM or outreach engine. It stores no personal contact details, creates no partner commitment, and does not establish grant eligibility.
