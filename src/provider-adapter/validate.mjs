@@ -93,6 +93,15 @@ export function validateProviderAdapterResult({ descriptor, invocation, result }
   if (result.outcome === "outcome_unknown" && result.retryable) {
     errors.push({ code: "UNKNOWN_OUTCOME_MUST_NOT_AUTO_RETRY" });
   }
+  if (descriptor.idempotency.required && result.idempotency_disposition === "not_applicable") {
+    errors.push({ code: "IDEMPOTENCY_DISPOSITION_REQUIRED" });
+  }
+  if (!descriptor.idempotency.required && result.idempotency_disposition !== "not_applicable") {
+    errors.push({ code: "IDEMPOTENCY_DISPOSITION_UNEXPECTED" });
+  }
+  if (result.outcome === "outcome_unknown" && result.idempotency_disposition !== "unknown") {
+    errors.push({ code: "UNKNOWN_OUTCOME_REQUIRES_UNKNOWN_IDEMPOTENCY_STATE" });
+  }
   return { valid: errors.length === 0, errors };
 }
 
@@ -103,6 +112,9 @@ export function classifyProviderAdapterReplay({ descriptor, idempotencyKey, prio
     return { action: "execute", reason: "no_prior_record" };
   }
   if (priorIdempotencyKey !== idempotencyKey) return { action: "reject", reason: "idempotency_key_conflict" };
+  if (!["succeeded", "failed", "partial", "cancelled", "rejected", "timed_out", "outcome_unknown"].includes(priorOutcome)) {
+    return { action: "reject", reason: "prior_outcome_invalid" };
+  }
   if (priorOutcome === "outcome_unknown" || priorOutcome === "partial" || priorOutcome === "timed_out") {
     return { action: "reconcile", reason: "prior_outcome_ambiguous" };
   }
