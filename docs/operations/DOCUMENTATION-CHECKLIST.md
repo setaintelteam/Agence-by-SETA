@@ -339,3 +339,18 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Run tests and hosted CI for the exact implementation commit; record evidence.
 
 **Acceptance:** Sprint 013 remains planned until each implementation and test claim has exact source and verification evidence.
+
+
+## Sprint 019 — provider adapter conformance follow-on
+
+- [x] Hosted Provider Adapter Conformance run 49442218545 passed on PR head `3293d34888d925bbbf68c5c80b1989425fe36280`; Task Envelope run 49442218505, Book-OS run 49442218316 and Registry/Authorization run 49442218430 also passed on that head.
+- [x] Added a closed provider payload schema-ID registry; only explicitly registered schema IDs resolve to committed files.
+- [x] Added exact `$id` matching, unknown-ID/path-like rejection, and missing-ID negative tests.
+- [x] Added a dedicated schema-registry CLI and included it in `validate:provider-adapter`.
+- [ ] Run hosted CI against the follow-on PR head and preserve the new run URLs/results.
+- [ ] Add negative schema fixtures for every required property and schema compatibility tests.
+- [ ] Review error normalization, timeout/cancellation semantics, and security logging allowlists.
+- [ ] Qualify atomic durable idempotency reservations before any concurrent write adapter.
+- [ ] Independently review and test a real read-only provider adapter before certification.
+
+**Boundary:** schema registry coverage validates local schema identity and lookup only; it does not establish provider behavior, durable idempotency, authorization authority, or production readiness.
