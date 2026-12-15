@@ -39,3 +39,13 @@ test("rejects dependency cycles", () => {
   copy.arithmetic_systems.find((item) => item.id === "AR-INT").dependencies.push("AR-BAL3");
   assert.equal(validateMathRegistry(copy).valid, false);
 });
+
+test("records DECIMA and INTERVA engine maturity with evidence", () => {
+  const decima = fixture.arithmetic_systems.find((item) => item.id === "AR-DEC");
+  const interva = fixture.arithmetic_systems.find((item) => item.id === "AR-INTV");
+  assert.equal(decima.status, "tested");
+  assert.equal(decima.evidence.length > 0, true);
+  assert.equal(interva.status, "implemented_unverified");
+  assert.equal(interva.dependencies.includes("AR-DEC"), true);
+  assert.equal(interva.evidence.length > 0, true);
+});
