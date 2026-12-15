@@ -8,7 +8,7 @@ This document narrows the open language decisions into a coherent first implemen
 ## 1. Canonical balanced-ternary literals
 
 - Source alphabet: `-`, `0`, `+`, with values −1, 0, +1.
-- Human-readable integer literals are most-significant trit first.
+- Canonical payloads are most-significant trit first. Source code wraps the payload as `bt"..."` so a trit sequence cannot be confused with an arithmetic operator; e.g. `bt"+-"` denotes 2. The machine-readable conformance vectors store the payload without the source wrapper.
 - The sole zero representation is `0`.
 - Multi-trit integer literals may not contain leading zero trits.
 - Empty literals, whitespace inside a literal, separators, and any other characters are lexical errors unless a later grammar version explicitly introduces them.
