@@ -156,21 +156,33 @@ export async function discoverHubModels(options = {}, dependencies = {}) {
   const records = [];
   const seen = new Set();
   let url = firstUrl;
+  let nextPageUrl = null;
   let pagesFetched = 0;
+  let truncationReason = null;
   while (url && pagesFetched < maxPages && records.length < limit) {
     const page = await fetchHubModelsPage(url, dependencies);
     pagesFetched += 1;
+    let hitRecordLimit = false;
     for (const raw of page.data) {
       const record = normalizeHubModel(raw, observedAt);
-      const key = `${record.source.source_model_id}@${record.revision ?? "unresolved"}`;
+      const key = record.source.source_model_id + "@" + (record.revision ?? "unresolved");
       if (!seen.has(key)) {
         seen.add(key);
         records.push(record);
-        if (records.length >= limit) break;
+        if (records.length >= limit) {
+          hitRecordLimit = true;
+          break;
+        }
       }
     }
-    url = records.length >= limit ? null : page.next;
+    nextPageUrl = page.next;
+    if (hitRecordLimit) {
+      truncationReason = "record_limit";
+      break;
+    }
+    url = page.next;
   }
+  if (url && pagesFetched >= maxPages) truncationReason = "page_limit";
   return Object.freeze({
     discovery_version: "1.0.0",
     source: "huggingface_hub",
@@ -178,8 +190,9 @@ export async function discoverHubModels(options = {}, dependencies = {}) {
     observed_at: observedAt,
     pages_fetched: pagesFetched,
     model_count: records.length,
-    truncated: Boolean(url),
-    next_page_url: url ? String(url) : null,
+    truncated: truncationReason !== null,
+    truncation_reason: truncationReason,
+    next_page_url: nextPageUrl ? String(nextPageUrl) : null,
     records
   });
 }
