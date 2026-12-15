@@ -6,9 +6,11 @@ import { discoverHubModels } from "../src/providers/huggingface/hub-discovery.mj
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const schema = readJson("../schemas/huggingface-discovery-result/1.0.0.schema.json");
+const modelCatalogSchema = readJson("../schemas/model-catalog/1.0.0.schema.json");
 const fixture = readJson("../examples/huggingface-discovery/metadata-only-result-synthetic-1.0.0.json");
 const ajv = new Ajv2020({ allErrors: true, strict: true });
 addFormats(ajv);
+ajv.addSchema(modelCatalogSchema);
 const validate = ajv.compile(schema);
 assert.equal(validate(fixture), true, JSON.stringify(validate.errors));
 const unsafe = structuredClone(fixture);
