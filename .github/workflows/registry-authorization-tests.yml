@@ -23,6 +23,12 @@ on:
       - "examples/seta-mathematical-language-registry/**"
       - "scripts/validate-seta-math-registry.mjs"
       - "tests/seta-math-registry.test.mjs"
+      - "schemas/math-operation-request/**"
+      - "examples/math-operation-request/**"
+      - "src/arithmetic/math-operation-envelope.mjs"
+      - "tests/arithmetic/math-operation-envelope.test.mjs"
+      - "src/logic/trika-k3.mjs"
+      - "tests/logic/trika-k3.test.mjs"
       - "schemas/arithmetic-benchmark-candidate/**"
       - "examples/arithmetic-benchmarks/candidate-submission-*.json"
       - "src/arithmetic/candidate-submission.mjs"
@@ -79,6 +85,10 @@ jobs:
         run: npm run validate:arithmetic-benchmarks
       - name: Validate SETA mathematical language registry
         run: npm run validate:seta-math-registry
+      - name: Validate typed SETA mathematical operation envelope
+        run: npm run validate:math-operation-envelope
+      - name: Validate TRIKA K3 reference semantics
+        run: npm run validate:trika-k3
       - name: Validate arithmetic candidate submissions
         run: npm run validate:arithmetic-candidate
       - name: Validate mission access policy
