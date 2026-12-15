@@ -49,3 +49,8 @@ No production services, Make scenarios, paid APIs, external writes, personal hea
 - Added a negative test proving an ACCEPTED status with a missing receipt ID remains visible in the raw status count but contributes zero to the verified accepted total.
 - Follow-up commits: runtime helper `aecd8f3a46d97e3dc16400cc7711cb7c253c6963`; test `19e30d64bbdbe16490cedc7f32fde6713032a6f9`.
 - Verification remains pending hosted CI on the final PR head.
+### Hosted verification started
+- Draft PR: https://github.com/setaintelteam/Agence-by-SETA/pull/42
+- Exact observed PR head at check time: `0ae58c022684e8c8f4ff1b801096a63f67b8f27c`.
+- GitHub Actions run #193 / ID `49440148365`: Agence Book-OS Validation; checkout, Node setup, package-manifest preflight and pinned AJV installation completed successfully. The aggregate validation step was still IN_PROGRESS when checked: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49440148365.
+- No pass is claimed until the run concludes successfully. The PR may advance if more documentation edits are made, so verify the final head again before acceptance.
