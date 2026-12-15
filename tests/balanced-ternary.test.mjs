@@ -9,6 +9,7 @@ import {
   encodeFixedWidth,
   formatBalancedTernary,
   multiplyBalancedTernary,
+  negateBalancedTernary,
   parseBalancedTernary,
   subtractBalancedTernary
 } from "../src/arithmetic/balanced-ternary.mjs";
@@ -26,6 +27,13 @@ test("reference conversion vectors round-trip exactly", () => {
 test("conversion round-trips every integer from -500 through 500", () => {
   for (let value = -500n; value <= 500n; value += 1n) {
     assert.equal(parseBalancedTernary(formatBalancedTernary(value)), value);
+  }
+});
+
+test("negation is digit-symmetric and exact", () => {
+  for (let value = -500n; value <= 500n; value += 1n) {
+    const encoded = formatBalancedTernary(value);
+    assert.equal(parseBalancedTernary(negateBalancedTernary(encoded)), -value);
   }
 });
 
@@ -76,7 +84,7 @@ test("fixed-width ranges, padding and boundaries are exact", () => {
   }
 });
 
-test("multiplication and division published vectors match their exact values", () => {
+test("published arithmetic vectors match their exact values", () => {
   for (const vector of vectors.addition) assert.equal(addBalancedTernary(vector.left, vector.right), vector.result);
   for (const vector of vectors.subtraction) assert.equal(subtractBalancedTernary(vector.left, vector.right), vector.result);
   for (const vector of vectors.multiplication) {
