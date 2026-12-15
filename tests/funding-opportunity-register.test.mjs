@@ -49,6 +49,7 @@ test("rejects GO when the deadline has passed", () => {
 test("requires a timestamp for an upcoming deadline", () => {
   const copy = structuredClone(fixture);
   copy.opportunities[0].deadline_status = "UPCOMING";
+  copy.opportunities[0].deadline_at = null;
   assert.ok(check(copy).length > 0);
 });
 test("rejects malformed official URLs", () => {
