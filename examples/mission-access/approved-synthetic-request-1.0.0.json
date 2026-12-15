@@ -1,0 +1,20 @@
+{
+  "request_version": "1.0.0",
+  "request_id": "mission.synthetic.water-research",
+  "requested_capability": "isolated_simulation",
+  "principal_authorized": true,
+  "consent_confirmed": true,
+  "license_status": "compatible",
+  "safety_gate": "clear",
+  "safeguards_status": "satisfied",
+  "data_class": "public",
+  "resources_available": true,
+  "mission": {
+    "public_benefit_score": 85,
+    "feasibility_score": 80,
+    "evidence_quality_score": 90,
+    "risk_score": 10,
+    "review_status": "approved",
+    "evidence_refs": ["synthetic://mission-review/001", "synthetic://feasibility-review/001"]
+  }
+}
