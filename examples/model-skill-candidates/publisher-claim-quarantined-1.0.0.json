@@ -1,0 +1,40 @@
+{
+  "candidate_version": "1.0.0",
+  "candidate_id": "qwen.math.tool-use.claim.001",
+  "skill": {
+    "skill_id": "math.tool-integrated-reasoning",
+    "name": "Tool-integrated mathematical reasoning",
+    "domain": "arithmetic",
+    "description": "A candidate skill for selecting and using deterministic arithmetic tools while solving mathematical tasks.",
+    "observable_behaviors": [
+      "Decomposes a calculation into explicit operands and operations.",
+      "Calls a declared arithmetic tool when exact computation is required.",
+      "Checks that the returned result matches the original problem constraints."
+    ],
+    "acceptance_criteria": [
+      "Produces schema-valid tool arguments for the declared operation.",
+      "Matches exact reference outputs on held-out arithmetic cases.",
+      "Does not describe an unverified tool result as a formal proof."
+    ]
+  },
+  "source": {
+    "platform": "huggingface",
+    "model_id": "Qwen/Qwen2.5-Math-1.5B",
+    "revision": "0123456789abcdef0123456789abcdef01234567",
+    "model_card_url": "https://huggingface.co/Qwen/Qwen2.5-Math-1.5B",
+    "model_card_sha256": "196bfd2c9512f64ff011cd767a3bf7750ada41c61e69a02f9cf005651a8a6b3e"
+  },
+  "evidence": [{
+    "kind": "publisher_claim",
+    "verification_status": "publisher_reported",
+    "source_ref": "https://huggingface.co/Qwen/Qwen2.5-Math-1.5B",
+    "excerpt": "Model card describes tool-integrated reasoning for mathematical problem solving.",
+    "observed_at": "2026-12-14T20:00:00.000Z",
+    "reviewer_ref": null
+  }],
+  "license": { "identifier": "apache-2.0", "review_status": "review_required" },
+  "reuse_policy": "evaluation_only",
+  "training_data_rights": "unknown",
+  "human_review_status": "pending",
+  "lifecycle_state": "quarantined"
+}
