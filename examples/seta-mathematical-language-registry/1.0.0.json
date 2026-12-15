@@ -186,6 +186,23 @@
         "AR-CHECK"
       ],
       "evidence": []
+    },
+    {
+      "id": "RESONA",
+      "name": "RESONA",
+      "kind": "language",
+      "domain": "frequency, phase and resonance computation",
+      "purpose": "Declare bounded spectral, phase-coupled and resonant-computing workloads through the shared typed MIR.",
+      "status": "proposed",
+      "depends_on": [
+        "AR-CPLX",
+        "AR-SPEC",
+        "AR-VEC",
+        "AR-CHECK"
+      ],
+      "evidence": [
+        "SRI-001 research architecture; no compiler or runtime implementation"
+      ]
     }
   ],
   "arithmetic_systems": [
@@ -408,6 +425,37 @@
       ],
       "precision_policy": "Use a distinct implementation or proof route where practical; never self-certify the originating engine.",
       "evidence": []
+    },
+    {
+      "id": "AR-CPLX",
+      "name": "Complex arithmetic engine",
+      "domain": "complex-valued arithmetic",
+      "purpose": "Define complex scalar operations and canonical representations for amplitude/phase or real/imaginary values.",
+      "status": "proposed",
+      "dependencies": [
+        "AR-INT",
+        "AR-FLOAT"
+      ],
+      "precision_policy": "Declare component dtype, rounding, branch conventions, conjugation, division-by-zero, overflow and underflow behavior.",
+      "evidence": [
+        "SRI-001 research architecture; no implementation claimed"
+      ]
+    },
+    {
+      "id": "AR-SPEC",
+      "name": "Spectral and phase operations engine",
+      "domain": "spectral analysis and phase-domain operations",
+      "purpose": "Define sampled-signal transforms, time-frequency representations, phase operations and filter-bank semantics.",
+      "status": "proposed",
+      "dependencies": [
+        "AR-CPLX",
+        "AR-VEC",
+        "AR-UNIT"
+      ],
+      "precision_policy": "Sampling rate and units, window, transform normalization, bin convention, phase wrapping, aliasing and boundary behavior must be explicit.",
+      "evidence": [
+        "SRI-001 research architecture; no implementation claimed"
+      ]
     }
   ]
 }

@@ -3,7 +3,13 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
-- [SETA Mathematical Intermediate Representation request schema](../schemas/math-operation-request/1.0.0.schema.json), [synthetic request](../examples/math-operation-request/add-large-integer-synthetic-1.0.0.json), [validator](../src/arithmetic/math-operation-envelope.mjs) and [tests](../tests/arithmetic/math-operation-envelope.test.mjs); run npm run validate:math-operation-envelope.\n- [SETA Mathematical Language Family 001](architecture/SETA-MATHEMATICAL-LANGUAGE-FAMILY-001.md)
+- [SETA Resonance Intelligence 001](architecture/SETA-RESONANCE-INTELLIGENCE-001.md)
+- [SETA Resonance Evidence Register 001](research/SETA-RESONANCE-EVIDENCE-REGISTER-001.md)
+- [SRI-001 benchmark protocol](../specs/resonance/SRI-001-BENCHMARK-PROTOCOL.md)
+- [RESONA reference operations](../src/resonance/reference.mjs), [synthetic vectors](../examples/resonance/synthetic-signal-vectors-0.1.0.json), and [tests](../tests/resonance/reference.test.mjs); run `npm run validate:resonance-reference`.
+- [Sprint 022 plan](operations/SPRINT-022-PLAN.md) and [execution log](operations/SPRINT-022-EXECUTION-LOG.md)
+- [SETA Mathematical Intermediate Representation request schema](../schemas/math-operation-request/1.0.0.schema.json), [synthetic request](../examples/math-operation-request/add-large-integer-synthetic-1.0.0.json), [validator](../src/arithmetic/math-operation-envelope.mjs) and [tests](../tests/arithmetic/math-operation-envelope.test.mjs); run npm run validate:math-operation-envelope.
+- [SETA Mathematical Language Family 001](architecture/SETA-MATHEMATICAL-LANGUAGE-FAMILY-001.md)
 - [SETA Arithmetic Systems Catalog 001](architecture/SETA-ARITHMETIC-SYSTEMS-CATALOG-001.md)
 - [SETA mathematical language and arithmetic registry](../schemas/seta-mathematical-language-registry/1.0.0.schema.json), [registry fixture](../examples/seta-mathematical-language-registry/1.0.0.json), [validator and tests](../scripts/validate-seta-math-registry.mjs); run npm run validate:seta-math-registry.
 - [Sprint 021 plan](operations/SPRINT-021-PLAN.md) and [execution log](operations/SPRINT-021-EXECUTION-LOG.md)

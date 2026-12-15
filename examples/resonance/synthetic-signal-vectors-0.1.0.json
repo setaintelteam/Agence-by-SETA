@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1.0",
+  "benchmark_id": "SRI-B01-SYNTHETIC-REFERENCE",
+  "evidence_class": "synthetic_known_answer",
+  "transform_convention": "unnormalised forward DFT with exp(-j*2*pi*k*n/N)",
+  "phase_interval": "[-pi, pi)",
+  "signals": [
+    {
+      "id": "constant-four-sample",
+      "samples": [2, 2, 2, 2],
+      "sampling_rate_hz": 4,
+      "expected_dc_real": 8,
+      "expected_non_dc_magnitudes": [0, 0, 0]
+    },
+    {
+      "id": "quarter-cycle-sine",
+      "samples": [0, 1, 0, -1],
+      "sampling_rate_hz": 4,
+      "expected_peak_bin": 1,
+      "expected_peak_frequency_hz": 1,
+      "expected_peak_magnitude": 2,
+      "expected_peak_phase_radians": -1.5707963267948966
+    },
+    {
+      "id": "eight-sample-bin-two-sine",
+      "samples": [0, 1, 0, -1, 0, 1, 0, -1],
+      "sampling_rate_hz": 800,
+      "expected_peak_bin": 2,
+      "expected_peak_frequency_hz": 200,
+      "expected_peak_magnitude": 4
+    }
+  ],
+  "limitations": [
+    "Synthetic vectors only; no real-world dataset or model performance claim.",
+    "O(N^2) reference DFT only; not an optimized FFT.",
+    "Floating-point tolerance must be declared by each test."
+  ]
+}

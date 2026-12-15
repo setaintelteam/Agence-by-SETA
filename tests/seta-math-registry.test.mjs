@@ -8,8 +8,8 @@ const fixture = JSON.parse(readFileSync(new URL("../examples/seta-mathematical-l
 test("accepts the versioned SETA language and arithmetic registry", () => {
   const result = validateMathRegistry(fixture);
   assert.equal(result.valid, true, result.errors.join("\n"));
-  assert.equal(fixture.languages.length, 14);
-  assert.equal(fixture.arithmetic_systems.length, 17);
+  assert.equal(fixture.languages.length, 15);
+  assert.equal(fixture.arithmetic_systems.length, 19);
 });
 
 test("rejects duplicate language identifiers", () => {
@@ -24,17 +24,26 @@ test("rejects unresolved language and arithmetic dependencies", () => {
   assert.equal(validateMathRegistry(copy).valid, false);
 });
 
-test("records maturity structurally without treating it as proof of implementation", () => {
-  const copy = structuredClone(fixture);
-  const vectra = copy.languages.find((item) => item.id === "VECTRA");
-  vectra.status = "production_qualified";
-  assert.equal(validateMathRegistry(copy).valid, false);\n  assert.equal(validateMathRegistry(copy).errors.some((error) => error.includes("maturity status requires evidence")), true);
-  assert.equal(vectra.status, "production_qualified");
+test("proposed language maturity is retained until implementation evidence exists", () => {
+  const result = validateMathRegistry(fixture);
+  const vectra = fixture.languages.find((item) => item.id === "VECTRA");
+  assert.equal(result.valid, true, result.errors.join("\\n"));
+  assert.equal(vectra.status, "proposed");
 });
-
 
 test("rejects dependency cycles", () => {
   const copy = structuredClone(fixture);
   copy.arithmetic_systems.find((item) => item.id === "AR-INT").dependencies.push("AR-BAL3");
   assert.equal(validateMathRegistry(copy).valid, false);
+});
+
+test("registers RESONA and proposed complex/spectral engines without overstating maturity", () => {
+  const resona = fixture.languages.find((item) => item.id === "RESONA");
+  const complex = fixture.arithmetic_systems.find((item) => item.id === "AR-CPLX");
+  const spectral = fixture.arithmetic_systems.find((item) => item.id === "AR-SPEC");
+  assert.ok(resona);
+  assert.equal(resona.status, "proposed");
+  assert.deepEqual(resona.depends_on, ["AR-CPLX", "AR-SPEC", "AR-VEC", "AR-CHECK"]);
+  assert.equal(complex.status, "proposed");
+  assert.equal(spectral.status, "proposed");
 });

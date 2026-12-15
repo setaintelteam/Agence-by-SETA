@@ -496,3 +496,23 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Add per-language specifications, MIR conversion tests and domain-specific arithmetic conformance suites.
 
 **Acceptance:** architecture and contracts are present; maturity remains as recorded in the machine-readable fixture. Proposed DSLs are not completed compilers. No hardware speedup or production deployment is claimed.
+
+
+## Sprint 022 — SETA Resonance Intelligence research foundation
+
+- [x] SRI-001 architecture separates spectral DSP, complex arithmetic, phase-coupled dynamics, physical resonators, learned resonance models and phase-memory hypotheses.
+- [x] Preliminary source/evidence register records R²NN, FSNN, NRA, UPA/PhaseCNN and Resonance-Confinement with evidence limitations.
+- [x] RESONA proposed language/profile and AR-CPLX / AR-SPEC proposed arithmetic systems added to the SETA registry fixture.
+- [x] Registry regression test asserts the new identifiers, dependencies and proposed maturity.
+- [x] Benchmark protocol defines known-answer transforms, spectral classification, temporal memory, robustness/drift, end-to-end cost and LLM bridge tracks.
+- [x] Synthetic known-answer signal vectors and dependency-free DFT/phase reference operations added — `examples/resonance/`, `src/resonance/`, `tests/resonance/`.
+- [x] Focused resonance test command and aggregate validation hook added — `npm run validate:resonance-reference`.
+- [x] Registry/authorization CI path filters and focused test step extended for resonance changes.
+- [x] Sprint 022 plan/execution log and documentation index updated.
+- [ ] Re-run focused registry and resonance tests on the exact final branch head.
+- [ ] Obtain hosted CI on the exact final branch head and independent technical review.
+- [ ] Audit full papers, supplements, source licenses, dataset licenses and exact source revisions.
+- [ ] Reproduce at least one digital resonance model and one physical-resonator result before performance claims.
+- [ ] Measure end-to-end energy, latency, calibration and conversion overhead on identified hardware before efficiency claims.
+
+**Acceptance:** RESONA, AR-CPLX and AR-SPEC remain proposed until specifications, conformance tests and implementation evidence exist. No resonance-native LLM, AGI, physical hardware, clinical use, energy superiority or OpenAI licensing agreement is claimed.
