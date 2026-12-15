@@ -59,3 +59,40 @@ No production services, Make scenarios, paid APIs, external writes, personal hea
 - Run #192 and run #193 jobs were inspected; both completed with conclusion SUCCESS, including checkout, Node setup, package preflight, pinned AJV installation and aggregate validation.
 - The final PR branch head at this documentation update is `db46e81494ee1457097940162bab3d61dda91c27`; the only commit after the successful code-bearing validation run is this evidence-log update.
 - The checklist was subsequently updated in documentation-only commit `b10fe3fc751ccc3b2dc1f353ec73b2bd29f245b3` to close the hosted-validation evidence item. No source or test files changed after successful run #193.
+
+
+## Work block 2 — partial legacy identifier inventory
+
+### Scope and source inspection
+- Re-inspected repository metadata, current main tree, open issues, open pull requests, recent commits, and PR #42 head before continuing.
+- Read the SF-MASTER-001 acceptance standard, operation/capability registry contract, Make task-envelope adapter mapping, documentation index, Sprint 014 plan/log, SF-MASTER schema, and synthetic registry fixture.
+- Inspected the complete recursive main-branch tree (407 entries; GitHub returned `truncated: false`) to identify existing project artifacts and identifier namespaces.
+- Confirmed the existing operation mapping explicitly leaves Make operation codes 1–9, execution/test mode meanings, and numeric permission levels unresolved. Do not assign meanings from numeric order or infer authority from caller-supplied flags.
+- Confirmed the only task ID in the inspected SF-MASTER fixture is `sfmt-synthetic-001`, explicitly marked as a test fixture rather than an official allocated project task.
+
+### Deliverable
+- Added `docs/governance/SF-MASTER-LEGACY-ID-INVENTORY-001.md`.
+- Classified observed Make scenario IDs and selector strings, GitHub issue/PR numbers, commit SHAs, Actions run IDs, specification/document identifiers, arithmetic book IDs, sprint/work-package labels, and the synthetic fixture ID.
+- Recorded examples with source-document pointers and explicit handling rules.
+- Added duplicate/collision review criteria and the remaining evidence gaps.
+- Indexed the inventory in `docs/README.md` and updated the documentation completion checklist.
+
+### Findings and limitations
+- The repository contains a partial Make reference map: scenarios `7382557`, `7382549`, `7229953`, `7250500`, `7325527`, plus selector `SCN_7382549`. These are external object references, not canonical task IDs.
+- The repository does not contain a complete Make scenario export or a complete cross-system legacy task-ID crosswalk in the inspected tree. No connected Make account export was retrieved in this work block.
+- GitHub issue/PR/commit/workflow IDs and document/spec/book identifiers are not to be counted as canonical tasks by themselves.
+- No official task IDs were allocated, no duplicate/supersession decisions were made, and no accepted-task count or 1.5-million target percentage is established.
+- No receipt archive/index immutability claim is made; that remains separate work.
+
+### Verification and safety
+- This block changed documentation only; no application source, schema, or tests changed.
+- No local tests or new hosted workflow run are claimed for this documentation-only block.
+- No Make scenarios were read from or changed in the connected account; no scenario was activated.
+- No production deployment, paid service, external write, credential, personal health data, or live integration was used.
+- No hours are claimed; elapsed time remains unmeasured.
+
+### Next bounded work
+1. Obtain an authorized read-only Make scenario/export inventory and preserve its retrieval evidence.
+2. Expand repository candidate-work-item extraction across plans, issues, PRs, and deliverables; retain every source reference.
+3. Produce duplicate candidates for human review without auto-merging or allocating IDs.
+4. Separately design the receipt archive/index immutability and correction/supersession model.
