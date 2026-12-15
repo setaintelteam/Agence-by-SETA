@@ -1,8 +1,9 @@
 import { readFile } from "node:fs/promises";
+import { isDeepStrictEqual } from "node:util";
 import { executeIntegerOperation, toBalancedTernary, fromBalancedTernary } from "./reference-engine.mjs";
 
 function deepEqual(left, right) {
-  return JSON.stringify(left) === JSON.stringify(right);
+  return isDeepStrictEqual(left, right);
 }
 
 function assertSuite(suite) {
@@ -42,7 +43,8 @@ export function executeReferenceCase(item) {
     case "subtract":
     case "multiply":
     case "divide":
-      return executeIntegerOperation({ operation: item.operation, operands: item.input });
+      const result = executeIntegerOperation({ operation: item.operation, operands: item.input });
+      return item.operation === "divide" ? result : result.result;
     case "to_balanced_ternary":
       return toBalancedTernary(item.input[0]);
     case "from_balanced_ternary":
