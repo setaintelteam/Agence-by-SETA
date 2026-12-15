@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:atlas:resource-envelope:1.0.0",
+  "title": "ATLAS Bounded Virtual Resource Envelope 1.0.0",
+  "description": "Bounded simulation/test resource request. This schema cannot assert physical provisioning.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["envelope_id","schema_version","task_id","tenant_scope","workload_class","execution_mode","resources","accelerator","provenance"],
+  "properties": {
+    "envelope_id": {"type":"string","pattern":"^[a-z0-9][a-z0-9._-]{5,99}$"},
+    "schema_version": {"const":"1.0.0"},
+    "task_id": {"type":"string","pattern":"^[a-z0-9][a-z0-9._-]{5,99}$"},
+    "tenant_scope": {"type":"string","minLength":3,"maxLength":200},
+    "workload_class": {"enum":["unit-test","arithmetic","research-simulation","book-validation"]},
+    "execution_mode": {"enum":["simulation","test"]},
+    "resources": {
+      "type":"object","additionalProperties":false,
+      "required":["cpu_millicores","memory_bytes","scratch_storage_bytes","durable_storage_bytes","max_runtime_ms","max_input_bytes","max_output_bytes","max_concurrency","max_fanout"],
+      "properties": {
+        "cpu_millicores":{"type":"integer","minimum":1,"maximum":1000000},
+        "memory_bytes":{"type":"integer","minimum":1048576,"maximum":1099511627776},
+        "scratch_storage_bytes":{"type":"integer","minimum":0,"maximum":1099511627776},
+        "durable_storage_bytes":{"type":"integer","const":0},
+        "max_runtime_ms":{"type":"integer","minimum":1,"maximum":86400000},
+        "max_input_bytes":{"type":"integer","minimum":1,"maximum":1073741824},
+        "max_output_bytes":{"type":"integer","minimum":1,"maximum":1073741824},
+        "max_concurrency":{"type":"integer","minimum":1,"maximum":256},
+        "max_fanout":{"type":"integer","minimum":1,"maximum":1000}
+      }
+    },
+    "accelerator": {
+      "type":"object","additionalProperties":false,
+      "required":["profile","physical_device_required"],
+      "properties":{
+        "profile":{"type":"string","minLength":1,"maxLength":100},
+        "physical_device_required":{"const":false}
+      }
+    },
+    "provenance":{
+      "type":"object","additionalProperties":false,
+      "required":["fixture","synthetic"],
+      "properties":{"fixture":{"const":true},"synthetic":{"const":true}}
+    }
+  }
+}
