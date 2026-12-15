@@ -167,7 +167,7 @@ These are documentation/contract items, not production capability completions.
 - Agence Book-OS Validation run #226 / ID `49441919567` completed SUCCESS, including `npm run validate:all`: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49441919567.
 - These runs include the experimental TRINE BigInt arithmetic reference, expanded TRINE/TRIKA tests, TRIKA static effect checker and tests, ATLAS/SF-001 schema validation and the Sprint 018 fixture tests.
 - The Haskell TRINE Arithmetic Reference Tests workflow #12 / ID `49441919507` remains IN_PROGRESS on the same code/test commit while GHC/Cabal setup proceeds. No Haskell compile/test pass is claimed.
-- Subsequent branch changes through this execution-log update are documentation/checklist-only; no source or test files were changed after the successful Node/aggregate runs.
+- At this verification checkpoint, source and test files after `4a7be2483ef7e8eda6c530ce62e4f8c4e5dab4c3` were unchanged. A later bounded expression-parser addition is recorded separately in Work block 10 and has its own hosted verification.
 - No local project tests were run. All pass claims above refer to hosted GitHub Actions only.
 
 ## Work block 8 — TRINE expression grammar and parser subset
@@ -187,3 +187,16 @@ These are documentation/contract items, not production capability completions.
 - Run URL: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49442078569.
 - This verifies the JavaScript reference modules and test suite on the tested commit only. It does not certify a full TRINE/TRIKA compiler, TAM VM, sandbox or production runtime.
 - The separate GHC/Cabal workflow is still pending; no Haskell compilation claim is made in this checkpoint.
+
+## Work block 10 — minimal TRINE expression parser subset
+
+- Added `specs/trine/TRINE-003-MINIMAL-EXPRESSION-GRAMMAR-PROPOSAL.md` with a bounded grammar for canonical balanced-ternary integer literals, unary signs, parentheses and integer arithmetic. The proposal explicitly excludes declarations, variables, fixed-point literals, K3 expressions, modules, TAM opcodes and compiler lowering.
+- Added `src/trine/expression-parser.mjs` with tokenization, precedence parsing, AST output and a separate evaluator using the BigInt arithmetic reference.
+- Added tests for multiplication/division precedence, parentheses, unary operators, truncating integer division, malformed literals, unterminated strings, trailing tokens and division by zero.
+- Corrected the initial precedence test expectation before the verified commit.
+- On code/test commit `d3dac96f970688516bcbc352be29f370edca8021`, Task Envelope Tests run #577 / ID `49442078556` completed SUCCESS with **199 tests, 199 passed, 0 failed**: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49442078556.
+- Registry and Authorization Tests run #475 / ID `49442078599` completed SUCCESS: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49442078599.
+- Agence Book-OS Validation run #234 / ID `49442078569` completed SUCCESS, including `npm run validate:all`: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49442078569.
+- TRINE Arithmetic Reference Tests run #16 / ID `49442078578` remains IN_PROGRESS while GHC/Cabal setup proceeds. No Haskell compile/test pass is claimed.
+- Parser subset remains experimental and is not a complete TRINE compiler, type checker, IR/TAM code generator or runtime.
+- No local project tests were run; all test-pass claims above are hosted workflow evidence.
