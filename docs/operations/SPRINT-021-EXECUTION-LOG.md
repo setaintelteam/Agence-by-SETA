@@ -27,3 +27,14 @@
 ## Evidence and limitations
 
 No tests are claimed passed until the exact branch head has a successful hosted workflow. Registry entries marked prototype_on_parallel_branch refer to open/unmerged PRs. The catalog is not a claim that all proposed languages or arithmetic engines exist as executable compilers.
+
+
+## Implementation and verification update
+
+- Architecture and catalog documents committed.
+- Registry schema, synthetic fixture, validator and regression tests committed.
+- Typed MIR request contract and validator now reject implicit cross-domain conversions, exact-domain approximation, pure operations with capabilities, effectful operations without capabilities, and mandatory verification with level none.
+- The first hosted run on commit fa9420b70f08dae930635d2c98f7781b710ae414 passed the registry validator and the then-current full Node test suite.
+- A later hosted run on commit 4365cbaaebd01db0fe7b49998fa5eb5170875c0e exposed two defects: the new dependency-cycle regression was not enforced by the validator, and the MIR test imported files using incorrect relative paths. Both defects were corrected in commits 766c99d387887faa4f1e467586006d9a8895bf1a and cdc97a5dde3dcecf60f92b835178ce83590a0e79.
+- No successful hosted run has yet been observed on the corrective head. Do not mark the latest branch fully green until this is verified.
+- The same failed run reported 219/221 aggregate tests passing; the two failures corresponded to the new cycle test and MIR test import path. No unrelated failure was identified in the reported log excerpts.
