@@ -9,9 +9,9 @@
     { "case_id": "INT.SUBTRACT.NEGATIVE", "category": "integer_arithmetic", "operation": "subtract", "input": ["5", "12"], "expected": "-7" },
     { "case_id": "INT.DIVIDE.TRUNCATE", "category": "integer_arithmetic", "operation": "divide", "input": ["-17", "5"], "expected": { "operation": "divide", "quotient": "-3", "remainder": "-2", "division_semantics": "truncation_toward_zero" } },
     { "case_id": "TERNARY.ENCODE.ZERO", "category": "balanced_ternary", "operation": "to_balanced_ternary", "input": ["0"], "expected": "0" },
-    { "case_id": "TERNARY.ENCODE.POSITIVE", "category": "balanced_ternary", "operation": "to_balanced_ternary", "input": ["123456789"], "expected": "+-0-+0-0+0" },
-    { "case_id": "TERNARY.ENCODE.NEGATIVE", "category": "balanced_ternary", "operation": "to_balanced_ternary", "input": ["-123456789"], "expected": "-+0+-0+0-0" },
-    { "case_id": "TERNARY.DECODE.POSITIVE", "category": "balanced_ternary", "operation": "from_balanced_ternary", "input": ["+-0-+0-0+0"], "expected": "123456789" },
-    { "case_id": "TERNARY.DECODE.NEGATIVE", "category": "balanced_ternary", "operation": "from_balanced_ternary", "input": ["-+0+-0+0-0"], "expected": "-123456789" }
+    { "case_id": "TERNARY.ENCODE.POSITIVE", "category": "balanced_ternary", "operation": "to_balanced_ternary", "input": ["123456789"], "expected": "+00--++0-+-+0-0-00" },
+    { "case_id": "TERNARY.ENCODE.NEGATIVE", "category": "balanced_ternary", "operation": "to_balanced_ternary", "input": ["-123456789"], "expected": "-00++--0+-+-0+0+00" },
+    { "case_id": "TERNARY.DECODE.POSITIVE", "category": "balanced_ternary", "operation": "from_balanced_ternary", "input": ["+00--++0-+-+0-0-00"], "expected": "123456789" },
+    { "case_id": "TERNARY.DECODE.NEGATIVE", "category": "balanced_ternary", "operation": "from_balanced_ternary", "input": ["-00++--0+-+-0+0+00"], "expected": "-123456789" }
   ]
 }
