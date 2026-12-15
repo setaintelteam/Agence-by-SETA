@@ -21,3 +21,7 @@ The changes are committed to this branch, but no hosted workflow result has been
 - Retry classification does not execute retries, schedule timers, or prove provider-side idempotency.
 - Side-effect certainty must come from a trusted adapter execution boundary; callers must not infer known_no_effect from a generic timeout.
 - Further work: error-mapping precedence fixtures, deadline-aware retry policy, compatibility matrix fixtures, and exact-head CI.
+
+## CI feedback and correction
+- First focused run 49446817582 failed before executing tests because the dedicated workflow did not install the AJV packages required by the schema test.
+- Updated the focused workflow to install the same pinned AJV and ajv-formats versions used by the parent provider-adapter workflow. This corrects the CI environment; the rerun result must still be observed before claiming success.
