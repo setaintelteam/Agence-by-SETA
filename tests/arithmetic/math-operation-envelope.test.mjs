@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { validateMathOperationRequest } from "../src/arithmetic/math-operation-envelope.mjs";
+import { validateMathOperationRequest } from "../../src/arithmetic/math-operation-envelope.mjs";
 
-const fixture = JSON.parse(readFileSync(new URL("../examples/math-operation-request/add-large-integer-synthetic-1.0.0.json", import.meta.url), "utf8"));
+const fixture = JSON.parse(readFileSync(new URL("../../examples/math-operation-request/add-large-integer-synthetic-1.0.0.json", import.meta.url), "utf8"));
 
 test("accepts a bounded exact-integer MIR request", () => {
   const result = validateMathOperationRequest(fixture);
