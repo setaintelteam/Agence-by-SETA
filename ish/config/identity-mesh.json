@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "SETA-ISH-IDENTITY-MESH-001",
+  "default_mode": "offline_read_only",
+  "identity": {
+    "primary": {
+      "id": "SETA-VERA-KEY",
+      "name": "SETA Vera Key",
+      "role": "canonical SETA subject identity and cryptographic-key trust layer",
+      "status": "specification_only",
+      "private_keys_in_repository": false,
+      "hardware_backed_storage_in_ish": "not_assumed",
+      "protocols": ["challenge_response", "passkey_webauthn_via_compatible_broker"]
+    },
+    "federation": [
+      {
+        "id": "ID-ME",
+        "name": "ID.me",
+        "protocol": "provider-approved OAuth2/OIDC flow",
+        "status": "not_configured",
+        "password_collection": false,
+        "role_mapping": "explicit_seta_policy_required"
+      },
+      {
+        "id": "LOGIN-GOV",
+        "name": "Login.gov",
+        "protocol": "provider-approved OpenID Connect flow",
+        "status": "not_configured",
+        "password_collection": false,
+        "role_mapping": "explicit_seta_policy_required"
+      }
+    ],
+    "session_policy": {
+      "deny_by_default": true,
+      "least_privilege": true,
+      "short_lived_tokens": true,
+      "step_up_for_sensitive_actions": true,
+      "audit_security_events": true
+    }
+  },
+  "interfaces": {
+    "atlas": {"name": "iSH ATLAS Interface", "status": "local_cli_status_only"},
+    "console": {"name": "iSH SETA Console Interface", "status": "local_cli_status_only"}
+  },
+  "mesh": {
+    "intramesh": {
+      "name": "Intramesh",
+      "purpose": "private internal services and member communications",
+      "status": "specification_only",
+      "default_access": "deny"
+    },
+    "extramesh": {
+      "name": "Extramesh",
+      "purpose": "policy-controlled external providers, gateways, and integrations",
+      "status": "specification_only",
+      "default_access": "deny",
+      "egress_policy": "explicit_allowlist_and_audit"
+    }
+  },
+  "security": {
+    "secrets_in_repository": false,
+    "secrets_as_cli_arguments": false,
+    "external_content_is_untrusted": true,
+    "network_location_implies_trust": false
+  }
+}
