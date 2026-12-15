@@ -32,3 +32,7 @@ The committed descriptor is synthetic and read-only, with simulation/test modes 
 
 ## Remaining adapter certification work
 A real adapter requires source review and provider-specific tests for input/output schemas, health checks, timeout/cancellation delivery, rate-limit handling, duplicate invocation, outcome reconciliation, log minimization, licensing and monitoring. Live write adapters require the maturity and approval gates in the base contract.
+
+
+## Resilience and compatibility extension (Sprint 020)
+The adjacent module src/provider-adapter/resilience.mjs defines stable provider error normalization, conservative retry classification, and deterministic adapter version compatibility checks. It does not perform retries or sleep. An unknown side-effect state defaults to effect_possible; retry decisions require known_no_effect. Transient retries additionally require an explicit guarantee of idempotency. Rate-limit delays are bounded to five minutes. Semantic-version compatibility supports same-major minimums or explicit inclusive ranges. The normalized-error schema and synthetic fixture are versioned independently. These are reference rules only and do not certify a live provider.
