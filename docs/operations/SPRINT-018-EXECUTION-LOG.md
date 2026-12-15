@@ -258,3 +258,13 @@ These are documentation/contract items, not production capability completions.
 - Added a synthetic proposal fixture and `tests/llm-trine-trika-proposal.test.mjs` to validate the schema, recompute the source digest and reject execution authority, unregistered effects and malformed digests.
 - The schema hard-codes `execution_authorized: false`. A model may propose source and explain its expected effects; only independent host validators and the existing Agence authorization boundary can advance a proposal.
 - This is a safe interchange contract, not a connected model provider, fine-tuning pipeline or executable LLM agent.
+
+## Work block 19 — fixed-point arithmetic and TRIKA visibility prototypes
+
+- Added `src/trine/fixed-point.mjs` as an experimental reference for the proposed `fix<18,9>` interpretation: 18 total decimal digits, 9 fractional digits, signed BigInt coefficient, exact text parsing/formatting, checked overflow and round-half-to-even multiplication/division.
+- Added tests for minimum/maximum coefficients, invalid decimal syntax, normalized negative zero, exact addition/subtraction/comparison, positive/negative rounding ties, division by zero and overflow.
+- Added `src/trika/visibility-checker.mjs` as an experimental static checker for `@pub`, `@int` and `@sec` symbol metadata, package visibility, security-domain matching and declared capability presence.
+- Added `tests/trika-visibility-checker.test.mjs` for public/internal/secure access, cross-package denial, missing capability, domain mismatch, unknown symbol and invalid annotation cases.
+- The visibility checker's capability list is declaration metadata, not a verified runtime grant. The module is not a compiler, identity service or runtime sandbox.
+- The fixed-point interpretation remains a proposal pending owner ratification and independent conformance review; it is not approved for financial use.
+- Updated the documentation index and master checklist. The latest hosted validation for the expanded code/test head is pending; no pass is claimed for these newest tests yet.
