@@ -113,7 +113,7 @@ These are documentation/contract items, not production capability completions.
 - No new dependency was added. No local tests are claimed. Await the hosted GitHub Actions run for this exact branch head before marking CI validation complete.
 - No production runtime, model, GPU, cloud resource, database or external integration was changed.
 
-## Work block 4 — TRINE/TRIKA machine-readable conformance layer
+## Work block 5 — TRINE/TRIKA machine-readable conformance layer
 
 - Added `schemas/trine-trika/conformance-vectors/1.0.0.schema.json` to validate the versioned design-vector fixture, balanced-ternary vector structure, complete K3 table shape, 27-trit TAM declaration and explicitly unresolved language semantics.
 - Added `scripts/validate-trine-trika-vectors.mjs` with positive and negative schema cases and `tests/trine-trika-conformance.test.mjs` with signed integer encode/decode round trips, vector checks, invalid-digit rejection, exact 27-trit range checks and K3 UNKNOWN preservation.
@@ -122,14 +122,14 @@ These are documentation/contract items, not production capability completions.
 - Corrected the schema's exclusive choice to use two `oneOf` required-property branches without the strict-invalid `not/required` clauses. This preserves exactly-one-of expected_integer/expected semantics.
 - The correction is not considered verified until a fresh hosted run on the corrected head succeeds. No local test run is claimed.
 
-## Work block 5 — reproducible Haskell reference validation
+## Work block 6 — reproducible Haskell reference validation
 
 - Added `.github/workflows/trine-arithmetic-tests.yml` to install a pinned GHC/Cabal toolchain on GitHub Actions and run `cabal test all --test-show-details=direct` in `/trine`.
 - The workflow is restricted to TRINE source/specification changes, pull requests, main-branch pushes and manual dispatch. It requests read-only repository contents permission.
 - This closes the workflow-definition artifact only. It does not establish that the Haskell package compiles; the first successful workflow run on the current branch is required.
 - Updated the documentation index and master checklist to preserve this distinction.
 - No GHC toolchain, dependency, runtime or production resource was installed or changed outside the ephemeral CI runner.
-## Work block 6 — experimental TRINE executable reference
+## Work block 7 — experimental TRINE executable reference
 
 - Added `src/trine/proposed-reference.mjs` as an isolated experimental reference for the proposed TRINE-002 rules.
 - Implemented BigInt-only balanced-ternary canonical encode/decode, exact 27-trit TAM word encode/decode, checked TAM addition/multiplication, strong Kleene K3 AND/OR/NOT and truncation-toward-zero integer division with explicit divide-by-zero failure.
@@ -138,7 +138,7 @@ These are documentation/contract items, not production capability completions.
 - The independent Node test suite passed on commit `7e78c5f5c594541aa4177b9bfe5064781e16147b` before the module was added; CI for the module commit is pending.
 - Updated the docs index and master checklist to distinguish the new reference module from compiler/runtime completion.
 
-## Work block 7 — TRINE/TRIKA schema hardening and hosted regression
+## Work block 8 — TRINE/TRIKA schema hardening and hosted regression
 
 - Added a strict Draft 2020-12 schema and validator for the shared TRINE/TRIKA vector fixture, plus tests for signed balanced-ternary encode/decode round trips, declared vectors, invalid trits, the exact 27-trit signed range, complete K3 tables and unverified-language status.
 - Added `npm run validate:trine-trika` to the aggregate validation command.
@@ -151,7 +151,7 @@ These are documentation/contract items, not production capability completions.
 - TRINE Arithmetic Reference Tests / ID `49441755356` is still IN_PROGRESS on the same commit; GHC/Cabal setup is in progress. No compile/test pass is claimed until it completes.
 - No local project tests were run. The observed test evidence is hosted GitHub Actions only.
 
-## Work block 8 — TRIKA effect analysis and authorization bridge
+## Work block 9 — TRIKA effect analysis and authorization bridge
 
 - Added `src/trika/effect-checker.mjs`, an experimental static call-graph checker that propagates transitive effects to a fixed point, rejects unknown effects/callees, rejects pure functions with effects, requires transitive declarations and verifies effect-to-capability declarations.
 - Added `tests/trika-effect-checker.test.mjs` for pure/effectful functions, transitive propagation, missing capabilities, unknown effects/callees, duplicate declarations and malformed function metadata.
@@ -160,7 +160,7 @@ These are documentation/contract items, not production capability completions.
 - The bridge contract prohibits model-supplied identity/grant evidence and preserves fail-closed behavior. Runtime revocation checks and actual host-side side-effect enforcement remain open.
 - Updated the docs index and master checklist. New checker and bridge are experimental/proposed and do not certify TRIKA compiler or sandbox maturity.
 
-## Work block 9 — aggregate verification of expanded reference implementations
+## Work block 10 — aggregate verification of expanded reference implementations
 
 - On code/test commit `4a7be2483ef7e8eda6c530ce62e4f8c4e5dab4c3`, Task Envelope Tests run #569 / ID `49441919549` completed SUCCESS. The Node test suite reported **197 tests, 197 passed, 0 failed**: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49441919549.
 - Registry and Authorization Tests run #467 / ID `49441919570` completed SUCCESS: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49441919570.
@@ -170,7 +170,7 @@ These are documentation/contract items, not production capability completions.
 - At this verification checkpoint, source and test files after `4a7be2483ef7e8eda6c530ce62e4f8c4e5dab4c3` were unchanged. A later bounded expression-parser addition is recorded separately in Work block 10 and has its own hosted verification.
 - No local project tests were run. All pass claims above refer to hosted GitHub Actions only.
 
-## Work block 8 — TRINE expression grammar and parser subset
+## Work block 11 — TRINE expression grammar and parser subset
 
 - Added `specs/trine/TRINE-003-MINIMAL-EXPRESSION-GRAMMAR-PROPOSAL.md` defining a deliberately bounded grammar for balanced-ternary literals, unary signs, parentheses and integer arithmetic.
 - The source literal wrapper `bt"..."` removes ambiguity between balanced-ternary digit sequences and arithmetic operators. The payload remains canonical most-significant-trit-first text.
@@ -188,7 +188,7 @@ These are documentation/contract items, not production capability completions.
 - This verifies the JavaScript reference modules and test suite on the tested commit only. It does not certify a full TRINE/TRIKA compiler, TAM VM, sandbox or production runtime.
 - The separate GHC/Cabal workflow is still pending; no Haskell compilation claim is made in this checkpoint.
 
-## Work block 10 — minimal TRINE expression parser subset
+## Work block 12 — minimal TRINE expression parser subset
 
 - Added `specs/trine/TRINE-003-MINIMAL-EXPRESSION-GRAMMAR-PROPOSAL.md` with a bounded grammar for canonical balanced-ternary integer literals, unary signs, parentheses and integer arithmetic. The proposal explicitly excludes declarations, variables, fixed-point literals, K3 expressions, modules, TAM opcodes and compiler lowering.
 - Added `src/trine/expression-parser.mjs` with tokenization, precedence parsing, AST output and a separate evaluator using the BigInt arithmetic reference.
@@ -201,19 +201,19 @@ These are documentation/contract items, not production capability completions.
 - Parser subset remains experimental and is not a complete TRINE compiler, type checker, IR/TAM code generator or runtime.
 - No local project tests were run; all test-pass claims above are hosted workflow evidence.
 
-## Work block 9 — integrate the wider SETA platform programme
+## Work block 13 — integrate the wider SETA platform programme
 
 - Integrated the previously prepared SETA platform integration roadmap, TRINE/TRIKA–LLM–vGPU execution plan, security/trust plan, research mission portfolio and additive expansion checklist into the active Sprint 018 branch.
 - The integrated scope now explicitly covers Agence, ATLAS, Console, SF-001, model lifecycle, training versus inference compute profiles, virtual resource scheduling, scientific R&D missions and security/trust dependencies.
 - Indexed the documents in `docs/README.md` and linked the expansion crosswalk from the master documentation checklist.
 - These documents are planning artifacts; they do not represent completed model hosting, distributed GPU scheduling, production identity, durable storage, or validated scientific outcomes.
-## Work block 10 — vGPU and VRAM resource-boundary tests
+## Work block 14 — vGPU and VRAM resource-boundary tests
 
 - Extended `seta-vh/test/Main.hs` with explicit negative vGPU/VRAM rejection, over-capacity virtual GPU count rejection, over-capacity VRAM rejection, exact-capacity reservation and release/reconciliation assertions.
 - The tests exercise existing six-dimensional virtual resource accounting (vCPU, RAM, vGPU count, vRAM, storage and network) without asserting physical device allocation.
-- Extended `.github/workflows/trine-arithmetic-tests.yml` so the same ephemeral GHC/Cabal runner also builds and tests the SETA-VH package using its local Cabal project with the TRINE dependency.
-- The exact updated Haskell workflow run is pending; no Haskell build/test pass is claimed yet.
-## Work block 11 — structured TRIKA effect-graph interchange
+- Kept the GHC/Cabal workflows separate: `.github/workflows/trine-arithmetic-tests.yml` validates the TRINE reference package, while `.github/workflows/seta-vh-reference-tests.yml` validates the SETA-VH package and its adjacent TRINE dependency.
+- Both workflows use ephemeral CI toolchains and read-only repository permissions. The latest SETA-VH workflow run is pending; no Haskell build/test pass is claimed yet.
+## Work block 15 — structured TRIKA effect-graph interchange
 
 - Added Draft 2020-12 schema `schemas/trika/effect-graph/0.1.0.schema.json` for versioned function declarations, purity, direct effects, call edges, declared capabilities and effect-to-capability mapping.
 - Added synthetic fixture `examples/trika/effect-graph-safe-synthetic-0.1.0.json` containing one pure function and a storage-read call graph.
@@ -225,3 +225,23 @@ These are documentation/contract items, not production capability completions.
 - The checker rejects unknown symbols, invalid annotations, cross-package @int access, @sec domain mismatches and @sec access without the declared capability.
 - Added `tests/trika-visibility-checker.test.mjs` with positive and negative cases.
 - The checker is a static reference prototype. It does not authenticate callers, issue capabilities, enforce runtime isolation or replace the Agence host authorization boundary.
+
+## Work block 16 — platform security, R&D and integration planning
+
+- Added `docs/governance/SETA-PLATFORM-SECURITY-AND-TRUST-PLAN-001.md` covering protectable assets, trust boundaries, an expanded threat register, required controls and security gates.
+- Added `docs/operations/SETA-RESEARCH-MISSION-PORTFOLIO-001.md` defining a mission lifecycle, admission scorecard, platform-enabling missions M-001 through M-009 and applied scientific missions M-101 through M-106. Cancer, peptide/protein and longevity missions are explicitly computational/literature-grounded; no clinical, dosing, human/animal administration or wet-lab execution is authorized.
+- Added `docs/operations/SETA-PLATFORM-EXPANSION-CHECKLIST-001.md` as an additive crosswalk across language, LLM, arithmetic/vGPU, ATLAS/Agence/Console/SF-001, security and R&D work.
+- Added `docs/architecture/SETA-PLATFORM-INTEGRATION-ROADMAP-001.md` and `docs/architecture/TRINE-TRIKA-LLM-AND-VGPU-EXECUTION-PLAN-001.md` with dependency ordering, model lifecycle, training/inference separation, exact-versus-approximate arithmetic, vGPU qualification and cross-system boundaries.
+- These are L2 planning artifacts; they do not establish deployed services, production security, model training, durable storage or physical compute.
+
+## Work block 17 — contributor setup and secure contribution
+
+- Added `docs/operations/DEVELOPER-SETUP-AND-CONTRIBUTION-001.md` with Node 22 prerequisites, optional GHC/Cabal prerequisites, initial checkout, no-lockfile dependency install, aggregate/focused commands, PR workflow, secret handling, safe Console posture and evidence rules.
+- Updated the master checklist for the initial local setup, validation command, contribution and secret-management documentation. Clean `npm ci` remains open until a genuine lockfile and clean-install evidence exist; comprehensive operator runbooks remain open.
+
+## Work block 18 — separate SETA-VH validation workflow
+
+- Added `.github/workflows/seta-vh-reference-tests.yml` to build and test the virtual resource ledger with pinned GHC/Cabal on an ephemeral GitHub Actions runner.
+- Kept the TRINE and SETA-VH Haskell workflows separate to avoid duplicate package builds and to preserve path-specific triggers.
+- The workflow is triggered for SETA-VH/TRINE package changes and relevant specification/workflow changes; it uses read-only repository contents permission.
+- Current branch CI is being re-run against the expanded PR head. Record the exact run and result before claiming Haskell package validation.
