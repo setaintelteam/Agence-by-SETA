@@ -79,3 +79,15 @@ These are documentation/contract items, not production capability completions.
 - Indexed the ATLAS fixture and test file; updated the checklist to distinguish authored smoke tests from formal JSON Schema validation and executed reference-language conformance.
 - No package dependency or package script was changed. The existing `npm test` command discovers `tests/sprint-018-fixtures.test.mjs` through Node's test runner.
 - No local tests were run. Hosted execution is pending the PR workflow; do not claim the assertions passed until a successful run on the exact commit is observed.
+
+
+## Hosted verification checkpoint
+
+- GitHub Actions workflow: **Agence Book-OS Validation**, run #200, ID `49441305805`.
+- Tested commit: `3aed280796bfd564ab209ef3337f4f70dd418502`.
+- Trigger: pull_request; branch: `sprint-018/platform-contracts-and-checklist`.
+- Result: **SUCCESS**. Checkout, Node.js setup, package-manifest preflight, pinned Ajv installation and the aggregate `npm run validate:all` step all completed successfully.
+- Run URL: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49441305805.
+- This verifies the repository's aggregate suite, including automatic discovery of `tests/sprint-018-fixtures.test.mjs`, on the tested code/test commit. No local test run is claimed.
+- Subsequent commit `08d203ebd7520ecd34fad9333f327632274eb8cd` updates only the documentation checklist with this CI evidence; the test and source files did not change after the successful run.
+- Additional formal schemas, runtime integration and compiler-level conformance remain open; this workflow does not certify those capabilities.
