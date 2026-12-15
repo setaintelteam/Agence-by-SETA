@@ -3,6 +3,10 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [SETA Mathematical Language Family 001](architecture/SETA-MATHEMATICAL-LANGUAGE-FAMILY-001.md)
+- [SETA Arithmetic Systems Catalog 001](architecture/SETA-ARITHMETIC-SYSTEMS-CATALOG-001.md)
+- [SETA mathematical language and arithmetic registry](../schemas/seta-mathematical-language-registry/1.0.0.schema.json), [registry fixture](../examples/seta-mathematical-language-registry/1.0.0.json), [validator and tests](../scripts/validate-seta-math-registry.mjs); run npm run validate:seta-math-registry.
+- [Sprint 021 plan](operations/SPRINT-021-PLAN.md) and [execution log](operations/SPRINT-021-EXECUTION-LOG.md)
 - [Sprint 020 plan — Hugging Face model discovery](operations/SPRINT-020-PLAN.md)
 - [Sprint 020 execution log](operations/SPRINT-020-EXECUTION-LOG.md)
 - [Hugging Face discovery implementation 001](architecture/HUGGING-FACE-DISCOVERY-IMPLEMENTATION-001.md)
