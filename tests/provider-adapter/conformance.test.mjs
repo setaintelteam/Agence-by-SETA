@@ -5,6 +5,9 @@ import {
   validateProviderAdapterContract,
   preflightProviderAdapterInvocation,
   validateProviderAdapterResult,
+  validateProviderAdapterDescriptor,
+  classifyProviderAdapterReplay,
+  redactProviderAdapterDiagnostics,
   runProviderAdapterConformance
 } from "../../src/provider-adapter/validate.mjs";
 
@@ -75,4 +78,39 @@ test("unknown outcome cannot be marked automatically retryable", () => {
 test("conformance run accepts the synthetic read-only simulation fixture", () => {
   const check = runProviderAdapterConformance({ descriptor, invocation, result, now });
   assert.equal(check.passed, true);
+});
+
+test("write adapters require scoped idempotency and simulation support", () => {
+  const unsafe = { ...descriptor, side_effect_class: "irreversible_write", idempotency: { required: false, scope: "none" } };
+  assert.ok(validateProviderAdapterDescriptor(unsafe).errors.some(e => e.code === "WRITE_ADAPTER_REQUIRES_SCOPED_IDEMPOTENCY"));
+  const noSimulation = { ...descriptor, supported_modes: ["test"] };
+  assert.ok(validateProviderAdapterDescriptor(noSimulation).errors.some(e => e.code === "SIMULATION_MODE_REQUIRED"));
+});
+
+test("duplicate known invocation reuses prior result instead of executing again", () => {
+  assert.deepEqual(classifyProviderAdapterReplay({
+    descriptor: { ...descriptor, idempotency: { required: true, scope: "task" } },
+    idempotencyKey: "same-key", priorIdempotencyKey: "same-key", priorOutcome: "succeeded"
+  }), { action: "reuse_prior_result", reason: "duplicate_invocation" });
+});
+
+test("ambiguous prior outcomes require reconciliation before retry", () => {
+  assert.deepEqual(classifyProviderAdapterReplay({
+    descriptor: { ...descriptor, idempotency: { required: true, scope: "task" } },
+    idempotencyKey: "same-key", priorIdempotencyKey: "same-key", priorOutcome: "outcome_unknown"
+  }), { action: "reconcile", reason: "prior_outcome_ambiguous" });
+});
+
+test("idempotency key conflicts are rejected", () => {
+  assert.deepEqual(classifyProviderAdapterReplay({
+    descriptor: { ...descriptor, idempotency: { required: true, scope: "task" } },
+    idempotencyKey: "new-key", priorIdempotencyKey: "old-key", priorOutcome: "succeeded"
+  }), { action: "reject", reason: "idempotency_key_conflict" });
+});
+
+test("nested diagnostic strings redact explicitly supplied secrets", () => {
+  const value = { message: "token=abc123", nested: ["abc123", { detail: "safe" }] };
+  assert.deepEqual(redactProviderAdapterDiagnostics(value, ["abc123"]), {
+    message: "token=[REDACTED]", nested: ["[REDACTED]", { detail: "safe" }]
+  });
 });
