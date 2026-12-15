@@ -100,6 +100,8 @@
 - [x] Initial shared TRINE/TRIKA conformance vectors and negative-case plan — `specs/trine/TRINE-TRIKA-CONFORMANCE-PLAN-001.md` and `examples/trine-trika/conformance-vectors-1.0.0.json` (not yet executed by a parser/compiler).
 - [x] Draft TRINE core-semantics proposal — `specs/trine/TRINE-002-PROPOSED-CORE-SEMANTICS.md` (review required; not normative).
 - [x] Draft TRIKA effect/capability/isolation proposal — `specs/trika/TRIKA-002-PROPOSED-EFFECT-CAPABILITY-ISOLATION.md` (review required; not normative).
+- [x] TRIKA-to-Agence host capability bridge contract — `specs/trika/TRIKA-003-HOST-CAPABILITY-BRIDGE.md` (integration design only; host enforcement remains open).
+- [x] Experimental TRIKA static effect-graph checker and tests — `src/trika/effect-checker.mjs` and `tests/trika-effect-checker.test.mjs` (not a parser/type checker; CI evidence pending).
 - [x] Draft 2020-12 schema and Ajv validator for TRINE/TRIKA conformance fixture — `schemas/trine-trika/` and `scripts/validate-trine-trika-vectors.mjs` (CI execution pending).
 - [x] Expanded independent Node reference tests for balanced-ternary round trips, 27-trit range boundaries and K3 truth-table completeness — `tests/trine-trika-conformance.test.mjs` (not compiler/parser conformance).
 - [x] Experimental BigInt TRINE arithmetic reference module — `src/trine/proposed-reference.mjs` (proposed semantics only; not a parser/compiler/TAM runtime).
