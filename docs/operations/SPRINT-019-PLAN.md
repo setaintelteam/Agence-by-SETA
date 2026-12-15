@@ -35,7 +35,8 @@ Turn the SAIP-001 benchmark protocol into a first executable artifact by adding 
 - [x] Index the schema, fixture, runner and tests.
 - [x] Add sprint acceptance items to the master documentation checklist.
 - [ ] Add benchmark validation to the aggregate validate:all command.
-- [ ] Obtain hosted CI evidence for the exact branch head.
+- [x] Add explicit hosted CI steps for arithmetic benchmark and mission access validation.
+- [ ] Obtain hosted CI evidence for the exact final branch head.
 
 ## Non-goals
 
