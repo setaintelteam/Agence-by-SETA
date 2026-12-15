@@ -7,6 +7,7 @@ import {
   toTAMWord, fromTAMWord, tamAdd, tamMultiply,
   k3And, k3Or, k3Not, divideInteger
 } from "../src/trine/proposed-reference.mjs";
+import { evaluateTrineSource, parseTrineExpression } from "../src/trine/expression-parser.mjs";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const fixture = readJson("../examples/trine-trika/conformance-vectors-1.0.0.json");
@@ -142,4 +143,19 @@ test("experimental TRINE division proposal is deterministic for signed operands"
   assert.deepEqual(divideInteger(7n, -3n), { quotient: -2n, remainder: 1n });
   assert.deepEqual(divideInteger(-7n, -3n), { quotient: 2n, remainder: -1n });
   assert.throws(() => divideInteger(1n, 0n), /division by zero/);
+});
+
+test("experimental TRINE expression parser respects precedence and parentheses", () => {
+  assert.equal(evaluateTrineSource('bt"+-" + bt"-+" * bt"+"'), 1n);
+  assert.equal(evaluateTrineSource('(bt"+-" + bt"-+") * bt"+"'), 0n);
+  assert.equal(evaluateTrineSource('-bt"+-" + bt"+"'), -1n);
+  assert.equal(evaluateTrineSource('bt"+-" / bt"-"'), -2n);
+});
+
+test("experimental TRINE expression parser rejects malformed and trailing input", () => {
+  assert.throws(() => parseTrineExpression('bt"00"'), /leading zero/);
+  assert.throws(() => parseTrineExpression('bt"+-'), /unterminated/);
+  assert.throws(() => parseTrineExpression('bt"+" bt"-"'), /expected eof/);
+  assert.throws(() => parseTrineExpression('bt"x"'), /invalid balanced-ternary/);
+  assert.throws(() => evaluateTrineSource('bt"+" / bt"0"'), /division by zero/);
 });
