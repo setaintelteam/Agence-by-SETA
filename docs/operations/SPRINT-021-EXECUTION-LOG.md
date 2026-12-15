@@ -95,3 +95,13 @@ No tests are claimed passed until the exact branch head has a successful hosted 
 - Final code/test head `9d3e0dd0ea5a8a3567a316d7c62663a63b1a9e4c` passed Registry/Authorization run `49455198132` and Task Envelope run `49455198171`.
 - Registry/Authorization job completed SUCCESS; all five Sprint 021 validators (registry, MIR, TRIKA K3, DECIMA, INTERVA) passed and aggregate Node suite reported **269 passed, 0 failed**.
 - PR #55 latest head is documentation-only after that tested code head; branch is mergeable, 42 commits ahead of its base and 0 behind. Keep PR draft pending review and reconciliation with PR #43.
+
+
+## Sprint 021 — VECTRA decimal linear algebra block
+
+- Implemented a shape-safe decimal vector/matrix reference subset in `src/math/vectra.mjs`, using DECIMA scalar operations.
+- Added vector/matrix constructors and shape checks; vector addition, scalar multiplication, dot product, transpose, matrix addition, matrix-vector multiplication and matrix-matrix multiplication.
+- Added tests for exact decimal results, rectangularity, shape mismatch and malformed operands.
+- Registered AR-VEC as `implemented_unverified` with DECIMA and independent-check dependencies; hosted validation is pending.
+- Added npm command, aggregate validation hook, GitHub Actions path filters and dedicated validation step.
+- No GPU/device execution, BLAS performance, broadcasting or high-rank tensor support is claimed.
