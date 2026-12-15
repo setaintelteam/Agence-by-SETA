@@ -47,6 +47,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [SETA ARK-001 Agence integration](architecture/ARK-AGENCE-INTEGRATION-001.md)
 - [Developer-agent workforce 001](architecture/DEVELOPER-AGENT-WORKFORCE-001.md)
 - [Make task-envelope adapter mapping](architecture/MAKE-TASK-ENVELOPE-ADAPTER-MAPPING.md)
+- [Agence API, error and compatibility contract 001](architecture/AGENCE-API-ERROR-COMPATIBILITY-001.md)
+- [Agence queue, retry and cancellation contract 001](architecture/AGENCE-QUEUE-RETRY-CANCELLATION-001.md)
 
 ## Governance
 - [SF-MASTER machine-readable task registry contract 1.0.0](governance/SF-MASTER-REGISTRY-CONTRACT-001.md)
@@ -60,6 +62,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Skills Registry Contract 001](governance/SKILLS-REGISTRY-CONTRACT-001.md)
 - [SETA VERA Provenance and Preservation Contract 001](governance/SETA-VERA-PROVENANCE-CONTRACT-001.md)
 - [Agence Threat Model 001](governance/THREAT-MODEL-001.md)
+- [SETA Security Operations and Incident Response 001](governance/SECURITY-OPERATIONS-AND-INCIDENT-RESPONSE-001.md)
 
 ## Developer-agent workforce
 - [Workforce architecture 001](architecture/DEVELOPER-AGENT-WORKFORCE-001.md)
@@ -71,6 +74,11 @@ This directory contains the operating documentation for Agence by SETA.
 - [Task Envelope 001](../specs/agence/SETA-TASK-ENVELOPE-001.md)
 - [Task Lifecycle 001](../specs/agence/SETA-TASK-LIFECYCLE-001.md)
 - [SF-001 persistence qualification plan](../specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md)
+- [SF-001 synthetic qualification protocol 001](../specs/sf-001/SF-001-SYNTHETIC-QUALIFICATION-PROTOCOL-001.md)
+- [SF-001 synthetic qualification fixture](../examples/sf-001/synthetic-qualification-smoke-1.0.0.json)
+- [ATLAS bounded virtual resource envelope 001](../specs/atlas/ATLAS-RESOURCE-ENVELOPE-001.md)
+- [TRINE/TRIKA shared conformance plan 001](../specs/trine/TRINE-TRIKA-CONFORMANCE-PLAN-001.md)
+- [TRINE/TRIKA conformance vectors](../examples/trine-trika/conformance-vectors-1.0.0.json)
 - [SETA-VH-001 virtual allocation engine](../specs/sreek-os/SETA-VH-001.md)
 - [SETA ARK-001 preservation tablet package](../specs/ark/README.md)
 - TRINE and TRIKA language baselines are maintained under specs/.
