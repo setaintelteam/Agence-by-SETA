@@ -15,16 +15,125 @@
     "simulation_is_not_hardware": true
   },
   "engines": [
-    {"id":"AGENCE-CORE","name":"Agence Intelligence and Agent Orchestration","role":"task intake, planning, routing, evidence and audit","integration":"repository source and versioned task contracts","status":"partially_implemented"},
-    {"id":"LLM-REGISTRY","name":"Language Model Provider Registry","role":"catalogue of hosted and on-device model adapters","integration":"provider adapter contract","status":"catalogue_and_contracts_only"},
-    {"id":"SKILL-WISDOM","name":"Skills, Wisdom and Knowledge Engines","role":"retrieval, skill metadata, curricula and knowledge workflows","integration":"Book OS and skills registry","status":"partially_implemented"},
-    {"id":"BOOK-OS","name":"Agence Book OS","role":"books, manifests, arithmetic worksheets, retrieval and provenance","integration":"local read-only registry and arithmetic runtime","status":"local_read_only_slice_implemented"},
-    {"id":"ATLAS","name":"ATLAS","role":"simulation, repository coordination and virtual resource models","integration":"versioned architecture and simulation specifications","status":"specification_and_simulation_components"},
-    {"id":"SETA-CONSOLE","name":"SETA Console","role":"local API and future unified control surface","integration":"console source and API contracts","status":"local_development_slice"},
-    {"id":"SETA-ARITHMETIC","name":"SETA Arithmetic Registry","role":"deterministic arithmetic, balanced ternary, worksheets and replay","integration":"TRINE, TRIKA, arithmetic books and reference engines","status":"reference_components_implemented"},
-    {"id":"SF-001","name":"SETA Arithmetic Ledger","role":"typed ledger and virtual storage contract","integration":"ledger specification and backend qualification plan","status":"specification_only_durable_storage_unverified"},
-    {"id":"SREEK-OS","name":"SREEK OS","role":"session, identity and device integration architecture","integration":"test-mode and virtual allocation specifications","status":"specification_and_test_components"},
-    {"id":"VITALISTICS","name":"Health and Longevity / Vitalistics knowledge domain","role":"living-systems knowledge and evidence-indexed research","integration":"Book OS knowledge packages","status":"documentation_baseline"}
+    {
+      "id": "AGENCE-CORE",
+      "name": "Agence Intelligence and Agent Orchestration",
+      "role": "task intake, planning, routing, evidence and audit",
+      "integration": "repository source and versioned task contracts",
+      "status": "partially_implemented"
+    },
+    {
+      "id": "LLM-REGISTRY",
+      "name": "Language Model Provider Registry",
+      "role": "catalogue of hosted and on-device model adapters",
+      "integration": "provider adapter contract",
+      "status": "catalogue_and_contracts_only"
+    },
+    {
+      "id": "SKILL-WISDOM",
+      "name": "Skills, Wisdom and Knowledge Engines",
+      "role": "retrieval, skill metadata, curricula and knowledge workflows",
+      "integration": "Book OS and skills registry",
+      "status": "partially_implemented"
+    },
+    {
+      "id": "BOOK-OS",
+      "name": "Agence Book OS",
+      "role": "books, manifests, arithmetic worksheets, retrieval and provenance",
+      "integration": "local read-only registry and arithmetic runtime",
+      "status": "local_read_only_slice_implemented"
+    },
+    {
+      "id": "ATLAS",
+      "name": "ATLAS",
+      "role": "simulation, repository coordination and virtual resource models",
+      "integration": "versioned architecture and simulation specifications",
+      "status": "specification_and_simulation_components"
+    },
+    {
+      "id": "SETA-CONSOLE",
+      "name": "SETA Console",
+      "role": "local API and future unified control surface",
+      "integration": "console source and API contracts",
+      "status": "local_development_slice"
+    },
+    {
+      "id": "SETA-ARITHMETIC",
+      "name": "SETA Arithmetic Registry",
+      "role": "deterministic arithmetic, balanced ternary, worksheets and replay",
+      "integration": "TRINE, TRIKA, arithmetic books and reference engines",
+      "status": "reference_components_implemented"
+    },
+    {
+      "id": "SF-001",
+      "name": "SETA Arithmetic Ledger",
+      "role": "typed ledger and virtual storage contract",
+      "integration": "ledger specification and backend qualification plan",
+      "status": "specification_only_durable_storage_unverified"
+    },
+    {
+      "id": "SREEK-OS",
+      "name": "SREEK OS",
+      "role": "session, identity and device integration architecture",
+      "integration": "test-mode and virtual allocation specifications",
+      "status": "specification_and_test_components"
+    },
+    {
+      "id": "VITALISTICS",
+      "name": "Health and Longevity / Vitalistics knowledge domain",
+      "role": "living-systems knowledge and evidence-indexed research",
+      "integration": "Book OS knowledge packages",
+      "status": "documentation_baseline"
+    },
+    {
+      "id": "SETA-VERA-KEY",
+      "name": "SETA Vera Key Identity and Key Trust",
+      "role": "canonical SETA subject identity, key lifecycle, sessions and device trust",
+      "integration": "ISH-002 identity broker and identity-mesh registry",
+      "status": "specification_only"
+    },
+    {
+      "id": "ID-ME-FEDERATION",
+      "name": "ID.me Federated Identity",
+      "role": "optional external identity verification",
+      "integration": "provider-approved OAuth2/OIDC flow via SETA identity broker",
+      "status": "not_configured"
+    },
+    {
+      "id": "LOGIN-GOV-FEDERATION",
+      "name": "Login.gov Federated Identity",
+      "role": "optional external identity verification",
+      "integration": "provider-approved OpenID Connect flow via SETA identity broker",
+      "status": "not_configured"
+    },
+    {
+      "id": "INTRAMESH",
+      "name": "SETA Intramesh",
+      "role": "private internal services and member communications network",
+      "integration": "authenticated internal service discovery and segmented private gateways",
+      "status": "specification_only"
+    },
+    {
+      "id": "EXTRAMESH",
+      "name": "SETA Extramesh",
+      "role": "controlled external connectivity and partner/provider gateways",
+      "integration": "policy-controlled egress gateway and audited external adapters",
+      "status": "specification_only"
+    },
+    {
+      "id": "ISH-ATLAS-UI",
+      "name": "iSH ATLAS Interface",
+      "role": "touch-friendly terminal dashboard for ATLAS projects and services",
+      "integration": "local CLI view plus future authenticated ATLAS API adapter",
+      "status": "local_cli_status_only"
+    },
+    {
+      "id": "ISH-CONSOLE-UI",
+      "name": "iSH SETA Console Interface",
+      "role": "touch-friendly terminal control surface for Console services",
+      "integration": "local CLI view plus future authenticated Console API adapter",
+      "status": "local_cli_status_only"
+    }
   ],
   "provider_policy": {
     "provider_connections_are_opt_in": true,
