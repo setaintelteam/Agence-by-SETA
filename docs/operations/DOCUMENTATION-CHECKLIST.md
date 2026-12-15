@@ -361,3 +361,20 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Hosted focused and aggregate CI must pass on the exact updated PR head before this work is considered verified.
 
 - [x] Pure provider-adapter cancellation classifier distinguishes not-requested, unsupported and cooperative-request states; acknowledgement is explicitly required and no cancellation signal is dispatched — `src/provider-adapter/validate.mjs` and focused tests. Hosted CI pending.
+
+
+## Sprint 020 — provider resilience and compatibility
+- [x] Stable normalized provider error categories and safe generic messages added.
+- [x] Retry classification fails closed for possible/confirmed effects; transient retries require guaranteed idempotency; rate-limit delay is bounded.
+- [x] Strict same-major and explicit-range adapter version compatibility checks added.
+- [x] Versioned normalized-error schema and synthetic fixture added.
+- [x] Focused tests and hosted workflow authored; verification pending exact-head Actions evidence.
+- [ ] Review mapping precedence and retry policy against timeout, cancellation, and task deadline semantics.
+- [ ] Hosted focused and aggregate CI must pass on exact final PR head.
+
+
+### Sprint 020 — deadline-aware retry extension
+- [x] Pure deadline-aware retry classifier added; retry delay must fit strictly within the remaining task deadline.
+- [x] Cancellation requested/pending/acknowledged states block retry; unsupported cancellation is not mistaken for a completed cancellation.
+- [x] Negative tests cover expired/malformed deadlines, missing delay, deadline exhaustion, cancellation, side-effect ambiguity and attempt exhaustion.
+- [x] Hosted focused and aggregate CI passed on implementation head `ad4c04b4b6ebe09508b8f37ab2691849fa602073` (runs 49448024269, 49448024178, 49448024205, 49448024291); final documentation head `b2c70f5a414c2573aabdc3b42382bc8a54912fd5` also passed all four hosted checks (runs 49448092795, 49448092839, 49448092784, 49448092741).

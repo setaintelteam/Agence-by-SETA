@@ -1,0 +1,7 @@
+{
+  "code":"RATE_LIMITED",
+  "message":"The provider rate limit was reached.",
+  "http_status":429,
+  "effect_state":"known_no_effect",
+  "retry_after_ms":1200
+}
