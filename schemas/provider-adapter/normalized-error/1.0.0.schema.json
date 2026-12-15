@@ -11,9 +11,5 @@
     "http_status":{"type":["integer","null"],"minimum":100,"maximum":599},
     "effect_state":{"enum":["known_no_effect","effect_possible","effect_confirmed"]},
     "retry_after_ms":{"type":["integer","null"],"minimum":0,"maximum":300000}
-  },
-  "allOf":[
-    {"if":{"properties":{"code":{"const":"RATE_LIMITED"}},"required":["code"]},"then":{"properties":{"retry_after_ms":{"type":"integer"}}}},
-    {"if":{"properties":{"code":{"const":"RATE_LIMITED"}},"required":["code"]},"then":{}}
-  ]
+  }
 }
