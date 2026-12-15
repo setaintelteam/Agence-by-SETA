@@ -306,3 +306,15 @@ The following are hard blockers for any multi-tenant live compute: trusted ident
 - Keep proposed architecture, implemented code, passing tests, integrated services and monitored operations separate.
 - Record costs and vendor dependencies explicitly; zero-spend remains the default.
 - Revisit this roadmap when a decision is accepted, a threat changes, a provider is evaluated or an integration is retired.
+
+## 11. Sprint 018 implementation progress addendum
+
+The following bounded source artifacts have since been added on the Sprint 018 branch:
+
+- TRINE: `src/trine/proposed-reference.mjs` and `src/trine/expression-parser.mjs` provide BigInt arithmetic and an integer-expression parser subset; neither is a full compiler or TAM VM.
+- TRIKA: `src/trika/effect-checker.mjs` and `src/trika/visibility-checker.mjs` provide experimental static metadata checks; they do not replace compiler enforcement or runtime isolation.
+- Structured interfaces: Draft 2020-12 schemas and synthetic fixtures exist for TRINE/TRIKA vectors and TRIKA effect graphs.
+- SETA-VH: Haskell tests now cover virtual GPU count and VRAM capacity limits, exact-capacity reservation and release; GHC/Cabal verification remains pending.
+- Hosted JavaScript verification: aggregate run #49442078569 passed 199/199 tests on commit `d3dac96f970688516bcbc352be29f370edca8021`. Later effect-graph/visibility additions require their own successful run.
+
+These additions advance the reference and test layers. They do not establish a full language implementation, production scheduler, physical GPU execution, durable SF-001 storage or production identity.
