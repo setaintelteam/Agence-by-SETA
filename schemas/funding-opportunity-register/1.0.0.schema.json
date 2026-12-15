@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:funding-opportunity-register:1.0.0",
+  "title": "SETA Funding Opportunity Register 1.0.0",
+  "description": "Evidence-oriented funding notice register. Records are leads until eligibility, deadlines and official terms are verified.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "registry_id",
+    "opportunities"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "registry_id": {
+      "const": "seta-funding-opportunities-001"
+    },
+    "opportunities": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "$ref": "#/$defs/opportunity"
+      }
+    }
+  },
+  "$defs": {
+    "opportunity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "opportunity_id",
+        "sponsor",
+        "programme",
+        "official_url",
+        "notice_status",
+        "fit_status",
+        "applicant_types",
+        "topic_fit",
+        "deadline_status",
+        "owner",
+        "last_verified_at",
+        "next_action"
+      ],
+      "properties": {
+        "opportunity_id": {
+          "type": "string",
+          "pattern": "^sfo-[a-z0-9][a-z0-9._-]{2,95}$"
+        },
+        "sponsor": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "programme": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "official_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "notice_id": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "notice_status": {
+          "enum": [
+            "LEAD",
+            "OPEN",
+            "CLOSED",
+            "FORECAST",
+            "CANCELLED",
+            "UNKNOWN"
+          ]
+        },
+        "fit_status": {
+          "enum": [
+            "UNASSESSED",
+            "POTENTIAL",
+            "STRONG",
+            "NO_FIT",
+            "BLOCKED"
+          ]
+        },
+        "applicant_types": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "FOR_PROFIT_SMALL_BUSINESS",
+              "NONPROFIT",
+              "UNIVERSITY",
+              "GOVERNMENT",
+              "INDIVIDUAL",
+              "OTHER",
+              "UNKNOWN"
+            ]
+          }
+        },
+        "geography": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "topic_fit": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 3000
+        },
+        "deadline_status": {
+          "enum": [
+            "UNVERIFIED",
+            "UPCOMING",
+            "PASSED",
+            "NO_FIXED_DEADLINE",
+            "UNKNOWN"
+          ]
+        },
+        "deadline_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "question_deadline_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "award_range": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "duration": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "cost_share": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "eligibility_notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "compliance_flags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "HUMAN_SUBJECTS",
+              "ANIMAL_RESEARCH",
+              "BIOSAFETY",
+              "EXPORT_CONTROL",
+              "CONTROLLED_DATA",
+              "ENVIRONMENTAL_REVIEW",
+              "COST_SHARE",
+              "IP_DATA_RIGHTS",
+              "SECURITY_REVIEW",
+              "OTHER"
+            ]
+          }
+        },
+        "partner_needs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required_artifacts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "last_verified_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "verification_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "next_action": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000
+        },
+        "decision": {
+          "enum": [
+            "PENDING",
+            "GO",
+            "NO_GO",
+            "DEFER"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        }
+      }
+    }
+  }
+}
