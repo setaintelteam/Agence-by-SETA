@@ -38,9 +38,10 @@ Establish the first coherent architecture layer for learning from permitted exte
 - [x] Defer any credits with monetary value or accounting implications.
 
 ### S18-D — Repository integration
-- [ ] Link new documents from documentation index.
-- [ ] Add acceptance items to the master checklist.
-- [ ] Validate links, consistency and exact branch commit.
+- [x] Link new documents from documentation index.
+- [x] Add acceptance items to the master checklist.
+- [x] Confirm all five new documents exist in the branch tree.
+- [ ] Validate links, consistency and exact branch commit through review/CI.
 - [ ] Request hosted CI; do not claim pass until observed.
 
 ## Non-goals
