@@ -1,0 +1,305 @@
+{
+  "schema_version": "1.0.0",
+  "benchmark_id": "seta.trine.trika.kleene-k3-core",
+  "version": "1.0.0",
+  "description": "Strong Kleene three-valued logic conformance for TRINE and TRIKA. Balanced ternary symbols map - to false, 0 to unknown, and + to true. Implication is defined as not A OR B.",
+  "cases": [
+    {
+      "case_id": "K3.NOT.FALSE",
+      "category": "kleene_k3",
+      "operation": "k3_not",
+      "input": [
+        "-"
+      ],
+      "expected": "+"
+    },
+    {
+      "case_id": "K3.NOT.UNKNOWN",
+      "category": "kleene_k3",
+      "operation": "k3_not",
+      "input": [
+        "0"
+      ],
+      "expected": "0"
+    },
+    {
+      "case_id": "K3.NOT.TRUE",
+      "category": "kleene_k3",
+      "operation": "k3_not",
+      "input": [
+        "+"
+      ],
+      "expected": "-"
+    },
+    {
+      "case_id": "K3.AND.F.F",
+      "category": "kleene_k3",
+      "operation": "k3_and",
+      "input": [
+        "-",
+        "-"
+      ],
+      "expected": "-"
+    },
+    {
+      "case_id": "K3.AND.F.U",
+      "category": "kleene_k3",
+      "operation": "k3_and",
+      "input": [
+        "-",
+        "0"
+      ],
+      "expected": "-"
+    },
+    {
+      "case_id": "K3.AND.F.T",
+      "category": "kleene_k3",
+      "operation": "k3_and",
+      "input": [
+        "-",
+        "+"
+      ],
+      "expected": "-"
+    },
+    {
+      "case_id": "K3.AND.U.F",
+      "category": "kleene_k3",
+      "operation": "k3_and",
+      "input": [
+        "0",
+        "-"
+      ],
+      "expected": "-"
+    },
+    {
+      "case_id": "K3.AND.U.U",
+      "category": "kleene_k3",
+      "operation": "k3_and",
+      "input": [
+        "0",
+        "0"
+      ],
+      "expected": "0"
+    },
+    {
+      "case_id": "K3.AND.U.T",
+      "category": "kleene_k3",
+      "operation": "k3_and",
+      "input": [
+        "0",
+        "+"
+      ],
+      "expected": "0"
+    },
+    {
+      "case_id": "K3.AND.T.F",
+      "category": "kleene_k3",
+      "operation": "k3_and",
+      "input": [
+        "+",
+        "-"
+      ],
+      "expected": "-"
+    },
+    {
+      "case_id": "K3.AND.T.U",
+      "category": "kleene_k3",
+      "operation": "k3_and",
+      "input": [
+        "+",
+        "0"
+      ],
+      "expected": "0"
+    },
+    {
+      "case_id": "K3.AND.T.T",
+      "category": "kleene_k3",
+      "operation": "k3_and",
+      "input": [
+        "+",
+        "+"
+      ],
+      "expected": "+"
+    },
+    {
+      "case_id": "K3.OR.F.F",
+      "category": "kleene_k3",
+      "operation": "k3_or",
+      "input": [
+        "-",
+        "-"
+      ],
+      "expected": "-"
+    },
+    {
+      "case_id": "K3.OR.F.U",
+      "category": "kleene_k3",
+      "operation": "k3_or",
+      "input": [
+        "-",
+        "0"
+      ],
+      "expected": "0"
+    },
+    {
+      "case_id": "K3.OR.F.T",
+      "category": "kleene_k3",
+      "operation": "k3_or",
+      "input": [
+        "-",
+        "+"
+      ],
+      "expected": "+"
+    },
+    {
+      "case_id": "K3.OR.U.F",
+      "category": "kleene_k3",
+      "operation": "k3_or",
+      "input": [
+        "0",
+        "-"
+      ],
+      "expected": "0"
+    },
+    {
+      "case_id": "K3.OR.U.U",
+      "category": "kleene_k3",
+      "operation": "k3_or",
+      "input": [
+        "0",
+        "0"
+      ],
+      "expected": "0"
+    },
+    {
+      "case_id": "K3.OR.U.T",
+      "category": "kleene_k3",
+      "operation": "k3_or",
+      "input": [
+        "0",
+        "+"
+      ],
+      "expected": "+"
+    },
+    {
+      "case_id": "K3.OR.T.F",
+      "category": "kleene_k3",
+      "operation": "k3_or",
+      "input": [
+        "+",
+        "-"
+      ],
+      "expected": "+"
+    },
+    {
+      "case_id": "K3.OR.T.U",
+      "category": "kleene_k3",
+      "operation": "k3_or",
+      "input": [
+        "+",
+        "0"
+      ],
+      "expected": "+"
+    },
+    {
+      "case_id": "K3.OR.T.T",
+      "category": "kleene_k3",
+      "operation": "k3_or",
+      "input": [
+        "+",
+        "+"
+      ],
+      "expected": "+"
+    },
+    {
+      "case_id": "K3.IMPLIES.F.F",
+      "category": "kleene_k3",
+      "operation": "k3_implies",
+      "input": [
+        "-",
+        "-"
+      ],
+      "expected": "+"
+    },
+    {
+      "case_id": "K3.IMPLIES.F.U",
+      "category": "kleene_k3",
+      "operation": "k3_implies",
+      "input": [
+        "-",
+        "0"
+      ],
+      "expected": "+"
+    },
+    {
+      "case_id": "K3.IMPLIES.F.T",
+      "category": "kleene_k3",
+      "operation": "k3_implies",
+      "input": [
+        "-",
+        "+"
+      ],
+      "expected": "+"
+    },
+    {
+      "case_id": "K3.IMPLIES.U.F",
+      "category": "kleene_k3",
+      "operation": "k3_implies",
+      "input": [
+        "0",
+        "-"
+      ],
+      "expected": "0"
+    },
+    {
+      "case_id": "K3.IMPLIES.U.U",
+      "category": "kleene_k3",
+      "operation": "k3_implies",
+      "input": [
+        "0",
+        "0"
+      ],
+      "expected": "0"
+    },
+    {
+      "case_id": "K3.IMPLIES.U.T",
+      "category": "kleene_k3",
+      "operation": "k3_implies",
+      "input": [
+        "0",
+        "+"
+      ],
+      "expected": "+"
+    },
+    {
+      "case_id": "K3.IMPLIES.T.F",
+      "category": "kleene_k3",
+      "operation": "k3_implies",
+      "input": [
+        "+",
+        "-"
+      ],
+      "expected": "-"
+    },
+    {
+      "case_id": "K3.IMPLIES.T.U",
+      "category": "kleene_k3",
+      "operation": "k3_implies",
+      "input": [
+        "+",
+        "0"
+      ],
+      "expected": "0"
+    },
+    {
+      "case_id": "K3.IMPLIES.T.T",
+      "category": "kleene_k3",
+      "operation": "k3_implies",
+      "input": [
+        "+",
+        "+"
+      ],
+      "expected": "+"
+    }
+  ]
+}
