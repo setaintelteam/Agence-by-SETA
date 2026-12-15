@@ -121,3 +121,11 @@ These are documentation/contract items, not production capability completions.
 - Initial hosted run on commit `3839b0a809c24ad070eff96943a7af4120bdb5e4` failed because Ajv strict mode rejected a `not/required` branch referencing a property not declared in that subschema (`strictRequired`). The failure was observed in both aggregate validation and Node tests; 176/177 tests passed before the TRINE/TRIKA test module failed to compile.
 - Corrected the schema's exclusive choice to use two `oneOf` required-property branches without the strict-invalid `not/required` clauses. This preserves exactly-one-of expected_integer/expected semantics.
 - The correction is not considered verified until a fresh hosted run on the corrected head succeeds. No local test run is claimed.
+
+## Work block 5 — reproducible Haskell reference validation
+
+- Added `.github/workflows/trine-arithmetic-tests.yml` to install a pinned GHC/Cabal toolchain on GitHub Actions and run `cabal test all --test-show-details=direct` in `/trine`.
+- The workflow is restricted to TRINE source/specification changes, pull requests, main-branch pushes and manual dispatch. It requests read-only repository contents permission.
+- This closes the workflow-definition artifact only. It does not establish that the Haskell package compiles; the first successful workflow run on the current branch is required.
+- Updated the documentation index and master checklist to preserve this distinction.
+- No GHC toolchain, dependency, runtime or production resource was installed or changed outside the ephemeral CI runner.
