@@ -21,7 +21,7 @@ Inventory the arithmetic domains needed by SETA LLMs, scientific books, simulati
 | AR-FLOAT | Floating point | Approximate numerical operations and error policy | Proposed |
 | AR-INTV | Interval | Outward-rounded enclosures and bound propagation | Tested on Sprint 021 branch; hosted validation evidence recorded in registry |
 | AR-UNIT | Dimensional units | Unit-aware quantities and conversions; current SI subset limited | Prototype on separate Sprint 011 PR #29 |
-| AR-VEC | Vector/tensor | Shape-aware array and tensor operations | Implemented decimal vector/matrix subset; hosted tests pending |
+| AR-VEC | Vector/tensor | Shape-aware array and tensor operations | Tested decimal vector/matrix subset on Sprint 021 branch |
 | AR-SYM | Symbolic | Expression trees, simplification and equivalence obligations | Proposed |
 | AR-PROB | Probability/statistics | Distributions, estimators, sampling and statistical summaries | Proposed |
 | AR-CALC | Calculus/differential | Differentiation, integration and numerical ODE/PDE solvers | Proposed |
