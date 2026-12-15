@@ -4,7 +4,7 @@
 **Branch:** `sprint-026/agence-integration-beta-finalization`  
 **Tracking:** [Issue #64](https://github.com/setaintelteam/Agence-by-SETA/issues/64)  
 **Parent SHA:** `e1f609ff217ef642e3bfd71d3145a8b47fd524ef`  
-**Status:** Kickoff complete; source inventory reviewed; architecture and contract documents being added. No Sprint 026 code validation is claimed yet.
+**Status:** Kickoff complete; source inventory reviewed; architecture and contract documents added; exact-SHA validation pending. No Sprint 026 code validation is claimed yet.
 
 ## Kickoff actions
 
@@ -12,6 +12,9 @@
 - Kept Sprint 025 PR #63 separate and unmerged.
 - Confirmed Sprint 025 exact-candidate CI evidence: Node.js 22 clean install, aggregate validation, Console smoke test, 186 passing tests, 0 failures (run #49502098892 on `6fcc1b5a`).
 - Inspected Console server, task graph engine, local checkpoint adapter, authorization evaluator, decision-record schema, identity trust model, SF master registry, Book OS architecture, and multi-agent operating model.
+- Added `docs/architecture/AGENCE-INTEGRATION-MAP-001.md`, `docs/architecture/SF-001-PERSISTENCE-ADAPTER-CONTRACT-001.md`, `docs/governance/AGENCE-AGENT-ORCHESTRATION-CONTRACT-001.md`, and `docs/governance/AGENCE-AUDIT-PROVENANCE-EVENT-CONTRACT-001.md`.
+- Added Sprint 026 branch to `.github/workflows/agence-beta-clean-install.yml`; this workflow-file change is intended to trigger exact-branch clean-install and aggregate validation on push.
+- Indexed Sprint 026 architecture/governance docs and existing identity trust model from root and docs README.
 
 ## Verified architecture observations
 
@@ -33,8 +36,8 @@
 | WP2 SF-001 storage contract | IN PROGRESS | Existing local checkpoint adapter is not a database; publish adapter contract |
 | WP3 VERA identity boundary | IN PROGRESS | Existing trust model and pure evaluator; provider integration remains absent |
 | WP4 agent orchestration | IN PROGRESS | Existing task DAG is not an agent scheduler; publish bounded orchestration contract |
-| WP5 audit/provenance | NOT STARTED | Define event contract and integrity limits |
-| WP6 local integration tests | NOT STARTED | Add only after interface review |
+| WP5 audit/provenance | CONTRACT DRAFTED | `docs/governance/AGENCE-AUDIT-PROVENANCE-EVENT-CONTRACT-001.md`; no common durable event store implemented |
+| WP6 local integration tests | PENDING | Sprint 026 clean-install workflow configured; exact-head CI result pending |
 | WP7 release governance | NOT STARTED | Exact-SHA CI, license/IP decision, human approval |
 
 ## Safety and scope
