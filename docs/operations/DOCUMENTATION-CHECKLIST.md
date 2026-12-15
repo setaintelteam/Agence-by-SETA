@@ -105,6 +105,7 @@
 - [x] Draft 2020-12 schema and Ajv validator for TRINE/TRIKA conformance fixture — `schemas/trine-trika/` and `scripts/validate-trine-trika-vectors.mjs` (CI execution pending).
 - [x] Expanded independent Node reference tests for balanced-ternary round trips, 27-trit range boundaries and K3 truth-table completeness — `tests/trine-trika-conformance.test.mjs` (not compiler/parser conformance).
 - [x] Experimental BigInt TRINE arithmetic reference module — `src/trine/proposed-reference.mjs` (proposed semantics only; not a parser/compiler/TAM runtime).
+- [x] Minimal TRINE integer-expression grammar proposal and experimental parser — `specs/trine/TRINE-003-MINIMAL-EXPRESSION-GRAMMAR-PROPOSAL.md` and `src/trine/expression-parser.mjs` (subset only; no declarations, type checker, compiler or TAM execution).
 - [ ] Explicit language/toolchain version and license decision (no license is selected on the user's behalf).
 
 **Acceptance:** language claims are tied to executable conformance tests; uncompiled code is clearly marked unverified.
