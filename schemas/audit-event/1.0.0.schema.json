@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:agence-audit-event:1.0.0",
+  "title": "Agence Audit Event 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_version",
+    "event_id",
+    "event_type",
+    "occurred_at",
+    "actor_type",
+    "actor_ref",
+    "project_id",
+    "correlation_id",
+    "sequence",
+    "aggregate_version",
+    "event_payload",
+    "evidence_refs",
+    "payload_digest"
+  ],
+  "properties": {
+    "event_version": {
+      "const": "1.0.0"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "event_type": {
+      "enum": [
+        "task.created",
+        "task.validated",
+        "task.queued",
+        "task.started",
+        "task.completed",
+        "task.failed",
+        "task.cancelled",
+        "authorization.evaluated",
+        "authorization.denied",
+        "approval.requested",
+        "approval.granted",
+        "approval.revoked",
+        "agent.assigned",
+        "agent.output_proposed",
+        "agent.reviewed",
+        "agent.budget_exhausted",
+        "tool.requested",
+        "tool.denied",
+        "tool.completed",
+        "storage.checkpoint_saved",
+        "storage.restore_started",
+        "storage.restore_completed",
+        "storage.integrity_failed",
+        "evidence.registered",
+        "evidence.verified",
+        "evidence.rejected"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor_type": {
+      "enum": [
+        "human",
+        "service",
+        "agent",
+        "model",
+        "system"
+      ]
+    },
+    "actor_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "parent_task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 200
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "aggregate_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "policy_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "authorization_decision_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "event_payload": {
+      "type": "object",
+      "maxProperties": 50
+    },
+    "evidence_refs": {
+      "type": "array",
+      "maxItems": 100,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      }
+    },
+    "payload_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    }
+  }
+}
