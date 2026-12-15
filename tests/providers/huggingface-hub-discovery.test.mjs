@@ -76,6 +76,7 @@ test("marks a bounded discovery incomplete when another page remains", async () 
   const fetchImpl = async () => response([model("org/model-a")], '<https://huggingface.co/api/models?cursor=next>; rel="next"');
   const result = await discoverHubModels({ limit: 10, maxPages: 1 }, { fetchImpl });
   assert.equal(result.truncated, true);
+  assert.equal(result.truncation_reason, "page_limit");
   assert.match(result.next_page_url, /cursor=next/);
 });
 
