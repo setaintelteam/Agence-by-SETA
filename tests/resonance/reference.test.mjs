@@ -75,3 +75,13 @@ test("synthetic signal vectors agree with the reference transform", () => {
     }
   }
 });
+
+test("uses a scale-aware zero threshold without erasing low-amplitude periodic signals", () => {
+  assert.equal(dominantFrequency([4, 4, 4, 4], 100), null);
+  const amplitude = 1e-12;
+  const samples = Array.from({ length: 8 }, (_, i) => amplitude * Math.sin((2 * Math.PI * i) / 8));
+  const peak = dominantFrequency(samples, 800);
+  assert.equal(peak.bin, 1);
+  closeTo(peak.frequencyHz, 100);
+  closeTo(peak.magnitude, 4e-12, 1e-24);
+});
