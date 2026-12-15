@@ -27,6 +27,7 @@ export function matrix(rows) {
 
 export function vectorShape(value) {
   if (!Array.isArray(value) || value.length === 0) throw new TypeError("VECTRA vector required");
+  value.forEach(assertDecimal);
   return [value.length];
 }
 
@@ -38,6 +39,7 @@ export function matrixShape(value) {
   if (value.some((row) => !Array.isArray(row) || row.length !== columns)) {
     throw new RangeError("VECTRA matrix must be rectangular");
   }
+  value.forEach((row) => row.forEach(assertDecimal));
   return [value.length, columns];
 }
 
