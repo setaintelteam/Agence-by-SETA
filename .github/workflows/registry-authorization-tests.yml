@@ -26,6 +26,8 @@ on:
       - "schemas/math-operation-request/**"
       - "examples/math-operation-request/**"
       - "src/arithmetic/math-operation-envelope.mjs"
+      - "src/arithmetic/decima.mjs"
+      - "tests/arithmetic/decima.test.mjs"
       - "tests/arithmetic/math-operation-envelope.test.mjs"
       - "src/logic/trika-k3.mjs"
       - "tests/logic/trika-k3.test.mjs"
@@ -89,6 +91,8 @@ jobs:
         run: npm run validate:math-operation-envelope
       - name: Validate TRIKA K3 reference semantics
         run: npm run validate:trika-k3
+      - name: Validate DECIMA exact decimal arithmetic
+        run: npm run validate:decima
       - name: Validate arithmetic candidate submissions
         run: npm run validate:arithmetic-candidate
       - name: Validate mission access policy
