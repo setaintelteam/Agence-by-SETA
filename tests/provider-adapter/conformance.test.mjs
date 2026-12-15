@@ -42,6 +42,11 @@ test("unsupported live mode is rejected before adapter invocation", () => {
   assert.ok(preflightProviderAdapterInvocation({ descriptor, invocation: bad, now }).errors.some(e => e.code === "MODE_UNSUPPORTED"));
 });
 
+test("required idempotency key is enforced", () => {
+  const strictDescriptor = { ...descriptor, idempotency: { required: true, scope: "task" } };
+  assert.ok(preflightProviderAdapterInvocation({ descriptor: strictDescriptor, invocation, now }).errors.some(e => e.code === "IDEMPOTENCY_KEY_REQUIRED"));
+});
+
 test("missing required capability is denied", () => {
   const bad = { ...invocation, granted_capabilities: [] };
   assert.ok(preflightProviderAdapterInvocation({ descriptor, invocation: bad, now }).errors.some(e => e.code === "CAPABILITY_DENIED"));
