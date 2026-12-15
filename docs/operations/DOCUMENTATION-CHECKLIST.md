@@ -548,3 +548,15 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Add regression tests, architecture note, npm command and GitHub Actions validation.
 - [ ] Obtain successful hosted CI on the current branch head.
 - [ ] Add typed currency/minor-unit wrapper only after currency identity and jurisdictional rounding requirements are specified.
+
+
+## Sprint 021 continuation — INTERVA interval engine
+
+- [x] Implement DECIMA-backed closed interval type and ordered endpoint validation.
+- [x] Implement interval addition, subtraction, multiplication, containment, intersection and width.
+- [x] Implement interval division with outward rounding and zero-containing denominator rejection.
+- [x] Add interval tests, architecture note, npm validation and CI wiring.
+- [x] Update registry maturity and dependency metadata for AR-DEC and AR-INTV.
+- [ ] Obtain hosted CI evidence for INTERVA on the current PR head.
+- [ ] Extend INTERVA with exact rational endpoints after RATIO branch reconciliation.
+- [ ] Add uncertainty/provenance envelope for scientific quantities without conflating intervals with probabilities.
