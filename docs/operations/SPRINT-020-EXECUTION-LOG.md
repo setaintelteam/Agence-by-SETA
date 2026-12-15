@@ -12,6 +12,12 @@
 - `examples/huggingface-discovery/metadata-only-result-synthetic-1.0.0.json`
 - `tests/providers/huggingface-hub-discovery.test.mjs`
 - `scripts/validate-huggingface-discovery.mjs`
+- `src/providers/huggingface/provider-offerings.mjs`
+- `tests/providers/huggingface-provider-offerings.test.mjs`
+- `schemas/huggingface-provider-offerings/1.0.0.schema.json`
+- `examples/huggingface-discovery/provider-offerings-synthetic-1.0.0.json`
+- `scripts/validate-huggingface-provider-offerings.mjs`
+- `scripts/discover-huggingface-provider-offerings.mjs`
 - Model Catalog 1.0.0 extended with normalized Hub metadata.
 - `npm run validate:huggingface-discovery` added and included in `validate:all`.
 - Registry/authorization workflow explicitly runs model/skill catalog and Hugging Face discovery validators.
