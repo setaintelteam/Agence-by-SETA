@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:research-concept-note:1.0.0",
+  "title": "SETA Research Concept Note 1.0.0",
+  "description": "A bounded, reviewable research concept. Approval is distinct from funding, partnership, deployment, or permission to conduct regulated research.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "concept_id", "title", "workstream", "status", "objective", "scope", "deliverables", "methods", "data_policy", "ethics_review", "owner", "budget_status", "evidence_requirements", "next_gate"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "concept_id": { "type": "string", "pattern": "^sec-[a-z0-9][a-z0-9._-]{2,95}$" },
+    "title": { "type": "string", "minLength": 5, "maxLength": 240 },
+    "workstream": { "enum": ["AGENCE_RESEARCH_OPERATIONS", "VITALISTICS_METHODS", "SPACE_EARTH_OBSERVATION", "OTHER"] },
+    "status": { "enum": ["PROPOSED", "IN_REVIEW", "APPROVED", "ACTIVE", "PAUSED", "COMPLETED", "REJECTED"] },
+    "objective": { "type": "string", "minLength": 20, "maxLength": 3000 },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["research_mode", "included", "excluded"],
+      "properties": {
+        "research_mode": { "enum": ["SOFTWARE_ONLY", "PUBLIC_DATA_ANALYSIS", "COMPUTATIONAL_SYNTHETIC", "OBSERVATIONAL", "HUMAN_SUBJECTS", "ANIMAL_RESEARCH", "WET_LAB", "HARDWARE"] },
+        "included": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 5, "maxLength": 1000 } },
+        "excluded": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 5, "maxLength": 1000 } }
+      }
+    },
+    "deliverables": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 5, "maxLength": 1000 } },
+    "methods": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 5, "maxLength": 1500 } },
+    "data_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["data_classes", "personal_data", "provenance_required", "retention"],
+      "properties": {
+        "data_classes": { "type": "array", "minItems": 1, "items": { "enum": ["PUBLIC", "SYNTHETIC", "LICENSED", "CONFIDENTIAL", "PERSONAL", "HEALTH", "CONTROLLED"] } },
+        "personal_data": { "enum": ["NONE", "POTENTIAL", "IN_SCOPE"] },
+        "provenance_required": { "type": "boolean" },
+        "retention": { "type": "string", "minLength": 5, "maxLength": 1000 }
+      }
+    },
+    "ethics_review": { "enum": ["NOT_APPLICABLE_SOFTWARE_ONLY", "REQUIRED_NOT_STARTED", "PENDING", "APPROVED", "NOT_APPROVED"] },
+    "partner_ids": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^sep-[a-z0-9][a-z0-9._-]{2,95}$" } },
+    "owner": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "budget_status": { "enum": ["NO_SPEND_AUTHORIZED", "ESTIMATE_ONLY", "BUDGET_REVIEW", "APPROVED_WITH_CAP"] },
+    "evidence_requirements": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 5, "maxLength": 1000 } },
+    "next_gate": { "type": "string", "minLength": 5, "maxLength": 1000 },
+    "limitations": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 2000 } }
+  }
+}
