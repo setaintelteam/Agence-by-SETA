@@ -37,7 +37,16 @@ test("rejects GO when fit or notice evidence is insufficient", () => {
   copy.opportunities[0].decision = "GO";
   assert.ok(check(copy).length > 0);
 });
-test("rejects GO when the deadline has passed", () => {\n  const copy = structuredClone(fixture);\n  copy.opportunities[0].fit_status = "STRONG";\n  copy.opportunities[0].notice_status = "OPEN";\n  copy.opportunities[0].deadline_status = "PASSED";\n  copy.opportunities[0].deadline_at = "2026-12-01T00:00:00Z";\n  copy.opportunities[0].decision = "GO";\n  assert.ok(check(copy).length > 0);\n});\ntest("requires a timestamp for an upcoming deadline", () => {
+test("rejects GO when the deadline has passed", () => {
+  const copy = structuredClone(fixture);
+  copy.opportunities[0].fit_status = "STRONG";
+  copy.opportunities[0].notice_status = "OPEN";
+  copy.opportunities[0].deadline_status = "PASSED";
+  copy.opportunities[0].deadline_at = "2026-12-01T00:00:00Z";
+  copy.opportunities[0].decision = "GO";
+  assert.ok(check(copy).length > 0);
+});
+test("requires a timestamp for an upcoming deadline", () => {
   const copy = structuredClone(fixture);
   copy.opportunities[0].deadline_status = "UPCOMING";
   assert.ok(check(copy).length > 0);
