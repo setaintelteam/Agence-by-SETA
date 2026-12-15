@@ -1,0 +1,13 @@
+{
+  "record_version":"1.0.0",
+  "artifact_id":"synthetic.math.dataset.001",
+  "source":{"kind":"synthetic_original","locator":"repo://examples/synthetic-math","revision":"v1","sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","retrieved_at":"2026-12-14T20:00:00.000Z"},
+  "purpose":"training",
+  "split":"train",
+  "license":{"identifier":"SETA-original-synthetic","review_status":"compatible","review_evidence_ref":"docs/governance/synthetic-data-origin.md"},
+  "rights":{"basis":"synthetic_original","evaluation":"approved","training":"approved"},
+  "consent":{"required":false,"status":"not_required","scope":null},
+  "privacy":{"classification":"public","personal_data_detected":false,"sensitive_data_detected":false,"screening_status":"passed"},
+  "contamination":{"status":"clear","benchmark_ids":[],"method":"Synthetic source provenance; no external benchmark content reused.","assessed_at":"2026-12-14T20:00:00.000Z","assessor_ref":"SETA synthetic fixture review"},
+  "human_review":{"status":"approved","reviewer_ref":"SETA synthetic fixture review","reviewed_at":"2026-12-14T20:00:00.000Z"}
+}
