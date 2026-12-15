@@ -97,6 +97,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [TRIKA effect-graph JSON Schema](../schemas/trika/effect-graph/0.1.0.schema.json) and [synthetic fixture](../examples/trika/effect-graph-safe-synthetic-0.1.0.json) define a structured proposal format suitable for LLM-generated code-analysis requests; the host must still authorize all effects.
 - [TRINE/TRIKA conformance vector schema](../schemas/trine-trika/conformance-vectors/1.0.0.schema.json), [validator](../scripts/validate-trine-trika-vectors.mjs) and [expanded reference tests](../tests/trine-trika-conformance.test.mjs); run `npm run validate:trine-trika`; included in `npm run validate:all`.
 - [Experimental TRINE arithmetic reference module](../src/trine/proposed-reference.mjs) implements BigInt balanced-ternary encode/decode, bounded TAM words, K3 operators and the proposed integer-division rule. It is not a parser/compiler or production runtime.
+- [Experimental TRINE `fix<18,9>` reference](../src/trine/fixed-point.mjs) implements checked decimal text parsing/formatting and round-half-to-even arithmetic under the unratified proposal.
+- [Experimental TRIKA visibility checker](../src/trika/visibility-checker.mjs) checks `@pub`, `@int` and `@sec` metadata boundaries; it is not runtime authorization.
 - [Experimental fix<18,9> reference](../src/trine/fixed-point.mjs) implements exact decimal parsing, checked coefficient arithmetic, and proposed half-even multiplication/division rounding; not normative until the language decision is approved.
 - [TRINE/TRIKA conformance vectors](../examples/trine-trika/conformance-vectors-1.0.0.json)
 - [TRINE/TRIKA conformance-vector schema 1.0.0](../schemas/trine-trika/conformance-vectors/1.0.0.schema.json)
