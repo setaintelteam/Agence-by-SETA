@@ -41,7 +41,7 @@ Turn the existing Hugging Face model catalog design into an executable, bounded 
 ### S20-D — Model learning/evaluation intake
 - [x] Add revision-pinned, bounded model-card artifact intake with SHA-256 provenance hash and quarantine status.
 - [x] Add skill-candidate schema separating publisher claims, reproduced observations and independently verified behavior.
-- [ ] Add dataset/license compatibility review and contamination controls.
+- [x] Add dataset/license compatibility review and contamination controls — `schemas/training-data-eligibility/`, `src/training/data-eligibility.mjs`, and `docs/governance/TRAINING-DATA-RIGHTS-AND-CONTAMINATION-001.md`.
 - [x] Add provider offering/pricing observation schema for current free-promotion vs metered inference.
 - [x] Add versioned candidate-response submission schema, synthetic fixture, semantic timestamp validation and evaluation CLI.
 - [ ] Run a real, bounded public metadata discovery and archive the dated result.
