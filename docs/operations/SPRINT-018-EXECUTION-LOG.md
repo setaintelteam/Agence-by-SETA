@@ -129,3 +129,11 @@ These are documentation/contract items, not production capability completions.
 - This closes the workflow-definition artifact only. It does not establish that the Haskell package compiles; the first successful workflow run on the current branch is required.
 - Updated the documentation index and master checklist to preserve this distinction.
 - No GHC toolchain, dependency, runtime or production resource was installed or changed outside the ephemeral CI runner.
+## Work block 6 — experimental TRINE executable reference
+
+- Added `src/trine/proposed-reference.mjs` as an isolated experimental reference for the proposed TRINE-002 rules.
+- Implemented BigInt-only balanced-ternary canonical encode/decode, exact 27-trit TAM word encode/decode, checked TAM addition/multiplication, strong Kleene K3 AND/OR/NOT and truncation-toward-zero integer division with explicit divide-by-zero failure.
+- Expanded `tests/trine-trika-conformance.test.mjs` to exercise the module over signed round-trip ranges, canonical literals, TAM min/max and overflow, K3 truth-table cells, and signed division/remainder cases.
+- This is an executable arithmetic reference and not a TRINE parser, type checker, compiler, instruction decoder or production TAM runtime. The semantics remain proposed pending review.
+- The independent Node test suite passed on commit `7e78c5f5c594541aa4177b9bfe5064781e16147b` before the module was added; CI for the module commit is pending.
+- Updated the docs index and master checklist to distinguish the new reference module from compiler/runtime completion.
