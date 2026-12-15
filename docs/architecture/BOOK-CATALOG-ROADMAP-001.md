@@ -1,19 +1,19 @@
 # SETA BOOK OS — Master Catalogue and Expansion Roadmap
 **Document ID:** BOOK-CATALOG-ROADMAP-001  
 **Version:** 0.1.0-draft  
-**Status:** L1 — catalogue proposal; not a claim that proposed books are written  
+**Status:** L1 — living catalogue; AAR-013 package initialized, remaining proposed books are not yet created  
 **Canonical repository:** setaintelteam/Agence-by-SETA
 
 ## 1. Purpose
 
 This roadmap expands the existing AAR research collection into a coherent SETA knowledge library. Book OS remains the catalogue, package, retrieval, preservation and controlled-execution environment; individual books remain portable, versioned knowledge packages.
 
-The current repository contains package directories for AAR-001 through AAR-012, plus supporting collections for arithmetic worksheets, continuity and vitalistics, and a SETA telecom arithmetic volume. The repository README describes Book OS as a local read-only slice with twelve schema-validated packages. This roadmap does not upgrade those maturity claims.
+The current repository contains package directories for AAR-001 through AAR-013, plus supporting collections for arithmetic worksheets, continuity and vitalistics, and a SETA telecom arithmetic volume. The repository README describes Book OS as a local read-only slice with twelve schema-validated packages. This roadmap does not upgrade those maturity claims.
 
 ## 2. Catalogue rules
 
 - Preserve existing IDs and titles. Never silently rename or reuse an ID.
-- Proposed IDs remain proposals until a manifest and package are committed.
+- Proposed IDs remain proposals until a manifest and package are committed. AAR-013 has now crossed that initial package-creation gate; its chapters remain drafts.
 - Every book declares scope, prerequisites, learning outcomes, chapter map, evidence standard, dependencies, exercises, references and revision history.
 - Separate explanatory text, established evidence, hypotheses, simulation outputs and open questions.
 - Scientific claims require traceable sources; model-generated text is not itself evidence.
