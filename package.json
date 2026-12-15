@@ -13,7 +13,7 @@
     "validate:model-skill-catalog": "node scripts/validate-model-skill-catalog.mjs",
     "validate:proof-records": "node scripts/validate-proof-records.mjs",
     "validate:book-os": "npm run validate:book-manifest && npm run validate:model-skill-catalog && npm run validate:arithmetic-books && npm run validate:arithmetic-worksheets && npm run validate:proof-records && npm run validate:computation-runs && npm run validate:task-graph",
-    "validate:all": "npm run validate:package && npm run validate:sf-master-registry && npm run validate:schema && npm run validate:registry && npm run validate:agent-registry && npm run validate:funding-opportunities && npm run validate:arithmetic-benchmarks && npm run validate:mission-access && npm run validate:model-skill-catalog && npm run validate:huggingface-discovery && npm run validate:book-os && npm test",
+    "validate:all": "npm run validate:package && npm run validate:sf-master-registry && npm run validate:schema && npm run validate:registry && npm run validate:agent-registry && npm run validate:funding-opportunities && npm run validate:arithmetic-benchmarks && npm run validate:mission-access && npm run validate:model-skill-catalog && npm run validate:huggingface-discovery && npm run validate:huggingface-provider-offerings && npm run validate:book-os && npm test",
     "validate:agent-registry": "node scripts/validate-developer-agent-role-registry.mjs",
     "validate:arithmetic-books": "node scripts/validate-arithmetic-book-contracts.mjs && node scripts/validate-arithmetic-book-manifests.mjs",
     "validate:arithmetic-worksheets": "node scripts/validate-arithmetic-worksheets.mjs",
@@ -26,7 +26,9 @@
     "validate:arithmetic-benchmarks": "node scripts/validate-arithmetic-benchmark-suite.mjs && node --test tests/arithmetic/benchmark-runner.test.mjs",
     "validate:mission-access": "node scripts/validate-mission-access-request.mjs && node --test tests/authorization/mission-access-evaluator.test.mjs",
     "validate:huggingface-discovery": "node scripts/validate-huggingface-discovery.mjs && node --test tests/providers/huggingface-hub-discovery.test.mjs",
-    "discover:huggingface": "node scripts/discover-huggingface-models.mjs"
+    "discover:huggingface": "node scripts/discover-huggingface-models.mjs",
+    "validate:huggingface-provider-offerings": "node scripts/validate-huggingface-provider-offerings.mjs && node --test tests/providers/huggingface-provider-offerings.test.mjs",
+    "discover:huggingface-provider-offerings": "node scripts/discover-huggingface-provider-offerings.mjs"
   },
   "engines": {
     "node": ">=20"
