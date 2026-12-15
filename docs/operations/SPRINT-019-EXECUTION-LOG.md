@@ -11,7 +11,8 @@
 ## Implemented
 - src/provider-adapter/validate.mjs — descriptor, invocation and result validation; fail-closed preflight; replay classification; exact-value diagnostic redaction.
 - examples/provider-adapter/read-only-reference-adapter-1.0.0.json — synthetic read-only descriptor.
-- tests/provider-adapter/conformance.test.mjs — focused contract, capability, mode, deadline, result, replay and redaction tests.
+- schemas/provider-adapter/reference-lookup-input/ and `reference-lookup-output/` — versioned payload contracts with synthetic input/output fixtures.
+- tests/provider-adapter/conformance.test.mjs — focused contract, capability, mode, deadline, result, replay, payload-schema and redaction tests.
 - scripts/validate-provider-adapter.mjs — descriptor CLI.
 - .github/workflows/provider-adapter-conformance.yml — focused hosted workflow.
 - docs/architecture/PROVIDER-ADAPTER-CONFORMANCE-001.md — implementation and trust boundaries.
