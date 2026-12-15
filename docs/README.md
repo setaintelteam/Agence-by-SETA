@@ -24,6 +24,13 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 004 execution log](operations/SPRINT-004-EXECUTION-LOG.md)
 - [Sprint 005 plan](operations/SPRINT-005-PLAN.md)
 
+## SETA institutional growth and funding
+- [Institutional Growth & Research Master Plan 001](strategy/SETA-INSTITUTIONAL-GROWTH-MASTER-PLAN-001.md)
+- [Agence Multi-Agent Operating Model 001](operations/AGENCE-MULTI-AGENT-OPERATING-MODEL-001.md)
+- [GPT Business, API Budget & Revenue Incentive Plan 001](finance/SETA-GPT-BUSINESS-AND-REVENUE-INCENTIVE-PLAN-001.md)
+- [Funding Opportunity Watchlist — 2026-12-14](funding/SETA-OPPORTUNITY-WATCHLIST-2026-12-14.md)
+- [SETA Grants Readiness Plan 001](funding/SETA-GRANTS-READINESS-001.md)
+
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
