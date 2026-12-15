@@ -25,6 +25,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 005 plan](operations/SPRINT-005-PLAN.md)
 
 ## Architecture
+- [Provider Adapter Conformance 001](architecture/PROVIDER-ADAPTER-CONFORMANCE-001.md)
+- [Sprint 019 plan](operations/SPRINT-019-PLAN.md) and [execution log](operations/SPRINT-019-EXECUTION-LOG.md)
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [Free and on-device model integration 001](architecture/FREE-AND-ON-DEVICE-MODEL-INTEGRATION-001.md)
