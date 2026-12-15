@@ -2,7 +2,7 @@
 
 **Branch:** `sprint-023/console-api-contract`  
 **Base:** `main`  
-**Status:** Implementation checkpoint; draft PR pending.
+**Status:** Draft PR #54 open; unmerged.
 
 ## Checkpoint 1 — API contract baseline
 
@@ -12,6 +12,12 @@
 - Added `openapi/console-v1.openapi.json`.
 - Added `docs/architecture/CONSOLE-API-CONTRACT-001.md`.
 - No application source or dependency changes.
+
+## Pull request
+
+- [Draft PR #54](https://github.com/setaintelteam/Agence-by-SETA/pull/54)
+- Final recorded head at PR creation: `a4cab1ca0c2575e092d00c19a134208526c23aac`.
+- PR creation reported 7 commits ahead and 1 behind `main`; GitHub reported mergeable false. Reconcile before merge.
 
 ## Verification
 
