@@ -24,12 +24,11 @@ test("rejects unresolved language and arithmetic dependencies", () => {
   assert.equal(validateMathRegistry(copy).valid, false);
 });
 
-test("records maturity structurally without treating it as proof of implementation", () => {
-  const copy = structuredClone(fixture);
-  const vectra = copy.languages.find((item) => item.id === "VECTRA");
-  vectra.status = "production_qualified";
-  assert.equal(validateMathRegistry(copy).valid, true);
-  assert.equal(vectra.status, "production_qualified");
+test("proposed language maturity is retained until implementation evidence exists", () => {
+  const result = validateMathRegistry(fixture);
+  const vectra = fixture.languages.find((item) => item.id === "VECTRA");
+  assert.equal(result.valid, true, result.errors.join("\\n"));
+  assert.equal(vectra.status, "proposed");
 });
 
 test("rejects dependency cycles", () => {
