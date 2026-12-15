@@ -8,6 +8,14 @@ on:
     paths:
       - "src/authorization/**"
       - "tests/authorization/**"
+      - "schemas/mission-access-request/**"
+      - "examples/mission-access/**"
+      - "scripts/validate-mission-access-request.mjs"
+      - "schemas/arithmetic-benchmark-suite/**"
+      - "examples/arithmetic-benchmarks/**"
+      - "scripts/validate-arithmetic-benchmark-suite.mjs"
+      - "src/arithmetic/**"
+      - "tests/arithmetic/**"
       - "schemas/operation-registry/**"
       - "examples/operation-registry/**"
       - "scripts/validate-operation-registry-schema.mjs"
@@ -34,5 +42,9 @@ jobs:
         run: npm install --no-save --no-package-lock ajv@8.17.1 ajv-formats@3.0.1
       - name: Validate operation registry JSON Schema Draft 2020-12
         run: npm run validate:registry
+      - name: Validate arithmetic benchmark suite
+        run: npm run validate:arithmetic-benchmarks
+      - name: Validate mission access policy
+        run: npm run validate:mission-access
       - name: Run unit and policy tests
         run: npm test
