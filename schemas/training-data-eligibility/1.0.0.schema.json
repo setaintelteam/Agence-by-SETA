@@ -356,12 +356,14 @@
           "rights": {
             "properties": {
               "basis": {
-                "const": "prohibited"
+                "const": "prohibited",
+                "type": "string"
               }
             },
             "required": [
               "basis"
-            ]
+            ],
+            "type": "object"
           }
         },
         "required": [
