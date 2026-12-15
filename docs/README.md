@@ -87,6 +87,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [TRIKA-002 proposed effect/capability/isolation model](../specs/trika/TRIKA-002-PROPOSED-EFFECT-CAPABILITY-ISOLATION.md) — review proposal, not normative.
 - [TRINE/TRIKA conformance vector schema](../schemas/trine-trika/conformance-vectors/1.0.0.schema.json), [validator](../scripts/validate-trine-trika-vectors.mjs) and [expanded reference tests](../tests/trine-trika-conformance.test.mjs); run `npm run validate:trine-trika`; included in `npm run validate:all`.
 - [TRINE/TRIKA conformance vectors](../examples/trine-trika/conformance-vectors-1.0.0.json)
+- [TRINE/TRIKA conformance-vector schema 1.0.0](../schemas/trine-trika/conformance-vectors/1.0.0.schema.json)
+- [TRINE/TRIKA vector validator](../scripts/validate-trine-trika-vectors.mjs) — run with `npm run validate:trine-trika`; included in `npm run validate:all`.
 - [SETA-VH-001 virtual allocation engine](../specs/sreek-os/SETA-VH-001.md)
 - [SETA ARK-001 preservation tablet package](../specs/ark/README.md)
 - TRINE and TRIKA language baselines are maintained under specs/.
