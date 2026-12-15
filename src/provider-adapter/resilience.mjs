@@ -47,7 +47,7 @@ export function classifyProviderRetry({ normalizedError, attempt = 1, maxAttempt
   return { action:"do_not_retry",reason:"error_not_safe_for_automatic_retry" };
 }
 function parseVersion(value) {
-  if (typeof value !== "string" || !/^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$/.test(value)) return null;
+  if (typeof value !== "string" || !/^(0|[1-9][0-9]*)([.])(0|[1-9][0-9]*)([.])(0|[1-9][0-9]*)$/.test(value)) return null;
   return value.split(".").map(Number);
 }
 function compareVersions(left,right) {
