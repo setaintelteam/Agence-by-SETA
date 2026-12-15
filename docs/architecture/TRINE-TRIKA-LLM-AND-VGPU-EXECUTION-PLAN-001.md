@@ -409,3 +409,11 @@ Until then, vGPU remains a simulator and scheduler contract, not cloud capacity.
 ## 11. Definition of done
 
 This plan is complete as an L2 planning artifact only. A future implementation may claim maturity only with source, reproducible tests, integration evidence and, where relevant, provider/hardware and independent security evidence. Neither a generated program nor a successful simulation is proof that the compiler, sandbox, cloud runtime or scientific conclusion is production-ready.
+
+## 10. Sprint 018 implementation evidence update
+
+- A bounded TRINE BigInt arithmetic reference and expression parser subset now exist under `src/trine/`; their test cases passed as part of 199/199 aggregate Node tests on commit `d3dac96f970688516bcbc352be29f370edca8021`.
+- A bounded TRIKA effect-graph checker, visibility checker and structured effect-graph schema/fixture now exist under `src/trika/`, `schemas/trika/` and `examples/trika/`. The latest CI run for these additions is pending.
+- The existing Agence capability evaluator remains the authorization policy engine; TRIKA static analysis only declares and checks effect/capability requirements.
+- SETA-VH Haskell tests now include vGPU and VRAM boundary cases. A GHC/Cabal workflow is defined, but a passing Haskell build/test result has not yet been observed.
+- The full language grammar, type system, IR, compiler, TAM execution, hosted LLM integration, distributed scheduler, provider-backed GPU execution and runtime sandbox remain open.
