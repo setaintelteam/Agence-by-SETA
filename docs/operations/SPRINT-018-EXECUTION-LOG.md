@@ -213,3 +213,9 @@ These are documentation/contract items, not production capability completions.
 - The tests exercise existing six-dimensional virtual resource accounting (vCPU, RAM, vGPU count, vRAM, storage and network) without asserting physical device allocation.
 - Extended `.github/workflows/trine-arithmetic-tests.yml` so the same ephemeral GHC/Cabal runner also builds and tests the SETA-VH package using its local Cabal project with the TRINE dependency.
 - The exact updated Haskell workflow run is pending; no Haskell build/test pass is claimed yet.
+## Work block 11 — structured TRIKA effect-graph interchange
+
+- Added Draft 2020-12 schema `schemas/trika/effect-graph/0.1.0.schema.json` for versioned function declarations, purity, direct effects, call edges, declared capabilities and effect-to-capability mapping.
+- Added synthetic fixture `examples/trika/effect-graph-safe-synthetic-0.1.0.json` containing one pure function and a storage-read call graph.
+- Extended `tests/trika-effect-checker.test.mjs` to schema-validate the fixture, run the effect checker against it, verify transitive effect inference and reject unknown effect labels or extra root authority fields.
+- This provides a bounded structured format for an LLM to propose or explain effect graphs. It does not permit model output to grant permissions or execute host operations.
