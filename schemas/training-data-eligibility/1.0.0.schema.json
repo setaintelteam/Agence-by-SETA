@@ -1,58 +1,392 @@
 {
-  "$schema":"https://json-schema.org/draft/2020-12/schema",
-  "$id":"urn:seta:schemas:training-data-eligibility:1.0.0",
-  "title":"SETA Training and Evaluation Data Eligibility Record 1.0.0",
-  "type":"object","additionalProperties":false,
-  "required":["record_version","artifact_id","source","purpose","split","license","rights","consent","privacy","contamination","human_review"],
-  "properties":{
-    "record_version":{"const":"1.0.0"},
-    "artifact_id":{"type":"string","pattern":"^[a-z][a-z0-9._-]{2,119}$"},
-    "source":{"type":"object","additionalProperties":false,"required":["kind","locator","revision","sha256","retrieved_at"],"properties":{
-      "kind":{"enum":["dataset","model_output","synthetic_original","public_document","benchmark"]},
-      "locator":{"type":"string","minLength":1,"maxLength":1000},
-      "revision":{"type":["string","null"],"maxLength":200},
-      "sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
-      "retrieved_at":{"type":"string","format":"date-time"}
-    }},
-    "purpose":{"enum":["training","evaluation","research_only"]},
-    "split":{"enum":["train","validation","test","protected_eval","not_applicable"]},
-    "license":{"type":"object","additionalProperties":false,"required":["identifier","review_status","review_evidence_ref"],"properties":{
-      "identifier":{"type":["string","null"],"maxLength":200},
-      "review_status":{"enum":["unknown","review_required","compatible","restricted"]},
-      "review_evidence_ref":{"type":["string","null"],"maxLength":1000}
-    }},
-    "rights":{"type":"object","additionalProperties":false,"required":["basis","evaluation","training"],"properties":{
-      "basis":{"enum":["explicit_license","written_permission","public_domain","synthetic_original","unknown","prohibited"]},
-      "evaluation":{"enum":["unknown","approved","denied"]},
-      "training":{"enum":["unknown","approved","denied"]}
-    }},
-    "consent":{"type":"object","additionalProperties":false,"required":["required","status","scope"],"properties":{
-      "required":{"type":"boolean"},
-      "status":{"enum":["not_required","pending","granted","withdrawn","unknown"]},
-      "scope":{"type":["string","null"],"maxLength":500}
-    }},
-    "privacy":{"type":"object","additionalProperties":false,"required":["classification","personal_data_detected","sensitive_data_detected","screening_status"],"properties":{
-      "classification":{"enum":["public","internal","confidential","restricted"]},
-      "personal_data_detected":{"type":"boolean"},
-      "sensitive_data_detected":{"type":"boolean"},
-      "screening_status":{"enum":["not_assessed","passed","failed","review_required"]}
-    }},
-    "contamination":{"type":"object","additionalProperties":false,"required":["status","benchmark_ids","method","assessed_at","assessor_ref"],"properties":{
-      "status":{"enum":["not_assessed","clear","suspected","confirmed","not_applicable"]},
-      "benchmark_ids":{"type":"array","uniqueItems":true,"maxItems":100,"items":{"type":"string","maxLength":120}},
-      "method":{"type":["string","null"],"maxLength":1000},
-      "assessed_at":{"type":["string","null"],"format":"date-time"},
-      "assessor_ref":{"type":["string","null"],"maxLength":200}
-    }},
-    "human_review":{"type":"object","additionalProperties":false,"required":["status","reviewer_ref","reviewed_at"],"properties":{
-      "status":{"enum":["pending","approved","rejected"]},
-      "reviewer_ref":{"type":["string","null"],"maxLength":200},
-      "reviewed_at":{"type":["string","null"],"format":"date-time"}
-    }}
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:training-data-eligibility:1.0.0",
+  "title": "SETA Training and Evaluation Data Eligibility Record 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_version",
+    "artifact_id",
+    "source",
+    "purpose",
+    "split",
+    "license",
+    "rights",
+    "consent",
+    "privacy",
+    "contamination",
+    "human_review"
+  ],
+  "properties": {
+    "record_version": {
+      "const": "1.0.0"
+    },
+    "artifact_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9._-]{2,119}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "locator",
+        "revision",
+        "sha256",
+        "retrieved_at"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "dataset",
+            "model_output",
+            "synthetic_original",
+            "public_document",
+            "benchmark"
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "purpose": {
+      "enum": [
+        "training",
+        "evaluation",
+        "research_only"
+      ]
+    },
+    "split": {
+      "enum": [
+        "train",
+        "validation",
+        "test",
+        "protected_eval",
+        "not_applicable"
+      ]
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identifier",
+        "review_status",
+        "review_evidence_ref"
+      ],
+      "properties": {
+        "identifier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        },
+        "review_status": {
+          "enum": [
+            "unknown",
+            "review_required",
+            "compatible",
+            "restricted"
+          ]
+        },
+        "review_evidence_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "basis",
+        "evaluation",
+        "training"
+      ],
+      "properties": {
+        "basis": {
+          "enum": [
+            "explicit_license",
+            "written_permission",
+            "public_domain",
+            "synthetic_original",
+            "unknown",
+            "prohibited"
+          ]
+        },
+        "evaluation": {
+          "enum": [
+            "unknown",
+            "approved",
+            "denied"
+          ]
+        },
+        "training": {
+          "enum": [
+            "unknown",
+            "approved",
+            "denied"
+          ]
+        }
+      }
+    },
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "status",
+        "scope"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "not_required",
+            "pending",
+            "granted",
+            "withdrawn",
+            "unknown"
+          ]
+        },
+        "scope": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification",
+        "personal_data_detected",
+        "sensitive_data_detected",
+        "screening_status"
+      ],
+      "properties": {
+        "classification": {
+          "enum": [
+            "public",
+            "internal",
+            "confidential",
+            "restricted"
+          ]
+        },
+        "personal_data_detected": {
+          "type": "boolean"
+        },
+        "sensitive_data_detected": {
+          "type": "boolean"
+        },
+        "screening_status": {
+          "enum": [
+            "not_assessed",
+            "passed",
+            "failed",
+            "review_required"
+          ]
+        }
+      }
+    },
+    "contamination": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "benchmark_ids",
+        "method",
+        "assessed_at",
+        "assessor_ref"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_assessed",
+            "clear",
+            "suspected",
+            "confirmed",
+            "not_applicable"
+          ]
+        },
+        "benchmark_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "method": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "assessed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "assessor_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        }
+      }
+    },
+    "human_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reviewer_ref",
+        "reviewed_at"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        },
+        "reviewer_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    }
   },
-  "allOf":[
-    {"if":{"properties":{"purpose":{"const":"training"}},"required":["purpose"]},"then":{"properties":{"split":{"enum":["train","not_applicable"]}}}},
-    {"if":{"properties":{"purpose":{"const":"evaluation"}},"required":["purpose"]},"then":{"properties":{"rights":{"properties":{"training":{"const":"denied"}},"required":["training"]}}}},
-    {"if":{"properties":{"rights":{"properties":{"basis":{"const":"prohibited"}},"required":["basis"]}},"required":["rights"]},"then":{"properties":{"rights":{"properties":{"evaluation":{"const":"denied"},"training":{"const":"denied"}},"required":["evaluation","training"]}}}}
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "purpose": {
+            "const": "training"
+          }
+        },
+        "required": [
+          "purpose"
+        ]
+      },
+      "then": {
+        "properties": {
+          "split": {
+            "enum": [
+              "train",
+              "not_applicable"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "purpose": {
+            "const": "evaluation"
+          }
+        },
+        "required": [
+          "purpose"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rights": {
+            "properties": {
+              "training": {
+                "const": "denied"
+              }
+            },
+            "required": [
+              "training"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "rights": {
+            "properties": {
+              "basis": {
+                "const": "prohibited"
+              }
+            },
+            "required": [
+              "basis"
+            ]
+          }
+        },
+        "required": [
+          "rights"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rights": {
+            "properties": {
+              "evaluation": {
+                "const": "denied"
+              },
+              "training": {
+                "const": "denied"
+              }
+            },
+            "required": [
+              "evaluation",
+              "training"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    }
   ]
 }
