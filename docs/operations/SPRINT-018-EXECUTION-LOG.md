@@ -91,3 +91,13 @@ These are documentation/contract items, not production capability completions.
 - This verifies the repository's aggregate suite, including automatic discovery of `tests/sprint-018-fixtures.test.mjs`, on the tested code/test commit. No local test run is claimed.
 - Subsequent commit `08d203ebd7520ecd34fad9333f327632274eb8cd` updates only the documentation checklist with this CI evidence; the test and source files did not change after the successful run.
 - Additional formal schemas, runtime integration and compiler-level conformance remain open; this workflow does not certify those capabilities.
+
+
+## Work block 3 — machine-readable ATLAS and SF-001 validation
+
+- Added Draft 2020-12 schema `schemas/atlas/resource-envelope/1.0.0.schema.json`. The schema restricts execution to simulation/test, requires finite bounded integer resource limits, forces durable-storage request to zero in this fixture contract, and forbids physical-device claims.
+- Added Draft 2020-12 schema `schemas/sf-001/qualification-fixture/1.0.0.schema.json`. It requires synthetic-only fixture markers, bounded record/negative-case arrays, namespaced synthetic IDs/tenants and explicit illustrative-not-qualified status.
+- Added `scripts/validate-sprint-018-fixtures.mjs` with Ajv strict validation, positive fixture checks and negative mutations for live mode, physical hardware claims, durable storage, unbounded fanout, non-synthetic data and missing fixture markers. Added semantic uniqueness checks for record IDs and idempotency keys.
+- Added `npm run validate:sprint-018-fixtures` and wired it into `npm run validate:all`. No dependency or lockfile changes.
+- Updated documentation index and checklist. The schemas/validator now exist, but execution against the latest head is pending hosted CI.
+- No local tests were run. Do not claim this new validator has passed until the new Actions run completes successfully.
