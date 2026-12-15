@@ -19,6 +19,8 @@ on:
       - "scripts/validate-arithmetic-benchmark-suite.mjs"
       - "src/arithmetic/**"
       - "src/logic/**"
+      - "src/math/**"
+      - "tests/math/**"
       - "tests/logic/**"
       - "schemas/seta-mathematical-language-registry/**"
       - "examples/seta-mathematical-language-registry/**"
@@ -96,6 +98,8 @@ jobs:
         run: npm run validate:decima
       - name: Validate INTERVA bounded interval arithmetic
         run: npm run validate:interva
+      - name: Validate VECTRA decimal vector and matrix operations
+        run: npm run validate:vectra
       - name: Validate arithmetic candidate submissions
         run: npm run validate:arithmetic-candidate
       - name: Validate mission access policy
