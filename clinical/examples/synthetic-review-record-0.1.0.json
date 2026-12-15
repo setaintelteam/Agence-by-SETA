@@ -1,0 +1,43 @@
+{
+  "record_id": "SYNTH-DEMO-001",
+  "schema_version": "0.1.0",
+  "created_at": "2026-12-15T18:00:00Z",
+  "assessment": {
+    "instrument_id": "PFSA-001",
+    "instrument_version": "0.1.0-draft",
+    "source_label": "participant_self_report",
+    "responses": [
+      {
+        "question_id": "daily_routine",
+        "response": "Synthetic example: reports a regular daily routine.",
+        "recorded_at": "2026-12-15T18:00:00Z"
+      }
+    ]
+  },
+  "ai_preparation": {
+    "status": "not_requested",
+    "may_sign": false,
+    "summary": null,
+    "source_response_ids": [],
+    "limitations": [
+      "Synthetic example only.",
+      "AI preparation is not a diagnosis or clinician opinion."
+    ]
+  },
+  "clinical_review": {
+    "status": "not_requested",
+    "clinician_authored": null,
+    "clinician_identity_reference": null,
+    "license_jurisdiction": null,
+    "license_verification_reference": null,
+    "encounter_at": null,
+    "scope_and_limitations": null,
+    "signature": {
+      "status": "unsigned",
+      "signed_at": null,
+      "signature_reference": null,
+      "document_sha256": null
+    }
+  },
+  "lifecycle": "draft"
+}
