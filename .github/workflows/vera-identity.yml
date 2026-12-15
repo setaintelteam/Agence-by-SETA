@@ -1,0 +1,42 @@
+name: VERA identity checks
+
+on:
+  pull_request:
+    paths:
+      - "src/identity/**"
+      - "schemas/identity/**"
+      - "tests/identity/**"
+      - "scripts/validate-vera-credential-schema.mjs"
+      - "package.json"
+      - ".github/workflows/vera-identity.yml"
+  push:
+    branches:
+      - main
+      - "sprint/svsik-*"
+    paths:
+      - "src/identity/**"
+      - "schemas/identity/**"
+      - "tests/identity/**"
+      - "scripts/validate-vera-credential-schema.mjs"
+      - "package.json"
+      - ".github/workflows/vera-identity.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-identity-tests:
+    name: Synthetic VERA tests (Node 20)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - name: Install dependencies
+        run: npm install --ignore-scripts
+      - name: Validate identity contracts and challenge lifecycle
+        run: npm run validate:identity
