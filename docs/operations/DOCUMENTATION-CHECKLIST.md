@@ -458,6 +458,6 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Explicit CLI and validator commands added — `npm run discover:huggingface`, `npm run validate:huggingface-discovery`.
 - [x] Provider offering/pricing snapshot adapter, schema, synthetic fixture and offline tests added; free status is marked promotional and time-bound.
 - [x] Provider snapshot CLI and validation commands added — `npm run discover:huggingface-provider-offerings`, `npm run validate:huggingface-provider-offerings`.
-- [ ] Hosted CI passes on the final Sprint 020 branch head.
+- [ ] Hosted CI passes on the final Sprint 020 branch head including provider-offering snapshot.
 - [ ] Live public metadata discovery result archived; no live query is claimed by this code commit.
 - [ ] Model-card intake, skill-candidate review, provider pricing intake and real candidate-response evaluation remain open.
