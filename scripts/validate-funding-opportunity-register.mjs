@@ -19,7 +19,7 @@ function validateRegister(value) {
     ids.add(item.opportunity_id);
     if (item.deadline_status === "UPCOMING" && !item.deadline_at) errors.push(`${item.opportunity_id}: upcoming deadline requires deadline_at`);
     if (item.deadline_status === "PASSED" && !item.deadline_at) errors.push(`${item.opportunity_id}: passed deadline requires deadline_at`);
-    if (item.decision === "GO" && (item.fit_status !== "STRONG" || item.deadline_status === "UNVERIFIED" || item.deadline_status === "UNKNOWN" || item.notice_status !== "OPEN" || item.verification_evidence.length === 0)) {
+    if (item.decision === "GO" && (item.fit_status !== "STRONG" || !["UPCOMING", "NO_FIXED_DEADLINE"].includes(item.deadline_status) || item.notice_status !== "OPEN" || item.verification_evidence.length === 0)) {
       errors.push(`${item.opportunity_id}: GO requires strong fit, open notice, verified deadline status, and evidence`);
     }
     if (item.notice_status === "CLOSED" && item.decision === "GO") errors.push(`${item.opportunity_id}: closed notice cannot have GO decision`);
