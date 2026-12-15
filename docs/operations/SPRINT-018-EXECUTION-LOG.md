@@ -45,3 +45,10 @@
 2. Add immutable/versioned official-source snapshots and reviewer sign-off for funding notices.
 3. Add concept-note review records and change history, without conflating proposal approval with funding or research authorization.
 4. Independently review data and ethics boundaries before any Vitalistics or observational study expands beyond public aggregate data.
+
+## CI follow-up
+
+- Push-triggered Task Envelope Tests and Registry/Authorization Tests ran on Sprint 018 implementation commit 432970fd42cbc398e91aa2819134402d881df22a and failed in the repository-wide test phase.
+- Both logs identify the same cause: a pre-existing Sprint 017 funding test contained literal escaped newline sequences, producing a JavaScript SyntaxError before its test cases could load.
+- Corrected that test in commit aefc7cd0835714a72efc92bd2f0044d1a7a13542.
+- The correction was fetched back and verified. No post-fix hosted CI run is available yet; focused and aggregate validation remain pending.
