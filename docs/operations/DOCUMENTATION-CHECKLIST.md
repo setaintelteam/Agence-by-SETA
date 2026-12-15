@@ -425,3 +425,18 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Add candidate model comparison only after licensing and data-handling review.
 
 **Acceptance:** SAIP-001 remains an architecture foundation until the schemas, deterministic fixtures, implementation, hosted CI, provider conformance and independent evaluation evidence exist. No model training, paid inference, physical GPU execution or production entitlement system is claimed.
+
+
+## Sprint 019 — SAIP-001 offline arithmetic benchmark runner
+
+- [x] Arithmetic benchmark suite schema 1.0.0 created — `schemas/arithmetic-benchmark-suite/1.0.0.schema.json`.
+- [x] Synthetic exact-integer and balanced-ternary fixture created — `examples/arithmetic-benchmarks/core-integer-balanced-ternary-1.0.0.json`.
+- [x] Offline candidate response evaluator created — `src/arithmetic/benchmark-runner.mjs`.
+- [x] Negative and positive runner tests created — `tests/arithmetic/benchmark-runner.test.mjs`.
+- [x] Validation command added — `npm run validate:arithmetic-benchmarks`.
+- [ ] Execute validator and tests in hosted CI on the exact branch head.
+- [ ] Extend coverage to rationals, units, overflow/bounds, proof records and semantic word problems.
+- [ ] Add candidate result schema and benchmark result archival format.
+- [ ] Add mission decision schema and fail-closed evaluator in a separate work block.
+
+**Scope note:** this is a deterministic arithmetic conformance harness. It does not yet query LLM APIs, download models, measure general intelligence, or prove scientific claims. Candidate responses must be supplied as pinned JSON records.
