@@ -38,3 +38,13 @@ No tests are claimed passed until the exact branch head has a successful hosted 
 - A later hosted run on commit 4365cbaaebd01db0fe7b49998fa5eb5170875c0e exposed two defects: the new dependency-cycle regression was not enforced by the validator, and the MIR test imported files using incorrect relative paths. Both defects were corrected in commits 766c99d387887faa4f1e467586006d9a8895bf1a and cdc97a5dde3dcecf60f92b835178ce83590a0e79.
 - No successful hosted run has yet been observed on the corrective head. Do not mark the latest branch fully green until this is verified.
 - The same failed run reported 219/221 aggregate tests passing; the two failures corresponded to the new cycle test and MIR test import path. No unrelated failure was identified in the reported log excerpts.
+
+
+## Sprint 021 — TRIKA implementation block
+
+- Implemented `src/logic/trika-k3.mjs`: FALSE/UNKNOWN/TRUE, NOT, Strong Kleene AND/OR, material implication, equality, XOR and truth-table generation.
+- Authorization helper is fail-closed: only TRUE returns allow; FALSE and UNKNOWN deny. This helper is not a production authorization service and does not issue capabilities.
+- Added exhaustive tests for the three-value operators, truth-table sizes, invalid values and authorization behavior.
+- Added `docs/architecture/TRIKA-K3-LOGIC-SEMANTICS-001.md` and indexed it.
+- Corrected the registry maturity test after CI showed it still expected a production-qualified entry without evidence to validate. The intended behavior is rejection.
+- Latest observed workflow results are still from the previous commit and are failures; a new hosted run on this updated head is required before marking validation green.
