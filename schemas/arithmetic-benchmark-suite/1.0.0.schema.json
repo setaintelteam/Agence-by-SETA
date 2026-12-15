@@ -130,7 +130,8 @@
                 },
                 "input": {
                   "minItems": 2,
-                  "maxItems": 2
+                  "maxItems": 2,
+                  "type": "array"
                 }
               }
             }
@@ -156,7 +157,8 @@
                 },
                 "input": {
                   "minItems": 1,
-                  "maxItems": 1
+                  "maxItems": 1,
+                  "type": "array"
                 },
                 "expected": {
                   "type": "string"
