@@ -352,3 +352,12 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Run focused and aggregate validation from a clean checkout and record exact commands, runtime versions, commit and workflow evidence.
 
 **Acceptance:** authored fault-injection tests are not complete until hosted execution succeeds on the exact commit. Local atomic replacement remains distinct from fsync-backed crash durability and from an SF-001 durable database.
+
+
+### Sprint 015 evidence refresh — 2026-12-14
+
+- [x] Hosted Book-OS aggregate validation observed on current PR #41 head `de43b4454499bc3bf2ab1f0454cfdf007c0eebff` — [run #189](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49433761784), successful job and aggregate validation step.
+- [ ] Genuine npm lockfile and clean `npm ci` remain blocked: Node.js 22.16.0/npm 10.9.2 are present, but GitHub clone failed because DNS could not resolve `github.com`, and an offline `npm install --package-lock-only --ignore-scripts --offline` probe failed with `ENOTCACHED` for Ajv registry metadata. No lockfile was generated.
+- [ ] Local focused/aggregate tests remain unrun in this environment because no repository checkout was obtained; hosted run #189 is the current verification evidence.
+
+See `docs/operations/SPRINT-015-EXECUTION-LOG.md` for commands, exit results, and the next gate.
