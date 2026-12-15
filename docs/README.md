@@ -5,6 +5,7 @@ This directory contains the operating documentation for Agence by SETA.
 ## Delivery control
 - [Sprint 014 plan — evidence-backed task lifecycle and reproducible engineering](operations/SPRINT-014-PLAN.md)
 - [Sprint 014 execution log](operations/SPRINT-014-EXECUTION-LOG.md)
+- [Sprint 017 execution log — SF-MASTER verified acceptance counting](operations/SPRINT-017-EXECUTION-LOG.md)
 - [Sprint 013 plan — reproducible recovery, Console and Vitalistics](operations/SPRINT-013-PLAN.md)
 - [Sprint 013 execution log](operations/SPRINT-013-EXECUTION-LOG.md)
 - [Sprint 009 plan — deterministic replay and bounded task graphs](operations/SPRINT-009-PLAN.md)
