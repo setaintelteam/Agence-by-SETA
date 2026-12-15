@@ -1,0 +1,20 @@
+name: Provider Adapter Resilience
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "src/provider-adapter/resilience.mjs"
+      - "tests/provider-adapter/resilience.test.mjs"
+      - "package.json"
+      - ".github/workflows/provider-adapter-resilience.yml"
+  workflow_dispatch:
+jobs:
+  provider-adapter-resilience:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run provider resilience tests
+        run: npm run validate:provider-adapter-resilience
