@@ -47,3 +47,15 @@ test("malformed versions and unknown policies fail closed",()=>{
  assert.equal(checkAdapterVersionCompatibility({actual:"1.2",minimum:"1.0.0"}).reason,"invalid_semver");
  assert.equal(checkAdapterVersionCompatibility({actual:"1.2.0",minimum:"1.0.0",policy:"best-effort"}).reason,"unsupported_policy");
 });
+
+import { readFileSync } from "node:fs";
+import Ajv2020 from "ajv/dist/2020.js";
+
+test("normalized error schema accepts the synthetic rate-limit fixture and rejects unsafe delay", () => {
+  const ajv = new Ajv2020({ allErrors: true, strict: true });
+  const schema = JSON.parse(readFileSync(new URL("../../schemas/provider-adapter/normalized-error/1.0.0.schema.json", import.meta.url), "utf8"));
+  const fixture = JSON.parse(readFileSync(new URL("../../examples/provider-adapter/normalized-error-rate-limited.synthetic-1.0.0.json", import.meta.url), "utf8"));
+  const validate = ajv.compile(schema);
+  assert.equal(validate(fixture), true);
+  assert.equal(validate({ ...fixture, retry_after_ms: 300001 }), false);
+});
