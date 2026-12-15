@@ -6,6 +6,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 020 plan — Hugging Face model discovery](operations/SPRINT-020-PLAN.md)
 - [Sprint 020 execution log](operations/SPRINT-020-EXECUTION-LOG.md)
 - [Hugging Face discovery implementation 001](architecture/HUGGING-FACE-DISCOVERY-IMPLEMENTATION-001.md)
+- [SAIP-001 Hugging Face candidate model research shortlist](research/SAIP-001-HUGGINGFACE-CANDIDATE-MODELS-2026-12-14.md)
 - [Provider pricing and capability snapshot adapter](../src/providers/huggingface/provider-offerings.mjs), [schema](../schemas/huggingface-provider-offerings/1.0.0.schema.json), [tests](../tests/providers/huggingface-provider-offerings.test.mjs), and [CLI](../scripts/discover-huggingface-provider-offerings.mjs). Run npm run validate:huggingface-provider-offerings; opt-in live snapshot: npm run discover:huggingface-provider-offerings.
 - [Hugging Face metadata discovery adapter](../src/providers/huggingface/hub-discovery.mjs), [result schema](../schemas/huggingface-discovery-result/1.0.0.schema.json), [offline tests](../tests/providers/huggingface-hub-discovery.test.mjs), and [CLI](../scripts/discover-huggingface-models.mjs). Run npm run validate:huggingface-discovery; opt-in live metadata search: npm run discover:huggingface -- --search math.
 - [Sprint 019 plan — offline arithmetic benchmark runner](operations/SPRINT-019-PLAN.md)
