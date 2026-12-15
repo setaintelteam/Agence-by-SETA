@@ -5,6 +5,8 @@ This directory contains the operating documentation for Agence by SETA.
 ## Delivery control
 - [Agence 0.1.0-beta.1 draft release notes](releases/AGENCE-0.1.0-BETA.1-DRAFT.md)
 - [Agence beta rollback and recovery notes](releases/AGENCE-BETA-ROLLBACK-AND-RECOVERY.md)
+- [Sprint 028 execution log — task/audit/checkpoint integration](operations/SPRINT-028-EXECUTION-LOG.md)
+- [Task, checkpoint, and audit integration contract](architecture/AGENCE-TASK-AUDIT-CHECKPOINT-INTEGRATION-001.md)
 - [Sprint 027 execution log — audit runtime conformance](operations/SPRINT-027-EXECUTION-LOG.md)\n- [Local audit event ledger runtime contract](architecture/AGENCE-LOCAL-AUDIT-LEDGER-RUNTIME-001.md)\n- [Sprint 026 plan — Agence integration and beta finalization](operations/SPRINT-026-PLAN.md)
 - [Sprint 026 execution log](operations/SPRINT-026-EXECUTION-LOG.md)
 - [Agence integration map](../architecture/AGENCE-INTEGRATION-MAP-001.md)
