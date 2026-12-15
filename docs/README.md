@@ -10,6 +10,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 009 plan — deterministic replay and bounded task graphs](operations/SPRINT-009-PLAN.md)
 - [Sprint 009 execution log](operations/SPRINT-009-EXECUTION-LOG.md)
 - [Documentation completion checklist](operations/DOCUMENTATION-CHECKLIST.md)
+- [SETA platform expansion checklist 001](operations/SETA-PLATFORM-EXPANSION-CHECKLIST-001.md)
+- [SETA research mission portfolio 001](operations/SETA-RESEARCH-MISSION-PORTFOLIO-001.md)
 - [Sprint 007 plan — proof records and continuous discovery](operations/SPRINT-007-PLAN.md)
 - [Sprint 007 execution log](operations/SPRINT-007-EXECUTION-LOG.md)
 - [Sprint 008 plan — computation replay and proof execution](operations/SPRINT-008-PLAN.md)
@@ -29,6 +31,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [Free and on-device model integration 001](architecture/FREE-AND-ON-DEVICE-MODEL-INTEGRATION-001.md)
 - [Agence reference architecture 001](architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md)
+- [SETA platform integration roadmap 001](architecture/SETA-PLATFORM-INTEGRATION-ROADMAP-001.md)
+- [TRINE/TRIKA, LLM and vGPU execution plan 001](architecture/TRINE-TRIKA-LLM-AND-VGPU-EXECUTION-PLAN-001.md)
 - [Agence Book-OS 001](architecture/BOOK-OS-001.md)
 - [Tik.red live webcam intelligence 001](architecture/TIK-RED-001.md)
 - [Arithmetic Social Book API 001](architecture/ARITHMETIC-SOCIAL-BOOK-API-001.md)
@@ -47,6 +51,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [SETA ARK-001 Agence integration](architecture/ARK-AGENCE-INTEGRATION-001.md)
 - [Developer-agent workforce 001](architecture/DEVELOPER-AGENT-WORKFORCE-001.md)
 - [Make task-envelope adapter mapping](architecture/MAKE-TASK-ENVELOPE-ADAPTER-MAPPING.md)
+- [Agence API, error and compatibility contract 001](architecture/AGENCE-API-ERROR-COMPATIBILITY-001.md)
+- [Agence queue, retry and cancellation contract 001](architecture/AGENCE-QUEUE-RETRY-CANCELLATION-001.md)
 
 ## Governance
 - [SF-MASTER machine-readable task registry contract 1.0.0](governance/SF-MASTER-REGISTRY-CONTRACT-001.md)
@@ -60,6 +66,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [Skills Registry Contract 001](governance/SKILLS-REGISTRY-CONTRACT-001.md)
 - [SETA VERA Provenance and Preservation Contract 001](governance/SETA-VERA-PROVENANCE-CONTRACT-001.md)
 - [Agence Threat Model 001](governance/THREAT-MODEL-001.md)
+- [SETA platform security and trust plan 001](governance/SETA-PLATFORM-SECURITY-AND-TRUST-PLAN-001.md)
+- [SETA Security Operations and Incident Response 001](governance/SECURITY-OPERATIONS-AND-INCIDENT-RESPONSE-001.md)
 
 ## Developer-agent workforce
 - [Workforce architecture 001](architecture/DEVELOPER-AGENT-WORKFORCE-001.md)
@@ -71,9 +79,36 @@ This directory contains the operating documentation for Agence by SETA.
 - [Task Envelope 001](../specs/agence/SETA-TASK-ENVELOPE-001.md)
 - [Task Lifecycle 001](../specs/agence/SETA-TASK-LIFECYCLE-001.md)
 - [SF-001 persistence qualification plan](../specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md)
+- [SF-001 synthetic qualification protocol 001](../specs/sf-001/SF-001-SYNTHETIC-QUALIFICATION-PROTOCOL-001.md)
+- [SF-001 qualification fixture schema 1.0.0](../schemas/sf-001/qualification-fixture/1.0.0.schema.json)
+- [SF-001 synthetic qualification fixture](../examples/sf-001/synthetic-qualification-smoke-1.0.0.json)
+- [ATLAS bounded virtual resource envelope 001](../specs/atlas/ATLAS-RESOURCE-ENVELOPE-001.md)
+- [ATLAS resource-envelope schema 1.0.0](../schemas/atlas/resource-envelope/1.0.0.schema.json)
+- [ATLAS synthetic resource-envelope fixture](../examples/atlas/resource-envelope-synthetic-1.0.0.json)
+- [Sprint 018 fixture smoke tests](../tests/sprint-018-fixtures.test.mjs)
+- [Sprint 018 fixture schema validator](../scripts/validate-sprint-018-fixtures.mjs) — run with `npm run validate:sprint-018-fixtures`; included in `npm run validate:all`.
+- [TRINE/TRIKA shared conformance plan 001](../specs/trine/TRINE-TRIKA-CONFORMANCE-PLAN-001.md)
+- [TRINE-002 proposed core semantic decisions](../specs/trine/TRINE-002-PROPOSED-CORE-SEMANTICS.md) — review proposal, not normative.
+- [TRINE-003 minimal expression grammar proposal](../specs/trine/TRINE-003-MINIMAL-EXPRESSION-GRAMMAR-PROPOSAL.md) and [experimental expression parser](../src/trine/expression-parser.mjs) — integer-expression subset only.
+- [TRIKA-002 proposed effect/capability/isolation model](../specs/trika/TRIKA-002-PROPOSED-EFFECT-CAPABILITY-ISOLATION.md) — review proposal, not normative.
+- [TRIKA-003 host capability bridge](../specs/trika/TRIKA-003-HOST-CAPABILITY-BRIDGE.md) — maps static effect analysis to Agence's existing authorization boundary.
+- [Experimental TRIKA effect-graph checker](../src/trika/effect-checker.mjs) and [tests](../tests/trika-effect-checker.test.mjs); this is static metadata analysis, not a full compiler or runtime gate.
+- [Experimental TRIKA visibility checker](../src/trika/visibility-checker.mjs) and [tests](../tests/trika-visibility-checker.test.mjs) exercise @pub, @int and @sec metadata boundaries; runtime host enforcement remains separate.
+- [TRIKA effect-graph JSON Schema](../schemas/trika/effect-graph/0.1.0.schema.json) and [synthetic fixture](../examples/trika/effect-graph-safe-synthetic-0.1.0.json) define a structured proposal format suitable for LLM-generated code-analysis requests; the host must still authorize all effects.
+- [LLM TRINE/TRIKA proposal envelope schema](../schemas/llm/trine-trika-proposal/0.1.0.schema.json), [synthetic fixture](../examples/llm/trine-trika-proposal-synthetic-0.1.0.json) and [tests](../tests/llm-trine-trika-proposal.test.mjs) bind source digests and provenance while forcing execution_authorized=false.
+- [TRINE/TRIKA conformance vector schema](../schemas/trine-trika/conformance-vectors/1.0.0.schema.json), [validator](../scripts/validate-trine-trika-vectors.mjs) and [expanded reference tests](../tests/trine-trika-conformance.test.mjs); run `npm run validate:trine-trika`; included in `npm run validate:all`.
+- [Experimental TRINE arithmetic reference module](../src/trine/proposed-reference.mjs) implements BigInt balanced-ternary encode/decode, bounded TAM words, K3 operators and the proposed integer-division rule. It is not a parser/compiler or production runtime.
+- [Experimental TRINE `fix<18,9>` reference](../src/trine/fixed-point.mjs) implements checked decimal text parsing/formatting and round-half-to-even arithmetic under the unratified proposal.
+- [Experimental TRIKA visibility checker](../src/trika/visibility-checker.mjs) checks `@pub`, `@int` and `@sec` metadata boundaries; it is not runtime authorization.
+- [Experimental fix<18,9> reference](../src/trine/fixed-point.mjs) implements exact decimal parsing, checked coefficient arithmetic, and proposed half-even multiplication/division rounding; not normative until the language decision is approved.
+- [SETA LLM TRINE/TRIKA proposal envelope schema 0.1.0](../schemas/llm/trine-trika-proposal/0.1.0.schema.json), [synthetic non-executable fixture](../examples/llm/trine-trika-proposal-synthetic-0.1.0.json), and [digest/authority tests](../tests/llm-trine-trika-proposal.test.mjs)
+- [TRINE/TRIKA conformance vectors](../examples/trine-trika/conformance-vectors-1.0.0.json)
+- [TRINE/TRIKA conformance-vector schema 1.0.0](../schemas/trine-trika/conformance-vectors/1.0.0.schema.json)
+- [TRINE/TRIKA vector validator](../scripts/validate-trine-trika-vectors.mjs) — run with `npm run validate:trine-trika`; included in `npm run validate:all`.
 - [SETA-VH-001 virtual allocation engine](../specs/sreek-os/SETA-VH-001.md)
 - [SETA ARK-001 preservation tablet package](../specs/ark/README.md)
 - TRINE and TRIKA language baselines are maintained under specs/.
+- [TRINE Haskell arithmetic CI workflow](../.github/workflows/trine-arithmetic-tests.yml) compiles and tests the TRINE arithmetic reference and SETA-VH virtual allocation package with GHC/Cabal; a successful run is still required before claiming build verification.
 
 ## Arithmetic book series
 - [Book interchange envelope schema 1.0.0](../schemas/book-interchange/1.0.0.schema.json)

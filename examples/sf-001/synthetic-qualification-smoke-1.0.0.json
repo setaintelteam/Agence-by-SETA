@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "sf001-synthetic-qualification-smoke-001",
+  "fixture_marker": true,
+  "synthetic_only": true,
+  "status": "illustrative_not_backend_qualified",
+  "records": [
+    {"synthetic_record_id":"sf001-test-0001","tenant_id":"tenant-synthetic-a","logical_sequence":1,"event_type":"TASK_RECEIVED","schema_version":"1.0.0","canonical_payload_digest":"sha256:synthetic-digest-a1","idempotency_key":"idem-synthetic-a-001","fixture_marker":true},
+    {"synthetic_record_id":"sf001-test-0002","tenant_id":"tenant-synthetic-a","logical_sequence":2,"event_type":"TASK_VALIDATED","schema_version":"1.0.0","canonical_payload_digest":"sha256:synthetic-digest-a2","idempotency_key":"idem-synthetic-a-002","fixture_marker":true},
+    {"synthetic_record_id":"sf001-test-0003","tenant_id":"tenant-synthetic-b","logical_sequence":1,"event_type":"TASK_RECEIVED","schema_version":"1.0.0","canonical_payload_digest":"sha256:synthetic-digest-b1","idempotency_key":"idem-synthetic-b-001","fixture_marker":true},
+    {"synthetic_record_id":"sf001-test-0004","tenant_id":"tenant-synthetic-b","logical_sequence":2,"event_type":"TASK_OUTCOME_UNKNOWN","schema_version":"1.0.0","canonical_payload_digest":"sha256:synthetic-digest-b2","idempotency_key":"idem-synthetic-b-002","fixture_marker":true},
+    {"synthetic_record_id":"sf001-test-0005","tenant_id":"tenant-synthetic-a","logical_sequence":3,"event_type":"TASK_SUCCEEDED","schema_version":"1.0.0","canonical_payload_digest":"sha256:synthetic-digest-a3","idempotency_key":"idem-synthetic-a-003","fixture_marker":true}
+  ],
+  "negative_cases": [
+    {"case_id":"NEG-001","reason":"duplicate_idempotency_key_with_different_digest","expected":"REJECT"},
+    {"case_id":"NEG-002","reason":"cross_tenant_read_without_grant","expected":"DENY"},
+    {"case_id":"NEG-003","reason":"missing_fixture_marker","expected":"REJECT"},
+    {"case_id":"NEG-004","reason":"sequence_gap","expected":"FLAG_INTEGRITY_FAILURE"}
+  ]
+}

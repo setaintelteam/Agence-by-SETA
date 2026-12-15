@@ -1,0 +1,40 @@
+name: SETA-VH Virtual Resource Reference Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "seta-vh/**"
+      - "trine/**"
+      - "specs/sreek-os/SETA-VH-001.md"
+      - ".github/workflows/seta-vh-reference-tests.yml"
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "seta-vh/**"
+      - "trine/**"
+      - "specs/sreek-os/SETA-VH-001.md"
+      - ".github/workflows/seta-vh-reference-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seta-vh-reference:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: seta-vh
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up GHC and Cabal
+        uses: haskell-actions/setup@v2
+        with:
+          ghc-version: "9.6"
+          cabal-version: "3.10"
+      - name: Resolve package dependencies
+        run: cabal update
+      - name: Build and run SETA-VH simulation tests
+        run: cabal test all --test-show-details=direct

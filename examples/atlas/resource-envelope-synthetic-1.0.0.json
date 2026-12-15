@@ -1,0 +1,27 @@
+{
+  "envelope_id": "atlas-envelope-synthetic-001",
+  "schema_version": "1.0.0",
+  "task_id": "task-synthetic-001",
+  "tenant_scope": "tenant-synthetic",
+  "workload_class": "unit-test",
+  "execution_mode": "simulation",
+  "resources": {
+    "cpu_millicores": 500,
+    "memory_bytes": 268435456,
+    "scratch_storage_bytes": 104857600,
+    "durable_storage_bytes": 0,
+    "max_runtime_ms": 30000,
+    "max_input_bytes": 1048576,
+    "max_output_bytes": 1048576,
+    "max_concurrency": 1,
+    "max_fanout": 1
+  },
+  "accelerator": {
+    "profile": "simulated-gpu-small",
+    "physical_device_required": false
+  },
+  "provenance": {
+    "fixture": true,
+    "synthetic": true
+  }
+}

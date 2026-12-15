@@ -25,6 +25,8 @@ Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” T
 - [Sprint 012 execution log](docs/operations/SPRINT-012-EXECUTION-LOG.md)
 - [Sprint 013 plan — reproducible recovery, Console and Vitalistics](docs/operations/SPRINT-013-PLAN.md)
 - [Sprint 013 execution log](docs/operations/SPRINT-013-EXECUTION-LOG.md)
+- [Sprint 018 plan — platform contracts and checklist advancement](docs/operations/SPRINT-018-PLAN.md)
+- [Sprint 018 execution log](docs/operations/SPRINT-018-EXECUTION-LOG.md)
 - [console.seta foundation](console/README.md)
 - [Agence Book-OS 001](docs/architecture/BOOK-OS-001.md)
 - [SETA ARK-001 preservation tablet package](specs/ark/README.md)

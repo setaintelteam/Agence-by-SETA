@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.invalid/schemas/llm/trine-trika-proposal/0.1.0",
+  "title": "SETA LLM TRINE/TRIKA Proposal Envelope 0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "proposal_id",
+    "fixture_status",
+    "status",
+    "execution_authorized",
+    "language",
+    "language_version",
+    "source",
+    "claimed_effects",
+    "requested_capabilities",
+    "model_provenance",
+    "host_validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "proposal_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "fixture_status": {
+      "const": "synthetic_test_only"
+    },
+    "status": {
+      "const": "proposal_only"
+    },
+    "execution_authorized": {
+      "const": false
+    },
+    "language": {
+      "enum": [
+        "TRINE",
+        "TRIKA"
+      ]
+    },
+    "language_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "content",
+        "sha256"
+      ],
+      "properties": {
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 65536
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      }
+    },
+    "claimed_effects": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "state.read",
+          "state.write",
+          "storage.read",
+          "storage.write",
+          "network.connect",
+          "network.send",
+          "clock.read",
+          "random.read",
+          "model.infer",
+          "compute.allocate",
+          "process.spawn",
+          "secret.use",
+          "identity.assert"
+        ]
+      }
+    },
+    "requested_capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9._-]*$"
+      }
+    },
+    "model_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "model_id",
+        "model_revision",
+        "prompt_template_version",
+        "generated_at"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prompt_template_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "host_validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "parser",
+        "type_checker",
+        "effect_checker",
+        "evidence_refs"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_run",
+            "passed",
+            "failed"
+          ]
+        },
+        "parser": {
+          "enum": [
+            "not_run",
+            "passed",
+            "failed"
+          ]
+        },
+        "type_checker": {
+          "enum": [
+            "not_run",
+            "passed",
+            "failed"
+          ]
+        },
+        "effect_checker": {
+          "enum": [
+            "not_run",
+            "passed",
+            "failed"
+          ]
+        },
+        "validated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

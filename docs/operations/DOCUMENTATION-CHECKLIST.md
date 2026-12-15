@@ -29,7 +29,7 @@
 - [ ] Component-level diagrams and sequence diagrams for intake, validation, authorization, dispatch, execution, result, and audit.
 - [x] Initial architecture decision register artifact — `docs/architecture/DECISION-REGISTER-001.md` (decisions remain open).
 - [ ] Runtime/deployment decision record, including explicit alternatives and selection rationale.
-- [ ] Queue, retry, timeout, cancellation, concurrency, and idempotency architecture.
+- [x] Queue, retry, timeout, cancellation, concurrency, and idempotency architecture — `docs/architecture/AGENCE-QUEUE-RETRY-CANCELLATION-001.md` (design contract; runtime implementation remains open).
 - [ ] Failure-mode and dependency map.
 
 **Acceptance:** architecture is internally consistent; each runtime component has inputs, outputs, trust boundary, failure behavior, and evidence requirements.
@@ -40,8 +40,8 @@
 - [x] Task Lifecycle v1 specification — `specs/agence/SETA-TASK-LIFECYCLE-001.md`.
 - [x] Task Envelope JSON Schema and test fixture — `schemas/task-envelope/` and `examples/task-envelope/`.
 - [x] Local validator and lifecycle helper exist — `src/task-envelope/`.
-- [ ] OpenAPI/API surface specification for service endpoints and error responses.
-- [ ] Versioning, compatibility, deprecation, and migration policy for all public contracts.
+- [x] API surface and stable error-response specification — `docs/architecture/AGENCE-API-ERROR-COMPATIBILITY-001.md` (contract proposal; machine-generated OpenAPI and production routes remain open).
+- [x] Initial versioning, compatibility, deprecation, and migration policy — `docs/architecture/AGENCE-API-ERROR-COMPATIBILITY-001.md` (apply per contract; implementation and compatibility CI remain open).
 - [x] Initial operation/capability registry contract — `docs/governance/OPERATION-AND-CAPABILITY-REGISTRY-001.md` (proposal only; no legacy numeric meanings assigned).
 - [x] Draft operation-registry JSON Schema and proposed fixture — `schemas/operation-registry/` and `examples/operation-registry/` (structural checks only; Ajv conformance and negative fixtures open).
 - [ ] Approved task-type catalogue and reviewed numeric compatibility mappings.
@@ -61,7 +61,7 @@
 - [ ] Human approval workflow, approver authority, expiry, and revocation.
 - [ ] Threat model, abuse cases, data classification, privacy, and retention policy.
 - [ ] Audit event schema, integrity/provenance strategy, and access policy.
-- [ ] Incident response and security review checklist.
+- [x] Incident response phases, severity model and readiness checklist — `docs/governance/SECURITY-OPERATIONS-AND-INCIDENT-RESPONSE-001.md` (operational rehearsal and staffed response remain open).
 
 **Acceptance:** no caller-supplied assertion is treated as verified identity or approval; every privileged operation has a traceable policy decision and audit evidence.
 
@@ -86,7 +86,7 @@
 - [ ] Retention, backup, restore, export, deletion, and disaster-recovery procedures.
 - [x] SF-001 persistence qualification plan — `specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md`.
 - [ ] Qualification suite proving write/read integrity, durability, recovery, concurrency, and auditability.
-- [ ] Clear distinction between virtual storage model, local test fixtures, and a verified durable backend.
+- [x] Explicit distinction between synthetic fixtures, virtual resources and verified physical/durable capabilities — `specs/sf-001/SF-001-SYNTHETIC-QUALIFICATION-PROTOCOL-001.md` and `specs/atlas/ATLAS-RESOURCE-ENVELOPE-001.md` (no backend or hardware is certified).
 
 **Acceptance:** persistence is called durable only after repeatable write/read/recovery tests pass against a named backend.
 
@@ -95,8 +95,18 @@
 - [x] TRINE language baseline is preserved under `specs/trine/`.
 - [x] TRIKA language baseline is preserved under `specs/trika/`.
 - [x] Initial Haskell balanced-ternary/TAM package and Cabal test suite exist under `trine/`.
+- [x] Dedicated GHC/Cabal CI workflow exists — `.github/workflows/trine-arithmetic-tests.yml` (workflow execution and passing build evidence remain open).
 - [ ] GHC/Cabal compile and test evidence.
-- [ ] TRINE/TRIKA interoperability and conformance fixtures.
+- [x] Initial shared TRINE/TRIKA conformance vectors and negative-case plan — `specs/trine/TRINE-TRIKA-CONFORMANCE-PLAN-001.md` and `examples/trine-trika/conformance-vectors-1.0.0.json` (not yet executed by a parser/compiler).
+- [x] Draft TRINE core-semantics proposal — `specs/trine/TRINE-002-PROPOSED-CORE-SEMANTICS.md` (review required; not normative).
+- [x] Draft TRIKA effect/capability/isolation proposal — `specs/trika/TRIKA-002-PROPOSED-EFFECT-CAPABILITY-ISOLATION.md` (review required; not normative).
+- [x] TRIKA-to-Agence host capability bridge contract — `specs/trika/TRIKA-003-HOST-CAPABILITY-BRIDGE.md` (integration design only; host enforcement remains open).
+- [x] Experimental TRIKA static effect-graph checker and tests — `src/trika/effect-checker.mjs` and `tests/trika-effect-checker.test.mjs` (static effect analysis tests passed in aggregate CI run [#49442078569](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49442078569); not a parser/type checker).
+- [x] Draft 2020-12 schema and Ajv validator for TRINE/TRIKA conformance fixture — `schemas/trine-trika/` and `scripts/validate-trine-trika-vectors.mjs` (aggregate CI passed on commit `d3dac96f970688516bcbc352be29f370edca8021`; run [#49442078569](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49442078569)).
+- [x] Expanded independent Node reference tests for balanced-ternary round trips, 27-trit range boundaries and K3 truth-table completeness — `tests/trine-trika-conformance.test.mjs` (199 Node tests passed in aggregate CI run [#49442078569](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49442078569); not compiler/parser conformance).
+- [x] Experimental BigInt TRINE arithmetic reference module — `src/trine/proposed-reference.mjs` (proposed semantics only; reference tests passed in aggregate CI run [#49442078569](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49442078569); not a compiler/TAM runtime).
+- [x] Experimental fix<18,9> fixed-point reference and arithmetic tests — `src/trine/fixed-point.mjs` and `tests/trine-trika-conformance.test.mjs` (half-even behavior is a proposal pending language-owner ratification and latest CI).
+- [x] Minimal TRINE integer-expression grammar proposal and experimental parser — `specs/trine/TRINE-003-MINIMAL-EXPRESSION-GRAMMAR-PROPOSAL.md` and `src/trine/expression-parser.mjs` (subset tests passed in aggregate CI run [#49442078569](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49442078569); no declarations, type checker, compiler or TAM execution).
 - [ ] Explicit language/toolchain version and license decision (no license is selected on the user's behalf).
 
 **Acceptance:** language claims are tied to executable conformance tests; uncompiled code is clearly marked unverified.
@@ -106,7 +116,7 @@
 - [x] Node test command exists in `package.json`.
 - [x] 22 local Node tests are recorded in the Sprint 001 execution log.
 - [x] GitHub Actions workflow exists under `.github/workflows/`.
-- [ ] Confirm GitHub Actions run and preserve run URL/result (workflow now installs pinned Ajv/Ajv Formats and runs schema validation plus Node tests).
+- [x] Confirm GitHub Actions run and preserve run URL/result — Sprint 018 aggregate validation passed on code/test commit `3aed280796bfd564ab209ef3337f4f70dd418502`, run #200: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49441305805.
 - [ ] Add schema-standard conformance and coverage reporting.
 - [ ] Add security/dependency scanning and secret scanning review.
 - [ ] Define release tags, changelog, rollback, and release sign-off.
@@ -116,12 +126,12 @@
 
 ## I. Developer and operator documentation
 
-- [ ] Local setup and prerequisites for supported environments.
-- [ ] One-command validation/test instructions.
-- [ ] Contribution guide, branching, pull-request, and review rules.
-- [ ] Configuration and secret-management guide (no secrets in repository).
+- [x] Initial local setup and prerequisites documented — `docs/operations/DEVELOPER-SETUP-AND-CONTRIBUTION-001.md`; clean install remains blocked pending genuine lockfile and `npm ci` qualification.
+- [x] One-command validation/test instructions documented — same guide; exact commands and CI/local evidence distinctions included.
+- [x] Contribution guide, branching, pull-request and review rules documented — same guide.
+- [x] Configuration and secret-management guide documented — same guide; no secrets required for validation workflows.
 - [ ] Operator runbooks for failed tasks, stuck tasks, retries, cancellation, and incidents.
-- [ ] Troubleshooting guide and known limitations.
+- [x] Initial known blockers and troubleshooting boundaries documented — `docs/operations/DEVELOPER-SETUP-AND-CONTRIBUTION-001.md`; comprehensive operator troubleshooting runbook remains open.
 
 **Acceptance:** a new contributor can set up, run tests, make a safe change, and submit a reviewable pull request without undocumented access or assumptions.
 
@@ -339,3 +349,32 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Run tests and hosted CI for the exact implementation commit; record evidence.
 
 **Acceptance:** Sprint 013 remains planned until each implementation and test claim has exact source and verification evidence.
+
+
+## Sprint 018 — platform contracts and checklist advancement
+
+- [x] Integrated SETA platform integration roadmap, TRINE/TRIKA–LLM–vGPU execution plan, security/trust plan, research mission portfolio and expansion crosswalk — `docs/architecture/`, `docs/governance/` and `docs/operations/SETA-*`; planning artifacts only, implementation gates remain open.
+
+- [x] Sprint 018 40-hour ceiling plan and workstream acceptance gates created — `docs/operations/SPRINT-018-PLAN.md`.
+- [x] Agence API surface, stable error taxonomy, contract versioning and migration rules documented — `docs/architecture/AGENCE-API-ERROR-COMPATIBILITY-001.md`.
+- [x] Queue lifecycle, admission, idempotency, retries, cancellation and ambiguous-outcome semantics documented — `docs/architecture/AGENCE-QUEUE-RETRY-CANCELLATION-001.md`; distributed runtime remains open.
+- [x] Security incident response, severity, evidence preservation and readiness checklist documented — `docs/governance/SECURITY-OPERATIONS-AND-INCIDENT-RESPONSE-001.md`; operational rehearsal remains open.
+- [x] ATLAS bounded virtual resource envelope and simulation/hardware claim boundaries documented — `specs/atlas/ATLAS-RESOURCE-ENVELOPE-001.md`; Draft 2020-12 schema and fixture validator added; scheduler and hardware verification remain open.
+- [x] SF-001 synthetic qualification protocol and smoke fixture added — `specs/sf-001/SF-001-SYNTHETIC-QUALIFICATION-PROTOCOL-001.md` and `examples/sf-001/synthetic-qualification-smoke-1.0.0.json`; Draft 2020-12 schema and fixture validator added; backend execution and qualification remain open.
+- [x] TRINE/TRIKA shared conformance plan, machine-readable vectors, Draft 2020-12 schema and strict Ajv validator added — `specs/trine/TRINE-TRIKA-CONFORMANCE-PLAN-001.md`, `examples/trine-trika/`, `schemas/trine-trika/`, and `scripts/validate-trine-trika-vectors.mjs`; full grammar, type checker, compiler and TAM execution remain open.
+- [x] Add deterministic fixture smoke tests for ATLAS, SF-001, balanced-ternary vectors and K3 truth tables — `tests/sprint-018-fixtures.test.mjs` (hosted aggregate run #49442078569 passed on commit `d3dac96f970688516bcbc352be29f370edca8021`; the later code additions are tracked separately).
+- [x] Add formal Draft 2020-12 JSON Schemas and standalone Ajv validator for Sprint 018 ATLAS and SF-001 fixtures — `schemas/atlas/resource-envelope/`, `schemas/sf-001/qualification-fixture/`, and `scripts/validate-sprint-018-fixtures.mjs`; wired into `npm run validate:all`.
+- [x] Hosted Task Envelope (199/199 Node tests), Registry/Authorization and Agence Book-OS aggregate validation passed on code/test commit `d3dac96f970688516bcbc352be29f370edca8021` (runs `49442078556`, `49442078599`, `49442078569`). Later code additions require the current PR-head run before final acceptance.
+- [x] Experimental TRINE integer-expression grammar and parser subset added — `specs/trine/TRINE-003-MINIMAL-EXPRESSION-GRAMMAR-PROPOSAL.md` and `src/trine/expression-parser.mjs`; parser/evaluator cases included in the hosted Node suite. This is not a full compiler.
+- [x] Experimental `fix<18,9>` decimal reference arithmetic added — `src/trine/fixed-point.mjs`; exact text parsing, formatting, checked range and round-half-to-even tests added. Semantics remain a proposal pending ratification; not approved for financial use.
+- [x] Experimental TRIKA `@pub` / `@int` / `@sec` visibility checker added — `src/trika/visibility-checker.mjs` and `tests/trika-visibility-checker.test.mjs`; static metadata checking only, not identity or runtime authorization.
+- [x] Initial non-executable LLM TRINE/TRIKA proposal envelope, source digest binding and provenance schema added — `schemas/llm/trine-trika-proposal/0.1.0.schema.json` and `examples/llm/trine-trika-proposal-synthetic-0.1.0.json`; fixture fixes `execution_authorized=false` and host validation `not_run`.
+- [x] Extend GHC/Cabal CI to test TRINE arithmetic and SETA-VH virtual resource accounting; workflow definition updated, exact run pending.
+- [ ] TRINE/SETA-VH Haskell reference build/test evidence; no Haskell pass claimed until the latest workflow completes successfully.
+- [x] Add experimental TRINE BigInt arithmetic reference and executable tests for canonical literals, TAM range/overflow, K3 operators and signed division — `src/trine/proposed-reference.mjs` and `tests/trine-trika-conformance.test.mjs` (not a compiler or full TAM runtime).
+- [x] Add experimental TRIKA static effect-graph checker and negative tests for transitive effects, purity, missing capabilities, unknown effects/callees and malformed declarations — `src/trika/effect-checker.mjs` and `tests/trika-effect-checker.test.mjs` (not a parser, type checker or sandbox).
+- [x] Specify TRIKA-to-Agence host capability bridge and fail-closed integration boundary — `specs/trika/TRIKA-003-HOST-CAPABILITY-BRIDGE.md`; live side-effect gate remains open.
+- [ ] Add API compatibility, queue transition, cancellation and security negative tests.
+- [x] Hosted aggregate validation (`npm run validate:all`) passed on Sprint 018 code/test commit `3aed280796bfd564ab209ef3337f4f70dd418502`, run #200: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49441305805; later changes to the execution log are documentation-only.
+- [ ] Run additional focused tests after formal ATLAS/SF-001 schemas and runtime conformance implementations are added.
+- [ ] Complete independent architecture/security review and resolve open design decisions without assuming vendor, identity issuer, database or deployment choices.

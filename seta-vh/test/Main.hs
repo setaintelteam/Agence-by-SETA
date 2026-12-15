@@ -90,8 +90,51 @@ main = do
     (isLeft (reserveAllocation namespaceA "APPROVER-A" 114 (RequestId "REQ-LARGE") largeApproved))
 
   let negativeRequest = request { requestedResources = ResourceVector (-1) 0 0 0 0 0 }
-  assertTrue "negative resources are rejected"
+  assertTrue "negative vCPU resources are rejected"
     (isLeft (submitRequest namespaceA "MEMBER-A" 115 negativeRequest emptyLedger))
+  let negativeGpuRequest = request { requestedResources = ResourceVector 0 0 (-1) 0 0 0 }
+  assertTrue "negative vGPU resources are rejected"
+    (isLeft (submitRequest namespaceA "MEMBER-A" 116 negativeGpuRequest emptyLedger))
+  let negativeVramRequest = request { requestedResources = ResourceVector 0 0 0 (-1) 0 0 }
+  assertTrue "negative vRAM resources are rejected"
+    (isLeft (submitRequest namespaceA "MEMBER-A" 117 negativeVramRequest emptyLedger))
+
+  gpuLedger <- rightOrFail (newLedger capacity)
+  let gpuRequest = request
+        { requestId = RequestId "REQ-GPU-OVER"
+        , idempotencyKey = "IDEMP-GPU-OVER"
+        , requestedResources = ResourceVector 0 0 3 0 0 0
+        }
+  gpuSubmitted <- rightOrFail (submitRequest namespaceA "MEMBER-A" 118 gpuRequest gpuLedger)
+  gpuApproved <- rightOrFail (approveRequest namespaceA "APPROVER-A" 119 (RequestId "REQ-GPU-OVER") gpuSubmitted)
+  assertTrue "vGPU count above virtual capacity is rejected"
+    (isLeft (reserveAllocation namespaceA "APPROVER-A" 120 (RequestId "REQ-GPU-OVER") gpuApproved))
+
+  vramLedger <- rightOrFail (newLedger capacity)
+  let vramRequest = request
+        { requestId = RequestId "REQ-VRAM-OVER"
+        , idempotencyKey = "IDEMP-VRAM-OVER"
+        , requestedResources = ResourceVector 0 0 0 8193 0 0
+        }
+  vramSubmitted <- rightOrFail (submitRequest namespaceA "MEMBER-A" 121 vramRequest vramLedger)
+  vramApproved <- rightOrFail (approveRequest namespaceA "APPROVER-A" 122 (RequestId "REQ-VRAM-OVER") vramSubmitted)
+  assertTrue "vRAM above virtual capacity is rejected"
+    (isLeft (reserveAllocation namespaceA "APPROVER-A" 123 (RequestId "REQ-VRAM-OVER") vramApproved))
+
+  exactGpuLedger <- rightOrFail (newLedger capacity)
+  let exactGpuRequest = request
+        { requestId = RequestId "REQ-GPU-EXACT"
+        , idempotencyKey = "IDEMP-GPU-EXACT"
+        , requestedResources = ResourceVector 0 0 2 8192 0 0
+        }
+  exactGpuSubmitted <- rightOrFail (submitRequest namespaceA "MEMBER-A" 124 exactGpuRequest exactGpuLedger)
+  exactGpuApproved <- rightOrFail (approveRequest namespaceA "APPROVER-A" 125 (RequestId "REQ-GPU-EXACT") exactGpuSubmitted)
+  exactGpuReserved <- rightOrFail (reserveAllocation namespaceA "APPROVER-A" 126 (RequestId "REQ-GPU-EXACT") exactGpuApproved)
+  assertEqual "exact vGPU and vRAM capacity can be reserved"
+    (ResourceVector 0 0 2 8192 0 0) (committedCapacity exactGpuReserved)
+  (exactGpuReleased, _) <- rightOrFail (releaseAllocation namespaceA "SYSTEM" 127 (RequestId "REQ-GPU-EXACT") exactGpuReserved)
+  assertEqual "vGPU and vRAM capacity is fully restored after release"
+    zeroResources (committedCapacity exactGpuReleased)
 
   putStrLn "SETA-VH-001 acceptance tests passed."
 
