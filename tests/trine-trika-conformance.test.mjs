@@ -8,6 +8,11 @@ import {
   k3And, k3Or, k3Not, divideInteger
 } from "../src/trine/proposed-reference.mjs";
 import { evaluateTrineSource, parseTrineExpression } from "../src/trine/expression-parser.mjs";
+import {
+  FIX_SCALE, FIX_MAX_COEFFICIENT, FIX_MIN_COEFFICIENT,
+  parseFix18_9, formatFix18_9, addFix18_9, subtractFix18_9,
+  multiplyFix18_9, divideFix18_9, compareFix18_9
+} from "../src/trine/fixed-point.mjs";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const fixture = readJson("../examples/trine-trika/conformance-vectors-1.0.0.json");
@@ -158,4 +163,51 @@ test("experimental TRINE expression parser rejects malformed and trailing input"
   assert.throws(() => parseTrineExpression('bt"+" bt"-"'), /expected eof/);
   assert.throws(() => parseTrineExpression('bt"x"'), /invalid balanced-ternary/);
   assert.throws(() => evaluateTrineSource('bt"+" / bt"0"'), /division by zero/);
+});
+
+test("experimental fix<18,9> parses and formats exact decimal text", () => {
+  assert.equal(FIX_SCALE, 1000000000n);
+  assert.equal(parseFix18_9("0"), 0n);
+  assert.equal(parseFix18_9("12.34"), 12340000000n);
+  assert.equal(parseFix18_9("-999999999.999999999"), FIX_MIN_COEFFICIENT);
+  assert.equal(parseFix18_9("999999999.999999999"), FIX_MAX_COEFFICIENT);
+  assert.equal(formatFix18_9(parseFix18_9("-0.000000001")), "-0.000000001");
+  assert.equal(formatFix18_9(parseFix18_9("-0")), "0.000000000");
+  assert.throws(() => parseFix18_9("01.2"), /invalid/);
+  assert.throws(() => parseFix18_9("1.0000000001"), /invalid/);
+  assert.throws(() => parseFix18_9("1e3"), /invalid/);
+  assert.throws(() => parseFix18_9("1000000000"), /overflow/);
+});
+
+test("experimental fix<18,9> addition, subtraction and comparison are exact", () => {
+  const one = parseFix18_9("1");
+  const half = parseFix18_9("0.5");
+  assert.equal(formatFix18_9(addFix18_9(one, half)), "1.500000000");
+  assert.equal(formatFix18_9(subtractFix18_9(one, half)), "0.500000000");
+  assert.equal(compareFix18_9(one, half), 1);
+  assert.equal(compareFix18_9(one, one), 0);
+  assert.equal(compareFix18_9(half, one), -1);
+});
+
+test("experimental fix<18,9> multiplication uses round-half-to-even", () => {
+  const half = parseFix18_9("0.5");
+  const tinyOne = parseFix18_9("0.000000001");
+  const tinyThree = parseFix18_9("0.000000003");
+  assert.equal(formatFix18_9(multiplyFix18_9(parseFix18_9("1.5"), parseFix18_9("1.5"))), "2.250000000");
+  assert.equal(formatFix18_9(multiplyFix18_9(tinyOne, half)), "0.000000000");
+  assert.equal(formatFix18_9(multiplyFix18_9(tinyThree, half)), "0.000000002");
+  assert.equal(formatFix18_9(multiplyFix18_9(parseFix18_9("-0.000000003"), half)), "-0.000000002");
+});
+
+test("experimental fix<18,9> division uses round-half-to-even and traps zero", () => {
+  assert.equal(formatFix18_9(divideFix18_9(parseFix18_9("1"), parseFix18_9("6"))), "0.166666667");
+  assert.equal(formatFix18_9(divideFix18_9(parseFix18_9("0.000000001"), parseFix18_9("2"))), "0.000000000");
+  assert.equal(formatFix18_9(divideFix18_9(parseFix18_9("-0.000000003"), parseFix18_9("2"))), "-0.000000002");
+  assert.throws(() => divideFix18_9(parseFix18_9("1"), 0n), /division by zero/);
+});
+
+test("experimental fix<18,9> operations trap coefficient overflow", () => {
+  assert.throws(() => addFix18_9(FIX_MAX_COEFFICIENT, 1n), /overflow/);
+  assert.throws(() => subtractFix18_9(FIX_MIN_COEFFICIENT, 1n), /overflow/);
+  assert.throws(() => multiplyFix18_9(FIX_MAX_COEFFICIENT, parseFix18_9("2")), /overflow/);
 });
