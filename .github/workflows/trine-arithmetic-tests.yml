@@ -1,0 +1,38 @@
+name: TRINE Arithmetic Reference Tests
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "trine/**"
+      - "specs/trine/**"
+      - ".github/workflows/trine-arithmetic-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "trine/**"
+      - "specs/trine/**"
+      - ".github/workflows/trine-arithmetic-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trine-reference:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: trine
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up GHC and Cabal
+        uses: haskell-actions/setup@v2
+        with:
+          ghc-version: "9.6"
+          cabal-version: "3.10"
+      - name: Resolve package dependencies
+        run: cabal update
+      - name: Build and run TRINE arithmetic reference tests
+        run: cabal test all --test-show-details=direct
