@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "seta-partners-001",
+  "partners": [
+    {
+      "partner_id": "sep-example-public-university",
+      "organization_name": "Synthetic Example Public University",
+      "organization_type": "UNIVERSITY",
+      "official_url": "https://example.edu/",
+      "location": "Illustrative only; no real organization or location asserted",
+      "capabilities": ["Illustrative public research programme information"],
+      "research_domains": ["Research operations", "Data science"],
+      "partnership_needs": ["Potential independent methods review"],
+      "relationship_status": "IDENTIFIED",
+      "contact_permission": "PUBLIC_ORGANIZATIONAL_CHANNEL_ONLY",
+      "source_records": [
+        {
+          "source_type": "USER_SUPPLIED",
+          "url": "https://example.edu/",
+          "observed_at": "2026-12-14T00:00:00Z",
+          "summary": "Synthetic fixture used only to exercise the schema; not a real partner lead.",
+          "permission_or_consent_note": "No individual contact data is stored and no outreach is authorized."
+        }
+      ],
+      "owner": "SETA research operations",
+      "next_action": "Replace only after verifying a real organization and its official public information.",
+      "limitations": ["Synthetic example; not an endorsement, relationship, or outreach permission."]
+    }
+  ]
+}
