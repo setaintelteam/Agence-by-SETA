@@ -1,0 +1,71 @@
+# Sprint 018 — Execution Log
+
+**Status:** IN PROGRESS — first documentation/contract block committed  
+**Programme ceiling:** 40 planned hours; elapsed hours not measured  
+**Execution posture:** repository-only, TEST_ONLY, no new spending  
+**Branch:** `sprint-018/platform-contracts-and-checklist`
+
+## Baseline inspection
+
+- Confirmed repository default branch is `main` and write permissions are available.
+- Inspected current branch list, recent commits, open issues and open pull requests before creating this sprint branch.
+- Confirmed Sprint 017 PR #42 is still draft and unmerged. Sprint 018 branches from `main` and does not silently depend on that unmerged branch.
+- Read the current documentation completion checklist, Console API/security docs, Agence threat model, provider adapter contract, architecture decision register, TRINE/TRIKA baselines, SF-001 persistence qualification plan, and Sprint 013 plan/log.
+- Confirmed local Console is a loopback-only, in-memory TEST_ONLY development slice; no production identity, durable storage, dispatch or remote administration.
+- Confirmed no SF-001 durable backend has been selected or qualified; TRINE/TRIKA compiler/parser conformance remains unverified; ATLAS/vGPU is a virtual resource design, not physical GPU provisioning.
+- Preserved the genuine npm lockfile / clean `npm ci` blocker. No dependency metadata was fabricated and no CI install behavior was changed.
+
+## Work block 1 — cross-system contract expansion
+
+### Files added
+- `docs/operations/SPRINT-018-PLAN.md`
+- `docs/architecture/AGENCE-API-ERROR-COMPATIBILITY-001.md`
+- `docs/architecture/AGENCE-QUEUE-RETRY-CANCELLATION-001.md`
+- `docs/governance/SECURITY-OPERATIONS-AND-INCIDENT-RESPONSE-001.md`
+- `specs/atlas/ATLAS-RESOURCE-ENVELOPE-001.md`
+- `specs/sf-001/SF-001-SYNTHETIC-QUALIFICATION-PROTOCOL-001.md`
+- `specs/trine/TRINE-TRIKA-CONFORMANCE-PLAN-001.md`
+- `examples/sf-001/synthetic-qualification-smoke-1.0.0.json`
+- `examples/trine-trika/conformance-vectors-1.0.0.json`
+
+### Documentation updates
+- Indexed Sprint 018 and all new architecture/specification/fixture documents in `docs/README.md`.
+- Added Sprint 018 plan/log links to the repository `README.md`.
+- Updated the documentation checklist only for artifacts now present, with explicit notes that runtime, tests, backend qualification and physical hardware verification remain open.
+
+### Checklist advancement recorded
+- API surface and stable error-response specification.
+- Initial contract versioning, compatibility, deprecation and migration policy.
+- Queue/retry/timeout/cancellation/concurrency/idempotency architecture.
+- Incident response phases, severity model and readiness checklist.
+- Explicit virtual resource / synthetic fixture / verified backend and hardware boundaries.
+- Initial TRINE/TRIKA conformance vectors and negative-case plan.
+
+These are documentation/contract items, not production capability completions.
+
+## Verification state
+
+- No local project test suite was run in this work block.
+- No GitHub Actions result is claimed yet for the new Sprint 018 files.
+- JSON fixtures were authored as text; automated schema validation has not yet been added or executed for them.
+- No source runtime, API route, queue, scheduler, database, compiler, identity provider, hardware resource or integration was changed.
+- No Make scenarios were inspected or modified in this block.
+- No new spending, deployment, external write, credential, or personal data was used.
+
+## Planned next blocks
+
+1. Add schemas and validators for ATLAS resource envelopes and SF-001 qualification fixtures.
+2. Add executable queue transition/idempotency/cancellation negative tests against existing local code where boundaries are genuinely supported.
+3. Add API compatibility and error-envelope fixtures; do not implement production identity or routes.
+4. Convert TRINE/TRIKA vectors into runnable reference tests only after the semantics and current Haskell package are inspected; record GHC/Cabal availability accurately.
+5. Run supported focused/aggregate validation and capture exact hosted workflow evidence.
+6. Perform security and architecture review; update checklist only where evidence warrants closure.
+
+## Blockers and boundaries
+
+- npm registry/DNS limitation still blocks genuine lockfile generation and clean `npm ci`; keep issue #36 open.
+- SF-001 backend selection and durability qualification remain open.
+- Console production identity, tenant authorization, audit, and dispatch remain open.
+- ATLAS schema/runtime and physical hardware evidence remain open.
+- TRINE/TRIKA normative decisions, compiler/parser, and executable conformance remain open.
+- No cumulative hours are claimed; programme time is not instrumented. The 40-hour figure is a maximum planned budget, not elapsed work.
