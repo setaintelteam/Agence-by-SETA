@@ -446,3 +446,16 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Mission access negative tests and validation command added — `tests/authorization/mission-access-evaluator.test.mjs`, `npm run validate:mission-access`.
 - [x] Registry/authorization workflow configured to run arithmetic benchmark and mission-access validators.
 - [x] Hosted arithmetic benchmark and mission-access validators passed in GitHub Actions; full Node test suite also passed (runs 49449397594 and 49449397428).
+
+
+## Sprint 020 — Hugging Face model discovery and evaluation intake
+
+- [x] Hugging Face official model-list API mapped to the existing catalog contract; metadata and inference pricing are explicitly separate.
+- [x] Fixed-origin, bounded, read-only discovery adapter committed — `src/providers/huggingface/hub-discovery.mjs`.
+- [x] Normalized Hub metadata added to Model Catalog 1.0.0 schema.
+- [x] Discovery result schema and synthetic fixture committed — `schemas/huggingface-discovery-result/`, `examples/huggingface-discovery/`.
+- [x] Offline pagination, deduplication, normalization and HTTP failure tests added — `tests/providers/huggingface-hub-discovery.test.mjs`.
+- [x] Explicit CLI and validator commands added — `npm run discover:huggingface`, `npm run validate:huggingface-discovery`.
+- [ ] Hosted CI passes on the final Sprint 020 branch head.
+- [ ] Live public metadata discovery result archived; no live query is claimed by this code commit.
+- [ ] Model-card intake, skill-candidate review, provider pricing intake and real candidate-response evaluation remain open.
