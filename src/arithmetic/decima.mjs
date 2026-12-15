@@ -9,10 +9,20 @@ function pow10(scale) {
   return 10n ** BigInt(scale);
 }
 
+function pow10Wide(scale) {
+  if (!Number.isInteger(scale) || scale < 0 || scale > MAX_SCALE * 2) {
+    throw new RangeError("DECIMA intermediate scale exceeds the bounded division budget");
+  }
+  return 10n ** BigInt(scale);
+}
+
 function assertDecimal(value) {
   if (!value || typeof value !== "object" || typeof value.coefficient !== "bigint" ||
-      !Number.isInteger(value.scale) || value.scale < 0 || value.scale > MAX_SCALE) {
+      !Number.isInteger(value.scale)) {
     throw new TypeError("DECIMA value must be { coefficient: bigint, scale: integer 0..18 }");
+  }
+  if (value.scale < 0 || value.scale > MAX_SCALE) {
+    throw new RangeError("DECIMA scale must be from 0 to 18");
   }
   if (value.coefficient.toString().replace("-", "").length > MAX_DIGITS) {
     throw new RangeError("DECIMA coefficient exceeds the input digit budget");
@@ -113,7 +123,7 @@ export function divideDecimal(left, right, { scale, rounding = "half_even" } = {
   }
   if (right.coefficient === 0n) throw new RangeError("DECIMA division by zero");
   const exponent = right.scale + scale - left.scale;
-  const numerator = exponent >= 0 ? left.coefficient * pow10(exponent) : left.coefficient;
+  const numerator = exponent >= 0 ? left.coefficient * pow10Wide(exponent) : left.coefficient;
   const denominator = exponent >= 0 ? right.coefficient : right.coefficient * pow10(-exponent);
   return decimal(roundedQuotient(numerator, denominator, rounding), scale);
 }
