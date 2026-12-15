@@ -25,6 +25,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 005 plan](operations/SPRINT-005-PLAN.md)
 
 ## Architecture
+- [Sprint 020 plan — provider errors, retry safety and version compatibility](operations/SPRINT-020-PLAN.md)
+- [Provider normalized-error schema 1.0.0](../schemas/provider-adapter/normalized-error/1.0.0.schema.json), [synthetic fixture](../examples/provider-adapter/normalized-error-rate-limited.synthetic-1.0.0.json), and [resilience implementation](../src/provider-adapter/resilience.mjs); validate with npm run validate:provider-adapter-resilience.
 - [Provider Adapter Conformance 001](architecture/PROVIDER-ADAPTER-CONFORMANCE-001.md)
 - [Sprint 019 plan](operations/SPRINT-019-PLAN.md) and [execution log](operations/SPRINT-019-EXECUTION-LOG.md)
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
