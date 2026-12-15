@@ -39,6 +39,7 @@
 - GitHub Actions exposed a pre-existing syntax error in the funding-opportunity test: a block had literal escaped newline sequences. The test block was repaired on this branch as a CI prerequisite.
 - The first Sprint 019 run also exposed an async assertion mistake in the new duplicate-suite test; this was corrected to await the rejected promise.
 - The registry/authorization workflow now explicitly runs both new validators before the repository test suite.
+- Ajv strict mode caught a missing explicit array type in conditional schema branches; the schema was corrected to declare the input type.
 - A new hosted CI run is expected for the corrected branch head. The earlier runs failed before this repair; no pass is claimed until the corrected head succeeds.
 
 ## Mission access policy implementation
