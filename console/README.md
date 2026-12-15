@@ -1,4 +1,4 @@
-# console.seta — Control Plane Foundation 001
+# console.seta — Local Operator Console Beta 001
 
 **Maturity:** L4 for the local development API and automated tests; production control plane remains L1–L2.
 **Purpose:** Provide one governed administrative interface for discovering SETA services, inspecting their declared maturity, and accepting validated test-only task envelopes.
@@ -30,6 +30,7 @@ The local server binds to 127.0.0.1. Its in-memory task records disappear when t
 
 Requires Node.js 20 or later. From the repository root, run `npm ci` for a clean install from the committed lockfile.
 
+    npm ci
     npm test
     npm run smoke:console
     npm run console:dev
