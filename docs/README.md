@@ -9,6 +9,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Model Evaluation and Arithmetic Benchmarks 001](architecture/MODEL-EVALUATION-AND-ARITHMETIC-BENCHMARKS-001.md)
 - [Arithmetic benchmark suite schema](../schemas/arithmetic-benchmark-suite/1.0.0.schema.json), [synthetic fixture](../examples/arithmetic-benchmarks/core-integer-balanced-ternary-1.0.0.json), [runner](../src/arithmetic/benchmark-runner.mjs), and [tests](../tests/arithmetic/benchmark-runner.test.mjs); run npm run validate:arithmetic-benchmarks.
 - [Mission-Based Capability Access 001](governance/MISSION-BASED-CAPABILITY-ACCESS-001.md)
+- [Mission access request schema](../schemas/mission-access-request/1.0.0.schema.json), [synthetic fixture](../examples/mission-access/approved-synthetic-request-1.0.0.json), [fail-closed evaluator](../src/authorization/mission-access-evaluator.mjs), and [tests](../tests/authorization/mission-access-evaluator.test.mjs); run npm run validate:mission-access.
 - [Sprint 018 plan — SAIP-001 foundation](operations/SPRINT-018-PLAN.md)
 - [Sprint 018 execution log](operations/SPRINT-018-EXECUTION-LOG.md)
 - [Sprint 014 plan — evidence-backed task lifecycle and reproducible engineering](operations/SPRINT-014-PLAN.md)
