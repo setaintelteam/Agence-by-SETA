@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "SETA-ISH-ENGINE-REGISTRY-001",
+  "edition": "AGENCE by SETA — iSH",
+  "branding": {
+    "primary": "AGENCE by SETA",
+    "institution": "SREEK FORCES",
+    "ascii_banner": true
+  },
+  "operating_principles": {
+    "offline_first": true,
+    "default_mode": "read_only",
+    "remote_execution_requires_authorization": true,
+    "secrets_in_repository": false,
+    "simulation_is_not_hardware": true
+  },
+  "engines": [
+    {"id":"AGENCE-CORE","name":"Agence Intelligence and Agent Orchestration","role":"task intake, planning, routing, evidence and audit","integration":"repository source and versioned task contracts","status":"partially_implemented"},
+    {"id":"LLM-REGISTRY","name":"Language Model Provider Registry","role":"catalogue of hosted and on-device model adapters","integration":"provider adapter contract","status":"catalogue_and_contracts_only"},
+    {"id":"SKILL-WISDOM","name":"Skills, Wisdom and Knowledge Engines","role":"retrieval, skill metadata, curricula and knowledge workflows","integration":"Book OS and skills registry","status":"partially_implemented"},
+    {"id":"BOOK-OS","name":"Agence Book OS","role":"books, manifests, arithmetic worksheets, retrieval and provenance","integration":"local read-only registry and arithmetic runtime","status":"local_read_only_slice_implemented"},
+    {"id":"ATLAS","name":"ATLAS","role":"simulation, repository coordination and virtual resource models","integration":"versioned architecture and simulation specifications","status":"specification_and_simulation_components"},
+    {"id":"SETA-CONSOLE","name":"SETA Console","role":"local API and future unified control surface","integration":"console source and API contracts","status":"local_development_slice"},
+    {"id":"SETA-ARITHMETIC","name":"SETA Arithmetic Registry","role":"deterministic arithmetic, balanced ternary, worksheets and replay","integration":"TRINE, TRIKA, arithmetic books and reference engines","status":"reference_components_implemented"},
+    {"id":"SF-001","name":"SETA Arithmetic Ledger","role":"typed ledger and virtual storage contract","integration":"ledger specification and backend qualification plan","status":"specification_only_durable_storage_unverified"},
+    {"id":"SREEK-OS","name":"SREEK OS","role":"session, identity and device integration architecture","integration":"test-mode and virtual allocation specifications","status":"specification_and_test_components"},
+    {"id":"VITALISTICS","name":"Health and Longevity / Vitalistics knowledge domain","role":"living-systems knowledge and evidence-indexed research","integration":"Book OS knowledge packages","status":"documentation_baseline"}
+  ],
+  "provider_policy": {
+    "provider_connections_are_opt_in": true,
+    "credentials_are_external_to_registry": true,
+    "model_output_is_untrusted_input": true,
+    "no_model_is_claimed_to_be_connected_by_listing": true
+  }
+}
