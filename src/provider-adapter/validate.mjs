@@ -122,7 +122,8 @@ export function classifyProviderAdapterReplay({ descriptor, idempotencyKey, prio
 }
 
 export function redactProviderAdapterDiagnostics(value, secrets) {
-  const needles = [...new Set((secrets ?? []).filter((secret) => typeof secret === "string" && secret.length > 0))];
+  const needles = [...new Set((secrets ?? []).filter((secret) => typeof secret === "string" && secret.length > 0))]
+    .sort((left, right) => right.length - left.length);
   if (typeof value === "string") {
     return needles.reduce((text, secret) => text.split(secret).join("[REDACTED]"), value);
   }
