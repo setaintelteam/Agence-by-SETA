@@ -1,5 +1,7 @@
 name: Registry, Authorization and Model Intelligence Tests
 
+# This workflow intentionally validates provider metadata, arithmetic submissions and skill provenance.
+
 on:
   push:
     branches: [main]
