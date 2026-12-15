@@ -146,3 +146,7 @@ Use L0–L6 maturity levels from the repository README and attach evidence to ev
 - [Model Catalog Fixture](../examples/model-catalog/huggingface-metadata-only.json)
 - [Skill Registry Fixture](../examples/skill-registry/sample-reader.json)
 - Validate with npm run validate:model-skill-catalog; included in npm run validate:all.
+
+## Clinical evaluation and review
+- [SETA Clinical Evaluation & Review Platform 001](architecture/CLINICAL-REVIEW-PLATFORM-001.md) — participant-first self-assessment, clinician review/sign-off, privacy, security, and integration requirements.
+- [Clinical platform module README](../clinical/README.md)
