@@ -41,6 +41,6 @@ jobs:
       - name: Run package manifest preflight
         run: node scripts/validate-package-manifest.mjs
       - name: Install pinned JSON Schema validator
-        run: npm install --no-save --no-package-lock ajv@8.17.1 ajv-formats@3.0.1
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Run aggregate validation
         run: npm run validate:all
