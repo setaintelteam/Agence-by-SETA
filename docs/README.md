@@ -3,6 +3,7 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [DECIMA Exact Decimal Arithmetic 001](architecture/DECIMA-EXACT-DECIMAL-ARITHMETIC-001.md), [reference engine](../src/arithmetic/decima.mjs) and [tests](../tests/arithmetic/decima.test.mjs); run npm run validate:decima.
 - [SETA Numeric Conversion Policy 001](architecture/SETA-NUMERIC-CONVERSION-POLICY-001.md) defines exact-only, conditional, approximation-only and unsupported domain pairs.
 - [TRIKA K3 Logic Semantics 001](architecture/TRIKA-K3-LOGIC-SEMANTICS-001.md), [reference evaluator](../src/logic/trika-k3.mjs) and [exhaustive tests](../tests/logic/trika-k3.test.mjs); run npm run validate:trika-k3.\n- [SETA Mathematical Intermediate Representation request schema](../schemas/math-operation-request/1.0.0.schema.json), [synthetic request](../examples/math-operation-request/add-large-integer-synthetic-1.0.0.json), [validator](../src/arithmetic/math-operation-envelope.mjs) and [tests](../tests/arithmetic/math-operation-envelope.test.mjs); run npm run validate:math-operation-envelope.\n- [SETA Mathematical Language Family 001](architecture/SETA-MATHEMATICAL-LANGUAGE-FAMILY-001.md)
 - [SETA Arithmetic Systems Catalog 001](architecture/SETA-ARITHMETIC-SYSTEMS-CATALOG-001.md)
