@@ -9,6 +9,29 @@ const ajv = new Ajv2020({ allErrors: true, strict: true });
 addFormats(ajv);
 const validateSchema = ajv.compile(schema);
 const EXACT_DOMAINS = new Set(["integer", "balanced_ternary", "rational", "decimal", "fixed_point", "modular"]);
+const CONVERSION_POLICY = new Map([
+  ["integer->balanced_ternary", "exact_only"],
+  ["balanced_ternary->integer", "exact_only"],
+  ["integer->rational", "exact_only"],
+  ["decimal->rational", "exact_only"],
+  ["integer->decimal", "exact_only"],
+  ["rational->decimal", "conditional"],
+  ["rational->integer", "conditional"],
+  ["decimal->integer", "conditional"],
+  ["integer->fixed_point", "conditional"],
+  ["decimal->fixed_point", "conditional"],
+  ["fixed_point->decimal", "conditional"],
+  ["integer->floating_point", "approximation_only"],
+  ["balanced_ternary->floating_point", "approximation_only"],
+  ["rational->floating_point", "approximation_only"],
+  ["decimal->floating_point", "approximation_only"],
+  ["fixed_point->floating_point", "approximation_only"],
+  ["floating_point->integer", "approximation_only"],
+  ["floating_point->balanced_ternary", "approximation_only"],
+  ["floating_point->rational", "approximation_only"],
+  ["floating_point->decimal", "approximation_only"],
+  ["floating_point->fixed_point", "approximation_only"]
+]);
 
 export function validateMathOperationRequest(value) {
   const errors = [];
@@ -28,9 +51,18 @@ export function validateMathOperationRequest(value) {
       errors.push(`operand_${index}_requires_explicit_domain_conversion`);
       continue;
     }
-    const approximate = !EXACT_DOMAINS.has(operand.domain) || !EXACT_DOMAINS.has(value.numeric_domain);
-    if (approximate && conversion.mode !== "explicit_approximation") errors.push(`operand_${index}_approximation_requires_explicit_approval`);
-    if (!approximate && conversion.mode !== "explicit_exact") errors.push(`operand_${index}_exact_conversion_mode_invalid`);
+    const pair = `${operand.domain}->${value.numeric_domain}`;
+    const policy = CONVERSION_POLICY.get(pair);
+    if (!policy) {
+      errors.push(`operand_${index}_conversion_pair_not_supported`);
+      continue;
+    }
+    if (policy === "exact_only" && conversion.mode !== "explicit_exact") {
+      errors.push(`operand_${index}_requires_exact_conversion`);
+    }
+    if (policy === "approximation_only" && conversion.mode !== "explicit_approximation") {
+      errors.push(`operand_${index}_requires_explicit_approximation`);
+    }
   }
   if (value.verification?.required === true && value.verification.level === "none") errors.push("required_verification_cannot_be_none");
   if (value.budget && value.budget.max_steps > 1000000) errors.push("step_budget_exceeds_hard_limit");
