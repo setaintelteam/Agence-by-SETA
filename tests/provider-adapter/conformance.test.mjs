@@ -134,3 +134,22 @@ test("not-found reference result must not carry records", () => {
   const invalid = { ...outputFixture, records: [{ source_identifier: "X", source_url: "https://example.org/x", retrieved_at: "2026-12-14T20:00:00Z", license: "synthetic", content_hash_sha256: "a".repeat(64) }] };
   assert.equal(validateReferenceLookupOutput(invalid).valid, false);
 });
+
+test("idempotency-enabled adapters require an explicit disposition in results", () => {
+  const strictDescriptor = { ...descriptor, idempotency: { required: true, scope: "task" } };
+  const invalid = { ...result, idempotency_disposition: "not_applicable" };
+  assert.ok(validateProviderAdapterResult({ descriptor: strictDescriptor, invocation, result: invalid }).errors.some(e => e.code === "IDEMPOTENCY_DISPOSITION_REQUIRED"));
+});
+
+test("unknown outcomes require unknown idempotency disposition", () => {
+  const strictDescriptor = { ...descriptor, idempotency: { required: true, scope: "task" } };
+  const invalid = { ...result, outcome: "outcome_unknown", retryable: false, idempotency_disposition: "new" };
+  assert.ok(validateProviderAdapterResult({ descriptor: strictDescriptor, invocation, result: invalid }).errors.some(e => e.code === "UNKNOWN_OUTCOME_REQUIRES_UNKNOWN_IDEMPOTENCY_STATE"));
+});
+
+test("invalid prior outcomes fail closed", () => {
+  assert.deepEqual(classifyProviderAdapterReplay({
+    descriptor: { ...descriptor, idempotency: { required: true, scope: "task" } },
+    idempotencyKey: "same-key", priorIdempotencyKey: "same-key", priorOutcome: "maybe"
+  }), { action: "reject", reason: "prior_outcome_invalid" });
+});
