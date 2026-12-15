@@ -45,6 +45,12 @@ on:
       - "examples/model-skill-candidates/**"
       - "scripts/validate-model-skill-candidates.mjs"
       - "tests/providers/model-skill-candidate.test.mjs"
+      - "schemas/training-data-eligibility/**"
+      - "examples/training-data-eligibility/**"
+      - "src/training/**"
+      - "tests/training/**"
+      - "scripts/validate-training-data-eligibility.mjs"
+      - "docs/governance/TRAINING-DATA-RIGHTS-AND-CONTAMINATION-001.md"
       - "schemas/operation-registry/**"
       - "examples/operation-registry/**"
       - "scripts/validate-operation-registry-schema.mjs"
@@ -87,5 +93,7 @@ jobs:
         run: npm run validate:huggingface-model-card-artifact
       - name: Validate model skill candidate quarantine and reuse gates
         run: npm run validate:model-skill-candidates
+      - name: Validate training data rights and contamination gates
+        run: npm run validate:training-data-eligibility
       - name: Run unit and policy tests
         run: npm test
