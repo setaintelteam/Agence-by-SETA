@@ -21,6 +21,12 @@ Teach balanced ternary from its mathematical foundations through practical repre
 9. Performance Measurement and Fair Comparisons — planned.
 10. Applications, Limitations and Open Questions — planned.
 
+## Verification assets
+
+- [Machine-readable reference vectors and test instructions](../../examples/balanced-ternary/README.md).
+- [Exact BigInt reference implementation](../../src/arithmetic/balanced-ternary.mjs).
+- [Exhaustive conformance tests](../../tests/balanced-ternary.test.mjs).
+
 ## Operating principles
 
 - State the digit alphabet and its numeric mapping explicitly.
