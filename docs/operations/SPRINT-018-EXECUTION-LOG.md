@@ -137,3 +137,16 @@ These are documentation/contract items, not production capability completions.
 - This is an executable arithmetic reference and not a TRINE parser, type checker, compiler, instruction decoder or production TAM runtime. The semantics remain proposed pending review.
 - The independent Node test suite passed on commit `7e78c5f5c594541aa4177b9bfe5064781e16147b` before the module was added; CI for the module commit is pending.
 - Updated the docs index and master checklist to distinguish the new reference module from compiler/runtime completion.
+
+## Work block 5 — TRINE/TRIKA schema hardening and hosted regression
+
+- Added a strict Draft 2020-12 schema and validator for the shared TRINE/TRIKA vector fixture, plus tests for signed balanced-ternary encode/decode round trips, declared vectors, invalid trits, the exact 27-trit signed range, complete K3 tables and unverified-language status.
+- Added `npm run validate:trine-trika` to the aggregate validation command.
+- Initial CI runs exposed an Ajv `strictRequired` schema defect. The first attempted correction was insufficient; the observed failure was retained rather than hidden. The schema was then revised to define both expected-result properties within each `oneOf` branch and to prohibit the opposite property with a boolean-false schema. The latest strict-schema run succeeded.
+- On exact code/test commit `7e78c5f5c594541aa4177b9bfe5064781e16147b`, the following workflows completed SUCCESS:
+  - Task Envelope Tests #? / ID `49441755314`: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49441755314
+  - Registry and Authorization Tests / ID `49441755275`: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49441755275
+  - Agence Book-OS Validation / ID `49441755355`: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49441755355
+- The Book-OS run completed the aggregate `npm run validate:all` step successfully. The test and registry workflows also completed successfully.
+- TRINE Arithmetic Reference Tests / ID `49441755356` is still IN_PROGRESS on the same commit; GHC/Cabal setup is in progress. No compile/test pass is claimed until it completes.
+- No local project tests were run. The observed test evidence is hosted GitHub Actions only.
