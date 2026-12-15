@@ -369,12 +369,15 @@
       "name": "Modular and number-theory engine",
       "domain": "modular arithmetic",
       "purpose": "Compute residues, congruences, gcd and related number-theory operations.",
-      "status": "proposed",
+      "status": "implemented_unverified",
       "dependencies": [
-        "AR-INT"
+        "AR-INT",
+        "AR-CHECK"
       ],
       "precision_policy": "Exact integer semantics with explicit modulus constraints.",
-      "evidence": []
+      "evidence": [
+        "Sprint 021 MODULA modular arithmetic reference and regression tests; hosted validation pending"
+      ]
     },
     {
       "id": "AR-GEO",
