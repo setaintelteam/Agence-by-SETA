@@ -43,7 +43,7 @@ Turn the existing Hugging Face model catalog design into an executable, bounded 
 - [ ] Add skill-candidate schema separating observed behavior from inferred capability.
 - [ ] Add dataset/license compatibility review and contamination controls.
 - [x] Add provider offering/pricing observation schema for current free-promotion vs metered inference.
-- [ ] Add candidate-response import path into SAIP-001 benchmark runner.
+- [x] Add versioned candidate-response submission schema, synthetic fixture, semantic timestamp validation and evaluation CLI.
 - [ ] Run a real, bounded public metadata discovery and archive the dated result.
 - [x] Research and document a diverse initial Hugging Face mathematics/reasoning candidate shortlist with licensing and compute caveats.
 
