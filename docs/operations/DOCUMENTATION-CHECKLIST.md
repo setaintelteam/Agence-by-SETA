@@ -409,3 +409,19 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Add official notice snapshot/version history and reviewer sign-off.
 
 **Acceptance:** Sprint 017 remains implementation-committed but not fully validated until targeted tests and aggregate CI pass on the exact final code. Funding leads remain unverified; no submission is authorized.
+
+
+## Sprint 018 — Partner intelligence and research concept-note infrastructure
+
+- [x] Partner directory JSON Schema 1.0.0 created with organization-level sourcing, consent/contact permission, capability, relationship status, and evidence fields.
+- [x] Synthetic partner fixture created; no real organization or individual contact is represented.
+- [x] Research concept-note JSON Schema 1.0.0 created with bounded scope, data policy, ethics review, budget status, evidence requirements, and activation gates.
+- [x] Three initial proposed concepts recorded: Agence Research Operations, Vitalistics public-data methods, and space/Earth-observation open-data analytics.
+- [x] Semantic validator added for duplicate IDs, active-partner consent/evidence, unresolved partner references, regulated research review, and budget caps.
+- [x] Validation command added to aggregate validation; documentation index updated.
+- [ ] Run focused partner/concept validation and aggregate tests on a supported Node 20+ runtime.
+- [ ] Obtain hosted CI pass for the exact implementation commit.
+- [ ] Replace synthetic partner fixture only with independently verified organizations and source records; no personal contact data without permission.
+- [ ] Obtain independent domain review for each concept before approval or activation.
+
+**Acceptance:** partner and concept records are schema-valid and semantically conservative. No partner is represented as committed, no concept is represented as funded or active, and regulated research remains blocked pending applicable independent review and authorization.
