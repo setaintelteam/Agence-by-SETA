@@ -44,3 +44,5 @@ The changes are committed to this branch, but no hosted workflow result has been
 - Exact-head hosted CI verification for this block is pending; no test pass is claimed yet.
 
 - Hosted verification on deadline-aware implementation head `ad4c04b4b6ebe09508b8f37ab2691849fa602073`: Provider Adapter Resilience run 49448024269, Provider Adapter Conformance run 49448024178, Task Envelope Tests run 49448024205, and Registry and Authorization Tests run 49448024291 all completed successfully. This evidence applies to that exact head; the subsequent documentation evidence commit requires its own exact-head verification.
+
+- Final documentation head `b2c70f5a414c2573aabdc3b42382bc8a54912fd5` also passed all four hosted checks: Provider Adapter Resilience 49448092795, Provider Adapter Conformance 49448092839, Task Envelope Tests 49448092784, and Registry and Authorization Tests 49448092741.
