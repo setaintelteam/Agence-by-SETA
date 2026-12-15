@@ -3,6 +3,7 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [INTERVA Bounded Decimal Interval Arithmetic 001](architecture/INTERVA-BOUNDED-INTERVAL-ARITHMETIC-001.md), [reference engine](../src/arithmetic/interva.mjs) and [tests](../tests/arithmetic/interva.test.mjs); run npm run validate:interva.
 - [Sprint 021 plan](operations/SPRINT-021-PLAN.md) and [execution log](operations/SPRINT-021-EXECUTION-LOG.md)
 - [SETA Arithmetic Systems Catalog 001](architecture/SETA-ARITHMETIC-SYSTEMS-CATALOG-001.md)
 - [TRIKA K3 Logic Semantics 001](architecture/TRIKA-K3-LOGIC-SEMANTICS-001.md), [reference evaluator](../src/logic/trika-k3.mjs) and [exhaustive tests](../tests/logic/trika-k3.test.mjs); run npm run validate:trika-k3.
