@@ -339,3 +339,14 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Run tests and hosted CI for the exact implementation commit; record evidence.
 
 **Acceptance:** Sprint 013 remains planned until each implementation and test claim has exact source and verification evidence.
+
+## Sprint 017 — SF-MASTER acceptance reconciliation
+
+- [x] Registry summary now distinguishes raw ACCEPTED lifecycle statuses from verified accepted totals; invalid registry reconciliation yields accepted = 0.
+- [x] Duplicate acceptance receipt identifiers are rejected by registry invariants.
+- [x] Tests added for valid acceptance, invalid digest exclusion, and duplicate receipt ID exclusion.
+- [ ] Focused and aggregate hosted CI must pass on the exact Sprint 017 PR head before verification is complete.
+- [ ] Legacy task-ID inventory and semantic duplicate reconciliation remain open; issue/PR/commit/workflow/Make IDs remain evidence references, not canonical task IDs.
+- [ ] Receipt archive/index immutability and independently reviewable acceptance workflow remain open.
+
+See docs/operations/SPRINT-017-EXECUTION-LOG.md for commit SHAs, scope, verification state and blockers.
