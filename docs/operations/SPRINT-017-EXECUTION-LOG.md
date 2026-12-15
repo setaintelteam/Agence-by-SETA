@@ -31,10 +31,11 @@ The previous summarizeRegistry returned counts.ACCEPTED as the accepted total wi
 
 ### Verification
 - No local Node/npm project tests were run in this work block.
-- Hosted CI has not yet been observed for the final branch head; authored tests and successful file writes are not test passes.
-- Required focused command: npm run validate:sf-master-registry.
-- Required aggregate command: npm run validate:all.
-- Confirm exact tested commit and workflow results before closing this work block.
+- Hosted verification passed on the code-bearing PR head `0ae58c022684e8c8f4ff1b801096a63f67b8f27c` (latest code/test changes were committed at `19e30d64bbdbe16490cedc7f32fde6713032a6f9`; the tested commit includes those changes plus documentation updates).
+- Agence Book-OS Validation run #192, ID `49440135514`, passed on `19e30d64bbdbe16490cedc7f32fde6713032a6f9`; its `Run aggregate validation` step completed successfully.
+- Agence Book-OS Validation run #193, ID `49440148365`, passed on `0ae58c022684e8c8f4ff1b801096a63f67b8f27c`; its `Run aggregate validation` step completed successfully. The workflow command is `npm run validate:all`, which invokes the SF-MASTER validator and focused tests.
+- Run links: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49440135514 and https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49440148365.
+- These are hosted CI results, not local test executions. The subsequent branch commit `db46e81494ee1457097940162bab3d61dda91c27` changes only the execution log; no application code or tests changed after run #193.
 
 ### Remaining blockers and next work
 1. Obtain successful focused and aggregate hosted CI on the exact PR head.
@@ -54,3 +55,6 @@ No production services, Make scenarios, paid APIs, external writes, personal hea
 - Exact observed PR head at check time: `0ae58c022684e8c8f4ff1b801096a63f67b8f27c`.
 - GitHub Actions run #193 / ID `49440148365`: Agence Book-OS Validation; checkout, Node setup, package-manifest preflight and pinned AJV installation completed successfully. The aggregate validation step was still IN_PROGRESS when checked: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49440148365.
 - No pass is claimed until the run concludes successfully. The PR may advance if more documentation edits are made, so verify the final head again before acceptance.
+### Final evidence checkpoint
+- Run #192 and run #193 jobs were inspected; both completed with conclusion SUCCESS, including checkout, Node setup, package preflight, pinned AJV installation and aggregate validation.
+- The final PR branch head at this documentation update is `db46e81494ee1457097940162bab3d61dda91c27`; the only commit after the successful code-bearing validation run is this evidence-log update.
