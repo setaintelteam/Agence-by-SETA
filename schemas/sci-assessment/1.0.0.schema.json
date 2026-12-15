@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:sci-assessment:1.0.0",
+  "title": "SETA Central Intelligence Assessment Record 1.0.0",
+  "description": "Evidence-first assessment contract. Fixtures must be synthetic; real sensitive data is prohibited in public repository examples.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "institution",
+    "record_status",
+    "environment",
+    "domain",
+    "assessment_type",
+    "title",
+    "created_at",
+    "time_horizon",
+    "summary",
+    "confidence",
+    "sources",
+    "judgments",
+    "alternatives",
+    "limitations",
+    "review"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "record_id": { "type": "string", "pattern": "^sci-[a-z0-9][a-z0-9-]{2,63}$" },
+    "institution": { "const": "SETA Central Intelligence" },
+    "record_status": { "enum": ["SYNTHETIC_TEST", "DRAFT", "IN_REVIEW", "APPROVED_FOR_RELEASE", "RESTRICTED", "SUPERSEDED", "CORRECTED"] },
+    "environment": { "enum": ["EARTH", "DIGITAL", "BEYOND_EARTH", "CROSS_DOMAIN"] },
+    "domain": { "type": "string", "minLength": 2, "maxLength": 100 },
+    "assessment_type": { "enum": ["SITUATIONAL", "EARLY_WARNING", "FORECAST", "RESEARCH_NOTE", "SIMULATION", "LESSONS_LEARNED"] },
+    "title": { "type": "string", "minLength": 5, "maxLength": 240 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "time_horizon": { "type": "string", "minLength": 2, "maxLength": 120 },
+    "summary": { "type": "string", "minLength": 20, "maxLength": 5000 },
+    "confidence": { "enum": ["LOW", "MODERATE", "HIGH", "NOT_ASSESSED"] },
+    "probability": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_id", "source_class", "authorization_basis", "reference", "observed_at", "limitations"],
+        "properties": {
+          "source_id": { "type": "string", "pattern": "^src-[a-z0-9][a-z0-9-]{1,50}$" },
+          "source_class": { "enum": ["PUBLIC", "LICENSED", "CONSENTED", "PARTNER_AUTHORIZED", "OWNED_SYSTEM", "SYNTHETIC"] },
+          "authorization_basis": { "enum": ["PUBLIC_ACCESS", "LICENSE", "INFORMED_CONSENT", "WRITTEN_PARTNER_AUTHORIZATION", "SYSTEM_OWNERSHIP", "SYNTHETIC_FIXTURE"] },
+          "reference": { "type": "string", "minLength": 3, "maxLength": 1000 },
+          "observed_at": { "type": "string", "format": "date-time" },
+          "limitations": { "type": "array", "items": { "type": "string", "maxLength": 1000 } }
+        }
+      }
+    },
+    "judgments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["judgment_id", "statement", "evidence_refs", "confidence", "probability", "rationale"],
+        "properties": {
+          "judgment_id": { "type": "string", "pattern": "^j-[a-z0-9][a-z0-9-]{1,40}$" },
+          "statement": { "type": "string", "minLength": 10, "maxLength": 2000 },
+          "evidence_refs": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "confidence": { "enum": ["LOW", "MODERATE", "HIGH", "NOT_ASSESSED"] },
+          "probability": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+          "rationale": { "type": "string", "minLength": 10, "maxLength": 2000 }
+        }
+      }
+    },
+    "alternatives": { "type": "array", "items": { "type": "string", "minLength": 5, "maxLength": 1500 } },
+    "limitations": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 5, "maxLength": 1500 } },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["review_required", "review_status"],
+      "properties": {
+        "review_required": { "type": "boolean" },
+        "review_status": { "enum": ["NOT_REVIEWED", "PENDING", "APPROVED", "REJECTED", "NOT_REQUIRED"] },
+        "reviewer_role": { "type": "string", "maxLength": 160 }
+      }
+    }
+  }
+}
