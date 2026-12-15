@@ -1,0 +1,24 @@
+{
+  "event_version": "1.0.0",
+  "event_id": "EVT-TEST-000001",
+  "event_type": "task.validated",
+  "occurred_at": "2026-12-15T09:00:00Z",
+  "recorded_at": "2026-12-15T09:00:01Z",
+  "actor_type": "system",
+  "actor_ref": "agence.local.test",
+  "project_id": "SETA-PROJECT-TEST",
+  "task_id": "SETA-TASK-TEST-001",
+  "correlation_id": "CORR-TEST-000001",
+  "sequence": 1,
+  "aggregate_version": 1,
+  "policy_version": "1.0.0",
+  "event_payload": {
+    "status": "VALIDATED",
+    "execution_status": "NOT_DISPATCHED",
+    "mode": "test"
+  },
+  "evidence_refs": [
+    "urn:seta:test:evidence:001"
+  ],
+  "payload_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}
