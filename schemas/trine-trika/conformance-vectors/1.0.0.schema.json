@@ -52,20 +52,20 @@
         },
         "oneOf": [
           {
+            "properties": {
+              "expected_integer": {}
+            },
             "required": [
               "expected_integer"
-            ],
-            "properties": {
-              "expected": false
-            }
+            ]
           },
           {
+            "properties": {
+              "expected": {}
+            },
             "required": [
               "expected"
-            ],
-            "properties": {
-              "expected_integer": false
-            }
+            ]
           }
         ]
       }
