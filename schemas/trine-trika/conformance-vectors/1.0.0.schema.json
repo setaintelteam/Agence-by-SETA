@@ -41,7 +41,7 @@
           },
           "input": {
             "type": "string",
-            "pattern": "^[-0+]$|^[-0+]+$"
+            "minLength": 1
           },
           "expected_integer": {
             "type": "integer"
