@@ -11,6 +11,8 @@ const ajv = new Ajv2020({ allErrors: true, strict: true });
 addFormats(ajv);
 const validate = ajv.compile(schema);
 assert.equal(validate(fixture), true, JSON.stringify(validate.errors));
+assert.equal(fixture.offer_count, fixture.offers.length);
+assert.equal(fixture.model_count, new Set(fixture.offers.map((offer) => offer.model_id)).size);
 const fakeFetch = async () => ({
   ok: true, status: 200,
   text: async () => JSON.stringify({ data: [{
@@ -21,6 +23,7 @@ const fakeFetch = async () => ({
 });
 const snapshot = await fetchProviderOfferings({ fetchImpl: fakeFetch });
 assert.equal(snapshot.offer_count, 1);
+assert.equal(snapshot.model_count, 1);
 assert.equal(snapshot.offers[0].cost_class, "metered");
 assert.equal(validate(snapshot), true, JSON.stringify(validate.errors));
 const invalid = structuredClone(fixture);
