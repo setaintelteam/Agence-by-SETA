@@ -140,3 +140,14 @@ Use L0–L6 maturity levels from the repository README and attach evidence to ev
 - [Model Catalog Fixture](../examples/model-catalog/huggingface-metadata-only.json)
 - [Skill Registry Fixture](../examples/skill-registry/sample-reader.json)
 - Validate with npm run validate:model-skill-catalog; included in npm run validate:all.
+
+
+## Unified Vitalistics and longevity research
+- [Unified Vitalistics Longevity Research Architecture 001](architecture/UNIFIED-VITALISTICS-LONGEVITY-001.md)
+- [Mouse Digital Twin 001](architecture/MOUSE-DIGITAL-TWIN-001.md)
+- [Human Digital Twin 001](architecture/HUMAN-DIGITAL-TWIN-001.md)
+- [Vital Trial Simulation 001](architecture/VITAL-TRIAL-SIMULATION-001.md)
+- [Sprint 019 plan](operations/SPRINT-019-UNIFIED-VITALISTICS-001-PLAN.md)
+- [Sprint 019 execution log](operations/SPRINT-019-UNIFIED-VITALISTICS-001-EXECUTION-LOG.md)
+
+These documents are specifications, not implemented or validated biological simulators. Reuse the existing Vitalistics book and Research Simulation Workloads contract; do not duplicate their generic quantity, provenance or workload fields.
