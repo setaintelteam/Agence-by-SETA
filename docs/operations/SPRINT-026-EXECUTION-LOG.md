@@ -4,7 +4,7 @@
 **Branch:** `sprint-026/agence-integration-beta-finalization`  
 **Tracking:** [Issue #64](https://github.com/setaintelteam/Agence-by-SETA/issues/64)  
 **Parent SHA:** `e1f609ff217ef642e3bfd71d3145a8b47fd524ef`  
-**Status:** Kickoff complete; source inventory reviewed; architecture and contract documents added; exact-SHA validation pending. No Sprint 026 code validation is claimed yet.
+**Status:** Kickoff complete; source inventory reviewed; architecture and contract documents added; first exact-code-SHA clean-install and aggregate validation passed. No Sprint 026 code validation is claimed yet.
 
 ## Kickoff actions
 
@@ -12,9 +12,11 @@
 - Kept Sprint 025 PR #63 separate and unmerged.
 - Confirmed Sprint 025 exact-candidate CI evidence: Node.js 22 clean install, aggregate validation, Console smoke test, 186 passing tests, 0 failures (run #49502098892 on `6fcc1b5a`).
 - Inspected Console server, task graph engine, local checkpoint adapter, authorization evaluator, decision-record schema, identity trust model, SF master registry, Book OS architecture, and multi-agent operating model.
-- Added `docs/architecture/AGENCE-INTEGRATION-MAP-001.md`, `docs/architecture/SF-001-PERSISTENCE-ADAPTER-CONTRACT-001.md`, `docs/governance/AGENCE-AGENT-ORCHESTRATION-CONTRACT-001.md`, and `docs/governance/AGENCE-AUDIT-PROVENANCE-EVENT-CONTRACT-001.md`.
+- Added `docs/architecture/AGENCE-INTEGRATION-MAP-001.md`, `docs/architecture/SF-001-PERSISTENCE-ADAPTER-CONTRACT-001.md`, `docs/governance/AGENCE-AGENT-ORCHESTRATION-CONTRACT-001.md`, `docs/governance/AGENCE-AUDIT-PROVENANCE-EVENT-CONTRACT-001.md`, and `docs/governance/SETA-VERA-IDENTITY-PROVIDER-BOUNDARY-001.md`.
 - Added Sprint 026 branch to `.github/workflows/agence-beta-clean-install.yml`; this workflow-file change is intended to trigger exact-branch clean-install and aggregate validation on push.
-- Indexed Sprint 026 architecture/governance docs and existing identity trust model from root and docs README.
+- Indexed Sprint 026 architecture/governance docs, existing identity trust model, and VERA identity-provider boundary from root and docs README.
+- Exact-code-SHA verification passed in [GitHub Actions run #49503216480](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49503216480) on commit `4f7c98b04c7a2d781406e851c9ad334aaebc92de`: Node.js 22, genuine lockfile check, clean `npm ci --ignore-scripts --no-audit --no-fund`, `npm run validate:all`, Console smoke test, and 186 Node tests passed (0 failures).
+- Compared current branch head to tested code SHA: four subsequent commits at the time of comparison changed only README indexes, the audit/provenance contract, and this execution log. VERA boundary and its index were then added as documentation-only commits; the exact code tested remains unchanged.
 
 ## Verified architecture observations
 
@@ -32,12 +34,12 @@
 | Work package | Status | Evidence / next action |
 |---|---|---|
 | WP0 baseline and change control | COMPLETE | Issue #64 and branch created from exact parent SHA |
-| WP1 architecture inventory | IN PROGRESS | Source paths inspected; publish integration map |
-| WP2 SF-001 storage contract | IN PROGRESS | Existing local checkpoint adapter is not a database; publish adapter contract |
-| WP3 VERA identity boundary | IN PROGRESS | Existing trust model and pure evaluator; provider integration remains absent |
-| WP4 agent orchestration | IN PROGRESS | Existing task DAG is not an agent scheduler; publish bounded orchestration contract |
+| WP1 architecture inventory | COMPLETE | `docs/architecture/AGENCE-INTEGRATION-MAP-001.md` records exact source paths and current gaps |
+| WP2 SF-001 storage contract | CONTRACT DRAFTED | `docs/architecture/SF-001-PERSISTENCE-ADAPTER-CONTRACT-001.md`; existing local checkpoint adapter is not a database |
+| WP3 VERA identity boundary | CONTRACT DRAFTED | `docs/governance/SETA-VERA-IDENTITY-PROVIDER-BOUNDARY-001.md`; provider integration remains absent |
+| WP4 agent orchestration | CONTRACT DRAFTED | `docs/governance/AGENCE-AGENT-ORCHESTRATION-CONTRACT-001.md`; existing task DAG is not an agent scheduler |
 | WP5 audit/provenance | CONTRACT DRAFTED | `docs/governance/AGENCE-AUDIT-PROVENANCE-EVENT-CONTRACT-001.md`; no common durable event store implemented |
-| WP6 local integration tests | PENDING | Sprint 026 clean-install workflow configured; exact-head CI result pending |
+| WP6 local integration tests | BASELINE VERIFIED | Clean install and aggregate validation passed on code SHA `4f7c98b`; new contract-specific tests and final exact-head run remain pending |
 | WP7 release governance | NOT STARTED | Exact-SHA CI, license/IP decision, human approval |
 
 ## Safety and scope
