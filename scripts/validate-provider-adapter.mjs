@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import {
-  validateProviderAdapterContract,
+  validateProviderAdapterDescriptor,
   validateReferenceLookupInput,
   validateReferenceLookupOutput
 } from "../src/provider-adapter/validate.mjs";
@@ -10,7 +10,7 @@ const descriptor = JSON.parse(readFileSync(new URL("examples/provider-adapter/re
 const input = JSON.parse(readFileSync(new URL("examples/provider-adapter/reference-lookup-input.synthetic.json", root), "utf8"));
 const output = JSON.parse(readFileSync(new URL("examples/provider-adapter/reference-lookup-output.synthetic.json", root), "utf8"));
 const checks = [
-  ["adapter descriptor", validateProviderAdapterContract(descriptor)],
+  ["adapter descriptor", validateProviderAdapterDescriptor(descriptor)],
   ["reference lookup input", validateReferenceLookupInput(input)],
   ["reference lookup output", validateReferenceLookupOutput(output)]
 ];
