@@ -36,6 +36,15 @@ This directory contains the operating documentation for Agence by SETA.
 - [Research concept-note schema 1.0.0](../schemas/research-concept-note/1.0.0.schema.json), [three proposed concept records](../examples/research-concepts/concept-notes-synthetic-1.0.0.json)
 - Validate both registers with npm run validate:partner-concepts; included in npm run validate:all. Partner and concept records are not evidence of a committed relationship, funded project, or permission to conduct regulated research.
 
+## SCI-001 — SETA Central Intelligence
+- [SCI-001 founding charter](intelligence/SCI-001-FOUNDING-CHARTER.md)
+- [SCI-001 intelligence evidence standard](intelligence/SCI-001-INTELLIGENCE-EVIDENCE-STANDARD.md)
+- [SCI-001 independence, oversight and authorization](governance/SCI-001-INDEPENDENCE-OVERSIGHT-AND-AUTHORIZATION.md)
+- [SCI-001 reference architecture](architecture/SCI-001-REFERENCE-ARCHITECTURE.md)
+- [SCI-001 foundation implementation plan](operations/SCI-001-FOUNDATION-IMPLEMENTATION-PLAN.md)
+- [SCI-001 foundation execution log](operations/SCI-001-FOUNDATION-EXECUTION-LOG.md)
+- [SCI assessment schema 1.0.0](../schemas/sci-assessment/1.0.0.schema.json), [synthetic fixture](../examples/sci/assessment-synthetic-1.0.0.json), and [contract tests](../tests/sci-assessment-contract.test.mjs). Run `node --test tests/sci-assessment-contract.test.mjs`.
+
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)

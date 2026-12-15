@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "sci-demo-001",
+  "institution": "SETA Central Intelligence",
+  "record_status": "SYNTHETIC_TEST",
+  "environment": "EARTH",
+  "domain": "Community infrastructure resilience",
+  "assessment_type": "RESEARCH_NOTE",
+  "title": "Synthetic exercise: seasonal service continuity planning",
+  "created_at": "2026-12-14T00:00:00Z",
+  "time_horizon": "Illustrative tabletop exercise; no real-world forecast",
+  "summary": "This fictional exercise tests whether an assessment record can distinguish an observed planning gap from an inferred service risk. It contains no real location, organization, person, or live incident.",
+  "confidence": "MODERATE",
+  "probability": null,
+  "sources": [
+    {
+      "source_id": "src-synthetic-001",
+      "source_class": "SYNTHETIC",
+      "authorization_basis": "SYNTHETIC_FIXTURE",
+      "reference": "Synthetic tabletop input generated solely for schema testing",
+      "observed_at": "2026-12-14T00:00:00Z",
+      "limitations": [
+        "Not an observation of a real system",
+        "Not suitable for operational decisions"
+      ]
+    }
+  ],
+  "judgments": [
+    {
+      "judgment_id": "j-demo-gap",
+      "statement": "The fictional exercise packet does not include a documented backup communications procedure.",
+      "evidence_refs": ["src-synthetic-001"],
+      "confidence": "HIGH",
+      "probability": null,
+      "rationale": "The absence is explicit within the synthetic packet; no conclusion is made about any real organization."
+    }
+  ],
+  "alternatives": [
+    "The exercise packet may intentionally omit the procedure because it is outside the exercise scope."
+  ],
+  "limitations": [
+    "Synthetic record only; no external source verification was performed.",
+    "No real-world probability or severity estimate is available."
+  ],
+  "review": {
+    "review_required": true,
+    "review_status": "NOT_REVIEWED",
+    "reviewer_role": "Independent methods reviewer"
+  }
+}

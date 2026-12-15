@@ -8,6 +8,9 @@ Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” T
 
 ## Project planning
 
+- [SETA Central Intelligence SCI-001 foundation plan](docs/operations/SCI-001-FOUNDATION-IMPLEMENTATION-PLAN.md)
+- [SCI-001 founding charter](docs/intelligence/SCI-001-FOUNDING-CHARTER.md)
+
 - [Documentation index](docs/README.md)
 - [Documentation completion checklist](docs/operations/DOCUMENTATION-CHECKLIST.md)
 - [Sprint 001 plan](docs/operations/SPRINT-001-PLAN.md)
