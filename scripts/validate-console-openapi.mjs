@@ -1,4 +1,3 @@
-import { pathToFileURL } from "node:url";
 import { validateConsoleOpenApiContract } from "../src/console/openapi-contract.mjs";
 
 const result = await validateConsoleOpenApiContract();
