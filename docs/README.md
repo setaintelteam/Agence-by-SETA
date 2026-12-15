@@ -101,7 +101,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [SETA-VH-001 virtual allocation engine](../specs/sreek-os/SETA-VH-001.md)
 - [SETA ARK-001 preservation tablet package](../specs/ark/README.md)
 - TRINE and TRIKA language baselines are maintained under specs/.
-- [TRINE Haskell arithmetic CI workflow](../.github/workflows/trine-arithmetic-tests.yml) compiles and tests the bounded reference package with GHC/Cabal; a successful run is still required before claiming build verification.
+- [TRINE Haskell arithmetic CI workflow](../.github/workflows/trine-arithmetic-tests.yml) compiles and tests the TRINE arithmetic reference and SETA-VH virtual allocation package with GHC/Cabal; a successful run is still required before claiming build verification.
 
 ## Arithmetic book series
 - [Book interchange envelope schema 1.0.0](../schemas/book-interchange/1.0.0.schema.json)
