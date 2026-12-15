@@ -481,3 +481,70 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Reference K3 NOT/AND/OR/material implication and 30-case benchmark added — src/arithmetic/kleene-k3.mjs, examples/arithmetic-benchmarks/trine-kleene-k3-1.0.0.json.
 - [x] SAIP-001 benchmark runner and candidate scoring extended to K3 cases.
 - [ ] TAM arithmetic/word operations, fixed-point money and TRIKA static safety conformance remain open.
+
+## Sprint 021 — SETA mathematical language family and arithmetic systems
+
+- [x] SETA Mathematical Language Family 001 architecture and shared MIR contract drafted — `docs/architecture/SETA-MATHEMATICAL-LANGUAGE-FAMILY-001.md`.
+- [x] SETA Arithmetic Systems Catalog 001 inventories 17 arithmetic/proof engines with precision policy — `docs/architecture/SETA-ARITHMETIC-SYSTEMS-CATALOG-001.md`.
+- [x] Versioned language/arithmetic registry schema and fixture added — `schemas/seta-mathematical-language-registry/`, `examples/seta-mathematical-language-registry/`.
+- [x] Registry validator and regression tests added — `scripts/validate-seta-math-registry.mjs`, `tests/seta-math-registry.test.mjs`.
+- [x] npm validation command and aggregate validation hook added — `npm run validate:seta-math-registry`.
+- [x] Documentation index updated.
+- [ ] Run focused validator/tests on the exact branch head.
+- [ ] Obtain hosted aggregate CI evidence and independent review.
+- [ ] Reconcile separate draft PRs #27, #29, #43, #49 and #50 before claiming all foundations are integrated.
+- [ ] Add per-language specifications, MIR schema, conversion tests and domain-specific arithmetic conformance suites.
+
+**Acceptance:** registry and documents are present; implementation maturity remains as recorded in the machine-readable fixture. No proposed language is described as a completed compiler, and no hardware speedup or production deployment is claimed.
+
+
+## Sprint 021 — SETA mathematical language family and arithmetic systems
+
+- [x] SETA Mathematical Language Family 001 architecture and shared MIR contract drafted — `docs/architecture/SETA-MATHEMATICAL-LANGUAGE-FAMILY-001.md`.
+- [x] SETA Arithmetic Systems Catalog 001 inventories 17 arithmetic/proof engines with precision policy — `docs/architecture/SETA-ARITHMETIC-SYSTEMS-CATALOG-001.md`.
+- [x] Versioned language/arithmetic registry schema and synthetic fixture added — `schemas/seta-mathematical-language-registry/`, `examples/seta-mathematical-language-registry/`.
+- [x] Registry validator and regression tests added — `scripts/validate-seta-math-registry.mjs`, `tests/seta-math-registry.test.mjs`.
+- [x] Typed MIR request schema, synthetic fixture, semantic validator and tests added — `schemas/math-operation-request/`, `examples/math-operation-request/`, `src/arithmetic/math-operation-envelope.mjs`, `tests/arithmetic/math-operation-envelope.test.mjs`.
+- [x] npm validation commands and aggregate validation hooks added — `npm run validate:seta-math-registry`, `npm run validate:math-operation-envelope`.
+- [x] Documentation index and GitHub Actions workflow wiring updated.
+- [ ] Re-run focused validators/tests and aggregate CI on the corrective branch head; latest observed run exposed two new test defects that have since been corrected.
+- [ ] Reconcile separate draft PRs #27, #29, #43, #49 and #50 before claiming all foundations are integrated.
+- [ ] Add per-language specifications, MIR conversion tests and domain-specific arithmetic conformance suites.
+
+**Acceptance:** architecture and contracts are present; maturity remains as recorded in the machine-readable fixture. Proposed DSLs are not completed compilers. No hardware speedup or production deployment is claimed.
+
+
+## Sprint 021 continuation — TRIKA K3 logic
+
+- [x] Correct maturity regression to require evidence for production-qualified status.
+- [x] Specify Strong Kleene FALSE/UNKNOWN/TRUE semantics, operator tables and fail-closed authorization boundary — `docs/architecture/TRIKA-K3-LOGIC-SEMANTICS-001.md`.
+- [x] Implement pure TRIKA K3 reference evaluator — `src/logic/trika-k3.mjs`.
+- [x] Add exhaustive operator and authorization tests — `tests/logic/trika-k3.test.mjs`.
+- [x] Wire TRIKA validation into npm aggregate and GitHub Actions.
+- [ ] Verify latest hosted CI run.
+- [ ] Implement TRINE parser/typed expression evaluator and conformance suite.
+- [ ] Implement explicit MIR conversion matrix and round-trip tests.
+
+
+
+## Sprint 021 continuation — MIR conversion policy and TRINE/TRIKA reconciliation
+
+- [x] Define exact-only, conditional, approximation-only and unsupported conversion classes.
+- [x] Enforce an explicit source/destination pair matrix in the MIR request validator.
+- [x] Add tests for exact, conditional, approximate and unsupported conversion pairs.
+- [x] Document money/scientific unit precision constraints and value-level engine obligations.
+- [x] Record reconciliation dependency with existing Sprint 018 TRINE/TRIKA code in PR #43.
+- [ ] Obtain successful CI on latest Sprint 021 branch head.
+- [ ] Reconcile TRIKA K3 standalone evaluator with existing TRINE K3 reference and adopt one canonical implementation.
+- [ ] Integrate TRINE parser and fix<18,9> reference after PR #43 integration; do not duplicate their source files.
+
+
+## Sprint 021 continuation — DECIMA exact decimal engine
+
+- [x] Implement BigInt coefficient/scale decimal representation with strict parsing and formatting.
+- [x] Implement exact addition, subtraction, multiplication, comparison and explicit normalization.
+- [x] Implement explicit-scale division with toward-zero, floor, ceiling, half-up and half-even rounding.
+- [x] Add scale/input bounds and reject implicit scale loss.
+- [x] Add regression tests, architecture note, npm command and GitHub Actions validation.
+- [ ] Obtain successful hosted CI on the current branch head.
+- [ ] Add typed currency/minor-unit wrapper only after currency identity and jurisdictional rounding requirements are specified.
