@@ -33,6 +33,15 @@ on:
       - "tests/providers/huggingface-provider-offerings.test.mjs"
       - "schemas/huggingface-provider-offerings/**"
       - "scripts/validate-huggingface-provider-offerings.mjs"
+      - "src/providers/huggingface/model-card-intake.mjs"
+      - "tests/providers/huggingface-model-card-intake.test.mjs"
+      - "schemas/huggingface-model-card-artifact/**"
+      - "examples/huggingface-discovery/model-card-artifact-*.json"
+      - "scripts/validate-huggingface-model-card-artifact.mjs"
+      - "schemas/model-skill-candidate/**"
+      - "examples/model-skill-candidates/**"
+      - "scripts/validate-model-skill-candidates.mjs"
+      - "tests/providers/model-skill-candidate.test.mjs"
       - "schemas/operation-registry/**"
       - "examples/operation-registry/**"
       - "scripts/validate-operation-registry-schema.mjs"
@@ -71,5 +80,9 @@ jobs:
         run: npm run validate:huggingface-discovery
       - name: Validate Hugging Face provider offerings
         run: npm run validate:huggingface-provider-offerings
+      - name: Validate pinned Hugging Face model card intake
+        run: npm run validate:huggingface-model-card-artifact
+      - name: Validate model skill candidate quarantine and reuse gates
+        run: npm run validate:model-skill-candidates
       - name: Run unit and policy tests
         run: npm test
