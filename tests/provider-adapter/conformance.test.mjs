@@ -166,3 +166,18 @@ test("overlapping secrets are redacted longest-first without leaking suffixes", 
 test("empty and non-string redaction entries are ignored", () => {
   assert.equal(redactProviderAdapterDiagnostics("safe abc", ["", null, 7]), "safe abc");
 });
+
+test("cancellation classification distinguishes no request, unsupported and cooperative support", async () => {
+  const { classifyProviderAdapterCancellation } = await import("../../src/provider-adapter/validate.mjs");
+  assert.deepEqual(classifyProviderAdapterCancellation({ descriptor, cancellationRequested: false }), {
+    action: "none", reason: "not_requested"
+  });
+  assert.deepEqual(classifyProviderAdapterCancellation({
+    descriptor: { ...descriptor, cancellation: false }
+  }), { action: "reject", reason: "cancellation_unsupported" });
+  assert.deepEqual(classifyProviderAdapterCancellation({ descriptor }), {
+    action: "request_cooperative_cancellation",
+    reason: "descriptor_supports_cancellation",
+    acknowledgement_required: true
+  });
+});
