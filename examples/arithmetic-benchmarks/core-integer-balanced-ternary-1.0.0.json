@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "benchmark_id": "seta.arithmetic.core-integer-balanced-ternary",
+  "version": "1.0.0",
+  "description": "Synthetic deterministic fixtures for exact integer operations and balanced-ternary conversion. This is a software conformance suite, not a broad language-model capability benchmark.",
+  "cases": [
+    { "case_id": "INT.ADD.LARGE", "category": "integer_arithmetic", "operation": "add", "input": ["9007199254740993", "7"], "expected": "9007199254741000" },
+    { "case_id": "INT.MULTIPLY.LARGE", "category": "integer_arithmetic", "operation": "multiply", "input": ["123456789", "987654321"], "expected": "121932631112635269" },
+    { "case_id": "INT.SUBTRACT.NEGATIVE", "category": "integer_arithmetic", "operation": "subtract", "input": ["5", "12"], "expected": "-7" },
+    { "case_id": "INT.DIVIDE.TRUNCATE", "category": "integer_arithmetic", "operation": "divide", "input": ["-17", "5"], "expected": { "operation": "divide", "quotient": "-3", "remainder": "-2", "division_semantics": "truncation_toward_zero" } },
+    { "case_id": "TERNARY.ENCODE.ZERO", "category": "balanced_ternary", "operation": "to_balanced_ternary", "input": ["0"], "expected": "0" },
+    { "case_id": "TERNARY.ENCODE.POSITIVE", "category": "balanced_ternary", "operation": "to_balanced_ternary", "input": ["123456789"], "expected": "+-0-+0-0+0" },
+    { "case_id": "TERNARY.ENCODE.NEGATIVE", "category": "balanced_ternary", "operation": "to_balanced_ternary", "input": ["-123456789"], "expected": "-+0+-0+0-0" },
+    { "case_id": "TERNARY.DECODE.POSITIVE", "category": "balanced_ternary", "operation": "from_balanced_ternary", "input": ["+-0-+0-0+0"], "expected": "123456789" },
+    { "case_id": "TERNARY.DECODE.NEGATIVE", "category": "balanced_ternary", "operation": "from_balanced_ternary", "input": ["-+0+-0+0-0"], "expected": "-123456789" }
+  ]
+}
