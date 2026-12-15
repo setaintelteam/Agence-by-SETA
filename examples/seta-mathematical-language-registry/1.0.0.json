@@ -272,14 +272,14 @@
       "name": "Interval engine",
       "domain": "bounded numerical arithmetic",
       "purpose": "Propagate guaranteed enclosures and uncertainty bounds.",
-      "status": "implemented_unverified",
+      "status": "tested",
       "dependencies": [
         "AR-DEC",
         "AR-CHECK"
       ],
       "precision_policy": "Outward rounding required for guaranteed enclosures; otherwise label estimates.",
       "evidence": [
-        "Sprint 021 INTERVA reference implementation and regression tests; hosted validation pending"
+        "Sprint 021 INTERVA reference implementation and hosted validation run 49455106252"
       ]
     },
     {
