@@ -28,7 +28,8 @@ test("records maturity structurally without treating it as proof of implementati
   const copy = structuredClone(fixture);
   const vectra = copy.languages.find((item) => item.id === "VECTRA");
   vectra.status = "production_qualified";
-  assert.equal(validateMathRegistry(copy).valid, false);\n  assert.equal(validateMathRegistry(copy).errors.some((error) => error.includes("maturity status requires evidence")), true);
+  assert.equal(validateMathRegistry(copy).valid, false);
+  assert.equal(validateMathRegistry(copy).errors.some((error) => error.includes("maturity status requires evidence")), true);
   assert.equal(vectra.status, "production_qualified");
 });
 
