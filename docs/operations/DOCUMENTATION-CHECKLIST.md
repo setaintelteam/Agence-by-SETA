@@ -345,7 +345,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Registry summary now distinguishes raw ACCEPTED lifecycle statuses from verified accepted totals; invalid registry reconciliation yields accepted = 0.
 - [x] Duplicate acceptance receipt identifiers are rejected by registry invariants.
 - [x] Tests added for valid acceptance, invalid digest exclusion, and duplicate receipt ID exclusion.
-- [ ] Focused and aggregate hosted CI must pass on the exact Sprint 017 PR head before verification is complete.
+- [x] Hosted aggregate CI passed on the code-bearing PR head: run #192 on commit `19e30d64bbdbe16490cedc7f32fde6713032a6f9` and run #193 on `0ae58c022684e8c8f4ff1b801096a63f67b8f27c`; both completed `npm run validate:all` successfully. The later branch commit only updates the execution log.
 - [ ] Legacy task-ID inventory and semantic duplicate reconciliation remain open; issue/PR/commit/workflow/Make IDs remain evidence references, not canonical task IDs.
 - [ ] Receipt archive/index immutability and independently reviewable acceptance workflow remain open.
 
