@@ -7,9 +7,11 @@ import { executeReferenceCase } from "../src/arithmetic/benchmark-runner.mjs";
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const schema = readJson("../schemas/arithmetic-benchmark-suite/1.0.0.schema.json");
 const fixture = readJson("../examples/arithmetic-benchmarks/core-integer-balanced-ternary-1.0.0.json");
+const k3Fixture = readJson("../examples/arithmetic-benchmarks/trine-kleene-k3-1.0.0.json");
 const ajv = new Ajv2020({ allErrors: true, strict: true });
 addFormats(ajv, { mode: "full" });
 const validate = ajv.compile(schema);
+assert.equal(validate(k3Fixture), true, JSON.stringify(validate.errors));
 assert.equal(validate(fixture), true, JSON.stringify(validate.errors));
 const ids = new Set();
 for (const item of fixture.cases) {
@@ -21,4 +23,5 @@ const duplicate = structuredClone(fixture);
 duplicate.cases.push(structuredClone(duplicate.cases[0]));
 assert.equal(validate(duplicate), true, "schema permits IDs uniqueness only through semantic validation");
 assert.notEqual(new Set(duplicate.cases.map((item) => item.case_id)).size, duplicate.cases.length);
-console.log(`Validated ${fixture.cases.length} arithmetic benchmark cases and exact reference outputs.`);
+for (const item of k3Fixture.cases) assert.deepEqual(executeReferenceCase(item), item.expected, `K3 reference mismatch: ${item.case_id}`);
+console.log(`Validated ${fixture.cases.length} core arithmetic cases and ${k3Fixture.cases.length} K3 cases with exact reference outputs.`);
