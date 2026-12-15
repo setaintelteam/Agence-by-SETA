@@ -14,6 +14,7 @@ on:
       - "examples/provider-adapter/normalized-error-*.json"
       - "package.json"
       - ".github/workflows/provider-adapter-conformance.yml"
+      - ".github/workflows/provider-adapter-resilience.yml"
   workflow_dispatch:
 
 jobs:
