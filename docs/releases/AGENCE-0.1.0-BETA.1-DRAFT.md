@@ -11,8 +11,9 @@ A local-only developer preview of the Agence task-intake and service-catalogue f
 
 ## Included capabilities
 
-- Node.js 20+ local development server.
+- Node.js 20+ local development server with committed npm lockfile and clean `npm ci` installation.
 - Loopback-only binding to `127.0.0.1`.
+- Browser operator console at `http://127.0.0.1:8787/console`.
 - Health endpoint and static SETA service catalogue.
 - Canonical Task Envelope validation.
 - TEST_ONLY/simulation intake and deterministic RECEIVED → VALIDATED lifecycle.
@@ -35,6 +36,7 @@ A local-only developer preview of the Agence task-intake and service-catalogue f
 Requires Node.js 20 or later and repository dependencies installed.
 
 ```sh
+npm ci
 npm test
 npm run smoke:console
 npm run console:dev
