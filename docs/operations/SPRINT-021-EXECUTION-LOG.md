@@ -78,3 +78,13 @@ No tests are claimed passed until the exact branch head has a successful hosted 
 - Added regression tests for positive and negative denominator intervals, outward rounding, endpoint ordering and zero-crossing.
 - Updated the arithmetic registry: AR-DEC is marked tested with hosted CI evidence; AR-INTV is implemented_unverified pending its first hosted test run and now depends on AR-DEC plus independent verification.
 - Added npm validation, aggregate validation, GitHub Actions step and documentation index entry.
+
+
+## Hosted verification checkpoint
+
+- Clean-base PR #55 is based on current Sprint 020 head `d13833d7b5822d1199624037c38c46e3fd60de4c`; compare status was ahead by 24 commits and behind by 0 at creation.
+- Hosted Registry/Authorization run `49454820999` passed both targeted Sprint 021 validation steps and the 260-test full suite at that code head.
+- After adding INTERVA, hosted Registry/Authorization run `49455106252` completed SUCCESS. All explicit Sprint 021 steps passed: registry, MIR envelope, TRIKA K3, DECIMA and INTERVA. Aggregate Node suite: **269 passed, 0 failed**.
+- Hosted Task Envelope run `49455106340` also completed SUCCESS.
+- AR-DEC and AR-INTV are now marked `tested` with run evidence in the machine-readable registry. A documentation/test assertion update records the INTERVA maturity change; hosted CI should be rerun on the final PR head before merge.
+- The original PR #51 remains a stale-base draft; PR #55 is the clean-base continuation.
