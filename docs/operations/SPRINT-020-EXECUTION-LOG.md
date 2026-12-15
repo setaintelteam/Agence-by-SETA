@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-14  
 **Branch:** `sprint/020-huggingface-model-discovery`  
-**Status:** Discovery and provider-offering adapters implemented; hosted CI passed on code commit `3d5fbedd5cd86be6a55cf065a7b45d8d56e5ef99`.
+**Status:** Model discovery, provider offerings, pinned card intake, skill candidate gates and candidate response evaluation intake implemented; hosted CI passed on the current code head.
 
 ## Implemented
 
@@ -19,8 +19,8 @@
 - `scripts/validate-huggingface-provider-offerings.mjs`
 - `scripts/discover-huggingface-provider-offerings.mjs`
 - Model Catalog 1.0.0 extended with normalized Hub metadata.
-- `npm run validate:huggingface-discovery` added and included in `validate:all`.
-- Registry/authorization workflow explicitly runs model/skill catalog and Hugging Face discovery validators.
+- Added validation and explicit opt-in live CLI commands for Hub metadata, provider offerings and pinned model-card intake.
+- Added candidate-response import and evaluation commands; all new validators are included in `validate:all` and GitHub Actions.
 
 ## Technical boundaries
 
@@ -28,8 +28,9 @@
 - Pagination is bounded; records are deduplicated by source model ID and immutable revision when present.
 - Missing revisions and licenses remain unknown/review-required.
 - Metadata-only records cannot be promoted to approved by discovery.
-- Offline tests inject fake fetch responses; no live Hub request has yet been executed from this branch.
-- Hugging Face model cards and publisher-provided tags remain untrusted inputs. Skill extraction and card review are not implemented yet.
+- Offline tests inject fake fetch responses; no live Hub request or live model-card fetch has yet been executed from this branch.
+- Model-card content is pinned, hashed and quarantined as untrusted text; no automatic prompt ingestion or training occurs.
+- Skill candidate records are schema-gated; publisher claims remain quarantined until independent verification, compatible license review and human approval.
 
 ## Model-card and skill-candidate intake
 
@@ -54,16 +55,16 @@
 
 ## Validation
 
-- [x] GitHub Actions passed arithmetic benchmark, mission access, model/skill catalog, Hugging Face metadata discovery, provider offering schema/validator, and repository Node test suite.
-- Registry/authorization run: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49450397933
-- Repository Node test run: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49450397992
+- [x] GitHub Actions passed arithmetic benchmark and candidate submission validation, mission access, model/skill catalog, Hub metadata discovery, provider offering schema, model-card artifact intake, model-skill candidate gates and repository Node tests.
+- Registry/authorization and full validation run: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49451248417
+- Repository Node test run: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49451248514
 - [ ] Live public metadata discovery and provider snapshot archived with timestamp and request parameters; CLI exists but has not been executed live from this session.
-- [ ] Model card intake and provider price observation remain carry-forward tasks.
+- [ ] Live model-card intake, provider price observation and model inference remain carry-forward tasks.
 
 ## Carry-forward
 
 1. Archive a real, dated metadata and provider-offering snapshot; the CLI exists but has not yet been run live.
-2. Model card content capture with bounded payloads and provenance hashes.
-3. Skill-candidate extraction with evidence links and human review.
-4. Real model candidate response import and SAIP benchmark evaluation.
+2. Run live revision-pinned model-card intake and review the captured card.
+3. Independently reproduce skill candidates and approve only rights-cleared, evidence-backed capabilities.
+4. Run real pinned candidate models and import their outputs into SAIP-001.
 5. TRINE/TRIKA arithmetic curriculum and tool-use capability evaluation.
