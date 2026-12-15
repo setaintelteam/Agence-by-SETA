@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:evidence-review-registry:1.0.0",
+  "title": "SETA Evidence and Review Registry 1.0.0",
+  "description": "Append-oriented provenance records and human review attestations. Metadata-only source records are not preserved content snapshots.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "registry_id", "sources", "reviews"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "registry_id": { "const": "seta-evidence-review-001" },
+    "sources": { "type": "array", "maxItems": 10000, "items": { "$ref": "#/$defs/source" } },
+    "reviews": { "type": "array", "maxItems": 10000, "items": { "$ref": "#/$defs/review" } }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_id", "subject_kind", "subject_id", "source_type", "title", "url", "capture_status", "retrieved_at", "retrieved_by", "observations", "limitations"],
+      "properties": {
+        "evidence_id": { "type": "string", "pattern": "^see-[a-z0-9][a-z0-9._-]{2,95}$" },
+        "subject_kind": { "enum": ["FUNDING_OPPORTUNITY", "RESEARCH_CONCEPT", "PARTNER", "GENERAL"] },
+        "subject_id": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "source_type": { "enum": ["OFFICIAL_PROGRAMME_PAGE", "OFFICIAL_SOLICITATION", "OFFICIAL_POLICY", "PUBLICATION", "DIRECT_CORRESPONDENCE", "USER_SUPPLIED", "OTHER"] },
+        "title": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "url": { "type": "string", "format": "uri" },
+        "capture_status": { "enum": ["METADATA_ONLY", "SNAPSHOT_STORED", "SUPERSEDED", "REQUIRES_RECAPTURE"] },
+        "retrieved_at": { "type": "string", "format": "date-time" },
+        "retrieved_by": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "source_published_at": { "type": "string", "format": "date-time" },
+        "artifact_path": { "type": "string", "maxLength": 500 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "observations": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 5, "maxLength": 1200 } },
+        "limitations": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 5, "maxLength": 1200 } }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "capture_status": { "const": "SNAPSHOT_STORED" } }, "required": ["capture_status"] },
+          "then": { "required": ["artifact_path", "sha256"] }
+        },
+        {
+          "if": { "properties": { "capture_status": { "enum": ["METADATA_ONLY", "REQUIRES_RECAPTURE"] } }, "required": ["capture_status"] },
+          "then": { "not": { "anyOf": [{ "required": ["artifact_path"] }, { "required": ["sha256"] }] } }
+        }
+      ]
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["review_id", "subject_kind", "subject_id", "status", "reviewer_ref", "reviewer_role", "independence", "conflict_status", "evidence_ids", "criteria", "findings", "limitations", "next_action"],
+      "properties": {
+        "review_id": { "type": "string", "pattern": "^ser-[a-z0-9][a-z0-9._-]{2,95}$" },
+        "subject_kind": { "enum": ["FUNDING_OPPORTUNITY", "RESEARCH_CONCEPT", "PARTNER"] },
+        "subject_id": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "status": { "enum": ["PENDING", "APPROVED", "CONDITIONAL", "REJECTED", "EXPIRED", "SUPERSEDED"] },
+        "reviewer_ref": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "reviewer_role": { "enum": ["UNASSIGNED", "FUNDING_ELIGIBILITY_REVIEWER", "PROGRAMME_OFFICER", "RESEARCH_METHODS_REVIEWER", "DOMAIN_EXPERT", "SECURITY_REVIEWER", "LEGAL_REVIEWER", "INDEPENDENT_REVIEWER", "OTHER"] },
+        "independence": { "enum": ["NOT_ASSESSED", "INDEPENDENT", "SELF_REVIEW", "RELATED_PARTY"] },
+        "conflict_status": { "enum": ["NOT_DECLARED", "DECLARED_NONE", "DECLARED_CONFLICT", "MITIGATION_RECORDED"] },
+        "reviewed_at": { "type": "string", "format": "date-time" },
+        "evidence_ids": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^see-[a-z0-9][a-z0-9._-]{2,95}$" } },
+        "criteria": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 5, "maxLength": 500 } },
+        "findings": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 5, "maxLength": 1200 } },
+        "limitations": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 5, "maxLength": 1200 } },
+        "next_action": { "type": "string", "minLength": 5, "maxLength": 1000 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "APPROVED" } }, "required": ["status"] },
+          "then": {
+            "properties": {
+              "reviewer_ref": { "not": { "const": "unassigned" } },
+              "reviewer_role": { "not": { "const": "UNASSIGNED" } },
+              "independence": { "const": "INDEPENDENT" },
+              "conflict_status": { "const": "DECLARED_NONE" },
+              "evidence_ids": { "minItems": 1 }
+            },
+            "required": ["reviewed_at"]
+          }
+        },
+        {
+          "if": { "properties": { "status": { "enum": ["CONDITIONAL", "REJECTED"] } }, "required": ["status"] },
+          "then": {
+            "properties": {
+              "reviewer_ref": { "not": { "const": "unassigned" } },
+              "reviewer_role": { "not": { "const": "UNASSIGNED" } },
+              "conflict_status": { "enum": ["DECLARED_NONE", "DECLARED_CONFLICT", "MITIGATION_RECORDED"] }
+            },
+            "required": ["reviewed_at"]
+          }
+        }
+      ]
+    }
+  }
+}
