@@ -59,7 +59,7 @@ test("records VECTRA linear algebra as tested with hosted evidence", () => {
 
 test("records MODULA as an implemented modular arithmetic reference", () => {
   const modula = fixture.arithmetic_systems.find((item) => item.id === "AR-MOD");
-  assert.equal(modula.status, "implemented_unverified");
+  assert.equal(modula.status, "tested");
   assert.equal(modula.dependencies.includes("AR-INT"), true);
   assert.equal(modula.evidence.length > 0, true);
 });
