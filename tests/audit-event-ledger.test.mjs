@@ -60,7 +60,7 @@ test("requires aggregate versions to advance exactly once", () => {
 
 test("rejects payload digest mismatch", () => {
   const store = ledger();
-  assert.throws(() => store.append(makeEvent({ sequence: 1, aggregate_version: 1, payload_digest: "sha256:" + "0".repeat(64) })), /AUDIT_PAYLOAD_DIGEST_MISMATCH/);
+  const event = makeEvent({ sequence: 1, aggregate_version: 1 });\n  event.payload_digest = "sha256:" + "0".repeat(64);\n  assert.throws(() => store.append(event), /AUDIT_PAYLOAD_DIGEST_MISMATCH/);
 });
 
 test("rejects secret-bearing payload keys instead of silently storing them", () => {
