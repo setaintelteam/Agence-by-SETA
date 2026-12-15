@@ -69,3 +69,13 @@ These are documentation/contract items, not production capability completions.
 - ATLAS schema/runtime and physical hardware evidence remain open.
 - TRINE/TRIKA normative decisions, compiler/parser, and executable conformance remain open.
 - No cumulative hours are claimed; programme time is not instrumented. The 40-hour figure is a maximum planned budget, not elapsed work.
+
+
+## Work block 2 — synthetic fixture smoke tests
+
+- Added a bounded ATLAS synthetic resource-envelope JSON fixture at `examples/atlas/resource-envelope-synthetic-1.0.0.json`.
+- Added `tests/sprint-018-fixtures.test.mjs` using Node's built-in test runner and no new dependencies.
+- The tests assert: ATLAS envelope positive bounded integer fields, simulation-only posture, zero durable-storage request and no physical-device claim; SF-001 fixture markers, synthetic tenant namespace, unique IDs/idempotency keys and per-tenant ordering; balanced-ternary encodings for −2 through +2; lexical rejection vector; K3 UNKNOWN truth-table preservation; and explicit unverified language/runtime status.
+- Indexed the ATLAS fixture and test file; updated the checklist to distinguish authored smoke tests from formal JSON Schema validation and executed reference-language conformance.
+- No package dependency or package script was changed. The existing `npm test` command discovers `tests/sprint-018-fixtures.test.mjs` through Node's test runner.
+- No local tests were run. Hosted execution is pending the PR workflow; do not claim the assertions passed until a successful run on the exact commit is observed.
