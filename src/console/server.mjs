@@ -1,4 +1,5 @@
 import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
 import { validateTaskEnvelope } from "../task-envelope/validate.mjs";
 import { transitionTaskState } from "../task-envelope/lifecycle.mjs";
 import { SERVICE_CATALOG } from "./registry.mjs";
@@ -81,6 +82,32 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
     const method = request.method ?? "GET";
 
     try {
+
+      if (method === "GET" && ["/console", "/console/"].includes(url.pathname)) {
+        const html = await readFile(new URL("../../console/index.html", import.meta.url));
+        response.writeHead(200, {
+          "content-type": "text/html; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "no-referrer",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+        });
+        response.end(html);
+        return;
+      }
+
+      if (method === "GET" && url.pathname === "/console/app.js") {
+        const script = await readFile(new URL("../../console/app.js", import.meta.url));
+        response.writeHead(200, {
+          "content-type": "text/javascript; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff"
+        });
+        response.end(script);
+        return;
+      }
+
       if (method === "GET" && url.pathname === "/health") {
         sendJson(response, 200, {
           service: "console.seta",
