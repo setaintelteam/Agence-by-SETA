@@ -179,6 +179,39 @@ The approval must bind to the exact canonical request/program digest, task, reso
 - Do not silently route restricted data to a hosted model when local inference is unavailable.
 - Pin provider, model revision, prompt template, tool definitions and evaluator version.
 
+### 5.5 Model development and lifecycle
+
+Treat model development as its own governed product lifecycle, separate from language implementation and task execution.
+
+1. **Model inventory:** record provider, exact model ID/revision, architecture/task, modality, license, context limits, runtime requirements and lifecycle state. Keep metadata-only records distinct from runnable model packages.
+2. **Dataset governance:** record source, owner, license/terms, permitted use, collection date, classification, retention, provenance and hashes. Review personal, confidential, copyrighted and regulated data before use. Minimize sensitive data and exclude records lacking authority or a clear permitted purpose.
+3. **Dataset quality:** deduplicate; detect contamination and benchmark leakage; record labeling method and reviewer; create stable training, validation and held-out test splits; keep test sets inaccessible to training jobs.
+4. **Method selection:** distinguish prompt engineering, retrieval-augmented generation (RAG), adapter-based fine-tuning and full model training. Start with catalog, retrieval and evaluation. Fine-tuning or pretraining is a separate decision requiring evidence of need, rights, compute, cost and safety.
+5. **Reproducible training:** pin base model revision, tokenizer, dataset revisions, preprocessing, code commit, libraries, hyperparameters, seed, precision, distributed strategy, checkpoint schedule and runtime image. Hash every accepted checkpoint and retain failed/aborted run metadata.
+6. **Evaluation:** use held-out and adversarial task sets; assess capability, calibration, bias/failure patterns, injection resistance, privacy leakage, memorization and forbidden action acceptance. Evaluate the exact model revision intended for deployment.
+7. **Release:** require model card, known limitations, approved use cases/data classes, provider/runtime compatibility, security review, rollout plan, rollback target and an accountable approver. Models start in quarantined or evaluation-only status.
+8. **Monitoring and retirement:** monitor quality drift, safety incidents, provider changes, cost and latency. Suspend, roll back or retire a model when evidence becomes stale or a material risk appears.
+
+Do not treat more parameters, more training tokens or a higher benchmark score as proof of general intelligence, truthfulness or safety. No model is approved solely because it was produced by another SETA model or agent.
+
+### 5.6 Training and inference are different compute workloads
+
+The vGPU scheduler must classify these separately because their memory, throughput, latency and failure characteristics differ.
+
+| Workload | Main resource profile | Scheduling and evidence needs |
+|---|---|---|
+| Offline training / fine-tuning | accelerator compute, model weights, gradients, optimizer state, activation memory, dataset I/O and checkpoint storage | long bounded jobs, resumable checkpoints, dataset locality, versioned experiment configuration and cost ceiling |
+| Batch inference / evaluation | accelerator memory, batch size, input/output token volume and throughput | reproducible batches, evaluation isolation, rate limits and output provenance |
+| Interactive inference | model weights, key/value cache, sequence length, concurrency and latency | latency SLO, bounded queue, cancellation, per-tenant concurrency and no silent model fallback |
+| Retrieval / indexing | CPU, memory, storage I/O and optional vector acceleration | source provenance, access filtering, index revision and deletion propagation |
+| Exact arithmetic / proof checking | CPU and memory profile varies; correctness and bounded execution dominate | deterministic reference backend, resource limits, artifact digest and independent verifier result |
+
+For any eventual GPU-backed model runtime, record memory allocation, device class, precision/quantization, batch size, sequence length, concurrency, throughput, latency, failure rate, power/energy metrics where available, driver/runtime version and actual provider-reported usage. Virtual capacity estimates and measured provider metrics remain separate.
+
+Quantization, batching, caching, kernel fusion, compilation and memory optimization are candidate experiments, not automatic improvements. Each experiment needs a baseline, target metric, quality-regression threshold, reproducible run record and rollback path. A lower-precision model that is faster but fails a required quality or safety threshold is not an acceptable optimization.
+
+Training weights and checkpoints should not be committed to the source repository. Store authorized artifacts in a controlled artifact service and preserve immutable references, digests, licenses and access policy in the research record.
+
 ### 5.4 Model quality evaluation
 
 Use versioned task sets covering: arithmetic accuracy, type correctness, compiler-error repair, tool-call selection, refusal of unauthorized effects, prompt-injection resistance, retrieval citation quality, uncertainty calibration, reproducibility and resource use.
