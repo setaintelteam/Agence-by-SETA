@@ -48,3 +48,13 @@ No tests are claimed passed until the exact branch head has a successful hosted 
 - Added `docs/architecture/TRIKA-K3-LOGIC-SEMANTICS-001.md` and indexed it.
 - Corrected the registry maturity test after CI showed it still expected a production-qualified entry without evidence to validate. The intended behavior is rejection.
 - Latest observed workflow results are still from the previous commit and are failures; a new hosted run on this updated head is required before marking validation green.
+
+
+## Sprint 021 — MIR conversion policy block
+
+- Added an explicit source/destination conversion policy to the MIR validator. Unlisted domain pairs are rejected; exact-only pairs require explicit exact mode; approximate-only pairs require explicit approximation mode; conditional pairs require a declared mode and remain subject to value-level engine validation.
+- Added regression tests for integer-to-balanced-ternary, rational-to-decimal, unsupported tensor conversion and exact-to-floating-point conversion claims.
+- Added `docs/architecture/SETA-NUMERIC-CONVERSION-POLICY-001.md` and indexed it.
+- TRIKA K3 evaluator is a bounded standalone reference implementation. Sprint 018 PR #43 already contains K3 operators inside the experimental TRINE reference module plus TRIKA effect/visibility checkers and a TRINE expression parser. These sibling-branch artifacts must be reconciled before merge; Sprint 021 does not claim those PR #43 files are integrated.
+- CI workflow path filters and explicit steps now include MIR and TRIKA checks. The maturity regression expectation has been corrected after hosted CI exposed that it still expected acceptance without evidence.
+- A successful hosted run on the latest branch head has not yet been observed.
