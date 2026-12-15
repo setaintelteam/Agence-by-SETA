@@ -21,7 +21,7 @@
 - GitHub repository metadata and PR #51 were inspected.
 - Literature records were identified from arXiv, SSRN, Zenodo and the R²NN repository; full-paper and licensing audits remain open.
 - No repository checkout was available in the execution environment; no local tests were run.
-- Hosted CI on an earlier PR head exposed two defects: floating-point residue in the DC-only dominant-frequency test, and a registry maturity test that attempted to mark a proposed language production-qualified without the evidence required by the updated validator. Both have been corrected in later commits; a successful rerun on the exact current head is still required.
+- Hosted CI on an earlier PR head exposed two defects: floating-point residue in the DC-only dominant-frequency test, and a registry maturity test that attempted to mark a proposed language production-qualified without the evidence required by the updated validator. Both have been corrected in later commits; the resonance suite now also covers DC-only input and a low-amplitude periodic signal. A successful rerun on the exact current head is still required.
 - An inherited Task Envelope test workflow also reported a bad relative import in the Sprint 021 math-operation-envelope test. This is a dependency-branch issue and must be reconciled before the stacked PR can be considered fully green.
 - No model was downloaded or trained; no dataset was downloaded; no physical hardware was built or measured.
 
