@@ -6,6 +6,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 014 plan — evidence-backed task lifecycle and reproducible engineering](operations/SPRINT-014-PLAN.md)
 - [Sprint 014 execution log](operations/SPRINT-014-EXECUTION-LOG.md)
 - [Sprint 017 funding intelligence execution log](operations/SPRINT-017-EXECUTION-LOG.md)
+- [Sprint 018 partner and concept registry execution log](operations/SPRINT-018-EXECUTION-LOG.md)
 - [Sprint 013 plan — reproducible recovery, Console and Vitalistics](operations/SPRINT-013-PLAN.md)
 - [Sprint 013 execution log](operations/SPRINT-013-EXECUTION-LOG.md)
 - [Sprint 009 plan — deterministic replay and bounded task graphs](operations/SPRINT-009-PLAN.md)
@@ -31,6 +32,9 @@ This directory contains the operating documentation for Agence by SETA.
 - [GPT Business, API Budget & Revenue Incentive Plan 001](finance/SETA-GPT-BUSINESS-AND-REVENUE-INCENTIVE-PLAN-001.md)
 - [Funding Opportunity Watchlist — 2026-12-14](funding/SETA-OPPORTUNITY-WATCHLIST-2026-12-14.md)
 - [SETA Grants Readiness Plan 001](funding/SETA-GRANTS-READINESS-001.md)
+- [Partner directory schema 1.0.0](../schemas/partner-directory/1.0.0.schema.json), [synthetic partner register](../examples/partners/partner-directory-synthetic-1.0.0.json)
+- [Research concept-note schema 1.0.0](../schemas/research-concept-note/1.0.0.schema.json), [three proposed concept records](../examples/research-concepts/concept-notes-synthetic-1.0.0.json)
+- Validate both registers with npm run validate:partner-concepts; included in npm run validate:all. Partner and concept records are not evidence of a committed relationship, funded project, or permission to conduct regulated research.
 
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
