@@ -17,13 +17,13 @@ This is not a claim that the full autonomous Agence platform, multi-agent swarm,
 
 ### Included
 - Node.js 20+ local developer setup.
-- Local `console.seta` HTTP API bound to loopback only.
+- Local `console.seta` HTTP API and same-origin browser operator console bound to loopback only.
 - Service catalogue with explicit maturity, evidence, and limitations.
 - TEST_ONLY/simulation task intake using the canonical Task Envelope validator.
 - Deterministic lifecycle transition to VALIDATED.
 - In-process task lookup and idempotency behavior.
 - Explicit NOT_DISPATCHED result; no external tool invocation.
-- Automated tests, validation commands, quickstart, smoke test, release notes, and known-limitations register.
+- Automated tests, validation commands, browser operator console, quickstart, smoke test, lockfile-based clean install, release notes, and known-limitations register.
 
 ### Excluded from beta.1
 - Public/hosted console or remote administration.
@@ -57,7 +57,7 @@ This is not a claim that the full autonomous Agence platform, multi-agent swarm,
 ### WP3 — Reproducibility and validation
 - Run focused Console tests and the aggregate `npm run validate:all`.
 - Generate a genuine lockfile only in a supported Node/npm environment; do not fabricate one.
-- Verify clean installation before any `npm ci` migration.
+- Verify clean installation using the committed `npm ci` lockfile.
 - Run GitHub Actions on the exact final candidate SHA.
 - Record every failure and blocker; do not infer success from a different commit.
 
@@ -81,7 +81,9 @@ Schedule is a target, not a claim that work ran unattended or that all gates wil
 
 ## 5. Beta acceptance criteria
 
-- [ ] Local server starts on Node.js 20+ and binds only to 127.0.0.1.
+- [x] Local server starts on Node.js 20+ and binds only to 127.0.0.1.
+- [x] Browser operator console and client script are served from the same origin with restrictive browser security headers.
+- [x] Genuine npm lockfile is committed; clean `npm ci` passes.
 - [ ] Production-mode startup is refused.
 - [ ] Health and service-catalogue responses are accurate.
 - [ ] Valid TEST_ONLY task can be accepted and retrieved.
@@ -89,7 +91,7 @@ Schedule is a target, not a claim that work ran unattended or that all gates wil
 - [ ] Idempotent replay returns the original record; conflicting reuse is rejected.
 - [ ] Invalid JSON, invalid envelopes, unsupported content type, oversized bodies, and unknown routes are tested.
 - [ ] No external dispatch or writes occur.
-- [ ] Quickstart and smoke procedure work from a clean supported environment.
+- [x] Quickstart and smoke procedure work from a clean supported environment.
 - [ ] Aggregate validation and hosted CI pass on the exact candidate SHA, or blockers are explicitly documented.
 - [ ] Release notes and known limitations are reviewed.
 - [ ] Human release decision is recorded.
