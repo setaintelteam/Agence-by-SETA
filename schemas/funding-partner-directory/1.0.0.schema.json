@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:funding-partner-directory:1.0.0",
+  "title": "SETA Funding Partner Directory 1.0.0",
+  "description": "Organization-level research and funding partner records. No personal contact data is permitted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "registry_id", "partners"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "registry_id": { "const": "seta-funding-partners-001" },
+    "partners": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/$defs/partner" }
+    }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_type", "source_url", "recorded_at", "summary"],
+      "properties": {
+        "evidence_type": { "enum": ["OFFICIAL_ORGANIZATION_PAGE", "PUBLIC_PROGRAMME_PAGE", "INTRODUCTION_RECORD", "WRITTEN_PERMISSION", "MEETING_NOTE", "OTHER"] },
+        "source_url": { "type": "string", "format": "uri" },
+        "recorded_at": { "type": "string", "format": "date-time" },
+        "summary": { "type": "string", "minLength": 5, "maxLength": 1200 }
+      }
+    },
+    "partner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["partner_id", "organization_name", "organization_type", "geography", "capability_tags", "focus_areas", "relationship_status", "contact_permission", "evidence", "last_reviewed_at", "next_action"],
+      "properties": {
+        "partner_id": { "type": "string", "pattern": "^sfp-[a-z0-9][a-z0-9._-]{2,95}$" },
+        "organization_name": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "organization_type": { "enum": ["UNIVERSITY", "RESEARCH_INSTITUTE", "NATIONAL_LAB", "GOVERNMENT", "NONPROFIT", "SMALL_BUSINESS", "MANUFACTURER", "HOSPITAL_OR_HEALTH_SYSTEM", "OTHER", "UNKNOWN"] },
+        "geography": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "capability_tags": { "type": "array", "uniqueItems": true, "maxItems": 50, "items": { "type": "string", "minLength": 2, "maxLength": 80 } },
+        "focus_areas": { "type": "array", "uniqueItems": true, "maxItems": 50, "items": { "type": "string", "minLength": 2, "maxLength": 120 } },
+        "relationship_status": { "enum": ["DISCOVERED", "PROSPECT", "INTRO_REQUESTED", "ENGAGED", "ACTIVE", "INACTIVE", "DECLINED"] },
+        "contact_permission": { "enum": ["NONE", "PUBLIC_CHANNEL_ONLY", "AUTHORIZED", "DECLINED", "WITHDRAWN"] },
+        "public_organization_url": { "type": "string", "format": "uri" },
+        "public_contact_url": { "type": "string", "format": "uri" },
+        "evidence": { "type": "array", "maxItems": 100, "items": { "$ref": "#/$defs/evidence" } },
+        "last_reviewed_at": { "type": "string", "format": "date-time" },
+        "next_action": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "limitations": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 1000 } }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "contact_permission": { "const": "AUTHORIZED" } }, "required": ["contact_permission"] },
+          "then": { "properties": { "evidence": { "contains": { "properties": { "evidence_type": { "const": "WRITTEN_PERMISSION" } }, "required": ["evidence_type"] } } } }
+        },
+        {
+          "if": { "properties": { "relationship_status": { "const": "ACTIVE" } }, "required": ["relationship_status"] },
+          "then": { "properties": { "contact_permission": { "const": "AUTHORIZED" } } }
+        },
+        {
+          "if": { "properties": { "contact_permission": { "enum": ["DECLINED", "WITHDRAWN"] } }, "required": ["contact_permission"] },
+          "then": { "properties": { "relationship_status": { "not": { "enum": ["INTRO_REQUESTED", "ENGAGED", "ACTIVE"] } } } }
+        }
+      ]
+    }
+  }
+}
