@@ -3,6 +3,11 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [SAIP-001 Arithmetic Intelligence Program](architecture/SETA-ARITHMETIC-INTELLIGENCE-PROGRAM-001.md)
+- [Model Evaluation and Arithmetic Benchmarks 001](architecture/MODEL-EVALUATION-AND-ARITHMETIC-BENCHMARKS-001.md)
+- [Mission-Based Capability Access 001](governance/MISSION-BASED-CAPABILITY-ACCESS-001.md)
+- [Sprint 018 plan — SAIP-001 foundation](operations/SPRINT-018-PLAN.md)
+- [Sprint 018 execution log](operations/SPRINT-018-EXECUTION-LOG.md)
 - [Sprint 014 plan — evidence-backed task lifecycle and reproducible engineering](operations/SPRINT-014-PLAN.md)
 - [Sprint 014 execution log](operations/SPRINT-014-EXECUTION-LOG.md)
 - [Sprint 017 funding intelligence execution log](operations/SPRINT-017-EXECUTION-LOG.md)
