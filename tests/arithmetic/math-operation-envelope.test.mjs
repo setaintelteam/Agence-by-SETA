@@ -57,6 +57,7 @@ test("permits conditional rational-to-decimal conversion only with an explicit c
   const copy = structuredClone(fixture);
   copy.numeric_domain = "decimal";
   copy.result_type = "decimal";
+  copy.precision = { mode: "approximate", rounding: "half_even", overflow: "reject" };
   copy.operands = copy.operands.map((operand) => ({
     domain: "rational", value: "1/3",
     conversion: { from_domain: "rational", to_domain: "decimal", mode: "explicit_approximation", reason: "The rational has a repeating decimal expansion at finite scale." },
@@ -83,6 +84,17 @@ test("requires explicit approximation when converting exact values to floating p
   copy.operands = copy.operands.map((operand) => ({
     ...operand,
     conversion: { from_domain: "integer", to_domain: "floating_point", mode: "explicit_exact", reason: "This test deliberately claims an exact conversion." },
+  }));
+  assert.equal(validateMathOperationRequest(copy).valid, false);
+});
+
+test("rejects approximate operand conversion when result precision is declared exact", () => {
+  const copy = structuredClone(fixture);
+  copy.numeric_domain = "decimal";
+  copy.result_type = "decimal";
+  copy.operands = copy.operands.map(() => ({
+    domain: "rational", value: "1/3",
+    conversion: { from_domain: "rational", to_domain: "decimal", mode: "explicit_approximation", reason: "Repeating decimal expansion requires finite-scale approximation." },
   }));
   assert.equal(validateMathOperationRequest(copy).valid, false);
 });
