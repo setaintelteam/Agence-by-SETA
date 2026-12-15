@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-14  
 **Branch:** `sprint/018-saip-001-foundation`  
-**Status:** Documentation artifacts drafted; repository integration and CI pending.
+**Status:** Architecture and documentation integration committed on an isolated branch; hosted CI pending.
 
 ## Repository inspection
 
@@ -18,6 +18,15 @@ Existing relevant foundations include:
 - `schemas/model-catalog/1.0.0.schema.json`;
 - `schemas/skill-registry/1.0.0.schema.json`;
 - `scripts/validate-model-skill-catalog.mjs`.
+
+## Artifacts committed
+
+- `docs/architecture/SETA-ARITHMETIC-INTELLIGENCE-PROGRAM-001.md`
+- `docs/architecture/MODEL-EVALUATION-AND-ARITHMETIC-BENCHMARKS-001.md`
+- `docs/governance/MISSION-BASED-CAPABILITY-ACCESS-001.md`
+- `docs/operations/SPRINT-018-PLAN.md`
+- `docs/operations/SPRINT-018-EXECUTION-LOG.md`
+- Updated `docs/README.md` and `docs/operations/DOCUMENTATION-CHECKLIST.md`
 
 ## Artifacts drafted
 
@@ -39,7 +48,12 @@ Existing relevant foundations include:
 
 ## Verification
 
-No source-code implementation or hosted CI result is claimed by this log. Validation and final commit references will be added only after observed results.
+- Branch tree confirms all five new documents exist.
+- Documentation index and master checklist updates are present on the branch.
+- Draft PR opened: https://github.com/setaintelteam/Agence-by-SETA/pull/46.
+- Latest branch head at time of log update: `8e5784d22eec645fbddc80a323538d088532f3a5` (will be superseded by this log update commit).
+- No GitHub Actions run was returned for the branch and the combined commit status contained no checks. CI is therefore **pending**, not passed.
+- No source-code implementation or model evaluation result is claimed.
 
 ## Carry-forward
 
