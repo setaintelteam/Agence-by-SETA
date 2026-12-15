@@ -25,7 +25,8 @@
     "validate:funding-opportunities": "node scripts/validate-funding-opportunity-register.mjs && node --test tests/funding-opportunity-register.test.mjs",
     "validate:partner-concepts": "node scripts/validate-partner-and-concept-registers.mjs",
     "validate:vera-credentials": "node scripts/validate-vera-credential-schema.mjs && node --test tests/identity/vera-credential-schema.test.mjs",
-    "validate:identity": "npm run validate:vera-credentials"
+    "validate:identity": "npm run validate:vera-credentials && npm run test:vera-challenge",
+    "test:vera-challenge": "node --test tests/identity/vera-challenge-store.test.mjs"
   },
   "engines": {
     "node": ">=20"
