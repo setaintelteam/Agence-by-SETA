@@ -355,3 +355,18 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Establish monthly operating dashboard for ARR, retention, gross margin, customer outcomes, security, runway and dilution.
 
 **Acceptance:** registry values are traceable to evidence and rights; roadmap gates are tied to customer, engineering, financial and independent verification results. A billion-dollar target is an ambition, not a current valuation or guarantee.
+
+
+## Sprint 015 — Grant readiness and funding portfolio
+
+- [x] SETA Research, Manufacturing, Space, and Grant Readiness Plan created — `docs/funding/SETA-GRANTS-READINESS-001.md`.
+- [x] Funding portfolio mapped across AI, manufacturing, space exploration/observation, longevity, nanotechnology, cancer/peptide research, energy/environment, workforce, and cybersecurity.
+- [x] Critical applicant, governance, IP, financial-control, research-partner, scientific-evidence, safety, and proposal-operations gaps documented.
+- [ ] Confirm legal applicant entity, ownership/control, EIN, UEI/SAM.gov registration, and Grants.gov roles.
+- [ ] Verify eligibility and deadlines against each live funding notice; create opportunity register.
+- [ ] Obtain WV STaR and WV Grant Resource Center guidance on eligible applicant/partner structure.
+- [ ] Secure qualified university/laboratory/manufacturing/space partners and letters of support.
+- [ ] Complete project-specific concept notes, budgets, milestones, and technical evidence packages.
+- [ ] Establish grant-compliant accounting, procurement, timekeeping, reporting, and cost-share controls.
+
+**Acceptance:** each application is tied to a confirmed eligible applicant, a live sponsor notice, a bounded research or manufacturing project, credible technical evidence, qualified personnel/partners, and an auditable budget. No award or eligibility is assumed.
