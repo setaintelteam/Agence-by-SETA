@@ -30,9 +30,10 @@ The local server binds to 127.0.0.1. Its in-memory task records disappear when t
 Requires Node.js 20 or later.
 
     npm test
+    npm run smoke:console
     npm run console:dev
 
-The development API listens on http://127.0.0.1:8787 by default. Set PORT to change the local port. It refuses to start when NODE_ENV=production.
+The smoke command starts an ephemeral loopback server, exercises health/catalogue, TEST_ONLY intake, replay, lookup, and live-mode denial, then shuts it down. It uses only Node.js built-ins and synthetic fixture data. The development API listens on http://127.0.0.1:8787 by default. Set PORT to change the local port. It refuses to start when NODE_ENV=production.
 
 ## API
 
