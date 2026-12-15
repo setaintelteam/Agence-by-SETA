@@ -25,7 +25,8 @@
     "validate:funding-opportunities": "node scripts/validate-funding-opportunity-register.mjs && node --test tests/funding-opportunity-register.test.mjs",
     "validate:arithmetic-benchmarks": "node scripts/validate-arithmetic-benchmark-suite.mjs && node --test tests/arithmetic/benchmark-runner.test.mjs",
     "validate:mission-access": "node scripts/validate-mission-access-request.mjs && node --test tests/authorization/mission-access-evaluator.test.mjs",
-    "validate:huggingface-discovery": "node scripts/validate-huggingface-discovery.mjs && node --test tests/providers/huggingface-hub-discovery.test.mjs"
+    "validate:huggingface-discovery": "node scripts/validate-huggingface-discovery.mjs && node --test tests/providers/huggingface-hub-discovery.test.mjs",
+    "discover:huggingface": "node scripts/discover-huggingface-models.mjs"
   },
   "engines": {
     "node": ">=20"
