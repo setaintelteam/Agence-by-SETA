@@ -1,0 +1,35 @@
+name: Agence Beta PR Validation
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches:
+      - sprint-026/agence-integration-beta-finalization
+    paths:
+      - "package.json"
+      - "scripts/**"
+      - "src/**"
+      - "tests/**"
+      - "schemas/**"
+      - "examples/**"
+      - "console/**"
+      - ".github/workflows/**"
+
+permissions:
+  contents: read
+
+jobs:
+  clean-validation:
+    name: Read-only clean install and aggregate validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v4
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install exactly from lockfile
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run aggregate validation
+        run: npm run validate:all
