@@ -268,3 +268,13 @@ These are documentation/contract items, not production capability completions.
 - The visibility checker's capability list is declaration metadata, not a verified runtime grant. The module is not a compiler, identity service or runtime sandbox.
 - The fixed-point interpretation remains a proposal pending owner ratification and independent conformance review; it is not approved for financial use.
 - Updated the documentation index and master checklist. The latest hosted validation for the expanded code/test head is pending; no pass is claimed for these newest tests yet.
+
+
+## Work block 20 — non-executable LLM language-proposal envelope
+
+- Added Draft 2020-12 schema `schemas/llm/trine-trika-proposal/0.1.0.schema.json` for model-generated TRINE/TRIKA source proposals, claimed effects, requested capabilities, model/provider/prompt provenance and host-validation status.
+- The schema requires `status=proposal_only` and `execution_authorized=false`; it does not accept arbitrary effects, extra root authority fields or malformed source digests.
+- Added a synthetic fixture with a SHA-256 digest bound to the exact UTF-8 source text and host validation explicitly set to `not_run`.
+- Added tests for strict schema validation, exact source-digest binding and rejection of execution authority/unknown effects/malformed digests. Registered Ajv Formats so the schema's `date-time` fields are validated under strict mode.
+- Indexed the schema/fixture/tests and updated the checklist. The envelope supports safe proposal exchange only; it does not parse, authorize or execute model output.
+- Hosted validation for the expanded code/test commit `77607bbfaa96f3f22af9b8b421ad1ea4d31e3386` is queued; no pass is claimed for the new LLM proposal tests until CI completes.
