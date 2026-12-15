@@ -409,3 +409,19 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Add official notice snapshot/version history and reviewer sign-off.
 
 **Acceptance:** Sprint 017 remains implementation-committed but not fully validated until targeted tests and aggregate CI pass on the exact final code. Funding leads remain unverified; no submission is authorized.
+
+
+## Sprint 018 — SAIP-001 Arithmetic Intelligence Foundation
+
+- [x] SAIP-001 program architecture documented — `docs/architecture/SETA-ARITHMETIC-INTELLIGENCE-PROGRAM-001.md`.
+- [x] Model evaluation lanes, arithmetic benchmark suite, reproducibility and leakage controls documented — `docs/architecture/MODEL-EVALUATION-AND-ARITHMETIC-BENCHMARKS-001.md`.
+- [x] Mission-based capability access, fairness, appeals and safety separation documented — `docs/governance/MISSION-BASED-CAPABILITY-ACCESS-001.md`.
+- [x] Sprint 018 plan and execution log created.
+- [ ] Link and cross-reference consistency checks completed.
+- [ ] Run offline repository validation and hosted CI on the exact branch head.
+- [ ] Add benchmark fixture schema and deterministic offline runner.
+- [ ] Add mission entitlement decision schema and negative tests.
+- [ ] Review model catalog field gaps without duplicating existing contracts.
+- [ ] Add candidate model comparison only after licensing and data-handling review.
+
+**Acceptance:** SAIP-001 remains an architecture foundation until the schemas, deterministic fixtures, implementation, hosted CI, provider conformance and independent evaluation evidence exist. No model training, paid inference, physical GPU execution or production entitlement system is claimed.
