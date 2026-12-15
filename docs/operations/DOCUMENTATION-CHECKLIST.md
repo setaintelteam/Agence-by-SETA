@@ -371,3 +371,10 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Focused tests and hosted workflow authored; verification pending exact-head Actions evidence.
 - [ ] Review mapping precedence and retry policy against timeout, cancellation, and task deadline semantics.
 - [ ] Hosted focused and aggregate CI must pass on exact final PR head.
+
+
+### Sprint 020 — deadline-aware retry extension
+- [x] Pure deadline-aware retry classifier added; retry delay must fit strictly within the remaining task deadline.
+- [x] Cancellation requested/pending/acknowledged states block retry; unsupported cancellation is not mistaken for a completed cancellation.
+- [x] Negative tests cover expired/malformed deadlines, missing delay, deadline exhaustion, cancellation, side-effect ambiguity and attempt exhaustion.
+- [ ] Hosted focused and aggregate CI must pass on the exact final PR head.
