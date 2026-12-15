@@ -9,6 +9,8 @@ Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” T
 ## Project planning
 
 - [Documentation index](docs/README.md)
+- [Unified Vitalistics longevity research architecture](docs/architecture/UNIFIED-VITALISTICS-LONGEVITY-001.md)
+- [Sprint 019 — Unified Vitalistics foundation](docs/operations/SPRINT-019-UNIFIED-VITALISTICS-001-PLAN.md)
 - [Documentation completion checklist](docs/operations/DOCUMENTATION-CHECKLIST.md)
 - [Sprint 001 plan](docs/operations/SPRINT-001-PLAN.md)
 - [Sprint 001 execution log](docs/operations/SPRINT-001-EXECUTION-LOG.md)
