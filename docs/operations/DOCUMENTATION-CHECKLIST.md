@@ -594,3 +594,14 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Registry/Authorization run 49455698906 — all Sprint 021 validators passed; 276/276 aggregate tests.
 - [x] Task Envelope run 49455698931 — success.
 - [x] AR-VEC maturity updated to tested with CI evidence.
+
+
+## Sprint 021 continuation — MODULA number theory
+
+- [x] Implement canonical modular residue normalization and modular arithmetic.
+- [x] Implement gcd, exponentiation by squaring and extended-Euclidean modular inverse.
+- [x] Implement linear congruence solving with explicit no-solution result.
+- [x] Add tests, architecture note, registry entry, npm validation and CI step.
+- [ ] Obtain hosted CI evidence for MODULA on current PR head.
+- [ ] Add Chinese Remainder Theorem composition and independently checked number-theory fixtures.
+- [ ] Keep cryptographic algorithms out of scope until a dedicated threat model and review exist.
