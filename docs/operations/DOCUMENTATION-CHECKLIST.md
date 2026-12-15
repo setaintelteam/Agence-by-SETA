@@ -392,3 +392,20 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Build structured funding opportunity and partner registers.
 
 **Acceptance:** Sprint 016 planning artifacts are committed. No agents are claimed deployed, no Business subscription or API spend is activated, no grant application is submitted, no partner is committed, and no compensation agreement is adopted until the open gates are evidenced.
+
+
+## Sprint 017 — Funding Intelligence System implementation
+
+- [x] Funding opportunity register schema 1.0.0 created — `schemas/funding-opportunity-register/1.0.0.schema.json`.
+- [x] Synthetic DOE and NASA lead records created with explicit unverified eligibility/deadline states.
+- [x] Funding register validator and focused negative tests added.
+- [x] `npm run validate:funding-opportunities` added and included in aggregate validation.
+- [x] Documentation index updated for funding register artifacts.
+- [x] Sprint 017 execution log records implementation and verification limits.
+- [ ] Run focused funding register validator/tests on Node 20+ and record result.
+- [ ] Obtain aggregate CI pass on the exact final implementation commit.
+- [ ] Add partner directory schema with source, consent, relationship status, and last-contact fields.
+- [ ] Add concept-note schema and initial Agence, Vitalistics and space/earth-observation concepts.
+- [ ] Add official notice snapshot/version history and reviewer sign-off.
+
+**Acceptance:** Sprint 017 remains implementation-committed but not fully validated until targeted tests and aggregate CI pass on the exact final code. Funding leads remain unverified; no submission is authorized.
