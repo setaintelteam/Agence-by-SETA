@@ -5,8 +5,9 @@
 
 ## What is implemented in this branch
 
-- Local HTTP API using only Node.js built-in modules.
+- Local HTTP API and same-origin browser operator console using only Node.js built-in modules.
 - Read-only service catalogue with explicit maturity and deployment claims.
+- Browser operator interface at `http://127.0.0.1:8787/console`.
 - Health endpoint.
 - Task-envelope intake that reuses the repository validator.
 - Lifecycle transition from RECEIVED to VALIDATED.
@@ -34,6 +35,10 @@ Requires Node.js 20 or later.
     npm run console:dev
 
 The smoke command starts an ephemeral loopback server, exercises health/catalogue, TEST_ONLY intake, replay, lookup, and live-mode denial, then shuts it down. It uses only Node.js built-ins and synthetic fixture data. The development API listens on http://127.0.0.1:8787 by default. Set PORT to change the local port. It refuses to start when NODE_ENV=production. In a second terminal, inspect it with `curl http://127.0.0.1:8787/health` and `curl http://127.0.0.1:8787/v1/services`. Submit the synthetic TEST_ONLY example with `curl -X POST http://127.0.0.1:8787/v1/tasks -H 'content-type: application/json' --data-binary @examples/task-envelope/test-only-example.json`. The response means local validation and in-memory intake only; it will say `NOT_DISPATCHED`.
+
+## Operator console
+
+Start the server with `npm run console:dev`, then open `http://127.0.0.1:8787/console` in a browser on the same machine. The page displays service-catalogue declarations, local health, in-memory task records, and a button that submits a synthetic TEST_ONLY envelope. The UI is served by the same loopback-only process and uses same-origin API requests. It does not add authentication or remote access; do not expose the port to a network.
 
 ## API
 
