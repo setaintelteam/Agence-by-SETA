@@ -489,9 +489,12 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] RESONA proposed language/profile and AR-CPLX / AR-SPEC proposed arithmetic systems added to the SETA registry fixture.
 - [x] Registry regression test asserts the new identifiers, dependencies and proposed maturity.
 - [x] Benchmark protocol defines known-answer transforms, spectral classification, temporal memory, robustness/drift, end-to-end cost and LLM bridge tracks.
+- [x] Synthetic known-answer signal vectors and dependency-free DFT/phase reference operations added — `examples/resonance/`, `src/resonance/`, `tests/resonance/`.
+- [x] Focused resonance test command and aggregate validation hook added — `npm run validate:resonance-reference`.
+- [x] Registry/authorization CI path filters and focused test step extended for resonance changes.
 - [x] Sprint 022 plan and execution log created; documentation index updated.
 - [ ] Audit full papers, supplements, source licenses, dataset licenses and exact source revisions.
-- [ ] Execute focused registry validation and tests on the exact branch head.
+- [ ] Execute focused registry and resonance tests on the exact final branch head.
 - [ ] Add synthetic signal fixtures and independent transform/phase reference tests.
 - [ ] Obtain hosted CI on the exact final branch head and independent technical review.
 - [ ] Reproduce at least one digital resonance model and one physical-resonator result before performance claims.
