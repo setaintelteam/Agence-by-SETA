@@ -169,3 +169,12 @@ These are documentation/contract items, not production capability completions.
 - The Haskell TRINE Arithmetic Reference Tests workflow #12 / ID `49441919507` remains IN_PROGRESS on the same code/test commit while GHC/Cabal setup proceeds. No Haskell compile/test pass is claimed.
 - Subsequent branch changes through this execution-log update are documentation/checklist-only; no source or test files were changed after the successful Node/aggregate runs.
 - No local project tests were run. All pass claims above refer to hosted GitHub Actions only.
+
+## Work block 8 — TRINE expression grammar and parser subset
+
+- Added `specs/trine/TRINE-003-MINIMAL-EXPRESSION-GRAMMAR-PROPOSAL.md` defining a deliberately bounded grammar for balanced-ternary literals, unary signs, parentheses and integer arithmetic.
+- The source literal wrapper `bt"..."` removes ambiguity between balanced-ternary digit sequences and arithmetic operators. The payload remains canonical most-significant-trit-first text.
+- Added `src/trine/expression-parser.mjs`, a precedence parser that produces an AST and a separate evaluator using the BigInt arithmetic reference.
+- Expanded tests for precedence, parentheses, unary operators, division semantics, malformed literals, unterminated literals, trailing tokens and divide-by-zero.
+- This is a parser/evaluator for one expression subset only. It is not a full language parser, type checker, compiler, IR lowering or TAM virtual machine.
+- Updated documentation index and master checklist to record the limited maturity boundary.
