@@ -101,6 +101,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Experimental TRINE `fix<18,9>` reference](../src/trine/fixed-point.mjs) implements checked decimal text parsing/formatting and round-half-to-even arithmetic under the unratified proposal.
 - [Experimental TRIKA visibility checker](../src/trika/visibility-checker.mjs) checks `@pub`, `@int` and `@sec` metadata boundaries; it is not runtime authorization.
 - [Experimental fix<18,9> reference](../src/trine/fixed-point.mjs) implements exact decimal parsing, checked coefficient arithmetic, and proposed half-even multiplication/division rounding; not normative until the language decision is approved.
+- [SETA LLM TRINE/TRIKA proposal envelope schema 0.1.0](../schemas/llm/trine-trika-proposal/0.1.0.schema.json), [synthetic non-executable fixture](../examples/llm/trine-trika-proposal-synthetic-0.1.0.json), and [digest/authority tests](../tests/llm-trine-trika-proposal.test.mjs)
 - [TRINE/TRIKA conformance vectors](../examples/trine-trika/conformance-vectors-1.0.0.json)
 - [TRINE/TRIKA conformance-vector schema 1.0.0](../schemas/trine-trika/conformance-vectors/1.0.0.schema.json)
 - [TRINE/TRIKA vector validator](../scripts/validate-trine-trika-vectors.mjs) — run with `npm run validate:trine-trika`; included in `npm run validate:all`.
