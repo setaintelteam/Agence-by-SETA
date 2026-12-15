@@ -4,63 +4,327 @@
   "title": "SETA Hugging Face Provider Offering Snapshot 1.0.0",
   "type": "object",
   "additionalProperties": false,
-  "required": ["snapshot_version", "source", "pricing_unit", "observed_at", "model_count", "offer_count", "offers"],
+  "required": [
+    "snapshot_version",
+    "source",
+    "pricing_unit",
+    "observed_at",
+    "model_count",
+    "offer_count",
+    "offers"
+  ],
   "properties": {
-    "snapshot_version": { "const": "1.0.0" },
-    "source": { "const": "huggingface_inference_router" },
-    "pricing_unit": { "const": "USD per 1 million tokens" },
-    "observed_at": { "type": "string", "format": "date-time" },
-    "model_count": { "type": "integer", "minimum": 0 },
-    "offer_count": { "type": "integer", "minimum": 0 },
+    "snapshot_version": {
+      "const": "1.0.0"
+    },
+    "source": {
+      "const": "huggingface_inference_router"
+    },
+    "pricing_unit": {
+      "const": "USD per 1 million tokens"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "model_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "offer_count": {
+      "type": "integer",
+      "minimum": 0
+    },
     "offers": {
       "type": "array",
       "maxItems": 10000,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["model_id", "provider_id", "provider_name", "status", "current_is_free", "cost_class", "pricing", "context_length", "max_completion_tokens", "supports_tools", "supports_structured_output", "supported_parameters", "quantization", "first_token_latency_ms", "throughput_tokens_per_second", "uptime_last_day_percent", "input_modalities", "output_modalities", "reasoning", "observed_at"],
+        "required": [
+          "model_id",
+          "provider_id",
+          "provider_name",
+          "status",
+          "current_is_free",
+          "cost_class",
+          "pricing",
+          "context_length",
+          "max_completion_tokens",
+          "supports_tools",
+          "supports_structured_output",
+          "supported_parameters",
+          "quantization",
+          "first_token_latency_ms",
+          "throughput_tokens_per_second",
+          "uptime_last_day_percent",
+          "input_modalities",
+          "output_modalities",
+          "reasoning",
+          "observed_at"
+        ],
         "properties": {
-          "model_id": { "type": "string", "minLength": 1, "maxLength": 300 },
-          "provider_id": { "type": "string", "minLength": 1, "maxLength": 100 },
-          "provider_name": { "type": "string", "minLength": 1, "maxLength": 200 },
-          "status": { "type": "string", "maxLength": 50 },
-          "current_is_free": { "type": ["boolean", "null"] },
-          "cost_class": { "enum": ["promotional_free", "metered", "unknown"] },
+          "model_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "provider_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "provider_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "status": {
+            "type": "string",
+            "maxLength": 50
+          },
+          "current_is_free": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "cost_class": {
+            "enum": [
+              "promotional_free",
+              "metered",
+              "unknown"
+            ]
+          },
           "pricing": {
-            "type": ["object", "null"],
+            "type": [
+              "object",
+              "null"
+            ],
             "additionalProperties": false,
-            "required": ["input_usd_per_million_tokens", "output_usd_per_million_tokens", "cached_input_read_usd_per_million_tokens", "cached_input_write_usd_per_million_tokens"],
+            "required": [
+              "input_usd_per_million_tokens",
+              "output_usd_per_million_tokens",
+              "cached_input_read_usd_per_million_tokens",
+              "cached_input_write_usd_per_million_tokens"
+            ],
             "properties": {
-              "input_usd_per_million_tokens": { "type": ["number", "null"], "minimum": 0 },
-              "output_usd_per_million_tokens": { "type": ["number", "null"], "minimum": 0 },
-              "cached_input_read_usd_per_million_tokens": { "type": ["number", "null"], "minimum": 0 },
-              "cached_input_write_usd_per_million_tokens": { "type": ["number", "null"], "minimum": 0 }
+              "input_usd_per_million_tokens": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "output_usd_per_million_tokens": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "cached_input_read_usd_per_million_tokens": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "cached_input_write_usd_per_million_tokens": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              }
             }
           },
-          "context_length": { "type": ["number", "null"], "minimum": 0 },
-          "max_completion_tokens": { "type": ["number", "null"], "minimum": 0 },
-          "supports_tools": { "type": ["boolean", "null"] },
-          "supports_structured_output": { "type": ["boolean", "null"] },
-          "supported_parameters": { "type": "array", "maxItems": 100, "items": { "type": "string" } },
-          "quantization": { "type": ["string", "null"], "maxLength": 50 },
-          "first_token_latency_ms": { "type": ["number", "null"], "minimum": 0 },
-          "throughput_tokens_per_second": { "type": ["number", "null"], "minimum": 0 },
-          "uptime_last_day_percent": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
-          "input_modalities": { "type": "array", "items": { "type": "string" } },
-          "output_modalities": { "type": "array", "items": { "type": "string" } },
+          "context_length": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "max_completion_tokens": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "supports_tools": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "supports_structured_output": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "supported_parameters": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "string"
+            }
+          },
+          "quantization": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 50
+          },
+          "first_token_latency_ms": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "throughput_tokens_per_second": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "uptime_last_day_percent": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "input_modalities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "output_modalities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "reasoning": {
-            "type": ["object", "null"],
+            "type": [
+              "object",
+              "null"
+            ],
             "additionalProperties": false,
-            "required": ["mandatory", "default_enabled", "supported_efforts", "default_effort"],
+            "required": [
+              "mandatory",
+              "default_enabled",
+              "supported_efforts",
+              "default_effort"
+            ],
             "properties": {
-              "mandatory": { "type": ["boolean", "null"] },
-              "default_enabled": { "type": ["boolean", "null"] },
-              "supported_efforts": { "type": "array", "items": { "type": "string" } },
-              "default_effort": { "type": ["string", "null"] }
+              "mandatory": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "default_enabled": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "supported_efforts": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "default_effort": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
             }
           },
-          "observed_at": { "type": "string", "format": "date-time" }
-        }
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "current_is_free": {
+                  "const": true
+                }
+              },
+              "required": [
+                "current_is_free"
+              ]
+            },
+            "then": {
+              "properties": {
+                "cost_class": {
+                  "const": "promotional_free"
+                }
+              },
+              "required": [
+                "cost_class"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "current_is_free": {
+                  "const": false
+                }
+              },
+              "required": [
+                "current_is_free"
+              ]
+            },
+            "then": {
+              "properties": {
+                "cost_class": {
+                  "const": "metered"
+                }
+              },
+              "required": [
+                "cost_class"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "current_is_free": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "current_is_free"
+              ]
+            },
+            "then": {
+              "properties": {
+                "cost_class": {
+                  "const": "unknown"
+                }
+              },
+              "required": [
+                "cost_class"
+              ]
+            }
+          }
+        ]
       }
     }
   }
