@@ -348,9 +348,10 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Queue lifecycle, admission, idempotency, retries, cancellation and ambiguous-outcome semantics documented — `docs/architecture/AGENCE-QUEUE-RETRY-CANCELLATION-001.md`; distributed runtime remains open.
 - [x] Security incident response, severity, evidence preservation and readiness checklist documented — `docs/governance/SECURITY-OPERATIONS-AND-INCIDENT-RESPONSE-001.md`; operational rehearsal remains open.
 - [x] ATLAS bounded virtual resource envelope and simulation/hardware claim boundaries documented — `specs/atlas/ATLAS-RESOURCE-ENVELOPE-001.md`; schema, scheduler and hardware verification remain open.
-- [x] SF-001 synthetic qualification protocol and smoke fixture added — `specs/sf-001/SF-001-SYNTHETIC-QUALIFICATION-PROTOCOL-001.md` and `examples/sf-001/synthetic-qualification-smoke-1.0.0.json`; backend execution and qualification remain open.
-- [x] TRINE/TRIKA shared conformance plan and machine-readable design vectors added — `specs/trine/TRINE-TRIKA-CONFORMANCE-PLAN-001.md` and `examples/trine-trika/conformance-vectors-1.0.0.json`; compiler/parser execution remains open.
-- [ ] Add schemas and automated validators for Sprint 018 ATLAS and SF-001 fixtures; execute the language vectors against a reference implementation.
+- [x] SF-001 synthetic qualification protocol and smoke fixture added — `specs/sf-001/SF-001-SYNTHETIC-QUALIFICATION-PROTOCOL-001.md` and `examples/sf-001/synthetic-qualification-smoke-1.0.0.json`; fixture smoke tests authored in `tests/sprint-018-fixtures.test.mjs`; backend execution and qualification remain open.
+- [x] TRINE/TRIKA shared conformance plan and machine-readable design vectors added — `specs/trine/TRINE-TRIKA-CONFORMANCE-PLAN-001.md` and `examples/trine-trika/conformance-vectors-1.0.0.json`; basic vector/K3 smoke tests authored in `tests/sprint-018-fixtures.test.mjs`; compiler/parser execution remains open.
+- [x] Add deterministic fixture smoke tests for ATLAS, SF-001, balanced-ternary vectors and K3 truth tables — `tests/sprint-018-fixtures.test.mjs` (execution pending hosted CI).
+- [ ] Add formal JSON Schemas and standalone validators for Sprint 018 ATLAS and SF-001 fixtures; execute language vectors against a compiled/reference implementation.
 - [ ] Add API compatibility, queue transition, cancellation and security negative tests.
 - [ ] Run aggregate validation and relevant hosted workflows for the exact Sprint 018 implementation commit; documentation-only changes are not test evidence.
 - [ ] Complete independent architecture/security review and resolve open design decisions without assuming vendor, identity issuer, database or deployment choices.
