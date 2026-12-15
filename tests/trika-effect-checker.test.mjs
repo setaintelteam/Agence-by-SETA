@@ -55,7 +55,7 @@ test("rejects unknown effects and unmapped effects", () => {
   ], mapping);
   assert.ok(unknown.errors.some((error) => error.code === "unknown_effect"));
   const unmapped = analyzeEffectGraph([
-    { name: "infer", purity: "effectful", effects: ["model.infer"], calls: [], capabilities: ["model.infer"] }
+    { name: "infer", purity: "effectful", effects: ["clock.read"], calls: [], capabilities: ["clock.read"] }
   ], mapping);
   assert.ok(unmapped.errors.some((error) => error.code === "effect_has_no_capability_mapping"));
 });
