@@ -464,3 +464,12 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Pinned model-card artifact intake with hash and quarantine status implemented.
 - [x] Model skill candidate schema and license/rights/human-verification reuse gates implemented.
 - [ ] Live model-card fetch, independent skill reproduction, dated live provider pricing snapshot and real candidate-response evaluation remain open.
+
+
+## Sprint 020 — Training-data rights and contamination
+
+- [x] Purpose-specific evaluation/training rights record and schema added — `schemas/training-data-eligibility/`.
+- [x] Fail-closed eligibility evaluator and positive/negative tests added — `src/training/data-eligibility.mjs`, `tests/training/`.
+- [x] Privacy, consent, protected benchmark split, contamination and human review gates documented — `docs/governance/TRAINING-DATA-RIGHTS-AND-CONTAMINATION-001.md`.
+- [ ] Hosted CI passes on the final Sprint 020 head.
+- [ ] Real data admission remains closed pending artifact-specific rights evidence and review.
