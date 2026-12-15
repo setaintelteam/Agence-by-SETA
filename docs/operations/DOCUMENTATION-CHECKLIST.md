@@ -106,7 +106,7 @@
 - [x] Node test command exists in `package.json`.
 - [x] 22 local Node tests are recorded in the Sprint 001 execution log.
 - [x] GitHub Actions workflow exists under `.github/workflows/`.
-- [ ] Confirm GitHub Actions run and preserve run URL/result (workflow now installs pinned Ajv/Ajv Formats and runs schema validation plus Node tests).
+- [x] Confirm GitHub Actions run and preserve run URL/result — Sprint 018 aggregate validation passed on code/test commit `3aed280796bfd564ab209ef3337f4f70dd418502`, run #200: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49441305805.
 - [ ] Add schema-standard conformance and coverage reporting.
 - [ ] Add security/dependency scanning and secret scanning review.
 - [ ] Define release tags, changelog, rollback, and release sign-off.
@@ -353,5 +353,6 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Add deterministic fixture smoke tests for ATLAS, SF-001, balanced-ternary vectors and K3 truth tables — `tests/sprint-018-fixtures.test.mjs` (execution pending hosted CI).
 - [ ] Add formal JSON Schemas and standalone validators for Sprint 018 ATLAS and SF-001 fixtures; execute language vectors against a compiled/reference implementation.
 - [ ] Add API compatibility, queue transition, cancellation and security negative tests.
-- [ ] Run aggregate validation and relevant hosted workflows for the exact Sprint 018 implementation commit; documentation-only changes are not test evidence.
+- [x] Hosted aggregate validation (`npm run validate:all`) passed on Sprint 018 code/test commit `3aed280796bfd564ab209ef3337f4f70dd418502`, run #200: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49441305805; later changes to the execution log are documentation-only.
+- [ ] Run additional focused tests after formal ATLAS/SF-001 schemas and runtime conformance implementations are added.
 - [ ] Complete independent architecture/security review and resolve open design decisions without assuming vendor, identity issuer, database or deployment choices.
