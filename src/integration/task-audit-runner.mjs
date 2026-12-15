@@ -81,7 +81,7 @@ export function runTaskGraphWithAudit(tasks, options = {}) {
   const result = runTaskGraphPersistent(tasks, {
     ...options,
     onTaskComplete(record) {
-      append("task.completed", record.task_id, {
+      append(record.status === "REPLAYED_MATCH" ? "task.completed" : "task.failed", record.task_id, {
         status: record.status,
         attempts: record.attempts,
         execution_status: "LOCAL_TEST_ONLY"
