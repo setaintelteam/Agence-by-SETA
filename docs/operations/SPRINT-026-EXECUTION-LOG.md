@@ -15,6 +15,10 @@
 - Added `docs/architecture/AGENCE-INTEGRATION-MAP-001.md`, `docs/architecture/SF-001-PERSISTENCE-ADAPTER-CONTRACT-001.md`, `docs/governance/AGENCE-AGENT-ORCHESTRATION-CONTRACT-001.md`, `docs/governance/AGENCE-AUDIT-PROVENANCE-EVENT-CONTRACT-001.md`, and `docs/governance/SETA-VERA-IDENTITY-PROVIDER-BOUNDARY-001.md`.
 - Added Sprint 026 branch to `.github/workflows/agence-beta-clean-install.yml`; this workflow-file change is intended to trigger exact-branch clean-install and aggregate validation on push.
 - Indexed Sprint 026 architecture/governance docs, existing identity trust model, and VERA identity-provider boundary from root and docs README.
+- Added machine-readable audit event schema `schemas/audit-event/1.0.0.schema.json`, synthetic fixture `examples/audit-event/synthetic-test-event-1.0.0.json`, and 10 focused schema tests in `tests/audit-event-schema.test.mjs`.
+- Added `validate:audit-events` and included it in `npm run validate:all`.
+- Exact candidate run [#49503577069](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49503577069) passed on `e94732ea5cec7b7d32055aacf6758b9f7e3a2d13`: Node.js 22, lockfile current, clean `npm ci`, aggregate validation, Console smoke test, 196 tests passed, 0 failed. Audit schema suite: 10 passed, 0 failed.
+- PR checks [#49503587394](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49503587394) (Registry and Authorization) passed; Task Envelope workflow [#49503587379](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49503587379) was still running at log update.
 - Exact-code-SHA verification passed in [GitHub Actions run #49503216480](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49503216480) on commit `4f7c98b04c7a2d781406e851c9ad334aaebc92de`: Node.js 22, genuine lockfile check, clean `npm ci --ignore-scripts --no-audit --no-fund`, `npm run validate:all`, Console smoke test, and 186 Node tests passed (0 failures).
 - Compared current branch head to tested code SHA: four subsequent commits at the time of comparison changed only README indexes, the audit/provenance contract, and this execution log. VERA boundary and its index were then added as documentation-only commits; the exact code tested remains unchanged.
 
@@ -38,8 +42,8 @@
 | WP2 SF-001 storage contract | CONTRACT DRAFTED | `docs/architecture/SF-001-PERSISTENCE-ADAPTER-CONTRACT-001.md`; existing local checkpoint adapter is not a database |
 | WP3 VERA identity boundary | CONTRACT DRAFTED | `docs/governance/SETA-VERA-IDENTITY-PROVIDER-BOUNDARY-001.md`; provider integration remains absent |
 | WP4 agent orchestration | CONTRACT DRAFTED | `docs/governance/AGENCE-AGENT-ORCHESTRATION-CONTRACT-001.md`; existing task DAG is not an agent scheduler |
-| WP5 audit/provenance | CONTRACT DRAFTED | `docs/governance/AGENCE-AUDIT-PROVENANCE-EVENT-CONTRACT-001.md`; no common durable event store implemented |
-| WP6 local integration tests | BASELINE VERIFIED | Clean install and aggregate validation passed on code SHA `4f7c98b`; new contract-specific tests and final exact-head run remain pending |
+| WP5 audit/provenance | SCHEMA + TESTS IMPLEMENTED | Versioned schema, synthetic fixture, and 10 tests; no common durable event store implemented |
+| WP6 local integration tests | PARTIAL VERIFIED | Clean install + aggregate validation passed on `e94732e`; 196 tests passed, 0 failed; Task Envelope PR check pending at log update |
 | WP7 release governance | NOT STARTED | Exact-SHA CI, license/IP decision, human approval |
 
 ## Safety and scope
