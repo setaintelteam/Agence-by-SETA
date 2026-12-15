@@ -20,7 +20,7 @@ function assertTestAuthorization(record) {
 }
 
 function eventId(projectId, taskId, type, sequence) {
-  const safe = (value) => String(value).replace(/[^A-Za-z0-9._:-]/g, "-").slice(0, 80);
+  const safe = (value) => String(value).replace(/[^A-Za-z0-9._:-]/g, "-").slice(0, 40);
   return "EVT-" + safe(projectId) + "-" + safe(taskId || "PROJECT") + "-" + type.replace(/[^A-Za-z0-9._:-]/g, "-") + "-" + sequence;
 }
 
