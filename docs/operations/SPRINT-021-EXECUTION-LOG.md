@@ -105,3 +105,12 @@ No tests are claimed passed until the exact branch head has a successful hosted 
 - Registered AR-VEC as `implemented_unverified` with DECIMA and independent-check dependencies; hosted validation is pending.
 - Added npm command, aggregate validation hook, GitHub Actions path filters and dedicated validation step.
 - No GPU/device execution, BLAS performance, broadcasting or high-rank tensor support is claimed.
+
+
+## VECTRA hosted verification checkpoint
+
+- Registry/Authorization run `49455698906` completed SUCCESS after the VECTRA implementation and test corrections.
+- Dedicated validation steps for registry, MIR, TRIKA K3, DECIMA, INTERVA and VECTRA all passed.
+- Aggregate Node suite reported **276 passed, 0 failed**.
+- Task Envelope run `49455698931` completed SUCCESS.
+- AR-VEC is now marked `tested` with hosted evidence in the machine-readable registry.
