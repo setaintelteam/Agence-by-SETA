@@ -20,28 +20,31 @@ function schemaErrors(value) {
   }));
 }
 
-export function validateProviderAdapterDescriptor(descriptor) {
-  if (!isRecord(descriptor) || descriptor.kind !== "adapter_descriptor") {
-    return { valid: false, errors: [{ code: "DESCRIPTOR_REQUIRED" }] };
-  }
-  const errors = schemaErrors(descriptor);
-  return { valid: errors.length === 0, errors };
-}
-
 export function validateProviderAdapterContract(value) {
   const errors = schemaErrors(value);
   return { valid: errors.length === 0, errors };
 }
 
+export function validateProviderAdapterDescriptor(descriptor) {
+  const errors = schemaErrors(descriptor);
+  if (errors.length) return { valid: false, errors };
+  if (descriptor.kind !== "adapter_descriptor") errors.push({ code: "DESCRIPTOR_REQUIRED" });
+  if (!descriptor.supported_modes.includes("simulation")) errors.push({ code: "SIMULATION_MODE_REQUIRED" });
+  if (descriptor.side_effect_class !== "read_only" &&
+      (!descriptor.idempotency.required || descriptor.idempotency.scope === "none")) {
+    errors.push({ code: "WRITE_ADAPTER_REQUIRES_SCOPED_IDEMPOTENCY" });
+  }
+  return { valid: errors.length === 0, errors };
+}
+
 export function preflightProviderAdapterInvocation({ descriptor, invocation, now = Date.now() }) {
   const errors = [];
-  const descriptorErrors = schemaErrors(descriptor);
-  if (descriptorErrors.length) errors.push({ code: "DESCRIPTOR_INVALID", details: descriptorErrors });
+  const descriptorCheck = validateProviderAdapterDescriptor(descriptor);
+  if (!descriptorCheck.valid) errors.push({ code: "DESCRIPTOR_INVALID", details: descriptorCheck.errors });
   const invocationErrors = schemaErrors(invocation);
   if (invocationErrors.length) errors.push({ code: "INVOCATION_INVALID", details: invocationErrors });
   if (errors.length) return { allowed: false, errors };
 
-  if (descriptor.kind !== "adapter_descriptor") errors.push({ code: "DESCRIPTOR_REQUIRED" });
   if (invocation.kind !== "adapter_invocation") errors.push({ code: "INVOCATION_REQUIRED" });
   if (invocation.adapter_id !== descriptor.adapter_id) errors.push({ code: "ADAPTER_ID_MISMATCH" });
   if (invocation.adapter_version !== descriptor.adapter_version) errors.push({ code: "ADAPTER_VERSION_MISMATCH" });
@@ -69,13 +72,40 @@ export function validateProviderAdapterResult({ descriptor, invocation, result }
   if (result.adapter_version !== descriptor.adapter_version) errors.push({ code: "RESULT_VERSION_MISMATCH" });
   if (result.mode_used !== invocation.mode) errors.push({ code: "RESULT_MODE_MISMATCH" });
   if (Date.parse(result.completed_at) < Date.parse(result.started_at)) errors.push({ code: "RESULT_TIME_ORDER_INVALID" });
-  if (result.outcome === "succeeded" && ((result.error !== null && result.error !== undefined) || !isRecord(result.output))) {
+  if (result.outcome === "succeeded" &&
+      ((result.error !== null && result.error !== undefined) || !isRecord(result.output))) {
     errors.push({ code: "SUCCESS_RESULT_SHAPE_INVALID" });
   }
   if (result.outcome === "outcome_unknown" && result.retryable) {
     errors.push({ code: "UNKNOWN_OUTCOME_MUST_NOT_AUTO_RETRY" });
   }
   return { valid: errors.length === 0, errors };
+}
+
+export function classifyProviderAdapterReplay({ descriptor, idempotencyKey, priorIdempotencyKey, priorOutcome }) {
+  if (!descriptor.idempotency.required) return { action: "execute", reason: "idempotency_not_required" };
+  if (!idempotencyKey) return { action: "reject", reason: "idempotency_key_required" };
+  if (priorIdempotencyKey === undefined || priorIdempotencyKey === null) {
+    return { action: "execute", reason: "no_prior_record" };
+  }
+  if (priorIdempotencyKey !== idempotencyKey) return { action: "reject", reason: "idempotency_key_conflict" };
+  if (priorOutcome === "outcome_unknown" || priorOutcome === "partial" || priorOutcome === "timed_out") {
+    return { action: "reconcile", reason: "prior_outcome_ambiguous" };
+  }
+  return { action: "reuse_prior_result", reason: "duplicate_invocation" };
+}
+
+export function redactProviderAdapterDiagnostics(value, secrets) {
+  const needles = [...new Set((secrets ?? []).filter((secret) => typeof secret === "string" && secret.length > 0))];
+  if (typeof value === "string") {
+    return needles.reduce((text, secret) => text.split(secret).join("[REDACTED]"), value);
+  }
+  if (Array.isArray(value)) return value.map((item) => redactProviderAdapterDiagnostics(item, needles));
+  if (isRecord(value)) {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) =>
+      [key, redactProviderAdapterDiagnostics(item, needles)]));
+  }
+  return value;
 }
 
 export function runProviderAdapterConformance({ descriptor, invocation, result, now = Date.now() }) {
