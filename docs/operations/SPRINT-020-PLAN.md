@@ -45,6 +45,7 @@ Turn the existing Hugging Face model catalog design into an executable, bounded 
 - [x] Add provider offering/pricing observation schema for current free-promotion vs metered inference.
 - [ ] Add candidate-response import path into SAIP-001 benchmark runner.
 - [ ] Run a real, bounded public metadata discovery and archive the dated result.
+- [x] Research and document a diverse initial Hugging Face mathematics/reasoning candidate shortlist with licensing and compute caveats.
 
 ## Non-goals
 
