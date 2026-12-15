@@ -11,7 +11,7 @@ Canonical task IDs use the `sfmt-` namespace and are independent of GitHub issue
 
 ## Status and counting
 
-The schema supports PROPOSED, REGISTERED, IMPLEMENTED, TESTED, REVIEWED, ACCEPTED, BLOCKED, DEFERRED and REJECTED. Only ACCEPTED contributes to the accepted count, and runtime reconciliation additionally verifies the receipt. A duplicate record must be REJECTED and point to an existing canonical record. Accepted tasks may depend only on accepted tasks.
+The schema supports PROPOSED, REGISTERED, IMPLEMENTED, TESTED, REVIEWED, ACCEPTED, BLOCKED, DEFERRED and REJECTED. Lifecycle status totals are reported separately from the accepted total. The accepted total is nonzero only when the complete registry passes invariant reconciliation; every ACCEPTED record must have a valid receipt, task IDs and receipt IDs must be unique, dependencies and relation targets must resolve, and dependency cycles must be absent. This deliberately conservative rule prevents malformed or partially reconciled ledgers from publishing an accepted count. A duplicate record must be REJECTED and point to an existing canonical record. Accepted tasks may depend only on accepted tasks.
 
 ## Acceptance receipt
 
@@ -39,4 +39,4 @@ The command validates the schema and synthetic fixture, then runs focused Node t
 - No legacy inventory has been reconciled.
 - No independent reviewer has accepted a real project task.
 - The schema validator, focused registry tests, and aggregate `npm run validate:all` have passed in GitHub Actions on commit `9e835a5a96331d2b82f82e1c93916bb70cc231d7`; future changes still require fresh CI evidence.
-- The current registry is a committed JSON data structure, not a transactional database or multi-writer ledger.
+- The current registry is a committed JSON data structure, not a transactional database or multi-writer ledger. The summary helper exposes `reconciliation_valid` and `reconciliation_errors`; `accepted` is zero whenever the registry is inconsistent, while `counts.ACCEPTED` remains a raw lifecycle-state total for diagnostic purposes.
