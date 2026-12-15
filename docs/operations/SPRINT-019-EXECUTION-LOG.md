@@ -30,3 +30,10 @@ The exact earlier PR head `3293d34888d925bbbf68c5c80b1989425fe36280` has success
 
 ## Boundaries
 No provider API was called, no credentials were configured, and no live adapter was created. The fixture is synthetic, read-only, and limited to simulation/test modes. Replay classification is not durable idempotency storage; diagnostic redaction is not a substitute for secret management. Sprint remains open until CI, negative-schema coverage, security review and adapter certification gates are satisfied.
+
+
+## Additional hardening block — diagnostic redaction
+- Updated exact-value redaction to process longer secrets before shorter overlapping values, preventing a short substring from partially consuming a longer credential and leaving its suffix visible.
+- Added regression coverage for overlapping secret values, ignored empty/non-string entries, and input immutability.
+- This remains a narrow diagnostic helper; it does not discover secrets automatically, redact unknown credentials, or replace structured log allowlists and secret-management controls.
+- Hosted CI for the updated exact PR head is required; no test pass is claimed in this log entry.
