@@ -73,6 +73,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [Role registry schema 1.0.0](../schemas/developer-agent/role-registry/1.0.0.schema.json)
 - [Role registry fixture](../examples/developer-agent/role-registry-1.0.0.json)
 - Validate with npm run validate:agent-registry; included in npm run validate:all.
+- Validate with npm run validate:agent-registry; included in npm run validate:all.
+- [Funding opportunity register schema 1.0.0](../schemas/funding-opportunity-register/1.0.0.schema.json), [synthetic starter register](../examples/funding/opportunity-register-synthetic-1.0.0.json), [validator](../scripts/validate-funding-opportunity-register.mjs), and [tests](../tests/funding-opportunity-register.test.mjs); run npm run validate:funding-opportunities; included in validate:all. Starter opportunities are leads, not eligibility determinations.
 
 ## Specifications
 - [Task Envelope 001](../specs/agence/SETA-TASK-ENVELOPE-001.md)
