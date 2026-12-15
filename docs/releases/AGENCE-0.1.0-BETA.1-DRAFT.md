@@ -1,0 +1,58 @@
+# Agence by SETA 0.1.0-beta.1 — Draft Release Notes
+
+**Status:** Draft only — not released  
+**Target date:** 2026-12-15  
+**Candidate scope:** Local developer beta for `console.seta`  
+**Tracking:** [Sprint 024 / Issue #61](https://github.com/setaintelteam/Agence-by-SETA/issues/61)
+
+## What this beta is
+
+A local-only developer preview of the Agence task-intake and service-catalogue foundation. It lets a developer start the Console API, inspect declared service maturity, submit a synthetic TEST_ONLY task envelope, retrieve the accepted record, and verify idempotent replay.
+
+## Included capabilities
+
+- Node.js 20+ local development server with committed npm lockfile and clean `npm ci` installation.
+- Loopback-only binding to `127.0.0.1`.
+- Browser operator console at `http://127.0.0.1:8787/console`.
+- Health endpoint and static SETA service catalogue.
+- Canonical Task Envelope validation.
+- TEST_ONLY/simulation intake and deterministic RECEIVED → VALIDATED lifecycle.
+- In-memory task lookup and idempotency behavior.
+- Explicit `NOT_DISPATCHED` status.
+- Automated HTTP tests and a dependency-free Console smoke test.
+
+## Important limitations
+
+- Not a hosted product or remotely accessible control plane.
+- No production identity provider, MFA, tenant isolation, or production authorization.
+- No live execution, external dispatch, Make webhook activation, or external writes.
+- No durable SF-001 storage; records are held in process memory and disappear on restart.
+- No production agent planner, autonomous swarm, model routing, or tool execution.
+- ATLAS, SREEK OS, FVGPU, TRINE compiler and TRIKA runtime are not represented as production services.
+- This beta is not security-reviewed for production deployment.
+
+## Quick start
+
+Requires Node.js 20 or later and repository dependencies installed.
+
+```sh
+npm ci
+npm test
+npm run smoke:console
+npm run console:dev
+```
+
+The API listens at `http://127.0.0.1:8787` by default. Keep it on the local machine; do not expose the port publicly.
+
+## Release evidence — pending
+
+Do not publish or tag this draft until:
+- [ ] the smoke command passes on the exact release candidate;
+- [ ] aggregate validation and hosted CI pass on the exact candidate SHA;
+- [ ] dependency/license metadata and clean-install limitations are reviewed;
+- [ ] the maintainer approves the beta scope and known limitations;
+- [ ] the release artifact and rollback/recovery instructions are verified.
+
+## Release decision
+
+**NOT RELEASED.** This document is a preparation artifact. The sprint may produce a controlled preview if a non-critical reproducibility item remains open, but no beta release claim is permitted without exact-SHA test evidence and maintainer approval.
