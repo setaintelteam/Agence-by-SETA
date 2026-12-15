@@ -71,7 +71,7 @@
 - [x] Initial operation/capability registry proposal — legacy Make numeric values remain unresolved.
 - [ ] Reviewed and approved Make operation/mode/permission numeric mappings.
 - [x] Initial provider adapter contract artifact — `docs/architecture/PROVIDER-ADAPTER-CONTRACT-001.md` (not yet certified).
-- [ ] Adapter interface implementation and conformance test suite.
+- [x] Initial provider-adapter descriptor/invocation/result validator and synthetic conformance tests — `src/provider-adapter/`, `tests/provider-adapter/` (hosted CI pending; no external adapter certified).
 - [ ] Model-provider adapter contract: request/response, tool calls, streaming, usage, timeout, errors, and fallback policy.
 - [ ] Tool-provider adapter contract: scopes, permissions, idempotency, rate limits, and side-effect classification.
 - [ ] Read-only reference adapter and end-to-end test.

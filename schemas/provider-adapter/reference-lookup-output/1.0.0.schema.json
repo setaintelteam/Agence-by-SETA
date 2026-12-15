@@ -1,0 +1,32 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:seta:schemas:reference-lookup-output:1.0.0",
+  "title":"SETA Reference Lookup Output 1.0.0",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["found","source_family","identifier","records"],
+  "properties":{
+    "found":{"type":"boolean"},
+    "source_family":{"enum":["NCBI","UniProt","Reactome"]},
+    "identifier":{"type":"string","minLength":1,"maxLength":200},
+    "records":{"type":"array","items":{"$ref":"#/$defs/record"}}
+  },
+  "allOf":[
+    {"if":{"properties":{"found":{"const":false}},"required":["found"]},"then":{"properties":{"records":{"type":"array","maxItems":0}}}},
+    {"if":{"properties":{"found":{"const":true}},"required":["found"]},"then":{"properties":{"records":{"type":"array","minItems":1}}}}
+  ],
+  "$defs":{
+    "record":{
+      "type":"object","additionalProperties":false,
+      "required":["source_identifier","source_url","retrieved_at","license","content_hash_sha256"],
+      "properties":{
+        "source_identifier":{"type":"string","minLength":1,"maxLength":300},
+        "source_url":{"type":"string","format":"uri"},
+        "retrieved_at":{"type":"string","format":"date-time"},
+        "license":{"type":"string","minLength":1,"maxLength":500},
+        "content_hash_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+        "source_version":{"type":"string","maxLength":200}
+      }
+    }
+  }
+}

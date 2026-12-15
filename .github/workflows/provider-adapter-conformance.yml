@@ -1,0 +1,27 @@
+name: Provider Adapter Conformance
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "schemas/provider-adapter/**"
+      - "examples/provider-adapter/**"
+      - "src/provider-adapter/**"
+      - "scripts/validate-provider-adapter.mjs"
+      - "tests/provider-adapter/**"
+      - "package.json"
+      - ".github/workflows/provider-adapter-conformance.yml"
+  workflow_dispatch:
+
+jobs:
+  provider-adapter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned schema validation dependencies
+        run: npm install --no-save --no-package-lock ajv@8.17.1 ajv-formats@3.0.1
+      - name: Validate descriptor and run conformance tests
+        run: npm run validate:provider-adapter
