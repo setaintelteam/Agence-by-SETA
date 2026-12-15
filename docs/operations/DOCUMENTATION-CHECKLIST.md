@@ -482,6 +482,22 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 **Acceptance:** registry and documents are present; implementation maturity remains as recorded in the machine-readable fixture. No proposed language is described as a completed compiler, and no hardware speedup or production deployment is claimed.
 
 
+## Sprint 021 — SETA mathematical language family and arithmetic systems
+
+- [x] SETA Mathematical Language Family 001 architecture and shared MIR contract drafted — `docs/architecture/SETA-MATHEMATICAL-LANGUAGE-FAMILY-001.md`.
+- [x] SETA Arithmetic Systems Catalog 001 inventories 17 arithmetic/proof engines with precision policy — `docs/architecture/SETA-ARITHMETIC-SYSTEMS-CATALOG-001.md`.
+- [x] Versioned language/arithmetic registry schema and synthetic fixture added — `schemas/seta-mathematical-language-registry/`, `examples/seta-mathematical-language-registry/`.
+- [x] Registry validator and regression tests added — `scripts/validate-seta-math-registry.mjs`, `tests/seta-math-registry.test.mjs`.
+- [x] Typed MIR request schema, synthetic fixture, semantic validator and tests added — `schemas/math-operation-request/`, `examples/math-operation-request/`, `src/arithmetic/math-operation-envelope.mjs`, `tests/arithmetic/math-operation-envelope.test.mjs`.
+- [x] npm validation commands and aggregate validation hooks added — `npm run validate:seta-math-registry`, `npm run validate:math-operation-envelope`.
+- [x] Documentation index and GitHub Actions workflow wiring updated.
+- [ ] Re-run focused validators/tests and aggregate CI on the corrective branch head; latest observed run exposed two new test defects that have since been corrected.
+- [ ] Reconcile separate draft PRs #27, #29, #43, #49 and #50 before claiming all foundations are integrated.
+- [ ] Add per-language specifications, MIR conversion tests and domain-specific arithmetic conformance suites.
+
+**Acceptance:** architecture and contracts are present; maturity remains as recorded in the machine-readable fixture. Proposed DSLs are not completed compilers. No hardware speedup or production deployment is claimed.
+
+
 ## Sprint 022 — SETA Resonance Intelligence research foundation
 
 - [x] SRI-001 architecture separates spectral DSP, complex arithmetic, phase-coupled dynamics, physical resonators, learned resonance models and phase-memory hypotheses.
@@ -492,12 +508,11 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Synthetic known-answer signal vectors and dependency-free DFT/phase reference operations added — `examples/resonance/`, `src/resonance/`, `tests/resonance/`.
 - [x] Focused resonance test command and aggregate validation hook added — `npm run validate:resonance-reference`.
 - [x] Registry/authorization CI path filters and focused test step extended for resonance changes.
-- [x] Sprint 022 plan and execution log created; documentation index updated.
-- [ ] Audit full papers, supplements, source licenses, dataset licenses and exact source revisions.
-- [ ] Execute focused registry and resonance tests on the exact final branch head.
-- [ ] Add synthetic signal fixtures and independent transform/phase reference tests.
+- [x] Sprint 022 plan/execution log and documentation index updated.
+- [ ] Re-run focused registry and resonance tests on the exact final branch head.
 - [ ] Obtain hosted CI on the exact final branch head and independent technical review.
+- [ ] Audit full papers, supplements, source licenses, dataset licenses and exact source revisions.
 - [ ] Reproduce at least one digital resonance model and one physical-resonator result before performance claims.
 - [ ] Measure end-to-end energy, latency, calibration and conversion overhead on identified hardware before efficiency claims.
 
-**Acceptance:** RESONA, AR-CPLX and AR-SPEC remain proposed until their specifications, conformance tests and implementation evidence exist. No resonance-native LLM, AGI, physical hardware, clinical use, energy superiority or OpenAI licensing agreement is claimed.
+**Acceptance:** RESONA, AR-CPLX and AR-SPEC remain proposed until specifications, conformance tests and implementation evidence exist. No resonance-native LLM, AGI, physical hardware, clinical use, energy superiority or OpenAI licensing agreement is claimed.

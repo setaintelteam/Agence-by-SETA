@@ -2,24 +2,27 @@
 
 **Branch:** research/sri-001-frequency-phase-resonance  
 **Base branch:** sprint/021-seta-mathematics-language-family  
-**Status:** Initial documentation and registry foundation committed; hosted verification pending.
+**Status:** Research architecture, registry additions and first reference implementation committed; hosted verification is not yet green.
 
 ## Completed in this work block
 
-- Inspected repository metadata, default branch, recent commits, active draft PRs and Sprint 021's math-family branch before editing.
+- Inspected repository metadata, recent commits, active draft PRs and Sprint 021's math-family branch before editing.
 - Confirmed Sprint 021 PR #51 already defines the mathematical language family and arithmetic catalog; extended that work rather than creating a competing registry.
-- Added SRI-001 architecture distinguishing six different resonance-related computation classes.
+- Added SRI-001 architecture distinguishing spectral DSP, complex arithmetic, phase-coupled dynamics, physical resonators, learned resonance models and phase-memory hypotheses.
 - Added preliminary evidence register for R²NN, FSNN, NRA, UPA/PhaseCNN and Resonance-Confinement.
 - Added benchmark protocol covering known-answer transforms, classification, temporal memory, robustness, end-to-end cost and LLM bridging.
-- Added RESONA, AR-CPLX and AR-SPEC as proposed registry entries only.
-- Added Sprint 022 plan and execution record.
+- Added RESONA, AR-CPLX and AR-SPEC as proposed registry entries only; updated registry regression tests.
+- Added a dependency-free O(N²) real-input DFT reference, phase wrapping/difference operations, dominant-frequency helper, synthetic known-answer vectors and regression tests.
+- Added `npm run validate:resonance-reference`, included it in `validate:all`, and wired the focused suite into registry/authorization CI path filters.
+- Added Sprint 022 plan/execution record, documentation index and checklist entries.
 
 ## Evidence and verification
 
 - GitHub repository metadata and PR #51 were inspected.
 - Literature records were identified from arXiv, SSRN, Zenodo and the R²NN repository; full-paper and licensing audits remain open.
 - No repository checkout was available in the execution environment; no local tests were run.
-- Hosted CI must run on the exact final branch head before tests are marked passed.
+- Hosted CI on an earlier PR head exposed two defects: floating-point residue in the DC-only dominant-frequency test, and a registry maturity test that attempted to mark a proposed language production-qualified without the evidence required by the updated validator. Both have been corrected in later commits; a successful rerun on the exact current head is still required.
+- An inherited Task Envelope test workflow also reported a bad relative import in the Sprint 021 math-operation-envelope test. This is a dependency-branch issue and must be reconciled before the stacked PR can be considered fully green.
 - No model was downloaded or trained; no dataset was downloaded; no physical hardware was built or measured.
 
 ## Boundaries
@@ -28,8 +31,8 @@ No new spending, paid APIs, external proposal to OpenAI, license grant, producti
 
 ## Next highest-priority work
 
-1. Add synthetic known-answer signal fixtures and a dependency-free validator/test harness.
-2. Implement independent DFT/phase reference calculations only after exact conventions are specified.
-3. Reconcile the SRI entries with the SETA mathematical registry schema and benchmark runner.
+1. Re-run the focused registry and resonance reference suites on the exact current PR head.
+2. Reconcile Sprint 021's remaining CI/import blocker and resynchronize this stacked branch after its base stabilizes.
+3. Add an independent FFT/reference comparison and negative tests for phase, sampling, aliasing and malformed metadata.
 4. Audit full-paper claims, code/data licenses and independent reproducibility.
-5. Request hosted CI on the final PR head and record exact run IDs/results.
+5. Reproduce one digital resonance model before considering any physical implementation or performance claims.
