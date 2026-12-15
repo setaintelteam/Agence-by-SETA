@@ -25,3 +25,11 @@ The changes are committed to this branch, but no hosted workflow result has been
 ## CI feedback and correction
 - First focused run 49446817582 failed before executing tests because the dedicated workflow did not install the AJV packages required by the schema test.
 - Updated the focused workflow to install the same pinned AJV and ajv-formats versions used by the parent provider-adapter workflow. This corrects the CI environment; the rerun result must still be observed before claiming success.
+
+## Hosted verification evidence
+- Focused Provider Adapter Resilience run 49446941081 passed on implementation head ebf8f330c2ef83e146d10a19769b36f83f4fcaf6.
+- Provider Adapter Conformance run 49446940998 passed on the same head.
+- Task Envelope Tests run 49446941054 passed on the same head.
+- Registry and Authorization Tests run 49446940958 passed on the same head.
+- The earlier focused run 49446817582 failed because AJV was absent from that workflow; the pinned-dependency correction was verified by run 49446941081.
+- This log update is documentation-only; hosted checks will be re-observed for the resulting final PR head before handoff.
