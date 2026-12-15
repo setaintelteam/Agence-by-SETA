@@ -11,6 +11,7 @@ Numeric conventions, units, precision and reference vectors.
 ## Contents
 
 0. [Chapter 01 — The Arithmetic Engine: Purpose, Scope and Contract](01-arithmetic-engine-purpose.md) — draft.
+1. [Chapter 02 — Integers, Natural Numbers and Signed Representations](02-integers-and-signed-representations.md) — draft.
 
 1. Number systems
 2. Units and dimensional analysis
