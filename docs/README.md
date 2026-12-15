@@ -156,3 +156,5 @@ Use L0–L6 maturity levels from the repository README and attach evidence to ev
 - Validate with npm run validate:model-skill-catalog; included in npm run validate:all.
 
 - [Training data rights and contamination governance 001](governance/TRAINING-DATA-RIGHTS-AND-CONTAMINATION-001.md) — `npm run validate:training-data-eligibility`.
+
+- TRINE/TRIKA Strong Kleene K3 conformance 001 — ../specs/trine/TRINE-TRIKA-KLEENE-K3-CONFORMANCE-001.md; 30-case executable logic benchmark.
