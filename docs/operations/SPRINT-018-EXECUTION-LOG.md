@@ -112,3 +112,12 @@ These are documentation/contract items, not production capability completions.
 - Updated the documentation index and master completion checklist. The checklist closes only the existence of these artifacts; compiler/runtime, normative approval, GHC/Cabal execution and language-level conformance remain open.
 - No new dependency was added. No local tests are claimed. Await the hosted GitHub Actions run for this exact branch head before marking CI validation complete.
 - No production runtime, model, GPU, cloud resource, database or external integration was changed.
+
+## Work block 4 — TRINE/TRIKA machine-readable conformance layer
+
+- Added `schemas/trine-trika/conformance-vectors/1.0.0.schema.json` to validate the versioned design-vector fixture, balanced-ternary vector structure, complete K3 table shape, 27-trit TAM declaration and explicitly unresolved language semantics.
+- Added `scripts/validate-trine-trika-vectors.mjs` with positive and negative schema cases and `tests/trine-trika-conformance.test.mjs` with signed integer encode/decode round trips, vector checks, invalid-digit rejection, exact 27-trit range checks and K3 UNKNOWN preservation.
+- Added `npm run validate:trine-trika` to `package.json` and included it in `npm run validate:all`. Indexed the schema and validator and updated the checklist.
+- Initial hosted run on commit `3839b0a809c24ad070eff96943a7af4120bdb5e4` failed because Ajv strict mode rejected a `not/required` branch referencing a property not declared in that subschema (`strictRequired`). The failure was observed in both aggregate validation and Node tests; 176/177 tests passed before the TRINE/TRIKA test module failed to compile.
+- Corrected the schema's exclusive choice to use two `oneOf` required-property branches without the strict-invalid `not/required` clauses. This preserves exactly-one-of expected_integer/expected semantics.
+- The correction is not considered verified until a fresh hosted run on the corrected head succeeds. No local test run is claimed.
