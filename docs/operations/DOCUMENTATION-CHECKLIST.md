@@ -425,3 +425,18 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Obtain independent domain review for each concept before approval or activation.
 
 **Acceptance:** partner and concept records are schema-valid and semantically conservative. No partner is represented as committed, no concept is represented as funded or active, and regulated research remains blocked pending applicable independent review and authorization.
+
+
+## Sprint 024 — Agence beta qualification and release
+
+- [x] Sprint 024 scope, beta definition, no-spend rules, and release gates documented.
+- [x] Sprint 024 execution log opened with repository baseline and existing CI evidence.
+- [ ] Verify Console loopback-only behavior and production-mode refusal with tests.
+- [ ] Verify TEST_ONLY intake, live-mode denial, idempotency, malformed input, content type, body-size, and unknown-route behavior.
+- [ ] Publish beta quickstart and repeatable smoke-test procedure.
+- [ ] Resolve or explicitly block genuine lockfile and clean-install qualification.
+- [ ] Run aggregate validation and hosted CI on exact candidate SHA.
+- [ ] Review release notes, known limitations, licensing/dependency metadata, and rollback guidance.
+- [ ] Record maintainer decision before creating a beta tag/release.
+
+**Acceptance:** a beta release claim requires exact-SHA test evidence and a recorded human release decision. Beta.1 is local-only and TEST_ONLY; it does not imply production identity, durable persistence, external dispatch, hosted UI, or deployed autonomous agents.
