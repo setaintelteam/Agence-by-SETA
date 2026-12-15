@@ -1,0 +1,38 @@
+name: Lean Formal Proof Pilot
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "proofs/lean/**"
+      - ".github/workflows/lean-proof-check.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "proofs/lean/**"
+      - ".github/workflows/lean-proof-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-proof-pilot-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean-proof-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build, independently check and audit Lean proofs
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: proofs/lean
+          build: true
+          nanoda: true
+          nanoda-allow-sorry: false
+          axiom-audit: true

@@ -1,0 +1,6 @@
+name = "agence_proofs"
+version = "0.1.0"
+defaultTargets = ["AgenceProofs"]
+
+[[lean_lib]]
+name = "AgenceProofs"
