@@ -54,7 +54,7 @@ test("rejects duplicate and unknown candidate response IDs", () => {
   assert.throws(() => evaluateArithmeticBenchmark(suite, { ...base, responses: [{ case_id: "NOT-A-CASE", output: "0" }] }), /candidate_response_has_unknown_duplicate_or_missing_case/);
 });
 
-test("rejects duplicate suite case IDs", () => {
+test("rejects duplicate suite case IDs", async () => {
   const duplicate = { ...suite, cases: [...suite.cases, suite.cases[0]] };
-  assert.throws(() => runReferenceSuite(duplicate), /invalid_or_duplicate_case_id/);
+  await assert.rejects(runReferenceSuite(duplicate), /invalid_or_duplicate_case_id/);
 });
