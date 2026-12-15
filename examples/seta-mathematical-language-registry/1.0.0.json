@@ -301,13 +301,15 @@
       "name": "Vector and tensor engine",
       "domain": "linear algebra and tensors",
       "purpose": "Shape-aware vector, matrix and tensor operations.",
-      "status": "proposed",
+      "status": "implemented_unverified",
       "dependencies": [
-        "AR-FLOAT",
-        "AR-INT"
+        "AR-DEC",
+        "AR-CHECK"
       ],
       "precision_policy": "Record dtype, shape, precision, device and deterministic execution settings.",
-      "evidence": []
+      "evidence": [
+        "Sprint 021 VECTRA decimal vector/matrix reference subset and regression tests; hosted validation pending"
+      ]
     },
     {
       "id": "AR-SYM",
