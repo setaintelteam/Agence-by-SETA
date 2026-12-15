@@ -77,6 +77,8 @@ test("fixed-width ranges, padding and boundaries are exact", () => {
 });
 
 test("multiplication and division published vectors match their exact values", () => {
+  for (const vector of vectors.addition) assert.equal(addBalancedTernary(vector.left, vector.right), vector.result);
+  for (const vector of vectors.subtraction) assert.equal(subtractBalancedTernary(vector.left, vector.right), vector.result);
   for (const vector of vectors.multiplication) {
     const product = multiplyBalancedTernary(vector.left, vector.right);
     assert.equal(product, vector.result);
