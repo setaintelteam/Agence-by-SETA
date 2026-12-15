@@ -38,7 +38,7 @@ jobs:
       - name: Run package manifest preflight
         run: node scripts/validate-package-manifest.mjs
       - name: Install pinned JSON Schema validator
-        run: npm install --no-save --no-package-lock ajv@8.17.1 ajv-formats@3.0.1
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Validate SF-MASTER task registry and focused tests
         run: npm run validate:sf-master-registry
       - name: Validate Task Envelope JSON Schema Draft 2020-12
