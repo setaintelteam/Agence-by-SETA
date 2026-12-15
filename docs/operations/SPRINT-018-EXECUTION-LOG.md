@@ -219,3 +219,9 @@ These are documentation/contract items, not production capability completions.
 - Added synthetic fixture `examples/trika/effect-graph-safe-synthetic-0.1.0.json` containing one pure function and a storage-read call graph.
 - Extended `tests/trika-effect-checker.test.mjs` to schema-validate the fixture, run the effect checker against it, verify transitive effect inference and reject unknown effect labels or extra root authority fields.
 - This provides a bounded structured format for an LLM to propose or explain effect graphs. It does not permit model output to grant permissions or execute host operations.
+## Work block 12 — TRIKA visibility enforcement prototype
+
+- Added `src/trika/visibility-checker.mjs` to validate the proposed @pub, @int and @sec visibility metadata against module, package and security-domain references.
+- The checker rejects unknown symbols, invalid annotations, cross-package @int access, @sec domain mismatches and @sec access without the declared capability.
+- Added `tests/trika-visibility-checker.test.mjs` with positive and negative cases.
+- The checker is a static reference prototype. It does not authenticate callers, issue capabilities, enforce runtime isolation or replace the Agence host authorization boundary.
