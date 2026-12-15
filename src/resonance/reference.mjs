@@ -77,6 +77,8 @@ export function dominantFrequency(samples, samplingRateHz) {
     }
   }
 
-  if (best === null || best.magnitude <= Number.EPSILON) return null;
+  const signalScale = samples.reduce((maximum, sample) => Math.max(maximum, Math.abs(sample)), 0);
+  const numericalZeroThreshold = Number.EPSILON * samples.length * signalScale * 8;
+  if (best === null || best.magnitude <= numericalZeroThreshold) return null;
   return best;
 }
