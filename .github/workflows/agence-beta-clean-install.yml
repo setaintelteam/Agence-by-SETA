@@ -16,19 +16,6 @@ on:
       - "examples/**"
       - "console/**"
       - ".github/workflows/agence-beta-clean-install.yml"
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-    branches:
-      - sprint-026/agence-integration-beta-finalization
-    paths:
-      - "package.json"
-      - "scripts/**"
-      - "src/**"
-      - "tests/**"
-      - "schemas/**"
-      - "examples/**"
-      - "console/**"
-      - ".github/workflows/agence-beta-clean-install.yml"
 
 permissions:
   contents: write
