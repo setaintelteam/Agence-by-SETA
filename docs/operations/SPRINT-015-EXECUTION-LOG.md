@@ -35,6 +35,13 @@
 
 ### Verification status
 
+- Hosted verification completed successfully for exact PR head `6cd511d27015467b8f008b0278ec2f69b41550f0`.
+- GitHub Actions: [Book-OS Validation run #187](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49417589592), run ID `49417589592`; job `Book-OS, model, skill and core validation` completed with conclusion `success`.
+- The workflow's aggregate validation step completed successfully; configured command: `npm run validate:all`. Node setup, package manifest preflight, and pinned JSON Schema validator installation also succeeded.
+- This is hosted CI evidence only. No local Node/npm command was run in this session, and it does not prove clean `npm ci` reproducibility.
+- The genuine `package-lock.json` remains absent. A repository contents lookup returned 404; generating and verifying it still requires an authorized Node.js >=20 checkout.
+
+
 - Source and test changes were submitted to branch `sprint-015/checkpoint-fault-injection`.
 - No local Node/npm command was run in this session; the repository checkout is not mounted in the execution container.
 - Hosted CI is the next verification gate. Do not mark the tests as passed until the exact PR head's workflow result is observed.
