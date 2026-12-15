@@ -1,7 +1,6 @@
 import { createHash } from "node:crypto";
 
 const STATES = new Set(["PROPOSED", "REGISTERED", "IMPLEMENTED", "TESTED", "REVIEWED", "ACCEPTED", "BLOCKED", "DEFERRED", "REJECTED"]);
-const TERMINAL = new Set(["ACCEPTED", "REJECTED"]);
 const canonical = (value) => {
   if (Array.isArray(value)) return "[" + value.map(canonical).join(",") + "]";
   if (value && typeof value === "object") return "{" + Object.keys(value).sort().map((key) => JSON.stringify(key) + ":" + canonical(value[key])).join(",") + "}";
@@ -25,6 +24,7 @@ export function validateRegistryInvariants(registry) {
   const errors = [];
   const tasks = Array.isArray(registry?.tasks) ? registry.tasks : [];
   const byId = new Map();
+  const receiptIds = new Map();
   for (const task of tasks) {
     if (!task || typeof task.task_id !== "string") { errors.push("task has no string task_id"); continue; }
     if (byId.has(task.task_id)) errors.push("duplicate task_id: " + task.task_id);
@@ -34,6 +34,11 @@ export function validateRegistryInvariants(registry) {
     if (task.supersedes === task.task_id) errors.push("task cannot supersede itself: " + task.task_id);
     if (task.duplicate_of && task.status !== "REJECTED") errors.push("duplicate record must be REJECTED: " + task.task_id);
     if (task.status === "ACCEPTED" && !verifyAcceptanceReceipt(task).valid) errors.push("invalid acceptance receipt for " + task.task_id + ": " + verifyAcceptanceReceipt(task).reason);
+    if (task.status === "ACCEPTED" && task.acceptance_receipt?.receipt_id) {
+      const receiptId = task.acceptance_receipt.receipt_id;
+      if (receiptIds.has(receiptId)) errors.push("duplicate acceptance receipt_id: " + receiptId);
+      else receiptIds.set(receiptId, task.task_id);
+    }
     if (task.status !== "ACCEPTED" && task.acceptance_receipt) errors.push("non-accepted task has an acceptance receipt: " + task.task_id);
   }
   for (const task of tasks) {
@@ -62,5 +67,14 @@ export function summarizeRegistry(registry) {
   const counts = Object.fromEntries([...STATES].map((state) => [state, 0]));
   const tasks = Array.isArray(registry?.tasks) ? registry.tasks : [];
   for (const task of tasks) if (STATES.has(task?.status)) counts[task.status] += 1;
-  return { total: tasks.length, accepted: counts.ACCEPTED, counts };
+  const reconciliation = validateRegistryInvariants(registry);
+  // Keep lifecycle status totals visible, but never count ACCEPTED records unless
+  // the entire registry is internally consistent and every receipt is verified.
+  return {
+    total: tasks.length,
+    accepted: reconciliation.valid ? counts.ACCEPTED : 0,
+    counts,
+    reconciliation_valid: reconciliation.valid,
+    reconciliation_errors: reconciliation.errors
+  };
 }
