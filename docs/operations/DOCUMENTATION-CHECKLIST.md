@@ -445,4 +445,4 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Mission access request schema, synthetic fixture and fail-closed evaluator added — `schemas/mission-access-request/`, `examples/mission-access/`, `src/authorization/mission-access-evaluator.mjs`.
 - [x] Mission access negative tests and validation command added — `tests/authorization/mission-access-evaluator.test.mjs`, `npm run validate:mission-access`.
 - [x] Registry/authorization workflow configured to run arithmetic benchmark and mission-access validators.
-- [ ] Hosted CI passes both suites on the final Sprint 019 head.
+- [x] Hosted arithmetic benchmark and mission-access validators passed in GitHub Actions; full Node test suite also passed (runs 49449397594 and 49449397428).
