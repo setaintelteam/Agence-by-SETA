@@ -602,6 +602,13 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Implement gcd, exponentiation by squaring and extended-Euclidean modular inverse.
 - [x] Implement linear congruence solving with explicit no-solution result.
 - [x] Add tests, architecture note, registry entry, npm validation and CI step.
-- [ ] Obtain hosted CI evidence for MODULA on current PR head.
+- [x] Hosted CI run 49456007626 passed MODULA tests; aggregate suite 284/284.
 - [ ] Add Chinese Remainder Theorem composition and independently checked number-theory fixtures.
 - [ ] Keep cryptographic algorithms out of scope until a dedicated threat model and review exist.
+
+
+## MODULA hosted evidence
+
+- [x] Registry/Authorization run 49456007626 — success; 284/284 aggregate tests.
+- [x] Task Envelope run 49456007571 — success.
+- [x] AR-MOD maturity updated to tested with CI evidence.
