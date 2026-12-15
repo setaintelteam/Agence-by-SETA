@@ -200,3 +200,10 @@ These are documentation/contract items, not production capability completions.
 - TRINE Arithmetic Reference Tests run #16 / ID `49442078578` remains IN_PROGRESS while GHC/Cabal setup proceeds. No Haskell compile/test pass is claimed.
 - Parser subset remains experimental and is not a complete TRINE compiler, type checker, IR/TAM code generator or runtime.
 - No local project tests were run; all test-pass claims above are hosted workflow evidence.
+
+## Work block 9 — integrate the wider SETA platform programme
+
+- Integrated the previously prepared SETA platform integration roadmap, TRINE/TRIKA–LLM–vGPU execution plan, security/trust plan, research mission portfolio and additive expansion checklist into the active Sprint 018 branch.
+- The integrated scope now explicitly covers Agence, ATLAS, Console, SF-001, model lifecycle, training versus inference compute profiles, virtual resource scheduling, scientific R&D missions and security/trust dependencies.
+- Indexed the documents in `docs/README.md` and linked the expansion crosswalk from the master documentation checklist.
+- These documents are planning artifacts; they do not represent completed model hosting, distributed GPU scheduling, production identity, durable storage, or validated scientific outcomes.
