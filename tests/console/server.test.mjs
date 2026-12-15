@@ -129,3 +129,35 @@ test("unknown routes return 404", async () => {
   assert.equal(response.status, 404);
   assert.equal(body.error.code, "ROUTE_NOT_FOUND");
 });
+
+
+test("rejects APPROVED authorization even when the requested mode is test", async () => {
+  const approved = {
+    ...fixture,
+    task_id: "SETA-TASK-APPROVED-REJECTED",
+    idempotency_key: "SETA-APPROVED-REJECTED",
+    mode: "test",
+    authorization: {
+      decision: "APPROVED",
+      scope: ["docs.validate"],
+      approver: "TEST-APPROVER",
+      approved_at: "2026-12-09T20:00:00Z",
+      expires_at: "2026-12-10T20:00:00Z"
+    }
+  };
+  const response = await post(approved);
+  const body = await response.json();
+  assert.equal(response.status, 403);
+  assert.equal(body.error.code, "TEST_ONLY_AUTHORIZATION_REQUIRED");
+});
+
+test("rejects request bodies larger than 64 KiB", async () => {
+  const response = await fetch(baseUrl + "/v1/tasks", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ padding: "x".repeat(65 * 1024) })
+  });
+  const body = await response.json();
+  assert.equal(response.status, 413);
+  assert.equal(body.error.code, "REQUEST_TOO_LARGE");
+});
