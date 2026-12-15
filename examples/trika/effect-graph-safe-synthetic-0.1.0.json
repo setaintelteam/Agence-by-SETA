@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.1.0",
+  "fixture_id": "trika-effect-graph-safe-synthetic-001",
+  "status": "synthetic_test_only",
+  "functions": [
+    {
+      "name": "sum_values",
+      "purity": "pure",
+      "effects": [],
+      "calls": [],
+      "capabilities": []
+    },
+    {
+      "name": "read_record",
+      "purity": "effectful",
+      "effects": [
+        "storage.read"
+      ],
+      "calls": [],
+      "capabilities": [
+        "storage.read"
+      ]
+    },
+    {
+      "name": "prepare_report",
+      "purity": "effectful",
+      "effects": [
+        "storage.read"
+      ],
+      "calls": [
+        "read_record"
+      ],
+      "capabilities": [
+        "storage.read"
+      ]
+    }
+  ],
+  "effect_to_capability": {
+    "storage.read": "storage.read"
+  }
+}
