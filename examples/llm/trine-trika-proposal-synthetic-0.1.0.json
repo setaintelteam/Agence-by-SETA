@@ -1,0 +1,29 @@
+{
+  "schema_version": "0.1.0",
+  "proposal_id": "llm-trine-expression-synthetic-001",
+  "fixture_status": "synthetic_test_only",
+  "status": "proposal_only",
+  "execution_authorized": false,
+  "language": "TRINE",
+  "language_version": "0.1.0-draft",
+  "source": {
+    "content": "bt\"+\" + bt\"-\"",
+    "sha256": "sha256:42f859c07512a1e86cb438bfed2175ea6eb20ef8513affc3f96e9e3e4bdca73a"
+  },
+  "claimed_effects": [],
+  "requested_capabilities": [],
+  "model_provenance": {
+    "provider": "synthetic-fixture",
+    "model_id": "fixture-model",
+    "model_revision": "fixture-revision-1",
+    "prompt_template_version": "trine-proposal-0.1.0",
+    "generated_at": "2026-12-14T20:00:00Z"
+  },
+  "host_validation": {
+    "status": "not_run",
+    "parser": "not_run",
+    "type_checker": "not_run",
+    "effect_checker": "not_run",
+    "evidence_refs": []
+  }
+}
