@@ -135,6 +135,20 @@ export function redactProviderAdapterDiagnostics(value, secrets) {
   return value;
 }
 
+export function classifyProviderAdapterCancellation({ descriptor, cancellationRequested = true }) {
+  if (!cancellationRequested) return { action: "none", reason: "not_requested" };
+  const descriptorCheck = validateProviderAdapterDescriptor(descriptor);
+  if (!descriptorCheck.valid) {
+    return { action: "reject", reason: "descriptor_invalid", errors: descriptorCheck.errors };
+  }
+  if (!descriptor.cancellation) return { action: "reject", reason: "cancellation_unsupported" };
+  return {
+    action: "request_cooperative_cancellation",
+    reason: "descriptor_supports_cancellation",
+    acknowledgement_required: true
+  };
+}
+
 export function runProviderAdapterConformance({ descriptor, invocation, result, now = Date.now() }) {
   const preflight = preflightProviderAdapterInvocation({ descriptor, invocation, now });
   if (!preflight.allowed) return { passed: false, preflight, result: null };
