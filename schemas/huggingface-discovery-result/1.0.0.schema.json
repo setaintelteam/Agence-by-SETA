@@ -54,7 +54,26 @@
       "type": "array",
       "maxItems": 500,
       "items": {
-        "$ref": "urn:seta:schemas:model-catalog-record:1.0.0"
+        "allOf": [
+          {
+            "$ref": "urn:seta:schemas:model-catalog-record:1.0.0"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "deployment_mode": {
+                "const": "metadata_only"
+              },
+              "lifecycle_state": {
+                "const": "discovered"
+              }
+            },
+            "required": [
+              "deployment_mode",
+              "lifecycle_state"
+            ]
+          }
+        ]
       }
     },
     "truncation_reason": {
