@@ -1,4 +1,4 @@
-name: Registry and Authorization Tests
+name: Registry, Authorization and Model Intelligence Tests
 
 on:
   push:
