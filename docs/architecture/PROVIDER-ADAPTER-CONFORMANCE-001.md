@@ -5,6 +5,9 @@
 ## Scope
 Operationalizes Provider Adapter Contract 1.0.0. The package validates adapter descriptors, performs deterministic invocation preflight, classifies replay/idempotency outcomes, redacts explicitly supplied secret values from diagnostic structures, and checks normalized result consistency. It does not call provider APIs or execute provider SDK code.
 
+## Payload schemas
+The synthetic read-only reference adapter points to explicit, versioned input and output schemas: `schemas/provider-adapter/reference-lookup-input/1.0.0.schema.json` and `schemas/provider-adapter/reference-lookup-output/1.0.0.schema.json`. The input identifies a source family and source identifier. Each returned output record must carry its source identifier, URL, retrieval timestamp, license declaration and SHA-256 content hash. A not-found result must contain no records.
+
 ## Conformance checks
 - Shared JSON Schema validation for descriptor, invocation and result records.
 - Adapter ID/version binding and operation allowlisting.
