@@ -71,11 +71,17 @@ The provider-offering adapter reads only the documented router model-list endpoi
 
 Neither adapter calls inference. The commands are explicit operator actions and are not invoked by CI. A later evaluation job must separately record actual provider usage, token counts, latency and costs.
 
-## 7. Validation
+## 7. Model-card and skill-candidate intake
+
+A model card may be fetched only from a fixed Hugging Face URL using an immutable commit-like revision. The response is size-bounded, hashed and returned as `untrusted_quarantined` Markdown. It is not parsed as executable instructions or automatically fed into training.
+
+Skill extraction is a separate review process. `schemas/model-skill-candidate/1.0.0.schema.json` captures observable behaviors, acceptance criteria, source revision, model-card hash, evidence status, license review, human review and reuse policy. Publisher claims remain quarantined and evaluation-only. Training reuse requires compatible license review, explicit training-data rights approval, independent verification and human approval.
+
+## 8. Validation
 
 - `npm run validate:model-skill-catalog`
 - `npm run validate:huggingface-discovery`
 - `npm run validate:huggingface-provider-offerings`
 - `npm run validate:all` includes both and the registry/authorization GitHub Actions workflow runs both validators.
 
-The tests use injected fake HTTP responses; they do not claim live Hugging Face connectivity or evaluate model quality.
+The tests use injected fake HTTP responses; they do not claim live Hugging Face connectivity or evaluate model quality. Skill-candidate validation tests enforce quarantine and reuse gates; they do not automatically discover skills from model cards.
