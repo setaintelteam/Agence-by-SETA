@@ -1,0 +1,19 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://seta.example/schemas/provider-adapter/normalized-error/1.0.0.schema.json",
+  "title":"Agence Normalized Provider Error 1.0.0",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["code","message","http_status","effect_state","retry_after_ms"],
+  "properties":{
+    "code":{"enum":["INVALID_REQUEST","AUTHENTICATION_FAILED","AUTHORIZATION_DENIED","NOT_FOUND","CONFLICT","RATE_LIMITED","TIMEOUT","PROVIDER_UNAVAILABLE","PROVIDER_ERROR"]},
+    "message":{"type":"string","minLength":1},
+    "http_status":{"type":["integer","null"],"minimum":100,"maximum":599},
+    "effect_state":{"enum":["known_no_effect","effect_possible","effect_confirmed"]},
+    "retry_after_ms":{"type":["integer","null"],"minimum":0,"maximum":300000}
+  },
+  "allOf":[
+    {"if":{"properties":{"code":{"const":"RATE_LIMITED"}},"required":["code"]},"then":{"properties":{"retry_after_ms":{"type":"integer"}}}},
+    {"if":{"properties":{"code":{"const":"RATE_LIMITED"}},"required":["code"]},"then":{}}
+  ]
+}
