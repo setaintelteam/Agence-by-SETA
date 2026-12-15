@@ -32,6 +32,12 @@ test("records maturity structurally without treating it as proof of implementati
   assert.equal(vectra.status, "production_qualified");
 });
 
+test("rejects dependency cycles", () => {
+  const copy = structuredClone(fixture);
+  copy.arithmetic_systems.find((item) => item.id === "AR-INT").dependencies.push("AR-BAL3");
+  assert.equal(validateMathRegistry(copy).valid, false);
+});
+
 test("registers RESONA and proposed complex/spectral engines without overstating maturity", () => {
   const resona = fixture.languages.find((item) => item.id === "RESONA");
   const complex = fixture.arithmetic_systems.find((item) => item.id === "AR-CPLX");
