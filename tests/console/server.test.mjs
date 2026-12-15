@@ -183,3 +183,23 @@ test("serves the console client script from the same origin", async () => {
   assert.match(script, /TEST_ONLY/);
   assert.match(script, /\/v1\/tasks/);
 });
+
+
+test("rejects a duplicate task identifier with a different idempotency key", async () => {
+  const first = { ...fixture, task_id: "SETA-TASK-DUPLICATE-ID", idempotency_key: "SETA-IDEMPOTENCY-FIRST" };
+  const second = { ...fixture, task_id: "SETA-TASK-DUPLICATE-ID", idempotency_key: "SETA-IDEMPOTENCY-SECOND" };
+  const accepted = await post(first);
+  const rejected = await post(second);
+  const body = await rejected.json();
+  assert.equal(accepted.status, 201);
+  assert.equal(rejected.status, 409);
+  assert.equal(body.error.code, "TASK_ID_CONFLICT");
+});
+
+test("rejects unsupported HTTP methods with an explicit Allow header", async () => {
+  const response = await fetch(baseUrl + "/v1/tasks", { method: "DELETE" });
+  const body = await response.json();
+  assert.equal(response.status, 405);
+  assert.equal(response.headers.get("allow"), "GET, POST");
+  assert.equal(body.error.code, "METHOD_NOT_ALLOWED");
+});
