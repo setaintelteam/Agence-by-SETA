@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import Ajv2020 from "ajv/dist/2020.js";
 import { analyzeEffectGraph } from "../src/trika/effect-checker.mjs";
 
 const mapping = {
@@ -75,4 +77,24 @@ test("rejects unknown callees and duplicate function names", () => {
 test("rejects malformed function declarations", () => {
   const result = analyzeEffectGraph([{ name: "bad", purity: "pure", effects: "network.send", calls: [], capabilities: [] }], mapping);
   assert.ok(result.errors.some((error) => error.code === "invalid_function_declaration"));
+});
+
+const effectGraphFixture = JSON.parse(readFileSync(new URL("../examples/trika/effect-graph-safe-synthetic-0.1.0.json", import.meta.url), "utf8"));
+const effectGraphSchema = JSON.parse(readFileSync(new URL("../schemas/trika/effect-graph/0.1.0.schema.json", import.meta.url), "utf8"));
+const validateEffectGraphFixture = new Ajv2020({ allErrors: true, strict: true }).compile(effectGraphSchema);
+
+test("TRIKA effect graph fixture validates and passes static analysis", () => {
+  assert.equal(validateEffectGraphFixture(effectGraphFixture), true, JSON.stringify(validateEffectGraphFixture.errors));
+  const result = analyzeEffectGraph(effectGraphFixture.functions, effectGraphFixture.effect_to_capability);
+  assert.equal(result.valid, true, JSON.stringify(result.errors));
+  assert.deepEqual(result.inferredEffects.prepare_report, ["storage.read"]);
+});
+
+test("TRIKA effect graph schema rejects unknown effect labels and extra authority fields", () => {
+  const unknownEffect = {
+    ...effectGraphFixture,
+    functions: effectGraphFixture.functions.map((fn) => fn.name === "read_record" ? { ...fn, effects: ["host.escape"] } : fn)
+  };
+  assert.equal(validateEffectGraphFixture(unknownEffect), false);
+  assert.equal(validateEffectGraphFixture({ ...effectGraphFixture, privileged: true }), false);
 });
