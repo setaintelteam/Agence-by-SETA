@@ -359,3 +359,5 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 ### Sprint 019 — provider adapter diagnostic hardening
 - [x] Redaction handles overlapping explicitly supplied secret strings longest-first; regression tests cover suffix leakage and input immutability — `src/provider-adapter/validate.mjs` and `tests/provider-adapter/conformance.test.mjs`.
 - [ ] Hosted focused and aggregate CI must pass on the exact updated PR head before this work is considered verified.
+
+- [x] Pure provider-adapter cancellation classifier distinguishes not-requested, unsupported and cooperative-request states; acknowledgement is explicitly required and no cancellation signal is dispatched — `src/provider-adapter/validate.mjs` and focused tests. Hosted CI pending.
