@@ -13,6 +13,7 @@ export function taskDigest(task) {
 export function verifyAcceptanceReceipt(task) {
   const receipt = task?.acceptance_receipt;
   if (!receipt) return { valid: false, reason: "missing acceptance receipt" };
+  if (typeof receipt.receipt_id !== "string" || !receipt.receipt_id) return { valid: false, reason: "acceptance receipt ID is missing" };
   if (receipt.task_id !== task.task_id || receipt.revision !== task.revision) return { valid: false, reason: "receipt task identity or revision mismatch" };
   if (receipt.task_sha256 !== taskDigest({ ...task, acceptance_receipt: undefined })) return { valid: false, reason: "receipt task digest mismatch" };
   if (receipt.outcome !== "ACCEPTED" || !receipt.reviewer || !receipt.reviewed_at) return { valid: false, reason: "receipt review is incomplete" };
