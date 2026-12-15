@@ -7,12 +7,12 @@ ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 BLUE=''
 RESET=''
 if [ -t 1 ]; then
-  BLUE='\033[1;34m'
-  RESET='\033[0m'
+  BLUE='\\033[1;34m'
+  RESET='\\033[0m'
 fi
 
 banner() {
-  printf '%b\n' "$BLUE"
+  printf '%b\\n' "$BLUE"
   cat <<'ART'
    ╔══════════════════════════════════════════════╗
    ║                                              ║
@@ -21,10 +21,11 @@ banner() {
    ║              S R E E K   F O R C E S         ║
    ║                                              ║
    ║   BOOK OS · ATLAS · CONSOLE · INTELLIGENCE   ║
+   ║       VERA KEY · INTRA / EXTRA MESH          ║
    ║                                              ║
    ╚══════════════════════════════════════════════╝
 ART
-  printf '%b\n' "$RESET"
+  printf '%b\\n' "$RESET"
 }
 
 help_text() {
@@ -38,44 +39,48 @@ Usage: seta [command]
   status       Show local project/runtime status
   books        Open the Book OS catalogue index
   engines      Show the intelligence-engine registry
-  atlas        Show ATLAS integration status
-  console      Show SETA Console integration status
+  identity     Show SETA Vera Key and federation readiness
+  atlas        Open the iSH ATLAS interface status
+  console      Open the iSH SETA Console interface status
+  intramesh    Show private internal mesh status
+  extramesh    Show controlled external mesh status
+  mesh         Show combined mesh overview
   arithmetic   Show SETA Arithmetic / TRINE / TRIKA entry points
   validate     Run npm run validate:all (Node.js 20+ required)
 
-This interface is read-only by default. Remote models and services
-require separately configured, tested adapters and credentials.
+Identity providers are not connected until registered, configured,
+and tested. This interface is read-only by default.
 HELP
 }
 
 file_or_note() {
   label=$1
   path=$2
-  printf '\n%s\n' "$label"
+  printf '\\n%s\\n' "$label"
   if [ -f "$ROOT/$path" ]; then
-    printf '  %s\n' "$ROOT/$path"
+    printf '  %s\\n' "$ROOT/$path"
   else
-    printf '  Not present at expected path: %s\n' "$path"
+    printf '  Not present at expected path: %s\\n' "$path"
   fi
 }
 
 status() {
-  printf 'Edition: iSH portable shell interface\n'
-  printf 'Repository: %s\n' "$ROOT"
-  printf 'Shell: %s\n' "${SHELL:-unknown}"
-  printf 'Architecture: %s\n' "$(uname -m 2>/dev/null || printf unknown)"
-  printf 'OS: %s\n' "$(uname -s 2>/dev/null || printf unknown)"
+  printf 'Edition: iSH portable shell interface\\n'
+  printf 'Repository: %s\\n' "$ROOT"
+  printf 'Shell: %s\\n' "${SHELL:-unknown}"
+  printf 'Architecture: %s\\n' "$(uname -m 2>/dev/null || printf unknown)"
+  printf 'OS: %s\\n' "$(uname -s 2>/dev/null || printf unknown)"
   if command -v node >/dev/null 2>&1; then
-    printf 'Node.js: %s\n' "$(node --version)"
+    printf 'Node.js: %s\\n' "$(node --version)"
   else
-    printf 'Node.js: not installed (shell interface remains available)\n'
+    printf 'Node.js: not installed (shell interface remains available)\\n'
   fi
   if command -v npm >/dev/null 2>&1; then
-    printf 'npm: %s\n' "$(npm --version)"
+    printf 'npm: %s\\n' "$(npm --version)"
   else
-    printf 'npm: not installed\n'
+    printf 'npm: not installed\\n'
   fi
-  printf '\nRuntime claims: local shell only; no GPU or remote model execution implied.\n'
+  printf '\\nRuntime claims: local shell only; no GPU or remote model execution implied.\\n'
 }
 
 books() {
@@ -88,23 +93,46 @@ engines() {
   file_or_note 'Intelligence engine inventory' 'ish/config/engines.json'
   file_or_note 'Provider adapter contract' 'docs/architecture/PROVIDER-ADAPTER-CONTRACT-001.md'
   file_or_note 'Free and on-device model integration' 'docs/architecture/FREE-AND-ON-DEVICE-MODEL-INTEGRATION-001.md'
-  printf '\nRegistry entries describe intended integration points; they do not imply live provider connections.\n'
+  printf '\\nRegistry entries describe intended integration points; they do not imply live provider connections.\\n'
+}
+
+identity() {
+  file_or_note 'SETA Vera Key / ID.me / Login.gov configuration' 'ish/config/identity-mesh.json'
+  file_or_note 'Identity, federation and mesh architecture' 'docs/architecture/ISH-002-IDENTITY-INTERFACES-MESH.md'
+  printf '\\nIdentity status: specification only; no provider is connected by this local registry.\\n'
 }
 
 atlas() {
-  file_or_note 'ATLAS / Agence architecture' 'docs/architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md'
+  file_or_note 'iSH ATLAS interface / architecture' 'docs/architecture/AGENCE-REFERENCE-ARCHITECTURE-001.md'
   file_or_note 'Simulation and virtual allocation specification' 'specs/sreek-os/SETA-VH-001.md'
-  printf '\nATLAS status: inspect source and evidence before treating any service as operational.\n'
+  printf '\\nATLAS interface: local documentation/status view; live services require configured endpoints.\\n'
 }
 
 console() {
   file_or_note 'SETA Console documentation' 'console/README.md'
+  file_or_note 'Identity and mesh integration contract' 'docs/architecture/ISH-002-IDENTITY-INTERFACES-MESH.md'
   if [ -f "$ROOT/src/console/start.mjs" ]; then
-    printf 'Local Console source: present. Start separately with: cd "%s" && npm run console:dev\n' "$ROOT"
+    printf 'Local Console source: present. Start separately with: cd "%s" && npm run console:dev\\n' "$ROOT"
   else
-    printf 'Local Console source: not found at expected entry point.\n'
+    printf 'Local Console source: not found at expected entry point.\\n'
   fi
-  printf 'No hosted Console endpoint is assumed.\n'
+  printf 'No hosted Console endpoint is assumed.\\n'
+}
+
+mesh() {
+  file_or_note 'Intramesh / Extramesh configuration' 'ish/config/identity-mesh.json'
+  file_or_note 'Mesh boundary and security architecture' 'docs/architecture/ISH-002-IDENTITY-INTERFACES-MESH.md'
+  printf '\\nMesh status: specification only; no network tunnel or gateway is assumed.\\n'
+}
+
+intramesh() {
+  mesh
+  printf 'Intramesh: private internal zone; default deny; authenticated service access required.\\n'
+}
+
+extramesh() {
+  mesh
+  printf 'Extramesh: external gateway zone; approved destinations only; egress audited.\\n'
 }
 
 arithmetic() {
@@ -116,12 +144,12 @@ arithmetic() {
 
 validate() {
   if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
-    printf 'Validation needs Node.js 20+ and npm.\n' >&2
+    printf 'Validation needs Node.js 20+ and npm.\\n' >&2
     exit 2
   fi
   major=$(node -p 'Number(process.versions.node.split(".")[0])')
   if [ "$major" -lt 20 ]; then
-    printf 'Node.js 20+ required; found %s.\n' "$(node --version)" >&2
+    printf 'Node.js 20+ required; found %s.\\n' "$(node --version)" >&2
     exit 2
   fi
   cd "$ROOT"
@@ -135,9 +163,13 @@ case "${1:-}" in
   status) status ;;
   books) books ;;
   engines) engines ;;
+  identity|login) identity ;;
   atlas) atlas ;;
   console) console ;;
+  intramesh) intramesh ;;
+  extramesh) extramesh ;;
+  mesh) mesh ;;
   arithmetic) arithmetic ;;
   validate) validate ;;
-  *) printf 'Unknown command: %s\n\n' "$1" >&2; help_text; exit 2 ;;
+  *) printf 'Unknown command: %s\\n\\n' "$1" >&2; help_text; exit 2 ;;
 esac
