@@ -464,3 +464,19 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Pinned model-card artifact intake with hash and quarantine status implemented.
 - [x] Model skill candidate schema and license/rights/human-verification reuse gates implemented.
 - [ ] Live model-card fetch, independent skill reproduction, dated live provider pricing snapshot and real candidate-response evaluation remain open.
+
+
+## Sprint 021 — SETA mathematical language family and arithmetic systems
+
+- [x] SETA Mathematical Language Family 001 architecture and shared MIR contract drafted — `docs/architecture/SETA-MATHEMATICAL-LANGUAGE-FAMILY-001.md`.
+- [x] SETA Arithmetic Systems Catalog 001 inventories 17 arithmetic/proof engines with precision policy — `docs/architecture/SETA-ARITHMETIC-SYSTEMS-CATALOG-001.md`.
+- [x] Versioned language/arithmetic registry schema and fixture added — `schemas/seta-mathematical-language-registry/`, `examples/seta-mathematical-language-registry/`.
+- [x] Registry validator and regression tests added — `scripts/validate-seta-math-registry.mjs`, `tests/seta-math-registry.test.mjs`.
+- [x] npm validation command and aggregate validation hook added — `npm run validate:seta-math-registry`.
+- [x] Documentation index updated.
+- [ ] Run focused validator/tests on the exact branch head.
+- [ ] Obtain hosted aggregate CI evidence and independent review.
+- [ ] Reconcile separate draft PRs #27, #29, #43, #49 and #50 before claiming all foundations are integrated.
+- [ ] Add per-language specifications, MIR schema, conversion tests and domain-specific arithmetic conformance suites.
+
+**Acceptance:** registry and documents are present; implementation maturity remains as recorded in the machine-readable fixture. No proposed language is described as a completed compiler, and no hardware speedup or production deployment is claimed.
