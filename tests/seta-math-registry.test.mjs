@@ -31,3 +31,10 @@ test("records maturity structurally without treating it as proof of implementati
   assert.equal(validateMathRegistry(copy).valid, true);
   assert.equal(vectra.status, "production_qualified");
 });
+
+
+test("rejects dependency cycles", () => {
+  const copy = structuredClone(fixture);
+  copy.arithmetic_systems.find((item) => item.id === "AR-INT").dependencies.push("AR-BAL3");
+  assert.equal(validateMathRegistry(copy).valid, false);
+});
