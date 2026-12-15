@@ -7,15 +7,14 @@
       "sponsor": "U.S. Department of Energy",
       "programme": "Fall 2026 SBIR/STTR Phase I",
       "official_url": "https://www.energy.gov/technologycommercialization/doe-small-business-innovation-research-sbir-and-small-business",
-      "notice_status": "LEAD",
+      "notice_status": "OPEN",
       "fit_status": "POTENTIAL",
       "applicant_types": [
-        "FOR_PROFIT_SMALL_BUSINESS",
-        "UNKNOWN"
+        "FOR_PROFIT_SMALL_BUSINESS"
       ],
       "geography": "United States",
       "topic_fit": "Potential fit only if an exact DOE topic supports energy-data analytics, grid software, or cybersecurity and the applicant meets small-business rules.",
-      "deadline_status": "UNVERIFIED",
+      "deadline_status": "UPCOMING",
       "award_range": "Verify in current official notice",
       "eligibility_notes": [
         "Applicant legal form, ownership/control, registrations, topic match and principal investigator rules are not verified."
@@ -35,30 +34,34 @@
         "Required registrations"
       ],
       "owner": "SETA funding lead — unassigned",
-      "last_verified_at": "2026-12-14T00:00:00Z",
+      "last_verified_at": "2026-12-14T22:12:00-05:00",
       "verification_evidence": [
-        "Initial official-programme lead recorded; solicitation and deadline must be checked before action."
+        "Official DOE programme page states Fall 2026 Phase I topics are open and pitches are due December 16, 2026.",
+        "Official DOE funding notice lists the full-application deadline as December 16, 2026 at 2:00 PM Eastern.",
+        "Source metadata and indexed official-page excerpts are registered in evidence-review-register-synthetic-1.0.0.json; full content snapshots and independent eligibility review remain pending."
       ],
-      "next_action": "Open the current official solicitation, verify topic-specific dates and applicant rules, then record a documented go/no-go decision.",
+      "next_action": "Immediately review the live DOE Application Hub and exact topic instructions to resolve pitch-versus-full-application workflow, confirm the deadline and registrations, and obtain an independent applicant/topic eligibility review before deciding whether to proceed.",
       "decision": "PENDING",
       "limitations": [
-        "Lead record only. No eligibility, topic fit, application readiness or award is established."
-      ]
+        "Official pages establish an open opportunity and published deadline, not SETA's applicant eligibility or fit.",
+        "DOE programme page describes a pitch due date while the specific funding notice labels a full-application deadline at the same date; verify the current Application Hub workflow immediately.",
+        "No submission, applicant eligibility decision, topic selection, or award is established."
+      ],
+      "deadline_at": "2026-12-16T14:00:00-05:00"
     },
     {
       "opportunity_id": "sfo-nasa-appendix-27a-2027",
       "sponsor": "National Aeronautics and Space Administration",
       "programme": "SBIR/STTR Phase I Appendix 27A",
       "official_url": "https://www.nasa.gov/sbir_sttr/",
-      "notice_status": "LEAD",
+      "notice_status": "OPEN",
       "fit_status": "UNASSESSED",
       "applicant_types": [
-        "FOR_PROFIT_SMALL_BUSINESS",
-        "UNKNOWN"
+        "FOR_PROFIT_SMALL_BUSINESS"
       ],
       "geography": "United States",
       "topic_fit": "Potential manufacturing, space-power or data/software subcontract fit only after an exact Appendix 27A topic and qualified technical partner are identified.",
-      "deadline_status": "UNVERIFIED",
+      "deadline_status": "UPCOMING",
       "award_range": "Verify in current Appendix 27A",
       "eligibility_notes": [
         "Verify current appendix, small-business requirements, topic restrictions, registrations and principal investigator rules."
@@ -79,15 +82,20 @@
         "Submission package"
       ],
       "owner": "SETA funding lead — unassigned",
-      "last_verified_at": "2026-12-14T00:00:00Z",
+      "last_verified_at": "2026-12-14T22:12:00-05:00",
       "verification_evidence": [
-        "NASA programme landing page recorded; exact Appendix 27A notice not yet reviewed."
+        "NASA official programme schedule lists Appendix 27A SBIR Phase I as open from December 7, 2026 through January 20, 2027.",
+        "NASA FY2026-2027 BAA Appendix 27A identifies BAA 80NSSC26R0003 and proposals due January 20, 2027 at 5:00 PM Eastern.",
+        "Source metadata and indexed official-page/PDF excerpts are registered in evidence-review-register-synthetic-1.0.0.json; full content snapshots and independent eligibility/topic review remain pending."
       ],
-      "next_action": "Retrieve Appendix 27A and map the proposed deliverable to one exact subtopic before deciding whether to pursue.",
+      "next_action": "Review the complete Appendix 27A and technical subtopics, map one subtopic to a defensible SETA capability, and independently verify applicant eligibility and required endorsements before deciding whether to pursue.",
       "decision": "PENDING",
       "limitations": [
-        "Lead record only. Do not infer deadline or eligibility from the programme landing page."
-      ]
+        "Open notice and published deadline verified from official NASA sources; no applicant eligibility or subtopic fit is established.",
+        "No proposal decision, technical validation, or submission authorization is recorded."
+      ],
+      "notice_id": "80NSSC26R0003 Appendix 27A",
+      "deadline_at": "2027-01-20T17:00:00-05:00"
     }
   ]
 }
