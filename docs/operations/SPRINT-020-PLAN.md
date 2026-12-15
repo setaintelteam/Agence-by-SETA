@@ -58,3 +58,11 @@ Turn the existing Hugging Face model catalog design into an executable, bounded 
 ## Acceptance
 
 A clean checkout must validate the model catalog, Hugging Face discovery schema and offline adapter tests. A live metadata discovery is a separate opt-in operator action; CI must remain fully offline.
+
+
+## TRINE/TRIKA K3 conformance slice
+
+- [x] Specify balanced-trit to Strong Kleene K3 value mapping and operators.
+- [x] Add executable K3 reference kernel and 30-case benchmark suite.
+- [x] Integrate K3 suite with the SAIP-001 candidate benchmark runner and CI validator.
+- [ ] Extend the curriculum with TAM words, overflow, fixed-point money and TRIKA static safety rules.
