@@ -64,6 +64,10 @@ export function validateMathOperationRequest(value) {
       errors.push(`operand_${index}_requires_explicit_approximation`);
     }
   }
+  if ((value.operands ?? []).some((operand) => operand?.conversion?.mode === "explicit_approximation") &&
+      value.precision?.mode !== "approximate") {
+    errors.push("approximate_conversion_requires_approximate_result_precision");
+  }
   if (value.verification?.required === true && value.verification.level === "none") errors.push("required_verification_cannot_be_none");
   if (value.budget && value.budget.max_steps > 1000000) errors.push("step_budget_exceeds_hard_limit");
   return { valid: errors.length === 0, errors };
