@@ -15,6 +15,19 @@ on:
       - "examples/**"
       - "console/**"
       - ".github/workflows/agence-beta-clean-install.yml"
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches:
+      - sprint-026/agence-integration-beta-finalization
+    paths:
+      - "package.json"
+      - "scripts/**"
+      - "src/**"
+      - "tests/**"
+      - "schemas/**"
+      - "examples/**"
+      - "console/**"
+      - ".github/workflows/agence-beta-clean-install.yml"
 
 permissions:
   contents: write
@@ -39,6 +52,7 @@ jobs:
       - name: Run aggregate validation
         run: npm run validate:all
       - name: Commit verified lockfile to sprint branch
+        if: github.event_name == 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
