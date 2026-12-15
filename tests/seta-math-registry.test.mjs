@@ -45,7 +45,7 @@ test("records DECIMA and INTERVA engine maturity with evidence", () => {
   const interva = fixture.arithmetic_systems.find((item) => item.id === "AR-INTV");
   assert.equal(decima.status, "tested");
   assert.equal(decima.evidence.length > 0, true);
-  assert.equal(interva.status, "implemented_unverified");
+  assert.equal(interva.status, "tested");
   assert.equal(interva.dependencies.includes("AR-DEC"), true);
   assert.equal(interva.evidence.length > 0, true);
 });
