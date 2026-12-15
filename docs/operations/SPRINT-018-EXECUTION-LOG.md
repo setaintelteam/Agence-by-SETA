@@ -245,3 +245,10 @@ These are documentation/contract items, not production capability completions.
 - Kept the TRINE and SETA-VH Haskell workflows separate to avoid duplicate package builds and to preserve path-specific triggers.
 - The workflow is triggered for SETA-VH/TRINE package changes and relevant specification/workflow changes; it uses read-only repository contents permission.
 - Current branch CI is being re-run against the expanded PR head. Record the exact run and result before claiming Haskell package validation.
+
+## Work block 13 — experimental fix<18,9> reference arithmetic
+
+- Added `src/trine/fixed-point.mjs` with BigInt coefficient storage, exact decimal-text parsing/formatting, checked range, exact addition/subtraction/comparison, and multiplication/division using the proposed round-half-to-even rule.
+- Added tests for the signed 18-digit coefficient bounds, decimal normalization, malformed/excess-precision input, positive/negative rounding ties, division-by-zero and overflow.
+- This implements the proposed decimal fixed-point interpretation as an experimental reference only. It does not make the proposal normative; owner approval of precision, rounding and serialization semantics is still required.
+- Latest CI for this new module/test block is pending.
