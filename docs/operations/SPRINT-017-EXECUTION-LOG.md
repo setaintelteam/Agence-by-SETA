@@ -44,3 +44,8 @@ The previous summarizeRegistry returned counts.ACCEPTED as the accepted total wi
 5. No real task acceptance total or 1.5-million target progress percentage is established.
 
 No production services, Make scenarios, paid APIs, external writes, personal health data, or deployment were used. No hours are claimed; elapsed time is not instrumented.
+### Follow-up hardening
+- Receipt verification now requires a non-empty receipt ID before a task can count as accepted.
+- Added a negative test proving an ACCEPTED status with a missing receipt ID remains visible in the raw status count but contributes zero to the verified accepted total.
+- Follow-up commits: runtime helper `aecd8f3a46d97e3dc16400cc7711cb7c253c6963`; test `19e30d64bbdbe16490cedc7f32fde6713032a6f9`.
+- Verification remains pending hosted CI on the final PR head.
