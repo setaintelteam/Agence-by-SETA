@@ -37,6 +37,7 @@ invalidGo.opportunities[0].decision = "GO";
 assert.equal(validateRegister(invalidGo).valid, false);
 const noDeadline = structuredClone(fixture);
 noDeadline.opportunities[0].deadline_status = "UPCOMING";
+noDeadline.opportunities[0].deadline_at = null;
 assert.equal(validateRegister(noDeadline).valid, false);
 const badUrl = structuredClone(fixture);
 badUrl.opportunities[0].official_url = "not-a-url";
