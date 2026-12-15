@@ -101,3 +101,14 @@ These are documentation/contract items, not production capability completions.
 - Added `npm run validate:sprint-018-fixtures` and wired it into `npm run validate:all`. No dependency or lockfile changes.
 - Updated documentation index and checklist. The schemas/validator now exist, but execution against the latest head is pending hosted CI.
 - No local tests were run. Do not claim this new validator has passed until the new Actions run completes successfully.
+
+## Work block 4 — TRINE/TRIKA semantics and executable fixture validation
+
+- Added `specs/trine/TRINE-002-PROPOSED-CORE-SEMANTICS.md` with proposed canonical balanced-ternary literals, signed 27-trit TAM range, overflow behavior, division/remainder semantics, K3 treatment and a review proposal for `fix<18,9>`. The proposal is explicitly non-normative pending owner review.
+- Added `specs/trika/TRIKA-002-PROPOSED-EFFECT-CAPABILITY-ISOLATION.md` translating Totality, Purity and Isolation into proposed static and runtime rules, defining visibility intent, a closed initial effect vocabulary, capability requirements, ownership/borrowing rules and negative tests. It is explicitly non-normative pending owner review.
+- Added Draft 2020-12 schema `schemas/trine-trika/conformance-vectors/1.0.0.schema.json`.
+- Added `scripts/validate-trine-trika-vectors.mjs` and `npm run validate:trine-trika`; wired the command into `npm run validate:all`.
+- Added `tests/trine-trika-conformance.test.mjs`: strict schema validation, balanced-ternary encode/decode round trips over −10,000 through +10,000, lexical rejection, exact 27-trit signed range and overflow-width boundaries, complete K3 table coverage, and explicit design-only status checks.
+- Updated the documentation index and master completion checklist. The checklist closes only the existence of these artifacts; compiler/runtime, normative approval, GHC/Cabal execution and language-level conformance remain open.
+- No new dependency was added. No local tests are claimed. Await the hosted GitHub Actions run for this exact branch head before marking CI validation complete.
+- No production runtime, model, GPU, cloud resource, database or external integration was changed.
