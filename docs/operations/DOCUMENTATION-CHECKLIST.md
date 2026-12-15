@@ -612,3 +612,10 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Registry/Authorization run 49456007626 — success; 284/284 aggregate tests.
 - [x] Task Envelope run 49456007571 — success.
 - [x] AR-MOD maturity updated to tested with CI evidence.
+
+
+## Sprint 021 final MODULA verification
+
+- [x] Registry/Authorization run 49456170169 — success; registry, MIR, TRIKA K3, DECIMA, INTERVA, VECTRA and MODULA validators passed; 284/284 aggregate tests.
+- [x] Task Envelope run 49456170136 — success.
+- [x] AR-MOD maturity recorded as tested with hosted evidence.
