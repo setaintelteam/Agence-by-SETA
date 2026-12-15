@@ -6,6 +6,15 @@
 
 ## Implemented artifacts
 
+- `schemas/mission-access-request/1.0.0.schema.json`
+- `examples/mission-access/approved-synthetic-request-1.0.0.json`
+- `src/authorization/mission-access-evaluator.mjs`
+- `tests/authorization/mission-access-evaluator.test.mjs`
+- `scripts/validate-mission-access-request.mjs`
+- `package.json` command `validate:mission-access` and inclusion in `validate:all`
+
+## Earlier benchmark artifacts
+
 - `schemas/arithmetic-benchmark-suite/1.0.0.schema.json`
 - `examples/arithmetic-benchmarks/core-integer-balanced-ternary-1.0.0.json`
 - `src/arithmetic/benchmark-runner.mjs`
@@ -29,6 +38,13 @@
 - Draft PR opened: https://github.com/setaintelteam/Agence-by-SETA/pull/49 (base: Sprint 018 foundation branch).
 - Tests have been authored but have not been executed in this tool session.
 - No workflow run or commit status was returned for the branch at last inspection. CI is pending; no pass is claimed.
+
+## Mission access policy implementation
+
+- The evaluator fails closed for missing principal authorization, unconfirmed consent, restricted licenses, blocked safety gates, insufficient safeguards, rejected missions and risk scores above 60.
+- It returns REVIEW for unresolved licensing/safety/safeguard review, unapproved mission review, weak evidence, low feasibility/public-benefit scores, risk above 30, unavailable resources or sensitive data.
+- It does not inspect payment, wealth or popularity fields. Mission scoring cannot override safety, privacy, licensing or authorization.
+- This is a pure policy evaluator and schema fixture, not a production entitlement service or a legal determination.
 
 ## Carry-forward
 
