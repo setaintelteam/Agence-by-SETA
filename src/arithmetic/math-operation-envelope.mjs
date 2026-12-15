@@ -39,7 +39,10 @@ export function validateMathOperationRequest(value) {
   if (!value || typeof value !== "object") return { valid: false, errors };
   if (value.effect === "pure" && (value.capabilities?.length ?? 0) > 0) errors.push("pure_effect_must_not_request_capabilities");
   if (value.effect !== "pure" && (value.capabilities?.length ?? 0) === 0) errors.push("effect_requires_explicit_capability");
-  if (EXACT_DOMAINS.has(value.numeric_domain) && value.precision?.mode !== "exact") errors.push("exact_domain_requires_exact_precision_mode");
+  const hasApproximateConversion = (value.operands ?? []).some((operand) => operand?.conversion?.mode === "explicit_approximation");
+  if (EXACT_DOMAINS.has(value.numeric_domain) && value.precision?.mode !== "exact" && !hasApproximateConversion) {
+    errors.push("exact_domain_requires_exact_precision_mode_unless_conversion_is_approximate");
+  }
   for (const [index, operand] of (value.operands ?? []).entries()) {
     if (!operand || typeof operand !== "object") continue;
     if (operand.domain === value.numeric_domain) {
