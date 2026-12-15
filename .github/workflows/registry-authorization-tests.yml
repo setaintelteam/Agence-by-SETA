@@ -23,6 +23,10 @@ on:
       - "schemas/model-catalog/**"
       - "scripts/validate-huggingface-discovery.mjs"
       - "scripts/validate-model-skill-catalog.mjs"
+      - "src/providers/huggingface/provider-offerings.mjs"
+      - "tests/providers/huggingface-provider-offerings.test.mjs"
+      - "schemas/huggingface-provider-offerings/**"
+      - "scripts/validate-huggingface-provider-offerings.mjs"
       - "schemas/operation-registry/**"
       - "examples/operation-registry/**"
       - "scripts/validate-operation-registry-schema.mjs"
@@ -57,5 +61,7 @@ jobs:
         run: npm run validate:model-skill-catalog
       - name: Validate Hugging Face metadata discovery
         run: npm run validate:huggingface-discovery
+      - name: Validate Hugging Face provider offerings
+        run: npm run validate:huggingface-provider-offerings
       - name: Run unit and policy tests
         run: npm test
