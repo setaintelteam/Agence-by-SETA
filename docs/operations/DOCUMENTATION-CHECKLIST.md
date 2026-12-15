@@ -339,3 +339,19 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Run tests and hosted CI for the exact implementation commit; record evidence.
 
 **Acceptance:** Sprint 013 remains planned until each implementation and test claim has exact source and verification evidence.
+
+
+## Sprint 014 — Portfolio valuation and enterprise strategy
+
+- [x] Preliminary SETA master valuation registry created — `docs/finance/SETA-VALUATION-001.md`; all figures explicitly marked preliminary and non-independent.
+- [x] Billion-dollar enterprise roadmap created — `docs/strategy/SETA-BILLION-DOLLAR-ROADMAP-001.md`; staged strategy, commercial beachhead, revenue/valuation scenarios, risk controls and first 90-day plan.
+- [ ] Create machine-readable asset register with stable IDs, owners, maturity, source/evidence links and valuation method.
+- [ ] Verify contributor chain of title, assignments, open-source licenses, dataset/model rights and trademarks.
+- [ ] Reconstruct actual labor, contractor, infrastructure and cash costs; replace rough replacement-cost estimates with evidence.
+- [ ] Audit each simulation separately; classify specification/prototype/verified/independently validated/commercially deployed.
+- [ ] Complete Agence customer discovery and select a narrowly defined initial buyer/workflow.
+- [ ] Define Agence product requirements, pricing hypotheses, paid-pilot success metrics and customer demo.
+- [ ] Complete security, identity, tenant isolation, durable audit and persistence production-readiness gates.
+- [ ] Establish monthly operating dashboard for ARR, retention, gross margin, customer outcomes, security, runway and dilution.
+
+**Acceptance:** registry values are traceable to evidence and rights; roadmap gates are tied to customer, engineering, financial and independent verification results. A billion-dollar target is an ambition, not a current valuation or guarantee.
