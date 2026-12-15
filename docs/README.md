@@ -84,6 +84,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 018 fixture schema validator](../scripts/validate-sprint-018-fixtures.mjs) — run with `npm run validate:sprint-018-fixtures`; included in `npm run validate:all`.
 - [TRINE/TRIKA shared conformance plan 001](../specs/trine/TRINE-TRIKA-CONFORMANCE-PLAN-001.md)
 - [TRINE-002 proposed core semantic decisions](../specs/trine/TRINE-002-PROPOSED-CORE-SEMANTICS.md) — review proposal, not normative.
+- [TRINE-003 minimal expression grammar proposal](../specs/trine/TRINE-003-MINIMAL-EXPRESSION-GRAMMAR-PROPOSAL.md) and [experimental expression parser](../src/trine/expression-parser.mjs) — integer-expression subset only.
 - [TRIKA-002 proposed effect/capability/isolation model](../specs/trika/TRIKA-002-PROPOSED-EFFECT-CAPABILITY-ISOLATION.md) — review proposal, not normative.
 - [TRIKA-003 host capability bridge](../specs/trika/TRIKA-003-HOST-CAPABILITY-BRIDGE.md) — maps static effect analysis to Agence's existing authorization boundary.
 - [Experimental TRIKA effect-graph checker](../src/trika/effect-checker.mjs) and [tests](../tests/trika-effect-checker.test.mjs); this is static metadata analysis, not a full compiler or runtime gate.
