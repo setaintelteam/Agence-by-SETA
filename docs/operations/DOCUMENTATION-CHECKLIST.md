@@ -352,6 +352,8 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 
 ## Sprint 018 — platform contracts and checklist advancement
 
+- [x] Integrated SETA platform integration roadmap, TRINE/TRIKA–LLM–vGPU execution plan, security/trust plan, research mission portfolio and expansion crosswalk — `docs/architecture/`, `docs/governance/` and `docs/operations/SETA-*`; planning artifacts only, implementation gates remain open.
+
 - [x] Sprint 018 40-hour ceiling plan and workstream acceptance gates created — `docs/operations/SPRINT-018-PLAN.md`.
 - [x] Agence API surface, stable error taxonomy, contract versioning and migration rules documented — `docs/architecture/AGENCE-API-ERROR-COMPATIBILITY-001.md`.
 - [x] Queue lifecycle, admission, idempotency, retries, cancellation and ambiguous-outcome semantics documented — `docs/architecture/AGENCE-QUEUE-RETRY-CANCELLATION-001.md`; distributed runtime remains open.
