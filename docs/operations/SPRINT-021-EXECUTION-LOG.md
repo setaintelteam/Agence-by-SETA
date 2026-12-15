@@ -123,3 +123,10 @@ No tests are claimed passed until the exact branch head has a successful hosted 
 - Added focused tests, architecture note, registry entry, npm command and GitHub Actions validation step.
 - AR-MOD is marked implemented_unverified pending hosted validation.
 - No cryptographic key generation, primality certification or production cryptography claims.
+
+
+## MODULA hosted verification checkpoint
+
+- Registry/Authorization run `49456007626` and Task Envelope run `49456007571` completed SUCCESS.
+- Aggregate Node suite reported **284 passed, 0 failed**, including MODULA's modular arithmetic tests.
+- AR-MOD is now marked `tested` with hosted evidence in the machine-readable registry.
