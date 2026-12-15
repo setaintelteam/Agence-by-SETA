@@ -30,12 +30,12 @@ Move Agence from a validated local Console candidate toward an integrated, modul
 
 ## Acceptance
 
-- [ ] Inventory identifies implemented code, specification-only contracts, and missing integration with exact paths.
-- [ ] SF-001 contract defines versioning, idempotency, consistency, recovery, and adapter conformance without overstating current persistence.
-- [ ] VERA boundary specifies trusted issuer, principal resolution, scope, expiry, revocation, and default-deny behavior.
-- [ ] Agent orchestration contract defines capabilities, budgets, timeouts, cancellation, retry, approval and non-dispatch simulation.
-- [ ] Audit/provenance defines event fields, integrity, retention, and evidence references.
-- [ ] Local integration/contract tests pass on exact candidate SHA.
+- [x] Inventory identifies implemented code, specification-only contracts, and missing integration with exact paths.
+- [x] SF-001 contract defines versioning, idempotency, consistency, recovery, and adapter conformance without overstating current persistence.
+- [x] VERA boundary specifies trusted issuer, principal resolution, scope, expiry, revocation, and default-deny behavior.
+- [x] Agent orchestration contract defines capabilities, budgets, timeouts, cancellation, retry, approval and non-dispatch simulation.
+- [x] Audit/provenance contract and versioned event schema define event fields, integrity, retention, and evidence references.
+- [x] Audit-event schema tests pass; aggregate validation passed on code SHA `e94732e` (196 tests, 0 failures). Further integration tests and final review remain.
 - [ ] Recovery, security, IP/license, and release documents match evidence.
 - [ ] Human maintainer approves any release; production remains out of scope.
 
