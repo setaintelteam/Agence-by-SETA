@@ -182,7 +182,7 @@ export async function discoverHubModels(options = {}, dependencies = {}) {
     }
     url = page.next;
   }
-  if (url && pagesFetched >= maxPages) truncationReason = "page_limit";
+  if (!truncationReason && url && pagesFetched >= maxPages) truncationReason = "page_limit";
   return Object.freeze({
     discovery_version: "1.0.0",
     source: "huggingface_hub",
