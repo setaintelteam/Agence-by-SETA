@@ -2,7 +2,7 @@
 
 **Book ID:** aar-013  
 **Version:** 0.1.0  
-**Maturity:** L1–L2 outline; Chapters 01–03 are draft material.
+**Maturity:** L1–L2 outline; Chapters 01–05 are draft material.
 
 ## Purpose
 
@@ -13,8 +13,8 @@ Teach balanced ternary from its mathematical foundations through practical repre
 1. [Balanced Ternary: Digits, Place Values and Representation](01-balanced-ternary-foundations.md) — draft.
 2. [Conversion Between Decimal, Binary and Balanced Ternary](02-conversion-decimal-binary-balanced-ternary.md) — draft.
 3. [Addition, Subtraction and Negation](03-addition-subtraction-negation.md) — draft.
-4. Multiplication and Division — planned.
-5. Fixed-Width Representation and Range — planned.
+4. [Multiplication and Division](04-multiplication-and-division.md) — draft.
+5. [Fixed-Width Representation and Range](05-fixed-width-representation-and-range.md) — draft.
 6. Parsing, Serialization and Canonical Forms — planned.
 7. Algorithms and Implementation Strategies — planned.
 8. Reference Vectors and Property-Based Tests — planned.
@@ -47,3 +47,4 @@ Balanced ternary is a well-defined positional number system. Its existence does 
 
 - 0.1.0 — initial chapter map and first draft chapter.
 - 0.1.0 — Chapters 02 and 03 added as draft educational material.
+- 0.1.0 — Chapters 04 and 05 added as draft educational material.
