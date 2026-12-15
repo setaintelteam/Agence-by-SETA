@@ -19,8 +19,14 @@
 - package.json — focused validator command included in validate:all.
 - docs/README.md and docs/operations/DOCUMENTATION-CHECKLIST.md — indexed and tracked the new artifacts.
 
+## Follow-on implementation — schema registry
+- Added `src/provider-adapter/schema-registry.mjs`, a closed allowlist resolver for the two committed reference payload schema IDs.
+- Resolver checks that the selected file's `$id` exactly matches the descriptor's schema ID; unknown IDs and path-like values fail closed.
+- Added four focused tests in `tests/provider-adapter/schema-registry.test.mjs` and `scripts/validate-provider-adapter-schema-registry.mjs`.
+- Wired the registry validator into `validate:provider-adapter` and added the validator path to the dedicated workflow's path filter.
+
 ## Verification
-Hosted CI has not yet returned a run for the exact PR head. The PR is mergeable but remains draft; the hosted workflow result is still pending/unavailable through the current status lookup. No local project checkout or Node runtime was available during this work block; no test pass is claimed.
+The exact earlier PR head `3293d34888d925bbbf68c5c80b1989425fe36280` has successful hosted runs: Provider Adapter Conformance run 49442218545, Task Envelope Tests run 49442218505, Agence Book-OS Validation run 49442218316, and Registry and Authorization Tests run 49442218430. The schema-registry follow-on commits were pushed after those runs; CI for the new head must be observed separately before claiming the added tests pass. No local Node runtime was available for execution.
 
 ## Boundaries
 No provider API was called, no credentials were configured, and no live adapter was created. The fixture is synthetic, read-only, and limited to simulation/test modes. Replay classification is not durable idempotency storage; diagnostic redaction is not a substitute for secret management. Sprint remains open until CI, negative-schema coverage, security review and adapter certification gates are satisfied.
