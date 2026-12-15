@@ -3,6 +3,7 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [VECTRA Decimal Vector and Matrix Operations 001](architecture/VECTRA-DECIMAL-VECTOR-MATRIX-001.md), [reference engine](../src/math/vectra.mjs) and [tests](../tests/math/vectra.test.mjs); run npm run validate:vectra.
 - [INTERVA Bounded Decimal Interval Arithmetic 001](architecture/INTERVA-BOUNDED-INTERVAL-ARITHMETIC-001.md), [reference engine](../src/arithmetic/interva.mjs) and [tests](../tests/arithmetic/interva.test.mjs); run npm run validate:interva.
 - [Sprint 021 plan](operations/SPRINT-021-PLAN.md) and [execution log](operations/SPRINT-021-EXECUTION-LOG.md)
 - [SETA Arithmetic Systems Catalog 001](architecture/SETA-ARITHMETIC-SYSTEMS-CATALOG-001.md)
