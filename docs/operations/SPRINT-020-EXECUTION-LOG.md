@@ -76,3 +76,11 @@
 - Added synthetic-only fixture, validator and positive/negative tests.
 - Added `npm run validate:training-data-eligibility` to `validate:all` and the registry/authorization workflow.
 - No real dataset was approved or used; the fixture is synthetic and the evaluator is not legal advice or production DLP.
+
+## TRINE/TRIKA Strong Kleene K3 conformance
+
+- Added src/arithmetic/kleene-k3.mjs with NOT, AND, OR and material implication using Strong Kleene semantics.
+- Added 30 deterministic K3 cases in examples/arithmetic-benchmarks/trine-kleene-k3-1.0.0.json.
+- Extended the benchmark schema, reference runner, candidate scoring tests and schema validator.
+- Added specs/trine/TRINE-TRIKA-KLEENE-K3-CONFORMANCE-001.md and linked the TRINE/TRIKA baselines.
+- This is an executable operator kernel, not a compiler, full language runtime, TAM runtime or TRIKA security implementation.
