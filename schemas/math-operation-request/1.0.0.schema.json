@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.invalid/schemas/math-operation-request/1.0.0.schema.json",
+  "title": "SETA Mathematical Intermediate Representation Request 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "source",
+    "operation",
+    "numeric_domain",
+    "operands",
+    "result_type",
+    "precision",
+    "budget",
+    "effect",
+    "capabilities",
+    "verification"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "language_id",
+        "language_version"
+      ],
+      "properties": {
+        "language_id": {
+          "type": "string",
+          "minLength": 2
+        },
+        "language_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "operation": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,63}$"
+    },
+    "numeric_domain": {
+      "$ref": "#/$defs/domain"
+    },
+    "operands": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "$ref": "#/$defs/operand"
+      }
+    },
+    "result_type": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64
+    },
+    "precision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "rounding",
+        "overflow"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "approximate",
+            "interval"
+          ]
+        },
+        "rounding": {
+          "type": "string",
+          "enum": [
+            "not_applicable",
+            "toward_zero",
+            "floor",
+            "ceiling",
+            "half_up",
+            "half_even",
+            "outward"
+          ]
+        },
+        "overflow": {
+          "type": "string",
+          "enum": [
+            "reject",
+            "saturate",
+            "wrap"
+          ]
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_steps",
+        "max_input_chars",
+        "max_output_bytes"
+      ],
+      "properties": {
+        "max_steps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "max_input_chars": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "max_output_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        }
+      }
+    },
+    "effect": {
+      "type": "string",
+      "enum": [
+        "pure",
+        "read",
+        "write"
+      ]
+    },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 32,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9._:-]{1,63}$"
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "required"
+      ],
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "none",
+            "recalculate",
+            "invariant",
+            "proof"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "domain": {
+      "type": "string",
+      "enum": [
+        "integer",
+        "balanced_ternary",
+        "rational",
+        "decimal",
+        "fixed_point",
+        "floating_point",
+        "interval",
+        "quantity",
+        "vector",
+        "matrix",
+        "tensor",
+        "symbolic",
+        "probability",
+        "modular",
+        "geometry"
+      ]
+    },
+    "operand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "value"
+      ],
+      "properties": {
+        "domain": {
+          "$ref": "#/$defs/domain"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "conversion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from_domain",
+            "to_domain",
+            "mode",
+            "reason"
+          ],
+          "properties": {
+            "from_domain": {
+              "$ref": "#/$defs/domain"
+            },
+            "to_domain": {
+              "$ref": "#/$defs/domain"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "explicit_exact",
+                "explicit_approximation"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 512
+            }
+          }
+        }
+      }
+    }
+  }
+}
