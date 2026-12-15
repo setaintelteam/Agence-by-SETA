@@ -36,3 +36,6 @@ jobs:
         run: cabal update
       - name: Build and run TRINE arithmetic reference tests
         run: cabal test all --test-show-details=direct
+      - name: Build and run SETA-VH virtual allocation tests
+        working-directory: seta-vh
+        run: cabal test all --test-show-details=direct
