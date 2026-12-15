@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-14  
 **Branch:** `sprint/019-saip-001-benchmark-runner`  
-**Status:** Implementation committed; local/hosted execution evidence pending.
+**Status:** Implementation committed; targeted hosted CI passed on code commit `e27861427b507fe39edd2e253bd7380d042a442d`.
 
 ## Implemented artifacts
 
@@ -40,7 +40,10 @@
 - The first Sprint 019 run also exposed an async assertion mistake in the new duplicate-suite test; this was corrected to await the rejected promise.
 - The registry/authorization workflow now explicitly runs both new validators before the repository test suite.
 - Ajv strict mode caught a missing explicit array type in conditional schema branches; the schema was corrected to declare the input type.
-- A new hosted CI run is expected for the corrected branch head. The earlier runs failed before this repair; no pass is claimed until the corrected head succeeds.
+- Corrected-head hosted CI passed: arithmetic benchmark validator, mission access validator, and full repository Node test suite all succeeded on `e27861427b507fe39edd2e253bd7380d042a442d`.
+- Registry/authorization workflow run: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49449397594
+- Task-envelope/repository test workflow run: https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49449397428
+- Both workflows report success. A subsequent documentation-only log update does not change the tested source artifacts.
 
 ## Mission access policy implementation
 
