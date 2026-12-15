@@ -1,6 +1,6 @@
 # Sprint 028 — Task / Audit / Checkpoint Integration
 
-**Status:** Integration prototype committed; hosted CI pending  
+**Status:** Integration prototype committed; aggregate CI passed on implementation SHA `b12eb28c58e65727b162ef968d3259ad09020d5d`  
 **Branch:** `sprint-028/task-audit-checkpoint-integration`  
 **Base:** `sprint-027/audit-event-runtime-conformance`
 
@@ -16,7 +16,12 @@
 
 ## Validation
 
-Hosted read-only PR validation is pending. No passing CI result is claimed for this sprint until the exact implementation commit is tested.
+- Read-only clean install and aggregate validation passed in GitHub Actions run [#49510402306](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49510402306) on implementation SHA `b12eb28c58e65727b162ef968d3259ad09020d5d`.
+- `npm ci --ignore-scripts --no-audit --no-fund` succeeded.
+- `npm run validate:all` succeeded.
+- The focused integration suite reported **4 passed, 0 failed**.
+- The full Node test suite reported **211 passed, 0 failed**.
+- This validation run includes the runtime module, integration tests, schema checks, and aggregate scripts at that exact commit.
 
 ## Limitations and safety
 
