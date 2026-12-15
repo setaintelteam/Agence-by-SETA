@@ -22,7 +22,8 @@
     "validate:task-graph": "node scripts/validate-task-graph.mjs && node --test tests/task-engine-persistence.test.mjs",
     "validate:package": "node scripts/validate-package-manifest.mjs",
     "validate:sf-master-registry": "node scripts/validate-sf-master-registry.mjs && node --test tests/sf-master-registry.test.mjs",
-    "validate:provider-adapter": "node scripts/validate-provider-adapter.mjs && node --test tests/provider-adapter/conformance.test.mjs"
+    "validate:provider-adapter": "node scripts/validate-provider-adapter.mjs && npm run validate:provider-adapter-schemas && node --test tests/provider-adapter/conformance.test.mjs",
+    "validate:provider-adapter-schemas": "node scripts/validate-provider-adapter-schema-registry.mjs && node --test tests/provider-adapter/schema-registry.test.mjs"
   },
   "engines": {
     "node": ">=20"
