@@ -29,6 +29,10 @@ Official references:
 - `schemas/huggingface-discovery-result/1.0.0.schema.json`: result envelope.
 - `examples/huggingface-discovery/metadata-only-result-synthetic-1.0.0.json`: synthetic fixture only.
 - `tests/providers/huggingface-hub-discovery.test.mjs`: offline adapter tests.
+- `src/providers/huggingface/provider-offerings.mjs`: read-only router provider-offering and pricing snapshot.
+- `scripts/discover-huggingface-provider-offerings.mjs`: explicit provider snapshot command.
+- `schemas/huggingface-provider-offerings/1.0.0.schema.json` and `examples/huggingface-discovery/provider-offerings-synthetic-1.0.0.json`: snapshot contract and synthetic fixture.
+- `tests/providers/huggingface-provider-offerings.test.mjs`: offline pricing and provider capability tests.
 
 ## 4. Run a real metadata search
 
@@ -63,12 +67,15 @@ The command performs read-only public metadata requests. A successful run produc
 
 Public model metadata discovery is not the same as model inference. A model being listed, having a provider mapping or being marked warm does not establish that inference is free. Hugging Face's OpenAI-compatible router model listing can expose provider-specific status, context, pricing and an `is_free` flag when available. That provider/price observation must be collected separately, timestamped and rechecked before a user request. Temporary promotional pricing must never be represented as a permanent free entitlement.
 
-The current implementation deliberately does not call inference endpoints. Provider pricing/availability intake and real candidate-response evaluation are subsequent work blocks.
+The provider-offering adapter reads only the documented router model-list endpoint. It records provider status, context and output limits, tool/structured-output support, supported parameters, quantization, probe latency/throughput/uptime and token prices. Prices are normalized to USD per one million tokens. The `is_free` signal is treated as a time-bound promotional observation, not a permanent free tier. Missing prices remain unknown. The router listing covers its chat-completion model/provider surface; it is not a complete price list for every model or every inference task.
+
+Neither adapter calls inference. The commands are explicit operator actions and are not invoked by CI. A later evaluation job must separately record actual provider usage, token counts, latency and costs.
 
 ## 7. Validation
 
 - `npm run validate:model-skill-catalog`
 - `npm run validate:huggingface-discovery`
-- Both are included in `npm run validate:all` and the registry/authorization GitHub Actions workflow.
+- `npm run validate:huggingface-provider-offerings`
+- `npm run validate:all` includes both and the registry/authorization GitHub Actions workflow runs both validators.
 
 The tests use injected fake HTTP responses; they do not claim live Hugging Face connectivity or evaluate model quality.
