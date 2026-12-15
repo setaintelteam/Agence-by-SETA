@@ -146,7 +146,7 @@ test("experimental TRINE division proposal is deterministic for signed operands"
 });
 
 test("experimental TRINE expression parser respects precedence and parentheses", () => {
-  assert.equal(evaluateTrineSource('bt"+-" + bt"-+" * bt"+"'), 1n);
+  assert.equal(evaluateTrineSource('bt"+-" + bt"-+" * bt"+"'), 0n);
   assert.equal(evaluateTrineSource('(bt"+-" + bt"-+") * bt"+"'), 0n);
   assert.equal(evaluateTrineSource('-bt"+-" + bt"+"'), -1n);
   assert.equal(evaluateTrineSource('bt"+-" / bt"-"'), -2n);
