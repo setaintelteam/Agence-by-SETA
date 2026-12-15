@@ -37,3 +37,8 @@ No provider API was called, no credentials were configured, and no live adapter 
 - Added regression coverage for overlapping secret values, ignored empty/non-string entries, and input immutability.
 - This remains a narrow diagnostic helper; it does not discover secrets automatically, redact unknown credentials, or replace structured log allowlists and secret-management controls.
 - Hosted CI for the updated exact PR head is required; no test pass is claimed in this log entry.
+
+## Additional contract block — cooperative cancellation classification
+- Added a pure cancellation classifier that distinguishes no cancellation request, unsupported cancellation, and a cooperative cancellation request.
+- A supported request explicitly requires acknowledgement; the classifier does not send a cancellation signal, claim provider acknowledgement, or guarantee interruption.
+- Added focused tests for all three branches. Hosted CI remains required for verification.
