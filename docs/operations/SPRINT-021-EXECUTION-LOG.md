@@ -68,3 +68,13 @@ No tests are claimed passed until the exact branch head has a successful hosted 
 - Added tests covering large values beyond JavaScript safe integer range, strict parsing, scale behavior, exact arithmetic, half-even/half-up ties, negative floor/ceiling and divide-by-zero.
 - Added DECIMA architecture note, npm validation command, aggregate validation hook and GitHub Actions step/path filter.
 - This is a numeric primitive, not a currency/ledger system; no financial posting or production integration.
+
+
+## Sprint 021 — INTERVA reference engine block
+
+- Implemented `src/arithmetic/interva.mjs` using DECIMA decimal endpoints.
+- Added closed-interval construction, containment, addition, subtraction, four-corner multiplication, intersection and width.
+- Added division with explicit output scale, outward floor/ceiling rounding and fail-closed rejection when the divisor interval contains zero.
+- Added regression tests for positive and negative denominator intervals, outward rounding, endpoint ordering and zero-crossing.
+- Updated the arithmetic registry: AR-DEC is marked tested with hosted CI evidence; AR-INTV is implemented_unverified pending its first hosted test run and now depends on AR-DEC plus independent verification.
+- Added npm validation, aggregate validation, GitHub Actions step and documentation index entry.
