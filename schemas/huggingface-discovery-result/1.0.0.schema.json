@@ -4,16 +4,69 @@
   "title": "SETA Hugging Face Metadata Discovery Result 1.0.0",
   "type": "object",
   "additionalProperties": false,
-  "required": ["discovery_version", "source", "deployment_mode", "observed_at", "pages_fetched", "model_count", "truncated", "next_page_url", "records"],
+  "required": [
+    "discovery_version",
+    "source",
+    "deployment_mode",
+    "observed_at",
+    "pages_fetched",
+    "model_count",
+    "truncated",
+    "truncation_reason",
+    "next_page_url",
+    "records"
+  ],
   "properties": {
-    "discovery_version": { "const": "1.0.0" },
-    "source": { "const": "huggingface_hub" },
-    "deployment_mode": { "const": "metadata_only" },
-    "observed_at": { "type": "string", "format": "date-time" },
-    "pages_fetched": { "type": "integer", "minimum": 0, "maximum": 5 },
-    "model_count": { "type": "integer", "minimum": 0, "maximum": 500 },
-    "truncated": { "type": "boolean" },
-    "next_page_url": { "type": ["string", "null"], "format": "uri" },
-    "records": { "type": "array", "maxItems": 500, "items": { "$ref": "../model-catalog/1.0.0.schema.json" } }
+    "discovery_version": {
+      "const": "1.0.0"
+    },
+    "source": {
+      "const": "huggingface_hub"
+    },
+    "deployment_mode": {
+      "const": "metadata_only"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "pages_fetched": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "model_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 500
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "next_page_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "records": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "$ref": "../model-catalog/1.0.0.schema.json"
+      }
+    },
+    "truncation_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "record_limit",
+        "page_limit",
+        null
+      ]
+    }
   }
 }
