@@ -97,6 +97,10 @@
 - [x] Initial Haskell balanced-ternary/TAM package and Cabal test suite exist under `trine/`.
 - [ ] GHC/Cabal compile and test evidence.
 - [x] Initial shared TRINE/TRIKA conformance vectors and negative-case plan — `specs/trine/TRINE-TRIKA-CONFORMANCE-PLAN-001.md` and `examples/trine-trika/conformance-vectors-1.0.0.json` (not yet executed by a parser/compiler).
+- [x] Draft TRINE core-semantics proposal — `specs/trine/TRINE-002-PROPOSED-CORE-SEMANTICS.md` (review required; not normative).
+- [x] Draft TRIKA effect/capability/isolation proposal — `specs/trika/TRIKA-002-PROPOSED-EFFECT-CAPABILITY-ISOLATION.md` (review required; not normative).
+- [x] Draft 2020-12 schema and Ajv validator for TRINE/TRIKA conformance fixture — `schemas/trine-trika/` and `scripts/validate-trine-trika-vectors.mjs` (CI execution pending).
+- [x] Expanded independent Node reference tests for balanced-ternary round trips, 27-trit range boundaries and K3 truth-table completeness — `tests/trine-trika-conformance.test.mjs` (not compiler/parser conformance).
 - [ ] Explicit language/toolchain version and license decision (no license is selected on the user's behalf).
 
 **Acceptance:** language claims are tied to executable conformance tests; uncompiled code is clearly marked unverified.
