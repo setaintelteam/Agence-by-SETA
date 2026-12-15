@@ -3,6 +3,7 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [SETA research mission portfolio](operations/SETA-RESEARCH-MISSION-PORTFOLIO-001.md)
 - [Sprint 014 plan — evidence-backed task lifecycle and reproducible engineering](operations/SPRINT-014-PLAN.md)
 - [Sprint 014 execution log](operations/SPRINT-014-EXECUTION-LOG.md)
 - [Sprint 013 plan — reproducible recovery, Console and Vitalistics](operations/SPRINT-013-PLAN.md)
@@ -10,6 +11,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 009 plan — deterministic replay and bounded task graphs](operations/SPRINT-009-PLAN.md)
 - [Sprint 009 execution log](operations/SPRINT-009-EXECUTION-LOG.md)
 - [Documentation completion checklist](operations/DOCUMENTATION-CHECKLIST.md)
+- [SETA platform expansion checklist](operations/SETA-PLATFORM-EXPANSION-CHECKLIST-001.md)
 - [Sprint 007 plan — proof records and continuous discovery](operations/SPRINT-007-PLAN.md)
 - [Sprint 007 execution log](operations/SPRINT-007-EXECUTION-LOG.md)
 - [Sprint 008 plan — computation replay and proof execution](operations/SPRINT-008-PLAN.md)
@@ -25,6 +27,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 005 plan](operations/SPRINT-005-PLAN.md)
 
 ## Architecture
+- [SETA platform integration roadmap](architecture/SETA-PLATFORM-INTEGRATION-ROADMAP-001.md)
+- [TRINE/TRIKA, LLM and vGPU execution plan](architecture/TRINE-TRIKA-LLM-AND-VGPU-EXECUTION-PLAN-001.md)
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [Free and on-device model integration 001](architecture/FREE-AND-ON-DEVICE-MODEL-INTEGRATION-001.md)
@@ -49,6 +53,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Make task-envelope adapter mapping](architecture/MAKE-TASK-ENVELOPE-ADAPTER-MAPPING.md)
 
 ## Governance
+- [SETA platform security and trust plan](governance/SETA-PLATFORM-SECURITY-AND-TRUST-PLAN-001.md)
 - [SF-MASTER machine-readable task registry contract 1.0.0](governance/SF-MASTER-REGISTRY-CONTRACT-001.md)
 - [SF-MASTER task registry schema](../schemas/sf-master-task-registry/1.0.0.schema.json), [synthetic fixture](../examples/sf-master/registry-synthetic-1.0.0.json), [validator](../scripts/validate-sf-master-registry.mjs) and [tests](../tests/sf-master-registry.test.mjs); run npm run validate:sf-master-registry; included in validate:all.
 - [SF-MASTER-001 canonical task registry and acceptance standard](governance/SF-MASTER-001-TASK-REGISTRY-AND-ACCEPTANCE.md)
