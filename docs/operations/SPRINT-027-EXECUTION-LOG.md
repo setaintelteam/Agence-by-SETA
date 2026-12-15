@@ -15,8 +15,11 @@
 
 ## Validation
 
-- Implementation is committed to this branch. No local test execution is claimed.
-- GitHub Actions must pass on the exact branch head before the implementation is labeled tested.
+- Initial PR checks exposed a syntax error in the digest-mismatch test; the test was corrected and the suite rerun.
+- On implementation SHA `47f850cd2602d25a50908b17a59101fabe3e5060`, Task Envelope Tests passed: `npm test` reported **207 passed, 0 failed**.
+- On the same SHA, Registry and Authorization Tests passed, including package preflight and operation-registry validation.
+- Clean-install aggregate validation is being added to the PR workflow and remains pending on the latest branch head.
+- No local test execution is claimed.
 - The current prototype is process-memory only; it is not SF-001 persistence, an immutable audit archive, or production-grade audit infrastructure.
 
 ## Safety and release boundary
