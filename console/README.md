@@ -28,7 +28,7 @@ The local server binds to 127.0.0.1. Its in-memory task records disappear when t
 
 ## Run locally
 
-Requires Node.js 20 or later.
+Requires Node.js 20 or later. From the repository root, run `npm ci` for a clean install from the committed lockfile.
 
     npm test
     npm run smoke:console
