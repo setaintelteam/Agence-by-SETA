@@ -461,4 +461,6 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Hosted CI passes arithmetic benchmark, mission access, model/skill catalog, Hugging Face discovery and provider-offering validators plus repository Node tests (runs 49450397933 and 49450397992).
 - [ ] Live public metadata discovery and provider snapshot result archived; no live query is claimed by this code commit.
 - [x] Initial Hugging Face mathematics/reasoning candidate shortlist and evaluation criteria documented — `docs/research/SAIP-001-HUGGINGFACE-CANDIDATE-MODELS-2026-12-14.md`.
-- [ ] Model-card intake, skill-candidate review, provider pricing intake and real candidate-response evaluation remain open.
+- [x] Pinned model-card artifact intake with hash and quarantine status implemented.
+- [x] Model skill candidate schema and license/rights/human-verification reuse gates implemented.
+- [ ] Live model-card intake, independent skill reproduction, provider pricing snapshot and real candidate-response evaluation remain open.
