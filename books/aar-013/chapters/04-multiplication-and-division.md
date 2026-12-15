@@ -94,10 +94,10 @@ Division by zero is an error, not a numeric result. The implementation must retu
 |---:|---:|---|---|
 | 1T | 11 | multiply | 10T |
 | 1TT | 1T | multiply | 101 |
-| 10T | 11 | multiply | 1T0T |
-| 100 | 11 | divide | Q=10, R=1 |
-| T01 | 11 | divide | Q=T0, R=T |
-| 100 | T1 | divide | Q=T0, R=1 |
+| 10T | 11 | multiply | 11TT |
+| 100 | 11 | divide | Q=1T, R=1 |
+| T01 | 11 | divide | Q=T1, R=0 |
+| 100 | T1 | divide | Q=TT, R=1 |
 
 The division rows use truncation toward zero. Verify each row by decoding its operands and checking the identity A = BQ + R and the remainder bound. These are starter vectors, not a complete conformance suite.
 
