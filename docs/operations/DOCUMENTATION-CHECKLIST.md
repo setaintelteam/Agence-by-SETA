@@ -425,3 +425,18 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Obtain independent domain review for each concept before approval or activation.
 
 **Acceptance:** partner and concept records are schema-valid and semantically conservative. No partner is represented as committed, no concept is represented as funded or active, and regulated research remains blocked pending applicable independent review and authorization.
+
+
+## Sprint 019 — Evidence provenance and independent review
+
+- [x] Evidence/review registry schema 1.0.0 created with source metadata, snapshot status, SHA-256 fields, reviewer independence, conflict declarations, and evidence references.
+- [x] Official DOE and NASA programme/solicitation source metadata recorded with retrieval timestamps and explicit metadata-only limitations.
+- [x] Funding register updated with official published notice statuses and deadlines; applicant eligibility and fit remain pending.
+- [x] Independent review records created for both funding leads and all three research concepts; all remain PENDING and unassigned.
+- [x] Validator added for duplicate IDs, known subjects, snapshot path/hash requirements, unresolved evidence references, and independent approval gates.
+- [x] Focused validation command wired into aggregate validation.
+- [ ] Capture full source artifacts in repository with verified SHA-256 digests; metadata-only records are not preserved snapshots.
+- [ ] Obtain qualified independent reviewers and record evidence-backed decisions.
+- [ ] Run focused and aggregate tests on supported Node 20+ runtime and obtain hosted CI pass on exact PR head.
+
+**Acceptance:** every review decision resolves to source evidence; APPROVED requires independent review, a declared no-conflict status, a timestamp, and evidence. No grant eligibility, partner commitment, research authorization, funding, or submission is implied by the register.

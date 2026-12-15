@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "seta-evidence-review-001",
+  "sources": [
+    {
+      "evidence_id": "see-doe-fall-2026-official-notice",
+      "subject_kind": "FUNDING_OPPORTUNITY",
+      "subject_id": "sfo-doe-fall-2026-sbir",
+      "source_type": "OFFICIAL_PROGRAMME_PAGE",
+      "title": "DOE SBIR/STTR programme page — Fall 2026 Phase I topics",
+      "url": "https://www.energy.gov/technologycommercialization/doe-small-business-innovation-research-sbir-and-small-business",
+      "capture_status": "METADATA_ONLY",
+      "retrieved_at": "2026-12-14T22:12:00-05:00",
+      "retrieved_by": "SETA research operations",
+      "observations": [
+        "Official DOE page states Fall 2026 Phase I topics are open and asks applicants to submit a pitch by December 16, 2026.",
+        "Official DOE page describes eligibility as for-profit U.S. small businesses meeting SBA requirements."
+      ],
+      "limitations": [
+        "Search-indexed official page metadata and excerpts only; no page capture artifact or content hash is stored in this commit.",
+        "The applicant's legal form, ownership, employee count, registrations, selected topic fit, and application readiness are not assessed."
+      ]
+    },
+    {
+      "evidence_id": "see-doe-fall-2026-topic-notice",
+      "subject_kind": "FUNDING_OPPORTUNITY",
+      "subject_id": "sfo-doe-fall-2026-sbir",
+      "source_type": "OFFICIAL_SOLICITATION",
+      "title": "DOE FY26 SBIR/STTR Phase I funding notice",
+      "url": "https://www.energy.gov/hgeo/funding-notice-fy26-small-business-innovation-research-small-business-technology-transfer",
+      "capture_status": "METADATA_ONLY",
+      "retrieved_at": "2026-12-14T22:12:00-05:00",
+      "retrieved_by": "SETA research operations",
+      "observations": [
+        "Official DOE funding notice lists a December 16, 2026, 2:00 PM Eastern full-application deadline.",
+        "The notice lists $50,000,000 in funding and describes the Small Business Concern eligibility requirement."
+      ],
+      "limitations": [
+        "Search-indexed official notice metadata and excerpts only; the linked application hub and exact topic-specific requirements still require direct review.",
+        "The page's general programme eligibility statement is not an eligibility determination for SETA."
+      ]
+    },
+    {
+      "evidence_id": "see-nasa-appendix-27a-programme",
+      "subject_kind": "FUNDING_OPPORTUNITY",
+      "subject_id": "sfo-nasa-appendix-27a-2027",
+      "source_type": "OFFICIAL_PROGRAMME_PAGE",
+      "title": "NASA SBIR/STTR programme schedule and Appendix 27A",
+      "url": "https://www.nasa.gov/sbir_sttr/",
+      "capture_status": "METADATA_ONLY",
+      "retrieved_at": "2026-12-14T22:12:00-05:00",
+      "retrieved_by": "SETA research operations",
+      "observations": [
+        "NASA programme page lists Appendix 27A SBIR Phase I as open, with a December 7, 2026 opening date and January 20, 2027 close date.",
+        "NASA programme page states its programme schedule was last updated December 7, 2026."
+      ],
+      "limitations": [
+        "Programme-page metadata only; topic-level fit and complete submission requirements are not assessed."
+      ]
+    },
+    {
+      "evidence_id": "see-nasa-appendix-27a-solicitation",
+      "subject_kind": "FUNDING_OPPORTUNITY",
+      "subject_id": "sfo-nasa-appendix-27a-2027",
+      "source_type": "OFFICIAL_SOLICITATION",
+      "title": "NASA FY2026-2027 BAA Appendix 27A SBIR Phase I solicitation",
+      "url": "https://www.nasa.gov/wp-content/uploads/2024/01/nasa2026-2027sbirsttrbaaappendix27a-isbir.pdf",
+      "capture_status": "METADATA_ONLY",
+      "retrieved_at": "2026-12-14T22:12:00-05:00",
+      "retrieved_by": "SETA research operations",
+      "observations": [
+        "Appendix 27A identifies BAA 80NSSC26R0003 and states it was originally issued December 7, 2026.",
+        "The solicitation states proposals are due January 20, 2027, by 5:00 PM Eastern."
+      ],
+      "limitations": [
+        "PDF metadata and indexed excerpts only; complete solicitation clauses, topic match, and applicant eligibility require direct document review."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "review_id": "ser-doe-fall-2026-eligibility",
+      "subject_kind": "FUNDING_OPPORTUNITY",
+      "subject_id": "sfo-doe-fall-2026-sbir",
+      "status": "PENDING",
+      "reviewer_ref": "unassigned",
+      "reviewer_role": "UNASSIGNED",
+      "independence": "NOT_ASSESSED",
+      "conflict_status": "NOT_DECLARED",
+      "evidence_ids": ["see-doe-fall-2026-official-notice", "see-doe-fall-2026-topic-notice"],
+      "criteria": ["Exact topic match", "Applicant small-business eligibility", "Current registrations and submission rules", "Budget and commercialization fit"],
+      "findings": ["Official notice deadline identified; applicant and topic eligibility remain unreviewed."],
+      "limitations": ["No reviewer has signed off; no go decision or submission authorization is recorded."],
+      "next_action": "Obtain full notice review immediately; the published deadline is December 16, 2026 at 2:00 PM Eastern."
+    },
+    {
+      "review_id": "ser-nasa-appendix-27a-eligibility",
+      "subject_kind": "FUNDING_OPPORTUNITY",
+      "subject_id": "sfo-nasa-appendix-27a-2027",
+      "status": "PENDING",
+      "reviewer_ref": "unassigned",
+      "reviewer_role": "UNASSIGNED",
+      "independence": "NOT_ASSESSED",
+      "conflict_status": "NOT_DECLARED",
+      "evidence_ids": ["see-nasa-appendix-27a-programme", "see-nasa-appendix-27a-solicitation"],
+      "criteria": ["Exact subtopic match", "Applicant eligibility", "Submission system and required endorsements", "Technical capability and budget fit"],
+      "findings": ["Appendix 27A and its proposal deadline have been identified; no subtopic or applicant eligibility review is complete."],
+      "limitations": ["No reviewer has signed off; no proposal decision or submission authorization is recorded."],
+      "next_action": "Retrieve and review the complete Appendix 27A and select a technically defensible subtopic before considering an application."
+    },
+    {
+      "review_id": "ser-agence-concept-methods",
+      "subject_kind": "RESEARCH_CONCEPT",
+      "subject_id": "sec-agence-research-operations-001",
+      "status": "PENDING",
+      "reviewer_ref": "unassigned",
+      "reviewer_role": "UNASSIGNED",
+      "independence": "NOT_ASSESSED",
+      "conflict_status": "NOT_DECLARED",
+      "evidence_ids": [],
+      "criteria": ["Requirements traceability", "Threat model and permission boundaries", "Reproducibility and acceptance criteria"],
+      "findings": ["Concept remains a software-only proposal; no independent review is recorded."],
+      "limitations": ["Not approved for pilot, deployment, external communication, or paid service."],
+      "next_action": "Obtain an independent software architecture and security review."
+    },
+    {
+      "review_id": "ser-vitalistics-concept-methods",
+      "subject_kind": "RESEARCH_CONCEPT",
+      "subject_id": "sec-vitalistics-methods-001",
+      "status": "PENDING",
+      "reviewer_ref": "unassigned",
+      "reviewer_role": "UNASSIGNED",
+      "independence": "NOT_ASSESSED",
+      "conflict_status": "NOT_DECLARED",
+      "evidence_ids": [],
+      "criteria": ["Dataset provenance and licensing", "Methods validity and uncertainty", "Privacy and non-clinical interpretation"],
+      "findings": ["Concept remains limited to public aggregate data and computational methods; no domain review is recorded."],
+      "limitations": ["No human/animal study, clinical use, treatment efficacy claim, or intervention testing is authorized."],
+      "next_action": "Obtain independent aging-science methods review and confirm dataset licenses."
+    },
+    {
+      "review_id": "ser-space-earth-concept-methods",
+      "subject_kind": "RESEARCH_CONCEPT",
+      "subject_id": "sec-space-earth-observation-001",
+      "status": "PENDING",
+      "reviewer_ref": "unassigned",
+      "reviewer_role": "UNASSIGNED",
+      "independence": "NOT_ASSESSED",
+      "conflict_status": "NOT_DECLARED",
+      "evidence_ids": [],
+      "criteria": ["Dataset provenance and licensing", "Processing reproducibility", "Domain-specific uncertainty and interpretation"],
+      "findings": ["Concept remains a public-data software demonstrator; no independent review is recorded."],
+      "limitations": ["No spacecraft, instrument, flight, or operational integration is authorized."],
+      "next_action": "Select one licensed public dataset and obtain independent domain review."
+    }
+  ]
+}

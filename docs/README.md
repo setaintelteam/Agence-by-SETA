@@ -7,6 +7,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 014 execution log](operations/SPRINT-014-EXECUTION-LOG.md)
 - [Sprint 017 funding intelligence execution log](operations/SPRINT-017-EXECUTION-LOG.md)
 - [Sprint 018 partner and concept registry execution log](operations/SPRINT-018-EXECUTION-LOG.md)
+- [Sprint 019 evidence provenance and independent review execution log](operations/SPRINT-019-EXECUTION-LOG.md)
 - [Sprint 013 plan — reproducible recovery, Console and Vitalistics](operations/SPRINT-013-PLAN.md)
 - [Sprint 013 execution log](operations/SPRINT-013-EXECUTION-LOG.md)
 - [Sprint 009 plan — deterministic replay and bounded task graphs](operations/SPRINT-009-PLAN.md)
@@ -34,7 +35,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [SETA Grants Readiness Plan 001](funding/SETA-GRANTS-READINESS-001.md)
 - [Partner directory schema 1.0.0](../schemas/partner-directory/1.0.0.schema.json), [synthetic partner register](../examples/partners/partner-directory-synthetic-1.0.0.json)
 - [Research concept-note schema 1.0.0](../schemas/research-concept-note/1.0.0.schema.json), [three proposed concept records](../examples/research-concepts/concept-notes-synthetic-1.0.0.json)
-- Validate both registers with npm run validate:partner-concepts; included in npm run validate:all. Partner and concept records are not evidence of a committed relationship, funded project, or permission to conduct regulated research.
+- Validate partner and concept registers with npm run validate:partner-concepts; validate evidence/review provenance with npm run validate:evidence-review; both are included in npm run validate:all. Evidence metadata is not a preserved content snapshot, and pending review records are not approvals.
 
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
@@ -79,7 +80,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Role registry fixture](../examples/developer-agent/role-registry-1.0.0.json)
 - Validate with npm run validate:agent-registry; included in npm run validate:all.
 - Validate with npm run validate:agent-registry; included in npm run validate:all.
-- [Funding opportunity register schema 1.0.0](../schemas/funding-opportunity-register/1.0.0.schema.json), [synthetic starter register](../examples/funding/opportunity-register-synthetic-1.0.0.json), [validator](../scripts/validate-funding-opportunity-register.mjs), and [tests](../tests/funding-opportunity-register.test.mjs); run npm run validate:funding-opportunities; included in validate:all. Starter opportunities are leads, not eligibility determinations.
+- [Funding opportunity register schema 1.0.0](../schemas/funding-opportunity-register/1.0.0.schema.json), [synthetic starter register](../examples/funding/opportunity-register-synthetic-1.0.0.json), [validator](../scripts/validate-funding-opportunity-register.mjs), and [tests](../tests/funding-opportunity-register.test.mjs); run npm run validate:funding-opportunities; included in validate:all. DOE Fall 2026 and NASA Appendix 27A are now marked open with official published deadlines; applicant eligibility and technical fit remain unreviewed. Evidence metadata and pending reviewer records are in the evidence/review registry.
 
 ## Specifications
 - [Task Envelope 001](../specs/agence/SETA-TASK-ENVELOPE-001.md)
