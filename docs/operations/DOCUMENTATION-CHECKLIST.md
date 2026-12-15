@@ -95,6 +95,7 @@
 - [x] TRINE language baseline is preserved under `specs/trine/`.
 - [x] TRIKA language baseline is preserved under `specs/trika/`.
 - [x] Initial Haskell balanced-ternary/TAM package and Cabal test suite exist under `trine/`.
+- [x] Dedicated GHC/Cabal CI workflow exists — `.github/workflows/trine-arithmetic-tests.yml` (workflow execution and passing build evidence remain open).
 - [ ] GHC/Cabal compile and test evidence.
 - [x] Initial shared TRINE/TRIKA conformance vectors and negative-case plan — `specs/trine/TRINE-TRIKA-CONFORMANCE-PLAN-001.md` and `examples/trine-trika/conformance-vectors-1.0.0.json` (not yet executed by a parser/compiler).
 - [x] Draft TRINE core-semantics proposal — `specs/trine/TRINE-002-PROPOSED-CORE-SEMANTICS.md` (review required; not normative).
