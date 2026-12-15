@@ -432,8 +432,10 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Inspect current local console implementation and record endpoint/request/response behavior.
 - [x] Add OpenAPI 3.1 contract for the current loopback-only development API — `openapi/console-v1.openapi.json`.
 - [x] Document security, persistence, dispatch, and operational limitations — `docs/architecture/CONSOLE-API-CONTRACT-001.md`.
-- [ ] Validate OpenAPI syntax and external JSON Schema references in CI.
-- [ ] Add automated endpoint-to-contract response tests.
+- [x] Add a no-new-dependency OpenAPI JSON/reference validator and wire it into `validate:all` — `src/console/openapi-contract.mjs`, `scripts/validate-console-openapi.mjs`.
+- [x] Add static OpenAPI contract tests for required routes, local schema references, and the no-dispatch response boundary — `tests/console-openapi.test.mjs`.
+- [ ] Execute the validator and tests in hosted CI on the exact final PR head.
+- [ ] Add automated endpoint-response tests that compare live local server responses with the OpenAPI schemas.
 - [ ] Complete product requirements and release gates before any remote/production API exposure.
 
 **Acceptance:** the contract matches the implementation; test-only intake is not described as execution; no authentication, durable storage, or production readiness is implied.
