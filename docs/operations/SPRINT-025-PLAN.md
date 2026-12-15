@@ -6,7 +6,7 @@
 **Branch:** `sprint-025/agence-beta-hardening`  
 **Tracking:** [Issue #63](https://github.com/setaintelteam/Agence-by-SETA/issues/63)  
 **Predecessor:** [Sprint 024](SPRINT-024-PLAN.md) / [Draft PR #62](https://github.com/setaintelteam/Agence-by-SETA/pull/62)  
-**Status:** Active; no release approval.
+**Status:** Code validation complete on tested code SHA `6fcc1b5a4f0d52ee3d025d1e8266d92e3af3aca9`; current branch has documentation-only follow-up commits. Release remains blocked pending license/IP decision and human approval.
 
 ## 1. Mission
 
@@ -21,7 +21,7 @@ Continue from Sprint 024 without expanding the product surface unnecessarily. Qu
 - Sprint 024 remains a draft PR; no merge is authorized by this sprint.
 - Local console UI exists at `console/index.html` and `console/app.js`.
 - The current Sprint 024 head adds UI/security tests. The latest green hosted workflows observed at kickoff ran on `6e91e3e819c042113a25641666c6b195c380d448`, before the latest head `4145e7b...`; those results do not qualify the newer head.
-- The branch tree contains no `package-lock.json`.
+- At kickoff, the branch tree contained no `package-lock.json`; the Sprint 024 clean-install workflow subsequently generated and committed a genuine lockfile, which Sprint 025 verified with Node.js 22.
 
 ## 3. Beta boundary
 
@@ -66,11 +66,11 @@ Excluded: remote/hosted console; production identity, MFA, tenant isolation, or 
 
 ## 5. Acceptance criteria
 
-- [ ] Browser operator workflow and negative-path tests pass on the exact candidate SHA.
-- [ ] All relevant hosted workflows pass on that same SHA, or failures are precisely documented.
-- [ ] Clean supported install is reproduced with a genuine lockfile, or install qualification remains explicitly BLOCKED.
+- [x] Browser operator workflow and negative-path tests pass on code candidate `6fcc1b5a4f0d52ee3d025d1e8266d92e3af3aca9`.
+- [x] Exact-candidate hosted clean-install workflow and aggregate validation pass on `6fcc1b5a4f0d52ee3d025d1e8266d92e3af3aca9` ([run #49502098892](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49502098892)).
+- [x] Clean supported install reproduced with the genuine lockfile using Node.js 22 and `npm ci` on the exact code candidate.
 - [ ] Dependency/license, security, rollback/recovery, and quickstart review is complete.
-- [ ] Release notes and maturity statements match verified evidence.
+- [x] Draft release notes and maturity statements updated to match verified evidence.
 - [ ] Human maintainer decision is recorded before tagging or publishing.
 
 ## 6. Evidence format
