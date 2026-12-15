@@ -1,0 +1,49 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { normalizeProviderError, classifyProviderRetry, checkAdapterVersionCompatibility } from "../../src/provider-adapter/resilience.mjs";
+
+test("normalizes common HTTP and provider errors",()=>{
+ assert.equal(normalizeProviderError({status:429,retry_after_ms:1200,effect_state:"known_no_effect"}).code,"RATE_LIMITED");
+ assert.equal(normalizeProviderError({status:503}).code,"PROVIDER_UNAVAILABLE");
+ assert.equal(normalizeProviderError({provider_code:"DEADLINE_EXCEEDED"}).code,"TIMEOUT");
+});
+test("normalized diagnostics never echo provider-supplied messages",()=>{
+ const r=normalizeProviderError({status:401,message:"token=private-value",effect_state:"known_no_effect"});
+ assert.equal(r.message.includes("private-value"),false); assert.equal(r.code,"AUTHENTICATION_FAILED");
+});
+test("unknown side-effect state defaults conservatively",()=>{
+ assert.equal(normalizeProviderError({status:429}).effect_state,"effect_possible");
+});
+test("rate-limit delay is bounded and malformed delay rejected",()=>{
+ assert.equal(normalizeProviderError({status:429,retry_after_ms:900000}).retry_after_ms,300000);
+ assert.equal(normalizeProviderError({status:429,retry_after_ms:-1}).retry_after_ms,null);
+});
+test("rate-limited request retries only with known absence of side effects and explicit delay",()=>{
+ const e=normalizeProviderError({status:429,retry_after_ms:1500,effect_state:"known_no_effect"});
+ assert.deepEqual(classifyProviderRetry({normalizedError:e}),{action:"retry_after_delay",reason:"rate_limited_with_known_no_effect",delay_ms:1500});
+});
+test("ambiguous outcomes never automatically retry",()=>{
+ const e=normalizeProviderError({status:503,effect_state:"effect_possible"});
+ assert.equal(classifyProviderRetry({normalizedError:e,idempotencyGuaranteed:true}).action,"do_not_retry");
+});
+test("transient errors require known no-effect and guaranteed idempotency",()=>{
+ const e=normalizeProviderError({status:503,effect_state:"known_no_effect"});
+ assert.equal(classifyProviderRetry({normalizedError:e}).action,"do_not_retry");
+ assert.equal(classifyProviderRetry({normalizedError:e,idempotencyGuaranteed:true}).action,"retry_with_backoff");
+});
+test("retry budget is enforced",()=>{
+ const e=normalizeProviderError({status:429,retry_after_ms:10,effect_state:"known_no_effect"});
+ assert.equal(classifyProviderRetry({normalizedError:e,attempt:3,maxAttempts:3}).reason,"attempt_budget_exhausted");
+});
+test("same-major compatibility permits minor and patch updates",()=>{
+ assert.equal(checkAdapterVersionCompatibility({actual:"1.4.2",minimum:"1.2.0"}).compatible,true);
+ assert.equal(checkAdapterVersionCompatibility({actual:"2.0.0",minimum:"1.2.0"}).reason,"major_version_mismatch");
+});
+test("explicit version ranges are inclusive",()=>{
+ assert.equal(checkAdapterVersionCompatibility({actual:"1.2.0",minimum:"1.2.0",maximum:"1.4.0",policy:"range"}).compatible,true);
+ assert.equal(checkAdapterVersionCompatibility({actual:"1.4.1",minimum:"1.2.0",maximum:"1.4.0",policy:"range"}).reason,"above_maximum");
+});
+test("malformed versions and unknown policies fail closed",()=>{
+ assert.equal(checkAdapterVersionCompatibility({actual:"1.2",minimum:"1.0.0"}).reason,"invalid_semver");
+ assert.equal(checkAdapterVersionCompatibility({actual:"1.2.0",minimum:"1.0.0",policy:"best-effort"}).reason,"unsupported_policy");
+});
