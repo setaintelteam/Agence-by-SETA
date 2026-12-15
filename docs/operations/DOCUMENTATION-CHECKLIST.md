@@ -354,3 +354,8 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Independently review and test a real read-only provider adapter before certification.
 
 **Boundary:** schema registry coverage validates local schema identity and lookup only; it does not establish provider behavior, durable idempotency, authorization authority, or production readiness.
+
+
+### Sprint 019 — provider adapter diagnostic hardening
+- [x] Redaction handles overlapping explicitly supplied secret strings longest-first; regression tests cover suffix leakage and input immutability — `src/provider-adapter/validate.mjs` and `tests/provider-adapter/conformance.test.mjs`.
+- [ ] Hosted focused and aggregate CI must pass on the exact updated PR head before this work is considered verified.
