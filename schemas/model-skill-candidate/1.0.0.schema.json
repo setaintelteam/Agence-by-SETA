@@ -274,7 +274,8 @@
               "required": [
                 "verification_status"
               ]
-            }
+            },
+            "type": "array"
           }
         }
       }
