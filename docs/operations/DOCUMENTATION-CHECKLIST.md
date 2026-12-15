@@ -339,3 +339,25 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Run tests and hosted CI for the exact implementation commit; record evidence.
 
 **Acceptance:** Sprint 013 remains planned until each implementation and test claim has exact source and verification evidence.
+
+
+## Sprint 015 — Contributor validation and checkpoint recovery
+
+- [x] Contributor setup, supported Node.js baseline, checkout inspection, focused test commands, and aggregate validation instructions documented in PR #40.
+- [x] Checkpoint persistence now exposes injectable file-operation seams for deterministic local tests: exclusive temp creation, partial write, close, and rename.
+- [x] Tests authored for temp-file creation, partial write, close, rename, and interrupted-replacement failures; each asserts preservation of the prior checkpoint and temporary-file cleanup.
+- [x] Persistent-task-execution documentation now describes the write/close/rename sequence and explicitly retains the no-fsync/power-loss limitation.
+- [x] Observe successful hosted Book-OS Validation on exact PR head `6cd511d27015467b8f008b0278ec2f69b41550f0` — [run #187](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49417589592), aggregate validation succeeded.
+- [ ] Generate a genuine npm lockfile in an authorized Node.js >=20 checkout and verify clean `npm ci`; no lockfile may be fabricated.
+- [ ] Run focused and aggregate validation from a clean checkout and record exact commands, runtime versions, commit and workflow evidence.
+
+**Acceptance:** authored fault-injection tests are not complete until hosted execution succeeds on the exact commit. Local atomic replacement remains distinct from fsync-backed crash durability and from an SF-001 durable database.
+
+
+### Sprint 015 evidence refresh — 2026-12-14
+
+- [x] Hosted Book-OS aggregate validation observed on current PR #41 head `de43b4454499bc3bf2ab1f0454cfdf007c0eebff` — [run #189](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49433761784), successful job and aggregate validation step.
+- [ ] Genuine npm lockfile and clean `npm ci` remain blocked: Node.js 22.16.0/npm 10.9.2 are present, but GitHub clone failed because DNS could not resolve `github.com`, and an offline `npm install --package-lock-only --ignore-scripts --offline` probe failed with `ENOTCACHED` for Ajv registry metadata. No lockfile was generated.
+- [ ] Local focused/aggregate tests remain unrun in this environment because no repository checkout was obtained; hosted run #189 is the current verification evidence.
+
+See `docs/operations/SPRINT-015-EXECUTION-LOG.md` for commands, exit results, and the next gate.

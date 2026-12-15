@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync, unlinkSync, lstatSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, openSync, writeSync, closeSync, unlinkSync, lstatSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { randomUUID } from "node:crypto";
 import { sha256 } from "./computation-replay.mjs";
@@ -55,18 +55,34 @@ export function loadTaskCheckpoint(checkpointPath, tasks) {
   return validateEnvelope(parsed, graphDigest(tasks), tasks);
 }
 
+/**
+ * Writes a same-directory temporary file and renames it into place.
+ * This is an atomic-replacement strategy, not an fsync/power-loss durability guarantee.
+ */
 export function saveTaskCheckpoint(checkpointPath, payload, ioOverrides = {}) {
-  const io = { writeFileSync, renameSync, existsSync, unlinkSync, ...ioOverrides };
+  const io = { openSync, writeSync, closeSync, renameSync, existsSync, unlinkSync, ...ioOverrides };
   const path = resolve(checkpointPath);
   const directory = dirname(path);
   mkdirSync(directory, { recursive: true });
   const temp = `${path}.${randomUUID()}.tmp`;
-  const data = JSON.stringify(envelope(payload));
-  if (Buffer.byteLength(data, "utf8") > MAX_CHECKPOINT_BYTES) fail("Checkpoint exceeds 8 MiB limit");
+  const data = Buffer.from(JSON.stringify(envelope(payload)), "utf8");
+  if (data.byteLength > MAX_CHECKPOINT_BYTES) fail("Checkpoint exceeds 8 MiB limit");
+  let descriptor;
   try {
-    io.writeFileSync(temp, data, { encoding: "utf8", mode: 0o600, flag: "wx" });
+    descriptor = io.openSync(temp, "wx", 0o600);
+    let offset = 0;
+    while (offset < data.byteLength) {
+      const written = io.writeSync(descriptor, data, offset, data.byteLength - offset, null);
+      if (!Number.isInteger(written) || written <= 0) fail("Checkpoint write made no forward progress", "CHECKPOINT_WRITE_ERROR");
+      offset += written;
+    }
+    io.closeSync(descriptor);
+    descriptor = undefined;
     io.renameSync(temp, path);
   } finally {
+    if (descriptor !== undefined) {
+      try { io.closeSync(descriptor); } catch { /* Preserve the original write/close error. */ }
+    }
     if (io.existsSync(temp)) io.unlinkSync(temp);
   }
 }
