@@ -91,7 +91,7 @@ try {
   const liveResult = await liveResponse.json();
   assert.equal(liveResult.error.code, "EXECUTION_MODE_NOT_ENABLED");
 
-  console.log("console.seta smoke test passed: loopback, health, catalogue, TEST_ONLY intake, replay, lookup, and live-mode denial.");
+  console.log("console.seta smoke test passed: loopback, browser UI, health, catalogue, TEST_ONLY intake, replay, lookup, and live-mode denial.");
 } finally {
   await new Promise(resolve => server.close(resolve));
 }
