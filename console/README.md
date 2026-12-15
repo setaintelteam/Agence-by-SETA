@@ -5,7 +5,7 @@
 ## Hosted beta preview
 
 - Canonical console: https://agence-by-seta-console.pages.dev
-- Verified deployment: https://96446d24.agence-by-seta-console.pages.dev
+- Verified deployment: https://7e0628a5.agence-by-seta-console.pages.dev
 - Cloudflare Pages project: `agence-by-seta-console`
 - API: https://agence-beta-api-001.setaintelteam.workers.dev
 - Registry storage: existing D1 database `agence-beta-core-001`
@@ -14,9 +14,9 @@ The hosted UI reads only `GET /health`, `GET /api/services`, and `GET /api/build
 
 ### Deployment correction and verification
 
-The first direct-upload deployment returned HTTP 404 when opened in a browser. The cause was an incorrect Pages asset manifest: it used unprefixed paths and a hash computed from raw file bytes. The corrected deployment uses slash-prefixed paths and the Cloudflare-compatible SHA-256 hash of the Base64-encoded file content plus its extension, truncated to 32 hexadecimal characters. The corrected deployment is `96446d24`.
+The first direct-upload deployment returned HTTP 404 when opened in a browser. The cause was an incorrect Pages asset manifest: it used unprefixed paths and a hash computed from raw file bytes. The corrected deployment uses slash-prefixed paths and the Cloudflare-compatible SHA-256 hash of the Base64-encoded file content plus its extension, truncated to 32 hexadecimal characters. The corrected deployment is `7e0628a5`.
 
-Browser verification of the canonical and versioned URLs confirmed:
+Browser verification of the canonical and latest versioned URLs confirmed:
 - HTML document returns HTTP 200.
 - `/app.js` loads successfully.
 - `/health`, `/api/services`, and `/api/builds` each return HTTP 200.
@@ -59,7 +59,7 @@ The smoke command starts an ephemeral loopback server, exercises health/catalogu
 
 ## Local operator console
 
-Start the server with `npm run console:dev`, then open `http://127.0.0.1:8787/console` in a browser on the same machine. The local page is a developer preview only. Its in-memory task intake and TEST_ONLY behavior are exercised by the smoke test and local API; they are not exposed by the hosted console. Do not expose the local server port to a network.
+Start the server with `npm run console:dev`, then open `http://127.0.0.1:8787/console` in a browser on the same machine. The local page is a developer preview only. The browser app selects the local `/v1/services` endpoint on localhost; the local API's TEST_ONLY task intake is exercised by the smoke test and API contract, not exposed by the hosted console. Do not expose the local server port to a network.
 
 ## Hosted API contract
 
