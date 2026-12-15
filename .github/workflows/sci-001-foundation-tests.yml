@@ -1,0 +1,30 @@
+name: SCI-001 foundation contract tests
+
+on:
+  push:
+    branches:
+      - sci-001-independent-foundation
+  pull_request:
+    paths:
+      - "docs/intelligence/SCI-001-*"
+      - "docs/governance/SCI-001-*"
+      - "docs/architecture/SCI-001-*"
+      - "docs/operations/SCI-001-*"
+      - "schemas/sci-assessment/**"
+      - "examples/sci/**"
+      - "tests/sci-assessment-contract.test.mjs"
+      - ".github/workflows/sci-001-foundation-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  sci-assessment-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install --no-package-lock --ignore-scripts
+      - run: node --test tests/sci-assessment-contract.test.mjs
