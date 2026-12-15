@@ -576,3 +576,14 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Task Envelope run 49455198171 — success.
 - [x] PR #55 clean-base comparison: 42 commits ahead, 0 behind; GitHub reports mergeable.
 - [ ] Human review and reconciliation with Sprint 018 PR #43 before merge.
+
+
+## Sprint 021 continuation — VECTRA linear algebra
+
+- [x] Implement DECIMA-backed non-empty vector and rectangular matrix types.
+- [x] Implement vector addition, scalar multiplication, dot product, transpose and matrix addition.
+- [x] Implement matrix-vector and matrix-matrix multiplication with shape checks.
+- [x] Add tests, architecture note, npm validation and GitHub Actions wiring.
+- [x] Register AR-VEC as implemented_unverified with DECIMA dependency and evidence.
+- [ ] Obtain hosted CI evidence for VECTRA on current PR head.
+- [ ] Expand to higher-rank tensors, explicit dtype/device metadata and deterministic kernels only after core shape and precision contracts are reviewed.
