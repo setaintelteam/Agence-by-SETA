@@ -153,3 +153,16 @@ test("invalid prior outcomes fail closed", () => {
     idempotencyKey: "same-key", priorIdempotencyKey: "same-key", priorOutcome: "maybe"
   }), { action: "reject", reason: "prior_outcome_invalid" });
 });
+
+test("overlapping secrets are redacted longest-first without leaking suffixes", () => {
+  const original = { detail: "credential=abc123; short=abc" };
+  const copy = structuredClone(original);
+  assert.deepEqual(redactProviderAdapterDiagnostics(original, ["abc", "abc123"]), {
+    detail: "credential=[REDACTED]; short=[REDACTED]"
+  });
+  assert.deepEqual(original, copy);
+});
+
+test("empty and non-string redaction entries are ignored", () => {
+  assert.equal(redactProviderAdapterDiagnostics("safe abc", ["", null, 7]), "safe abc");
+});
