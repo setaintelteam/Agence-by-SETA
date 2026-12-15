@@ -53,7 +53,7 @@ export function parseNextPageLink(linkHeader, currentUrl) {
   if (current.origin !== HUB_ORIGIN || current.pathname !== MODEL_LIST_PATH) {
     throw new TypeError("invalid_current_page_url");
   }
-  return next;
+  return next.toString();
 }
 
 function inferModalities(raw) {
