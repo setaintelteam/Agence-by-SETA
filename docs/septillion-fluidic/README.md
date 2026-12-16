@@ -1,0 +1,61 @@
+# SEPTILLION FLUIDIC
+
+**Program ID:** SF-MASTER-001  
+**Repository:** `setaintelteam/Agence-by-SETA`  
+**Documentation status:** Phase 1 foundation draft  
+**Maturity:** L1–L2 (documentation and architecture only)
+
+SEPTILLION FLUIDIC is a unified mathematical, scientific, creative, and interactive universe. It brings planetary and fluidic research, original cartoon animation, procedural world-building, music, interactive exploration, educational experiences, and carefully scoped artifact engineering into one coherent program.
+
+The Neptune fluidic universe is a research and world-building territory within SEPTILLION FLUIDIC—not a separate master project. Cartoon characters, scenes, and stories are creative ways to explore and teach the universe; they do not turn fictional events into scientific evidence.
+
+## Phase 1 documents
+
+1. [SF-MASTER-001 — Master Charter](SF-MASTER-001-MASTER-CHARTER.md)
+2. [SF-ARCH-001 — Universal Architecture](SF-ARCH-001-UNIVERSAL-ARCHITECTURE.md)
+3. [SF-RESEARCH-001 — Research Constitution](SF-RESEARCH-001-RESEARCH-CONSTITUTION.md)
+4. [SF-TERMS-001 — Terminology and Naming Registry](SF-TERMS-001-GLOSSARY.md)
+5. [SF-ROADMAP-001 — Development Roadmap](SF-ROADMAP-001-PHASE-PLAN.md)
+
+## Program divisions
+
+- Arithmetic and Mathematics
+- Algorithms and Slygorithms
+- Universe and Physical Systems
+- Planetary Fluidics (including Neptune)
+- Life, Vitalistics and Ecology
+- Animation, Characters and Narrative
+- Music and Sound
+- Interactive and Spatial Experiences
+- Artifacts and Engineering
+- Agence Integration, Validation and Publishing
+
+## Development rules
+
+- Documentation and interface contracts precede implementation.
+- Reuse existing Agence-by-SETA architecture, schemas, tests, and governance rather than duplicating them.
+- Separate observed facts, established theory, derivations, hypotheses, experiments, fiction, and unresolved questions.
+- Every implementation or release claim must include evidence.
+- New paid services, production side effects, and external commitments require explicit approval.
+- Simulation, virtual allocation, and rendered animation must not be described as physical-world execution.
+- Preserve provenance, source attribution, version history, and third-party intellectual-property review.
+
+## Maturity convention
+
+Use the repository's L0–L6 maturity scale:
+
+| Level | Meaning |
+|---|---|
+| L0 | Idea or unvalidated concept |
+| L1 | Written requirements and scope |
+| L2 | Architecture and interface contracts specified |
+| L3 | Source implementation exists |
+| L4 | Automated tests pass reproducibly |
+| L5 | Integrated and verified against dependencies |
+| L6 | Released, monitored, and supported |
+
+A document in this directory is not evidence that a described engine, world, animation pipeline, scientific model, or product has been implemented.
+
+## Phase 1 acceptance
+
+Phase 1 is complete when the charter, architecture, research constitution, terminology registry, and roadmap are reviewed; dependencies and open questions are recorded; and the next phase has bounded, testable deliverables.
