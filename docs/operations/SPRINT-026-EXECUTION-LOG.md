@@ -49,3 +49,18 @@
 ## Safety and scope
 
 $0 new spending. No Make runtime, public endpoint, production deployment, external writes, live dispatch, real user data, or unattended agent actions. No claims of durable SF-001 service, live VERA identity, distributed agent swarm, or immutable audit ledger.
+
+
+## Continuation block — 2026-12-15 (documentation and next-test boundary)
+
+- Re-inspected repository metadata: default branch `main`; repository permissions report push access; PR #65 remains open, draft, and unmerged on `sprint-026/agence-integration-beta-finalization`.
+- Re-read the active master checklist and Sprint 026 plan/log on the PR branch before editing. The checklist had not yet incorporated Sprint 026's delivered contracts and remaining semantic-test gates.
+- Reconciled the checklist with the existing Sprint 026 evidence: architecture map, SF-001 adapter contract, VERA identity boundary, bounded orchestration contract, audit event schema/fixture/tests, and exact-SHA hosted aggregate run.
+- Explicitly kept the next semantic work open: event-ID uniqueness and replay conflict behavior, ordering/sequence monotonicity, expected-version concurrency conflicts, and payload-digest verification. These are storage/runtime semantics and are not demonstrated by the current JSON Schema tests.
+- No application code changed in this continuation block. No test command was run; therefore no new test pass is claimed. The prior hosted result remains limited to the exact code SHA and workflow runs cited above.
+- No local Git working tree or executable Node environment was available through the GitHub repository connector in this block. GitHub file updates below are committed on the existing Sprint 026 branch; they are not a substitute for running tests.
+- Time accounting: actual active tool/work time was not independently metered by the runtime. **0 hours added to the cumulative 40-hour ledger** rather than estimating or inventing elapsed effort. Cumulative total remains unknown pending a measured baseline.
+
+### Next bounded engineering block
+
+Implement a pure, in-memory TEST_ONLY audit append reference model and deterministic tests for duplicate-ID identical replay, duplicate-ID changed-payload rejection, per-aggregate sequence/version checks, stale expected-version conflict, and digest mismatch. Keep the reference model explicitly separate from durable storage; then run focused tests and aggregate validation on the exact resulting commit before updating the checklist.
