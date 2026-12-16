@@ -2,14 +2,14 @@
 
 **Program ID:** SF-MASTER-001  
 **Repository:** `setaintelteam/Agence-by-SETA`  
-**Documentation status:** Phase 1 foundation draft  
+**Documentation status:** Foundation and schema engineering plan draft  
 **Maturity:** L1–L2 (documentation and architecture only)
 
 SEPTILLION FLUIDIC is a unified mathematical, scientific, creative, and interactive universe. It brings planetary and fluidic research, original cartoon animation, procedural world-building, music, interactive exploration, educational experiences, and carefully scoped artifact engineering into one coherent program.
 
 The Neptune fluidic universe is a research and world-building territory within SEPTILLION FLUIDIC—not a separate master project. Cartoon characters, scenes, and stories are creative ways to explore and teach the universe; they do not turn fictional events into scientific evidence.
 
-## Phase 1 documents
+## Foundation and integration documents
 
 1. [SF-MASTER-001 — Master Charter](SF-MASTER-001-MASTER-CHARTER.md)
 2. [SF-ARCH-001 — Universal Architecture](SF-ARCH-001-UNIVERSAL-ARCHITECTURE.md)
@@ -18,6 +18,7 @@ The Neptune fluidic universe is a research and world-building territory within S
 5. [SF-ROADMAP-001 — Development Roadmap](SF-ROADMAP-001-PHASE-PLAN.md)
 6. [SF-INT-001 — Agence Contract Crosswalk](SF-INT-001-AGENCE-CONTRACT-CROSSWALK.md)
 7. [SF-DATA-001 — Universal Data Model](SF-DATA-001-UNIVERSAL-DATA-MODEL.md)
+8. [SF-SCHEMA-001 — Domain Schema Engineering and Validation Plan](SF-SCHEMA-001-SCHEMA-ENGINEERING-PLAN.md)
 
 ## Program divisions
 
@@ -58,6 +59,6 @@ Use the repository's L0–L6 maturity scale:
 
 A document in this directory is not evidence that a described engine, world, animation pipeline, scientific model, or product has been implemented.
 
-## Phase 1 acceptance
+## Current milestone boundary
 
-Phase 1 is complete when the charter, architecture, research constitution, terminology registry, and roadmap are reviewed; dependencies and open questions are recorded; and the next phase has bounded, testable deliverables.
+SF-SCHEMA-001 defines the proposed seven-schema implementation order, validation layers, fixture matrix, Agence reuse boundaries, and Neptune-inspired synthetic demonstrator. Executable domain schemas and validation tests remain future work pending review and convention audit.
