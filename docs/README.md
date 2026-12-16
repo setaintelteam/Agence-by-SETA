@@ -36,6 +36,16 @@ This directory contains the operating documentation for Agence by SETA.
 - [Research concept-note schema 1.0.0](../schemas/research-concept-note/1.0.0.schema.json), [three proposed concept records](../examples/research-concepts/concept-notes-synthetic-1.0.0.json)
 - Validate both registers with npm run validate:partner-concepts; included in npm run validate:all. Partner and concept records are not evidence of a committed relationship, funded project, or permission to conduct regulated research.
 
+## SETA Science Motion
+
+- [Science Motion documentation index](architecture/science-motion/README.md)
+- [Project charter and scope](architecture/science-motion/PROJECT-CHARTER-001.md)
+- [SETA Arithmetic Animation Engine](architecture/science-motion/ARITHMETIC-ANIMATION-ENGINE-001.md)
+- [Vitalistics and Cellular Computation](architecture/science-motion/VITALISTICS-CELLULAR-COMPUTATION-001.md)
+- [Fluid Arithmetic and Scientific Visualization](architecture/science-motion/FLUID-SCIENTIFIC-VISUALIZATION-001.md)
+- [Short-form Reels and Shorts production pipeline](architecture/science-motion/SHORT-FORM-PRODUCTION-PIPELINE-001.md)
+- [Animation record template](architecture/science-motion/ANIMATION-RECORD-TEMPLATE-001.md)
+
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
