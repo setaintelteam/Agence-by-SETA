@@ -137,11 +137,15 @@ An agent report must distinguish completed work, attempted work, blockers, assum
 - No claim of physical compute, deployment, or manufacturing without direct evidence.
 - External publication and consequential actions require human approval.
 
-## 12. Agence contract reuse
+## 12. Shared data model
+
+The shared domain record model is specified in [SF-DATA-001 — Universal Data Model](SF-DATA-001-UNIVERSAL-DATA-MODEL.md). It defines World, Entity, State, Event, Field, Scene, and Creative Asset contracts, with explicit identity, time, units, coordinates, provenance, and versioning. These remain design-level contracts until separately approved and implemented as schemas.
+
+## 13. Agence contract reuse
 
 Use the existing Agence Task Envelope, Research Concept Note, Computation Run, Proof Record, and SF Master Task Registry contracts wherever they match the required lifecycle. SEPTILLION FLUIDIC should define domain-specific world, entity, state, event, field, scene, and creative-asset manifests only where repository inspection confirms a gap. See [SF-INT-001 — Agence Contract Crosswalk](SF-INT-001-AGENCE-CONTRACT-CROSSWALK.md) for the mapping and unresolved compatibility decisions.
 
-## 13. Initial demonstrator boundary
+## 14. Initial demonstrator boundary
 
 The first demonstrator should be small enough to validate the architecture:
 - One bounded world record.
