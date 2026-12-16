@@ -440,3 +440,17 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Record maintainer decision before creating a beta tag/release.
 
 **Acceptance:** a beta release claim requires exact-SHA test evidence and a recorded human release decision. Beta.1 is local-only and TEST_ONLY; it does not imply production identity, durable persistence, external dispatch, hosted UI, or deployed autonomous agents.
+
+
+## Sprint 026 — Agence integration and beta finalization
+
+- [x] Architecture inventory maps implemented components, contract-only work, and integration gaps — `docs/architecture/AGENCE-INTEGRATION-MAP-001.md`.
+- [x] SF-001 persistence adapter boundary documented; local checkpoint is not described as a durable database — `docs/architecture/SF-001-PERSISTENCE-ADAPTER-CONTRACT-001.md`.
+- [x] SETA VERA identity-provider boundary documented; no live issuer or identity verification is claimed — `docs/governance/SETA-VERA-IDENTITY-PROVIDER-BOUNDARY-001.md`.
+- [x] Bounded orchestration contract documented; no deployed agent fleet or live dispatch is claimed — `docs/governance/AGENCE-AGENT-ORCHESTRATION-CONTRACT-001.md`.
+- [x] Audit/provenance event contract, Draft 2020-12 schema, synthetic fixture, 10 schema tests, and aggregate validator are present — `docs/governance/AGENCE-AUDIT-PROVENANCE-EVENT-CONTRACT-001.md`, `schemas/audit-event/1.0.0.schema.json`, `examples/audit-event/`, `tests/audit-event-schema.test.mjs`.
+- [ ] Semantic audit-store tests: unique event IDs, identical replay versus changed-payload conflict, per-aggregate ordering, expected-version concurrency conflict, and canonical payload-digest verification. Schema tests alone do not prove these runtime semantics.
+- [ ] Local TEST_ONLY integration harness linking task lifecycle, authorization decision references, checkpoint adapter, and audit schema without external dispatch.
+- [ ] Recovery, security, dependency/IP/license, and release review; record human maintainer decision before any release.
+
+**Sprint 026 verification boundary:** hosted aggregate validation is recorded in the Sprint 026 execution log for code SHA `e94732ea5cec7b7d32055aacf6758b9f7e3a2d13` (196 passed, 0 failed). Later branch-head commits were documented as documentation-only at the time recorded. Do not treat that run as verification of later semantic tests or of an integrated audit store. Production, durable SF-001, live identity, and autonomous dispatch remain unestablished.
