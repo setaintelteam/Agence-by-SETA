@@ -36,6 +36,14 @@ This directory contains the operating documentation for Agence by SETA.
 - [Research concept-note schema 1.0.0](../schemas/research-concept-note/1.0.0.schema.json), [three proposed concept records](../examples/research-concepts/concept-notes-synthetic-1.0.0.json)
 - Validate both registers with npm run validate:partner-concepts; included in npm run validate:all. Partner and concept records are not evidence of a committed relationship, funded project, or permission to conduct regulated research.
 
+## SEPTILLION FLUIDIC
+- [SEPTILLION FLUIDIC documentation hub](septillion-fluidic/README.md)
+- [SF-MASTER-001 — Master Charter](septillion-fluidic/SF-MASTER-001-MASTER-CHARTER.md)
+- [SF-ARCH-001 — Universal Architecture](septillion-fluidic/SF-ARCH-001-UNIVERSAL-ARCHITECTURE.md)
+- [SF-RESEARCH-001 — Research Constitution](septillion-fluidic/SF-RESEARCH-001-RESEARCH-CONSTITUTION.md)
+- [SF-TERMS-001 — Terminology Registry](septillion-fluidic/SF-TERMS-001-GLOSSARY.md)
+- [SF-ROADMAP-001 — Development Roadmap](septillion-fluidic/SF-ROADMAP-001-PHASE-PLAN.md)
+
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
