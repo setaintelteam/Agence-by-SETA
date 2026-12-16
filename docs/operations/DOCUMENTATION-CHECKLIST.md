@@ -425,3 +425,21 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Obtain independent domain review for each concept before approval or activation.
 
 **Acceptance:** partner and concept records are schema-valid and semantically conservative. No partner is represented as committed, no concept is represented as funded or active, and regulated research remains blocked pending applicable independent review and authorization.
+
+
+## Sprint 019 — Unified Vitalistics Longevity Research Foundation
+
+- [x] Program architecture specification created — `docs/architecture/UNIFIED-VITALISTICS-LONGEVITY-001.md` (L1/L2; no implementation claim).
+- [x] Mouse digital-twin specification created — `docs/architecture/MOUSE-DIGITAL-TWIN-001.md` (L1/L2; no equivalence claim).
+- [x] Human digital-twin specification created — `docs/architecture/HUMAN-DIGITAL-TWIN-001.md` (L1/L2; no clinical twin claim).
+- [x] Trial methodology simulation specification created — `docs/architecture/VITAL-TRIAL-SIMULATION-001.md` (L1/L2; no clinical validation claim).
+- [x] Sprint 019 plan and execution log created.
+- [x] Documentation index updated.
+- [ ] Audit existing schemas and define only genuinely missing biological evidence contracts.
+- [ ] Select licensed, scientifically appropriate benchmark datasets for initial mouse and human contexts.
+- [ ] Add synthetic fixtures and validators for species/cohort context, units, provenance and evidence class.
+- [ ] Define TRINE/TRIKA numeric benchmark suite against conventional binary/reference implementations.
+- [ ] Run focused and aggregate tests and record exact commit/workflow evidence.
+- [ ] Obtain independent review from qualified aging biology, comparative biology and biostatistics researchers.
+
+**Acceptance:** documentation is present, but Sprint 019 remains open until schema reuse, benchmark selection, validation and independent review are evidenced. No digital twin, clinical trial simulator, lifespan extension or wet-lab capability is claimed.
