@@ -5,6 +5,7 @@ on:
     branches:
       - sprint-024/agence-beta-release
       - sprint-025/agence-beta-hardening
+      - sprint-026/agence-integration-beta-finalization
     paths:
       - "package.json"
       - "scripts/**"
