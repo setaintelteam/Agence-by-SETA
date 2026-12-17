@@ -8,6 +8,12 @@ Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” T
 
 ## Project planning
 
+- [Sprint 022 XXXXXL SETA Resonance Computing Engine plan](specs/ralm/SPRINT-022-IMPLEMENTATION-PLAN.md)
+- [Sprint 022 execution log](docs/operations/SPRINT-022-EXECUTION-LOG.md)
+- [SAvGPU CPU reference ISA](specs/ralm/SAvGPU-ISA-001.md)
+- [RSU bounded semantic graph store](specs/ralm/RSU-GRAPH-001.md)
+- [SRA spectrum reference](specs/ralm/SRA-SPECTRUM-001.md)
+
 - [Sprint 021 XXXXXL SETA Trillion Resonance Fluidic Intelligence plan](docs/operations/SPRINT-021-PLAN.md)
 - [Sprint 021 execution log](docs/operations/SPRINT-021-EXECUTION-LOG.md)
 - [SETA RALM-XT 001 — Resonance Fluidic Intelligence Architecture](docs/architecture/SETA-RALM-XT-001.md)
