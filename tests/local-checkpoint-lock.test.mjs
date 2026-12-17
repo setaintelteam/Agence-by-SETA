@@ -49,7 +49,7 @@ test("only the matching owner token releases the lock", async () => withTempRoot
   assert.equal((await inspectLocalCheckpointLock(lock)).status, "UNOWNED");
 }));
 
-test("releasing an unowned path does not mutate it", async withTempRoot(async (root) => {
+test("releasing an unowned path does not mutate it", async () => withTempRoot(async (root) => {
   const result = await releaseLocalCheckpointLock(path.join(root, "absent.lock"), "token");
   assert.equal(result.released, false);
   assert.equal(result.code, "CHECKPOINT_LOCK_NOT_HELD");
