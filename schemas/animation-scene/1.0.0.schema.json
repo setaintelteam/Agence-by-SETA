@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:animation-scene:1.0.0",
+  "title": "SETA Science Motion Animation Scene 1.0.0",
+  "description": "Declarative, non-executable scene data for human-reviewed scientific animation prototypes. This schema validates structure, not scientific correctness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "animation_id", "version", "title", "learning_objective", "classification", "profile", "scenes", "provenance_refs"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "animation_id": { "type": "string", "pattern": "^[A-Z][A-Z0-9-]{2,39}$" },
+    "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "learning_objective": { "type": "string", "minLength": 10, "maxLength": 1000 },
+    "classification": {
+      "enum": ["ESTABLISHED_EXPLANATION", "STRUCTURAL_ILLUSTRATION", "PROCESS_ANIMATION", "QUANTITATIVE_MODEL", "STOCHASTIC_MODEL", "ANALOGY", "ARTISTIC_VISUALIZATION"]
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["aspect_ratio", "width", "height", "frame_rate", "target_duration_ms"],
+      "properties": {
+        "aspect_ratio": { "const": "9:16" },
+        "width": { "const": 1080 },
+        "height": { "const": 1920 },
+        "frame_rate": { "type": "integer", "enum": [24, 25, 30, 50, 60] },
+        "target_duration_ms": { "type": "integer", "minimum": 5000, "maximum": 180000 },
+        "safe_area_profile": { "type": "string", "enum": ["mobile_vertical_v1"] }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "maxItems": 100,
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "provenance_refs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 3, "maxLength": 300 }
+    },
+    "model_ref": { "type": "string", "maxLength": 300 },
+    "review_status": {
+      "enum": ["DRAFT", "RESEARCH_PENDING", "MODEL_PENDING", "SCENE_VALIDATED", "SCIENTIFIC_REVIEW_PENDING", "APPROVED_FOR_RENDER", "RELEASE_APPROVED"]
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": { "$ref": "#/$defs/scene" }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "title", "source_type", "uri", "claim_refs"],
+      "properties": {
+        "source_id": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{3,120}$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "author_or_org": { "type": "string", "maxLength": 300 },
+        "published_at": { "type": "string", "maxLength": 40 },
+        "accessed_at": { "type": "string", "format": "date-time" },
+        "source_type": { "enum": ["PRIMARY_RESEARCH", "REVIEW", "TEXTBOOK", "STANDARDS", "DATASET", "OTHER"] },
+        "uri": { "type": "string", "format": "uri", "maxLength": 2048 },
+        "claim_refs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 3, "maxLength": 120 }
+        },
+        "license_or_access_note": { "type": "string", "maxLength": 1000 }
+      }
+    },
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scene_id", "duration_ms", "purpose", "visuals", "motions", "captions"],
+      "properties": {
+        "scene_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,79}$" },
+        "duration_ms": { "type": "integer", "minimum": 500, "maximum": 60000 },
+        "purpose": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "narration_text": { "type": "string", "maxLength": 3000 },
+        "visuals": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 40,
+          "items": { "$ref": "#/$defs/visual" }
+        },
+        "motions": {
+          "type": "array",
+          "maxItems": 100,
+          "items": { "$ref": "#/$defs/motion" }
+        },
+        "captions": {
+          "type": "array",
+          "maxItems": 40,
+          "items": { "$ref": "#/$defs/caption" }
+        },
+        "transition_out": { "enum": ["cut", "fade", "dissolve", "zoom", "none"] }
+      }
+    },
+    "visual": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["visual_id", "kind", "text", "position"],
+          "properties": {
+            "visual_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,79}$" },
+            "kind": { "const": "text" },
+            "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+            "position": { "$ref": "#/$defs/position" },
+            "font_scale": { "type": "number", "minimum": 0.5, "maximum": 4 },
+            "role": { "enum": ["title", "label", "equation", "annotation"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["visual_id", "kind", "shape", "position", "size"],
+          "properties": {
+            "visual_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,79}$" },
+            "kind": { "const": "shape" },
+            "shape": { "enum": ["circle", "rectangle", "line", "triangle", "ellipse"] },
+            "position": { "$ref": "#/$defs/position" },
+            "size": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["width", "height"],
+              "properties": {
+                "width": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+                "height": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+              }
+            },
+            "label": { "type": "string", "maxLength": 200 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["visual_id", "kind", "position", "minimum", "maximum", "value"],
+          "properties": {
+            "visual_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,79}$" },
+            "kind": { "const": "number_line" },
+            "position": { "$ref": "#/$defs/position" },
+            "minimum": { "type": "number" },
+            "maximum": { "type": "number" },
+            "value": { "type": "number" },
+            "unit": { "type": "string", "maxLength": 40 },
+            "label": { "type": "string", "maxLength": 200 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["visual_id", "kind", "position", "dx", "dy"],
+          "properties": {
+            "visual_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,79}$" },
+            "kind": { "const": "vector" },
+            "position": { "$ref": "#/$defs/position" },
+            "dx": { "type": "number" },
+            "dy": { "type": "number" },
+            "unit": { "type": "string", "maxLength": 40 },
+            "label": { "type": "string", "maxLength": 200 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["visual_id", "kind", "position", "points"],
+          "properties": {
+            "visual_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,79}$" },
+            "kind": { "const": "path" },
+            "position": { "$ref": "#/$defs/position" },
+            "points": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 500,
+              "items": { "$ref": "#/$defs/position" }
+            },
+            "label": { "type": "string", "maxLength": 200 }
+          }
+        }
+      ]
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["motion_id", "target_visual_id", "property", "start_ms", "duration_ms", "from", "to", "easing"],
+      "properties": {
+        "motion_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,79}$" },
+        "target_visual_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,79}$" },
+        "property": { "enum": ["x", "y", "opacity", "rotation_degrees", "scale", "value", "path_progress"] },
+        "start_ms": { "type": "integer", "minimum": 0, "maximum": 60000 },
+        "duration_ms": { "type": "integer", "minimum": 1, "maximum": 60000 },
+        "from": { "type": "number" },
+        "to": { "type": "number" },
+        "easing": { "enum": ["linear", "ease_in", "ease_out", "ease_in_out", "step"] }
+      }
+    },
+    "caption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["caption_id", "text", "start_ms", "end_ms"],
+      "properties": {
+        "caption_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,79}$" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "start_ms": { "type": "integer", "minimum": 0, "maximum": 60000 },
+        "end_ms": { "type": "integer", "minimum": 1, "maximum": 60000 }
+      }
+    }
+  }
+}
