@@ -28,7 +28,7 @@
     "validate:balanced-ternary": "node --test tests/balanced-ternary.test.mjs",
     "test:web": "node --test tests/web-platform.test.mjs tests/web-shell.test.mjs tests/web-dev-server.test.mjs tests/operator-workbench.test.mjs tests/atlas-api.test.mjs tests/atlas-web-client.test.mjs",
     "agence:web:dev": "node src/web/dev-server.mjs",
-    "validate:atlas-projects": "node scripts/validate-atlas-project-service.mjs && node --test tests/atlas-project-registry.test.mjs tests/atlas-api.test.mjs tests/atlas-web-client.test.mjs"
+    "validate:atlas-projects": "node scripts/validate-atlas-project-service.mjs && node --test tests/atlas-project-registry.test.mjs tests/atlas-api.test.mjs tests/atlas-web-client.test.mjs tests/atlas-file-project-store.test.mjs"
   },
   "engines": {
     "node": ">=20"
