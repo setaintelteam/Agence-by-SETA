@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "register_id": "SSM-CLAIMS-ANIM001",
+  "animation_id": "ANIM-001",
+  "claims": [
+    {
+      "claim_id": "SSM-CLAIM-TERNARY-001",
+      "statement": "Balanced ternary uses the digit values −1, 0 and +1.",
+      "class": "ESTABLISHED",
+      "confidence": "HIGH",
+      "source_refs": [
+        "SETA-TRINE-SPEC-001"
+      ],
+      "scene_refs": [
+        "scene-intro"
+      ],
+      "rationale": "Definition in the project's balanced-ternary specification.",
+      "limitations": [
+        "This is a representation convention, not a physical measurement."
+      ],
+      "review_status": "PENDING"
+    }
+  ]
+}
