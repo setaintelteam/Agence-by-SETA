@@ -3,6 +3,8 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [Sprint 020 XXXXXL shared cross-platform client foundation plan](operations/SPRINT-020-PLAN.md)
+- [Sprint 020 execution log](operations/SPRINT-020-EXECUTION-LOG.md)
 - [Sprint 019 XXXXXL cross-platform client and store distribution plan](operations/SPRINT-019-PLAN.md)
 - [Sprint 019 execution log](operations/SPRINT-019-EXECUTION-LOG.md)
 - [Sprint 014 plan — evidence-backed task lifecycle and reproducible engineering](operations/SPRINT-014-PLAN.md)
@@ -39,6 +41,7 @@ This directory contains the operating documentation for Agence by SETA.
 - Validate both registers with npm run validate:partner-concepts; included in npm run validate:all. Partner and concept records are not evidence of a committed relationship, funded project, or permission to conduct regulated research.
 
 ## Architecture
+- [Agence Client Domain and API Contract 001](architecture/AGENCE-CLIENT-DOMAIN-API-CONTRACT-001.md)
 - [Agence cross-platform client and distribution architecture 001](architecture/AGENCE-CLIENT-PLATFORM-ARCHITECTURE-001.md)
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
