@@ -15,6 +15,10 @@
 ## Implemented in this sprint
 
 - Responsive Agence browser shell and integrated workspace navigation.
+- Integrated Node.js loopback development gateway that starts Console and Agence together.
+- Static asset allowlist and same-origin read-only proxy for the three approved Console GET endpoints.
+- Defensive HTTP headers, strict method/path handling and no arbitrary repository-file access.
+- Gateway integration tests with an in-process Console API server.
 - Demo mode as default with synthetic data.
 - Explicit opt-in API mode via `?source=api`.
 - Same-origin, GET-only Console API adapter with endpoint allowlist.
@@ -39,7 +43,7 @@
 
 ## CI investigation
 
-The first hosted full-suite attempt executed the new web tests successfully (all 11 new tests passed) but failed in an existing schema test because the workflow did not install the repository's declared development dependency `ajv`. The workflow now installs declared development dependencies before running the focused web tests and full suite. The retry result is pending; do not treat the first failed run as a product-code regression or as a passing full-suite result.
+The first hosted full-suite attempt executed the new web tests successfully (all 11 new tests passed) but failed in an existing schema test because the workflow did not install the repository's declared development dependency `ajv`. The workflow now installs declared development dependencies before running focused web tests and the full suite. A second test tranche adds gateway/proxy integration tests; the hosted retry result remains pending. Do not treat the first failed run as a passing full-suite result.
 
 ## Verification still required
 
