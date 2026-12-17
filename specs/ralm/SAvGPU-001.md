@@ -1,6 +1,6 @@
 # SAvGPU-001 — SETA Arithmetic Virtual GPU Contract
 
-**Status:** L1 architecture proposal; CPU reference implementation not yet established.  
+**Status:** L3 CPU reference interpreter source added; tests and CI validation pending.  
 **Version:** 0.1.0-draft.
 
 ## 1. Definition
@@ -75,7 +75,11 @@ Do not report FLOPS or GPU utilization unless measured with a documented methodo
 Initial: portable CPU reference backend.  
 Future optional backends: optimized CPU vectorization, WebAssembly, or actual GPU adapters. Each backend requires correctness parity tests and separate measured performance reports. A virtual GPU API alone does not accelerate computation.
 
-## 8. Acceptance tests
+## 8. Implemented CPU reference slice
+
+The allowlisted scalar integer ISA is specified in [SAvGPU-ISA-001](SAvGPU-ISA-001.md) and implemented in `src/ralm/savgpu-interpreter.mjs`. It supports CONST, ADD, SUB, MUL, DIV_TRUNC, NEG and HALT using bounded BigInt registers. It is a CPU interpreter, not GPU hardware or a parallel compute engine. Tests are in `tests/savgpu-interpreter.test.mjs`.
+
+## 9. Acceptance tests
 
 - deterministic replay for seeded workloads;
 - bounded memory and queue behavior;
