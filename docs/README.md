@@ -56,6 +56,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Science Motion roadmap and acceptance framework](architecture/science-motion/ROADMAP-AND-ACCEPTANCE-001.md)
 - [Science Motion Sprint 003 plan and execution log](architecture/science-motion/SPRINT-003-PLAN-AND-EXECUTION-LOG.md)
 - [Science Motion machine-readable contracts](architecture/science-motion/MACHINE-READABLE-CONTRACTS-001.md)
+- [Science Motion Sprint 004 execution log](architecture/science-motion/SPRINT-004-EXECUTION-LOG.md)
 
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
