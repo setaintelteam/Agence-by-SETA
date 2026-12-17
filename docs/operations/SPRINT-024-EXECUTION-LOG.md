@@ -10,8 +10,8 @@
 - [x] Profile validator and regression tests committed.
 - [x] Artifact provenance schema and synthetic unverified example committed.
 - [x] Cross-platform readiness and trust-boundary documentation committed.
-- [ ] Provenance validator and tests committed.
-- [ ] npm validation executed in Node.js 20+.
+- [x] Provenance validator and tests committed.
+- [ ] npm validation executed in Node.js 20+ (not run in this session).
 - [ ] Full repository validation executed.
 
 ## Verified-hours ledger
