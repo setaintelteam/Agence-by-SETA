@@ -1,0 +1,10 @@
+{
+  "contract_version": "1.0.0",
+  "code": "RATE_LIMITED",
+  "message": "The service is busy. Try again shortly.",
+  "retryable": true,
+  "correlation_id": "req-synthetic-001",
+  "field_errors": [
+    { "field": "tasks[0].title", "code": "TOO_LONG", "message": "Use a shorter title." }
+  ]
+}
