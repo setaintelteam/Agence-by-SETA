@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:science-motion:claim-register:1.0.0",
+  "title": "SETA Science Motion Claim Register 1.0.0",
+  "description": "Versioned machine-readable contract. Structural validation does not establish scientific truth or grant publication approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "register_id",
+    "animation_id",
+    "claims"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "register_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9._:-]{2,119}$"
+    },
+    "animation_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9._:-]{2,119}$"
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "statement",
+          "class",
+          "confidence",
+          "source_refs",
+          "review_status"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9._:-]{2,119}$"
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "class": {
+            "enum": [
+              "OBSERVED",
+              "ESTABLISHED",
+              "MODEL_DERIVED",
+              "CALCULATED",
+              "HYPOTHESIS",
+              "ANALOGY",
+              "UNKNOWN"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "HIGH",
+              "MODERATE",
+              "LOW",
+              "UNASSESSED"
+            ]
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9._:-]{2,119}$"
+            },
+            "uniqueItems": true
+          },
+          "scene_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            }
+          },
+          "review_status": {
+            "enum": [
+              "PENDING",
+              "ACCEPTED",
+              "NEEDS_REVISION",
+              "REJECTED"
+            ]
+          },
+          "reviewer": {
+            "type": "string"
+          },
+          "reviewed_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
