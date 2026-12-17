@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "render_id": "SSM-RENDER-ANIM001-001",
+  "animation_id": "ANIM-001",
+  "scene_ref": "https://example.invalid/scenes/ANIM-001.json",
+  "scene_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "renderer": {
+    "name": "NOT_IMPLEMENTED",
+    "version": "0.0.0"
+  },
+  "output": {
+    "uri": "https://example.invalid/previews/ANIM-001.mp4",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "width": 1080,
+    "height": 1920,
+    "frame_rate": 30,
+    "duration_ms": 5000,
+    "container": "mp4",
+    "video_codec": "h264"
+  },
+  "asset_refs": [
+    "SSM-ASSET-PLACEHOLDER"
+  ],
+  "warnings": [
+    "Illustrative contract fixture only; no file is asserted to exist."
+  ],
+  "reproducibility": "NOT_ASSESSED",
+  "status": "PLANNED",
+  "created_at": "2026-12-16T20:20:00Z"
+}
