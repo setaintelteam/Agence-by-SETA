@@ -1,0 +1,55 @@
+name: Sprint 041 unified integration qualification
+
+on:
+  push:
+    branches: ["sprint-041/unified-atlas-console-integration"]
+    paths:
+      - "src/**"
+      - "web/**"
+      - "console/**"
+      - "tests/**"
+      - "schemas/atlas/**"
+      - "examples/atlas/**"
+      - "scripts/validate-atlas-*.mjs"
+      - "docs/architecture/ATLAS-CONSOLE-INTEGRATION-001.md"
+      - "docs/operations/SPRINT-041-*.md"
+      - "package.json"
+      - ".github/workflows/sprint-041-integration.yml"
+  pull_request:
+    branches: ["sprint-038/atlas-project-service-integration"]
+    paths:
+      - "src/**"
+      - "web/**"
+      - "console/**"
+      - "tests/**"
+      - "schemas/atlas/**"
+      - "examples/atlas/**"
+      - "scripts/validate-atlas-*.mjs"
+      - "docs/architecture/ATLAS-CONSOLE-INTEGRATION-001.md"
+      - "docs/operations/SPRINT-041-*.md"
+      - "package.json"
+      - ".github/workflows/sprint-041-integration.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20, 22]
+    steps:
+      - name: Check out candidate
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Install declared development dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Run focused web tests
+        run: npm run test:web
+      - name: Run full validation and repository test suite
+        run: npm run validate:all
