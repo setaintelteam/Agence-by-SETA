@@ -27,7 +27,10 @@
     "validate:ish": "node scripts/validate-ish-edition.mjs",
     "validate:balanced-ternary": "node --test tests/balanced-ternary.test.mjs",
     "validate:client-workspace": "node scripts/validate-client-workspace.mjs",
-    "validate:ralm-foundation": "node scripts/validate-ralm-foundation.mjs && node --test tests/sra-reference.test.mjs"
+    "validate:ralm-foundation": "node scripts/validate-ralm-foundation.mjs && node --test tests/sra-reference.test.mjs tests/sra-spectrum.test.mjs tests/rsu-graph-store.test.mjs tests/savgpu-interpreter.test.mjs",
+    "validate:rsu": "node --test tests/rsu-graph-store.test.mjs",
+    "validate:savgpu": "node --test tests/savgpu-interpreter.test.mjs",
+    "validate:sra-spectrum": "node --test tests/sra-spectrum.test.mjs"
   },
   "engines": {
     "node": ">=20"
