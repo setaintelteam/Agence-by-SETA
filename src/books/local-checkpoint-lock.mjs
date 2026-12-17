@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { hostname } from "node:os";
-import { mkdir, readFile, unlink, rmdir, stat } from "node:fs/promises";
+import { mkdir, readFile, unlink, rmdir, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const OWNER_KEYS = ["schema_version", "owner_token", "process_id", "hostname", "acquired_at", "purpose"];
@@ -77,11 +77,10 @@ export async function acquireLocalCheckpointLock(lockDirectory) {
     purpose: "checkpoint-write"
   };
   try {
-    await import("node:fs/promises").then(({ writeFile }) =>
-      writeFile(path.join(absoluteLockDirectory, "owner.json"), JSON.stringify(owner, null, 2) + "\n", {
-        flag: "wx",
-        mode: 0o600
-      }));
+    await writeFile(path.join(absoluteLockDirectory, "owner.json"), JSON.stringify(owner, null, 2) + "\n", {
+      flag: "wx",
+      mode: 0o600
+    });
   } catch (error) {
     // Fail closed. Do not remove a lock directory whose initialization was interrupted.
     throw errorWithCode(`Lock acquired but owner metadata initialization failed: ${error.message}`, "CHECKPOINT_LOCK_INITIALIZATION_FAILED");
