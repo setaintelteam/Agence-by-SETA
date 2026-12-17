@@ -2,7 +2,7 @@ name: Agence web platform checks
 
 on:
   push:
-    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination", "sprint-038/console-safe-projections-refresh", "sprint-039/atlas-project-catalogue-workspace", "sprint-040/atlas-repository-explorer"]
+    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination", "sprint-038/console-safe-projections-refresh", "sprint-039/atlas-project-catalogue-workspace", "sprint-040/atlas-repository-explorer", "sprint-041/atlas-complete-index-preview"]
     paths:
       - "web/**"
       - "src/web/**"
@@ -19,6 +19,9 @@ on:
       - "docs/operations/SPRINT-039-*.md"
       - "docs/operations/SPRINT-040-*.md"
       - "docs/architecture/ATLAS-REPOSITORY-SNAPSHOT-001.md"
+      - "docs/architecture/ATLAS-REPOSITORY-INDEX-AND-PREVIEW-001.md"
+      - "docs/operations/SPRINT-041-*.md"
+      - "console/README.md"
       - "docs/README.md"
       - "package.json"
       - ".github/workflows/agence-web-platform.yml"
@@ -33,6 +36,10 @@ on:
       - "tests/operator-workbench.test.mjs"
       - "tests/web-*.test.mjs"
       - "docs/operations/SPRINT-040-*.md"
+      - "docs/operations/SPRINT-041-*.md"
+      - "docs/architecture/ATLAS-REPOSITORY-INDEX-AND-PREVIEW-001.md"
+      - "docs/README.md"
+      - "console/README.md"
       - "package.json"
       - ".github/workflows/agence-web-platform.yml"
   workflow_dispatch:
