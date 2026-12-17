@@ -3,6 +3,10 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [Sprint 022 XXXXXL store release automation and signing readiness plan](operations/SPRINT-022-PLAN.md)
+- [Sprint 022 execution log](operations/SPRINT-022-EXECUTION-LOG.md)
+- [Store Distribution Automation 001](architecture/AGENCE-STORE-DISTRIBUTION-AUTOMATION-001.md)
+- [Release Manifest 1.0.0 schema](../schemas/release-manifest/1.0.0.schema.json), [synthetic candidate](../examples/release-manifest/release-candidate-synthetic-1.0.0.json), [validator](../scripts/validate-release-manifest.mjs), and [tests](../tests/release-manifest.test.mjs); run npm run validate:release-manifest; included in validate:all.
 - [Sprint 021 XXXXXL client contract hardening and offline safety plan](operations/SPRINT-021-PLAN.md)
 - [Sprint 021 execution log](operations/SPRINT-021-EXECUTION-LOG.md)
 - [Client API Error 1.0.0 schema](../schemas/client-api-error/1.0.0.schema.json), [synthetic fixture](../examples/client-api-error/api-error-synthetic-1.0.0.json), and [regression tests](../tests/client-api-error.test.mjs); run npm run validate:client-api-error; included in validate:all.
