@@ -18,13 +18,14 @@ const demo = {
     { id: "sf-001", name: "SF-001", maturity: "L2", status: "Persistence unverified", description: "Arithmetic registry and storage contract." }
   ], count: 4, source: "synthetic-demo", live_health_probed: false },
   tasks: { items: [], count: 0, storage: "sample-only" },
-  audit: { items: [], count: 0, truncated: false, source: "task-lifecycle-records", storage: "ephemeral-memory", durable: false }
+  audit: { items: [], count: 0, truncated: false, source: "task-lifecycle-records", storage: "ephemeral-memory", durable: false },
+  atlasProjects: { items: [{ id:"atlas-demo-01",name:"ATLAS Demonstration",description:"Synthetic project shown in demo mode only.",owner:"demo-owner",workspace:"engineering",tags:["atlas","synthetic"],status:"planned",created_at:"2026-12-16T00:00:00.000Z",updated_at:"2026-12-16T00:00:00.000Z",revision:1 }],count:1,truncated:false,storage:"sample-only",durable:false,source:"synthetic-demo" }
 };
 const views = {
   overview: ["Overview","Agence","A unified SETA workspace for intelligence, operations and engineering."],
   intelligence: ["Intelligence","Agence Core","Agent catalogue, skills and workflow design. Execution is not enabled in this interface."],
   console: ["SETA Console","Operations","Read-only service health, service catalogue and local development task visibility."],
-  atlas: ["ATLAS","Engineering","Projects, repositories, builds and simulation workspace. Backend integration is not yet available."],
+  atlas: ["ATLAS","Engineering","Read-only project catalogue from the local project service. Repository and build operations remain separate future integrations."],
   registry: ["SF-001","Data foundation","Arithmetic registry contracts, provenance and persistence qualification."],
   developer: ["Developer","Ecosystem","API contracts, integration guides and developer resources."],
   research: ["Research & Vitalistics","Research","Research programmes, arithmetic intelligence and evidence organization."],
@@ -221,7 +222,76 @@ function renderConsole(data) {
   }
   content.append(list,buildTaskWorkbench(data),buildAuditWorkbench(data));
 }
+function renderAtlasWorkspace(data) {
+  const result = data.atlasProjects;
+  const panel = node("section","workbench-panel");
+  panel.append(sectionHeading("ATLAS PROJECTS","Project catalogue",
+    "Read-only project records served by the local Console process. This catalogue is ephemeral and is not connected to SF-001."));
+  const summary = node("div","metric-grid");
+  summary.append(card("Projects",String(result.count),"Matching catalogue records"),
+    card("Storage",result.storage,result.durable ? "Durable store" : "Process-local; cleared on restart"),
+    card("Source",result.source,"Demo data is synthetic"));
+  panel.append(summary);
+  const notice = node("p","notice",source === "api"
+    ? "API mode: records come from the local ATLAS project service. No create, update, delete, repository clone or deployment controls are enabled."
+    : "Demo mode: the displayed project is synthetic sample data and is not stored by the Console API.");
+  panel.append(notice);
+  const controls = node("div","workbench-controls");
+  const search = node("input","workbench-input");
+  search.type = "search"; search.placeholder = "Search project name, ID, workspace or tag";
+  search.setAttribute("aria-label","Search ATLAS projects");
+  const statusFilter = node("select","workbench-select");
+  statusFilter.setAttribute("aria-label","Filter ATLAS projects by status");
+  for (const [value,label] of [["all","All statuses"],["planned","Planned"],["active","Active"],["paused","Paused"],["archived","Archived"]]) {
+    const option = node("option"); option.value = value; option.textContent = label; statusFilter.append(option);
+  }
+  controls.append(search,statusFilter);
+  const list = node("div","data-list");
+  const detail = node("section","task-detail");
+  let selectedId = null;
+  const render = () => {
+    const needle = search.value.trim().toLocaleLowerCase();
+    const matches = result.items.filter(project =>
+      (statusFilter.value === "all" || project.status === statusFilter.value) &&
+      (!needle || [project.id,project.name,project.description,project.workspace,...project.tags].some(value => String(value).toLocaleLowerCase().includes(needle)))
+    );
+    list.replaceChildren();
+    if (!matches.length) list.append(node("p","empty-state","No projects match the current filters."));
+    for (const project of matches) {
+      const button = node("button","data-row task-select");
+      button.type = "button"; button.dataset.projectId = project.id;
+      button.append(node("div","",project.name),node("span","status-chip",project.status));
+      if (selectedId === project.id) button.classList.add("selected");
+      list.append(button);
+    }
+    detail.replaceChildren();
+    const project = result.items.find(item => item.id === selectedId);
+    if (!project) {
+      detail.append(node("p","empty-state","Select a project to inspect its metadata."));
+      return;
+    }
+    detail.append(node("h3","",project.name),node("p","muted",project.id),
+      node("p","",project.description),
+      node("p","",`Workspace: ${project.workspace}`),
+      node("p","",`Owner reference: ${project.owner}`),
+      node("p","",`Status: ${project.status} · Revision ${project.revision}`),
+      node("p","muted",`Created: ${project.created_at} · Updated: ${project.updated_at}`),
+      node("p","muted",`Tags: ${project.tags.join(", ") || "None"}`));
+  };
+  list.addEventListener("click",event => {
+    const button = event.target.closest("[data-project-id]");
+    if (!button) return;
+    selectedId = button.dataset.projectId;
+    render();
+  });
+  search.addEventListener("input",render);
+  statusFilter.addEventListener("change",render);
+  panel.append(controls,list,detail);
+  render();
+  content.replaceChildren(panel);
+}
 function renderWorkspace(key) {
+  if (key === "atlas") { renderAtlasWorkspace(window.__agenceData); return; }
   const [name,group,description] = views[key] ?? views.overview;
   content.replaceChildren(sectionHeading(group.toUpperCase(),name,description));
   const grid = node("div","feature-grid");
@@ -262,10 +332,10 @@ async function loadData() {
   if (source === "demo") return demo;
   status.textContent = "API mode · connecting";
   try {
-    const [health,services,tasks,audit] = await Promise.all([api.getHealth(),api.getServices(),api.getTasks(),api.getAuditEvents()]);
+    const [health,services,tasks,audit,atlasProjects] = await Promise.all([api.getHealth(),api.getServices(),api.getTasks(),api.getAuditEvents(),api.getAtlasProjects()]);
     status.textContent = "API mode · connected";
     status.dataset.state = "connected";
-    return {health,services,tasks,audit};
+    return {health,services,tasks,audit,atlasProjects};
   } catch (error) {
     status.textContent = `API mode · ${error.code ?? "error"}`;
     status.dataset.state = "error";
