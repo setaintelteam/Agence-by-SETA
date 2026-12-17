@@ -20,17 +20,15 @@
 - Updated the backup/recovery architecture with explicit host/runtime portability boundaries.
 - Updated documentation index, checklist and existing web workflow path/base filters.
 
-## Validation — implementation/test head
+## Validation — exact implementation head
 
-**Candidate SHA:** `500ac3c10cd90530d3d633a7a91b66731f3e82e5`.
+**Validated head:** `60d0721759767a80fb4285a628157301c105e037`.
 
-Hosted validation passed on this candidate:
+- Dedicated cross-platform pull-request workflow [#49962236921](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49962236921): all six combinations passed — Ubuntu, Windows and macOS on Node.js 20 and 22. Each cell reported **19 focused file-store tests passed, 0 failed** and **33 ATLAS validation tests passed, 0 failed**.
+- Agence web-platform push workflow [#49962232803](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49962232803): Node.js 20 and 22 passed.
+- Agence web-platform pull-request workflow [#49962237060](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49962237060): Node.js 20 and 22 passed. Each version reported focused web tests **35 passed, 0 failed**, ATLAS validation **30 passed, 0 failed**, and full repository suite **240 passed, 0 failed**.
 
-- Dedicated cross-platform workflow [#49962071017](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49962071017): all six combinations passed — Ubuntu, Windows and macOS on Node.js 20 and 22. Each cell reported **19 focused file-store tests passed, 0 failed** and **33 ATLAS validation tests passed, 0 failed**.
-- Agence web-platform push workflow [#49962054433](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49962054433): Node.js 20 and 22 passed.
-- Agence web-platform pull-request workflow [#49962071066](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49962071066): Node.js 20 and 22 passed. Each version reported focused web tests **35 passed, 0 failed**, ATLAS validation **30 passed, 0 failed**, and full repository suite **240 passed, 0 failed**.
-
-No local Node.js execution is claimed. This execution-log update is documentation-only and requires exact-head revalidation. Physical iPad/Safari acceptance remains open.
+The dedicated workflow now includes the Sprint 042 execution-log path in both push and pull-request filters so the final evidence record can be revalidated. No local Node.js execution is claimed. Physical iPad/Safari acceptance remains open.
 
 ## Boundaries
 
