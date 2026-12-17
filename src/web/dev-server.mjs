@@ -72,7 +72,7 @@ export function createAgenceWebServer({ consolePort = 8787, timeoutMs = 5000, fe
       const allowedQuery = pathname === "/v1/audit/events" ? ["limit","cursor"]
         : pathname === "/v1/atlas/projects" ? ["limit","status","workspace","tag"] : [];
       if (parsedUrl.search && [...parsedUrl.searchParams.keys()].some(key => !allowedQuery.includes(key))) {
-        json(response, 400, { error: { code: "INVALID_QUERY", message: "Only audit limit and cursor parameters are supported." } });
+        json(response, 400, { error: { code: "INVALID_QUERY", message: "Query parameters are not allowed for this route." } });
         return;
       }
       const controller = new AbortController();
