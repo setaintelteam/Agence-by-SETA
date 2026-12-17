@@ -67,7 +67,7 @@ export function createAgenceWebServer({ consolePort = 8787, timeoutMs = 5000, fe
       return;
     }
 
-    const atlasDetail = /^\\/v1\\/atlas\\/projects\\/[a-z0-9][a-z0-9._-]{1,63}$/.test(pathname);
+    const atlasDetail = /^\/v1\/atlas\/projects\/[a-z0-9][a-z0-9._-]{1,63}$/.test(pathname);
     if (API_PATHS.has(pathname) || atlasDetail) {
       const allowedQuery = pathname === "/v1/audit/events" ? ["limit","cursor"]
         : pathname === "/v1/atlas/projects" ? ["limit","status","workspace","tag"] : [];
