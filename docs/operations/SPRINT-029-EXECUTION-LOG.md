@@ -1,7 +1,7 @@
 # Sprint 029 — Execution Log
 
 **Date opened:** 2026-12-16 (local session)  
-**Status:** Port submitted; exact-head hosted verification pending  
+**Status:** Port verified by exact-head hosted aggregate CI; human review pending  
 **Branch:** `sprint-029/checkpoint-recovery-fault-qualification`  
 **Base:** `sprint-028/task-audit-checkpoint-integration`  
 **Base SHA:** `59a48d1aae1ce5e09be74d3910ccb34ac7ee1c62`  
@@ -57,4 +57,4 @@ The previous Sprint 028 run #49510402306 (211 passed, 0 failed) is baseline evid
 
 ## Next task
 
-Run focused and aggregate hosted CI on the exact PR #71 head. If successful, proceed to actual subprocess termination tests; do not treat the current interrupted-write exception simulation as a crash test.
+Proceed to Sprint 030: use a child-process harness to terminate the writer before rename and immediately after rename, then inspect destination/temp state after parent recovery. The existing Sprint 029 interrupted-write exception simulation is not a crash test.
