@@ -9,12 +9,14 @@ const files = [
 let failed = false;
 for (const [path, required] of files) {
   const content = readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+  let fileFailed = false;
   for (const token of required) {
     if (!content.includes(token)) {
       console.error(`FAIL: ${path} missing required marker: ${token}`);
       failed = true;
+      fileFailed = true;
     }
   }
-  if (!failed) console.log(`PASS: ${path}`);
+  if (!fileFailed) console.log(`PASS: ${path}`);
 }
 if (failed) process.exitCode = 1;
