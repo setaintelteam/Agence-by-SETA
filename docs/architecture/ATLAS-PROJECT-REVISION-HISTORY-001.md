@@ -49,8 +49,8 @@ Unset the variable to use the default ephemeral-memory registry. The path above 
 
 ## Next gates
 
-1. Cross-platform filesystem and failure-injection qualification.
-2. Backup/restore procedure and recovery rehearsal.
+1. Human-run iPad/Safari and supported-filesystem restore rehearsal.
+2. Cross-platform filesystem qualification beyond the current hosted Linux CI.
 3. Multi-process exclusion or a database with transactional concurrency semantics.
 4. Authenticated principals, workspace ownership, tenant isolation and audit policy.
 5. Only then consider controlled project mutation APIs and hosted storage.
