@@ -101,6 +101,8 @@ This directory contains the operating documentation for Agence by SETA.
 
 ## Specifications
 - [SAvGPU-ISA-001 CPU reference instruction set](../specs/ralm/SAvGPU-ISA-001.md), [interpreter](../src/ralm/savgpu-interpreter.mjs), and [tests](../tests/savgpu-interpreter.test.mjs).
+- [RALM-CPU-RUNTIME-001 composed CPU task](../specs/ralm/RALM-CPU-RUNTIME-001.md), [runtime](../src/ralm/cpu-runtime.mjs), and [tests](../tests/cpu-runtime.test.mjs).
+- [TRINE–SAvGPU numeric bridge proposal](../specs/ralm/TRINE-SAvGPU-BRIDGE-001.md) (design only).
 - [RSU-GRAPH-001 bounded semantic graph](../specs/ralm/RSU-GRAPH-001.md), [implementation](../src/ralm/rsu-graph-store.mjs), and [tests](../tests/rsu-graph-store.test.mjs).
 - [SRA-SPECTRUM-001 bounded spectrum reference](../specs/ralm/SRA-SPECTRUM-001.md), [implementation](../src/ralm/sra-spectrum.mjs), and [tests](../tests/sra-spectrum.test.mjs).
 - [RALM Parameter Space 001](../specs/ralm/PARAMETER-SPACE-001.md)
