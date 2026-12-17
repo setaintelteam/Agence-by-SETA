@@ -45,10 +45,16 @@ Do not duplicate or silently redefine these systems. New integration requirement
 - [Animation Scene Contract 001](ANIMATION-SCENE-CONTRACT-001.md)
 - [Agence Task Integration Contract 001](AGENCE-TASK-INTEGRATION-001.md)
 - [First Ten Prototype Specifications](PROTOTYPE-CATALOGUE-001.md)
-- [Animation Scene JSON Schema 1.0.0](../../../../schemas/animation-scene/1.0.0.schema.json)
-- [Balanced-ternary scene example](../../../../examples/science-motion/animation-scene-balanced-ternary-001.json)
+- [Animation Scene JSON Schema 1.0.0](../../../schemas/animation-scene/1.0.0.schema.json)
+- [Balanced-ternary scene example](../../../examples/science-motion/animation-scene-balanced-ternary-001.json)
 
-**Milestone status:** draft contracts and prototype briefs committed to the milestone branch. Schema and semantic validation are pending execution in the repository's Node/AJV environment. No renderer, agent handlers, scientific simulation engine or publishing adapter is claimed implemented.
+- [Animation scene semantic validator](../../../src/science-motion/scene-validator.mjs)
+- [Scene validation test suite](../../../tests/science-motion/animation-scene.test.mjs)
+- [Scene validation command](../../../scripts/validate-science-motion-scenes.mjs)
+- [Task integration contract](AGENCE-TASK-INTEGRATION-001.md)
+- [First ten prototype briefs](PROTOTYPE-CATALOGUE-001.md)
+
+**Milestone status:** draft contracts and prototype briefs committed to the milestone branch. A schema and semantic validation harness, fixture and tests have been added to the repository. Execution in the repository's Node/AJV environment is still pending; no passing test result is claimed. No renderer, agent handlers, scientific simulation engine or publishing adapter is claimed implemented.
 
 ## Core operating principles
 
