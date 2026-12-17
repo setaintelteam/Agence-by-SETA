@@ -19,7 +19,11 @@ Implementation committed to `sprint-042/atlas-secure-snapshot-intelligence`. Hos
 ## Boundaries
 No live GitHub connection, workflow dispatch UI, credential, browser secret, automatic refresh, write permission, merge or deployment was added. The comparison primitive is local deterministic analysis; it does not authenticate source data, verify Git object hashes, establish freshness or publish a refreshed snapshot.
 
+## Qualification history
+- Initial Node 20/22 run: focused web tests passed; full suite exposed an assertion-order issue in the new duplicate-branch test (224/225 passed).
+- Corrected comparison validation to classify/check duplicate identities before applying the exactly-one-default-branch invariant.
+- Re-triggered Node 20/22 full-suite qualification on the corrected code; final result pending.
+
 ## Remaining
-- Run exact-head Node 20/22 and full repository CI.
-- Inspect all CI results and correct any failures.
+- Confirm exact-head Node 20/22 and full repository CI pass.
 - Manual iPad/Safari visual, keyboard and VoiceOver review.
