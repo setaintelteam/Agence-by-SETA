@@ -21,11 +21,13 @@
 
 ## Validation
 
-- [ ] Exact Sprint 036 PR head passed Node.js 20 clean install and aggregate validation.
-- [ ] Exact Sprint 036 PR head passed Node.js 22 clean install and aggregate validation.
-- [ ] Task Envelope Tests passed on exact Sprint 036 PR head.
+Implementation revision `336ff07184cdd313e42ff9423f86ecf4e1e5d2fa` passed:
+- [x] Node.js 20 clean install, package validation and aggregate `npm run validate:all` — [PR workflow #49958198024](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958198024).
+- [x] Node.js 22 clean install, package validation and aggregate `npm run validate:all` — [PR workflow #49958198024](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958198024).
+- [x] Task Envelope Tests — [PR workflow #49958198039](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958198039).
+- [x] Push-triggered Node.js 20/22 aggregate validation — [workflow #49958177593](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958177593).
 
-No Sprint 036 validation is claimed until the workflows pass on the final head SHA.
+All listed jobs completed successfully. The execution-log update itself is documentation-only and will receive a fresh exact-head workflow run; do not treat the run IDs above as validation of a later SHA.
 
 ## Safety boundaries
 
