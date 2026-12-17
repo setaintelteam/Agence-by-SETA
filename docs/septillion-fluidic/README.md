@@ -20,6 +20,7 @@ The Neptune fluidic universe is a research and world-building territory within S
 7. [SF-DATA-001 — Universal Data Model](SF-DATA-001-UNIVERSAL-DATA-MODEL.md)
 8. [SF-SCHEMA-001 — Domain Schema Engineering and Validation Plan](SF-SCHEMA-001-SCHEMA-ENGINEERING-PLAN.md)
 9. [SF-AUDIT-001 — Repository Schema and Validation Compatibility Audit](SF-AUDIT-001-SCHEMA-VALIDATION-COMPATIBILITY.md)
+10. [SF-WE-001 — World and Entity Contract Specifications](SF-WE-001-WORLD-ENTITY-CONTRACT-SPECIFICATIONS.md)
 
 ## Program divisions
 
