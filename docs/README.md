@@ -3,6 +3,9 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [Sprint 025 — Fluidic Layout Presets & Exchange XXXXXL plan](operations/SPRINT-025-PLAN.md)
+- [Sprint 025 execution log](operations/SPRINT-025-EXECUTION-LOG.md)
+- [Workspace preset contract and ATLAS data boundary](architecture/AGENCE-WORKSPACE-PRESET-AND-ATLAS-DATA-CONTRACT-001.md)
 - [Sprint 024 — Touch-First Fluidic Workspace XXXXXL plan](operations/SPRINT-024-PLAN.md)
 - [Sprint 024 execution log](operations/SPRINT-024-EXECUTION-LOG.md)
 - [Sprint 023 — Fluidic Panel Engine XXXXXL plan](operations/SPRINT-023-PLAN.md)
