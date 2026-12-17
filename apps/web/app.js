@@ -148,6 +148,7 @@ function renderFluidicWorkspace() {
   if (!stage) return;
   const snapshot = panelEngine.snapshot();
   $("#workspaceRevision").textContent = `Layout revision ${snapshot.revision} · ${snapshot.panels.length} panels · local demo state`;
+  $("#hiddenPanelControls").innerHTML = snapshot.panels.filter(panel => panel.visibility === "hidden").map(panel => `<button type="button" data-action="visibility" data-panel="${panel.id}">Show ${escapeHtml(panel.title)}</button>`).join("");
   stage.innerHTML = snapshot.panels.map(panel => `
     <article class="fluidic-panel" data-panel-id="${panel.id}" data-dock="${panel.dock}" style="left:${panelPercent(panel.x,1200)};top:${panelPercent(panel.y,760)};width:${panelPercent(panel.width,1200)};height:${panelPercent(panel.height,760)};z-index:${panel.zIndex}" ${panel.visibility === "hidden" ? "hidden" : ""}>
       <header class="fluidic-panel-header" tabindex="0" aria-label="Move ${escapeHtml(panel.title)} panel. Use arrow keys to move.">
@@ -205,6 +206,7 @@ function initFluidicWorkspace() {
   if (!stage) return;
   renderFluidicWorkspace();
   stage.addEventListener("click", handlePanelAction);
+  $("#hiddenPanelControls").addEventListener("click", handlePanelAction);
   stage.addEventListener("change", event => {
     if (event.target.matches('select[data-action="dock"]')) handlePanelAction(event);
   });
