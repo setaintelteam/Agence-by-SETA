@@ -71,6 +71,22 @@ Do not duplicate or silently redefine these systems. New integration requirement
 
 **Sprint status:** nine specification documents plus the sprint log are committed on the dedicated branch. All ten new documents and both documentation indexes were read back successfully; the newly indexed document targets are present. Full Markdown link audit, Node/AJV test execution, renderer execution, scientific domain review and rights review remain pending.
 
+## Milestone 004 — machine-readable contracts
+
+- [Machine-Readable Contracts 001](MACHINE-READABLE-CONTRACTS-001.md)
+- [Research brief schema 1.0.0](../../../schemas/science-motion/research-brief/1.0.0.schema.json)
+- [Claim register schema 1.0.0](../../../schemas/science-motion/claim-register/1.0.0.schema.json)
+- [Scientific model card schema 1.0.0](../../../schemas/science-motion/model-card/1.0.0.schema.json)
+- [Simulation run schema 1.0.0](../../../schemas/science-motion/simulation-run/1.0.0.schema.json)
+- [Storyboard schema 1.0.0](../../../schemas/science-motion/storyboard/1.0.0.schema.json)
+- [Render manifest schema 1.0.0](../../../schemas/science-motion/render-manifest/1.0.0.schema.json)
+- [Accessibility review schema 1.0.0](../../../schemas/science-motion/accessibility-review/1.0.0.schema.json)
+- [Asset rights register schema 1.0.0](../../../schemas/science-motion/asset-rights-register/1.0.0.schema.json)
+- [Schema compilation validator](../../../scripts/validate-science-motion-contracts.mjs)
+- [Contract schema tests](../../../tests/science-motion/contracts.test.mjs)
+
+**Sprint status:** eight Draft 2020-12 schemas, a schema compilation validator, tests and a contract guide are committed. The contract validator is included in `validate:science-motion` and therefore `validate:all`. Runtime execution is pending.
+
 ## Core operating principles
 
 - Evidence before spectacle: visuals must not overstate what a source or model establishes.
