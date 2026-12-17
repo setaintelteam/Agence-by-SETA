@@ -2,7 +2,7 @@ name: Agence web platform checks
 
 on:
   push:
-    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination", "sprint-038/atlas-project-service-integration"]
+    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination", "sprint-038/atlas-project-service-integration", "sprint-039/atlas-local-persistence-history"]
     paths:
       - "web/**"
       - "src/web/**"
@@ -17,13 +17,15 @@ on:
       - "tests/web-*.test.mjs"
       - "tests/web-dev-server.test.mjs"
       - "docs/architecture/AGENCE-WEB-PLATFORM-002.md"
-      - "docs/architecture/ATLAS-READ-ONLY-PROJECT-SERVICE-001.md"
+      - "docs/architecture/ATLAS-READ-ONLY-PROJECT-SERVICE-001.md",
+      - "docs/architecture/ATLAS-LOCAL-PROJECT-PERSISTENCE-001.md"
       - "docs/operations/SPRINT-038-*.md"
+      - "docs/operations/SPRINT-039-*.md"
       - "docs/README.md"
       - "package.json"
       - ".github/workflows/agence-web-platform.yml"
   pull_request:
-    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination"]
+    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination", "sprint-038/atlas-project-service-integration"]
     paths:
       - "web/**"
       - "src/web/**"
