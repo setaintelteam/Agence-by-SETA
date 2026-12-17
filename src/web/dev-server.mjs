@@ -42,8 +42,9 @@ export function createAgenceWebServer({ consolePort = 8787, timeoutMs = 5000, fe
 
   const server = createServer(async (request, response) => {
     const method = request.method ?? "GET";
+    let parsedUrl;
     let pathname;
-    try { pathname = new URL(request.url ?? "/", "http://127.0.0.1").pathname; }
+    try { parsedUrl = new URL(request.url ?? "/", "http://127.0.0.1"); pathname = parsedUrl.pathname; }
     catch { json(response, 400, { error: { code: "INVALID_URL", message: "The request URL is invalid." } }); return; }
 
     if (method !== "GET" && method !== "HEAD") {
@@ -66,10 +67,14 @@ export function createAgenceWebServer({ consolePort = 8787, timeoutMs = 5000, fe
     }
 
     if (API_PATHS.has(pathname)) {
+      if (parsedUrl.search && (pathname !== "/v1/audit/events" || [...parsedUrl.searchParams.keys()].some(key => !["limit", "cursor"].includes(key)))) {
+        json(response, 400, { error: { code: "INVALID_QUERY", message: "Only audit limit and cursor parameters are supported." } });
+        return;
+      }
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
-        const upstream = await fetchImpl(`http://127.0.0.1:${consolePort}${pathname}`, {
+        const upstream = await fetchImpl(`http://127.0.0.1:${consolePort}${pathname}${parsedUrl.search}`, {
           method: "GET", headers: { accept: "application/json" },
           redirect: "error", cache: "no-store", signal: controller.signal
         });

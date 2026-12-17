@@ -140,10 +140,49 @@ test("read-only audit feed exposes bounded lifecycle events without claiming dur
   assert.equal(body.durable, false);
   assert.equal(body.truncated, false);
   assert.equal(body.count, body.items.length);
+  assert.equal(body.limit, 50);
+  assert.equal(body.total, body.items.length);
+  assert.equal(body.next_cursor, null);
   const event = body.items.find(item => item.task_id === fixture.task_id);
   assert.ok(event);
   assert.equal(event.event_id, `${fixture.task_id}:1`);
   assert.equal(event.from, "RECEIVED");
   assert.equal(event.to, "VALIDATED");
   assert.equal(event.actor, "console.seta.local-development");
+});
+
+
+test("audit feed paginates with a bounded page and deterministic cursor", async () => {
+  const second = { ...fixture, task_id: "SETA-TASK-AUDIT-PAGE-0002", idempotency_key: "SETA-AUDIT-PAGE-KEY-0002" };
+  const third = { ...fixture, task_id: "SETA-TASK-AUDIT-PAGE-0003", idempotency_key: "SETA-AUDIT-PAGE-KEY-0003" };
+  assert.equal((await post(second)).status, 201);
+  assert.equal((await post(third)).status, 201);
+  const firstPage = await (await get("/v1/audit/events?limit=1")).json();
+  assert.equal(firstPage.count, 1);
+  assert.equal(firstPage.limit, 1);
+  assert.equal(firstPage.total, 3);
+  assert.equal(firstPage.next_cursor, "1");
+  assert.equal(firstPage.truncated, true);
+  const secondPage = await (await get("/v1/audit/events?limit=1&cursor=1")).json();
+  assert.equal(secondPage.count, 1);
+  assert.notEqual(secondPage.items[0].event_id, firstPage.items[0].event_id);
+  assert.equal(secondPage.next_cursor, "2");
+  const finalPage = await (await get("/v1/audit/events?limit=1&cursor=2")).json();
+  assert.equal(finalPage.next_cursor, null);
+  assert.equal(finalPage.truncated, false);
+});
+
+test("audit feed rejects malformed, excessive and unsupported pagination parameters", async () => {
+  for (const path of [
+    "/v1/audit/events?limit=0",
+    "/v1/audit/events?limit=101",
+    "/v1/audit/events?cursor=-1",
+    "/v1/audit/events?cursor=999",
+    "/v1/audit/events?offset=1"
+  ]) {
+    const response = await get(path);
+    const body = await response.json();
+    assert.equal(response.status, 400, path);
+    assert.equal(body.error.code, "INVALID_AUDIT_QUERY", path);
+  }
 });

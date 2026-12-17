@@ -37,11 +37,14 @@ export function assertTaskList(value) {
 
 
 /** @typedef {{event_id:string,task_id:string,sequence:number,from:string,to:string,at:string,actor:string,reason:string}} AuditEvent */
-/** @typedef {{items:AuditEvent[],count:number,truncated:boolean,source:string,storage:string,durable:boolean}} AuditEventList */
+/** @typedef {{items:AuditEvent[],count:number,total:number,limit:number,next_cursor:string|null,truncated:boolean,source:string,storage:string,durable:boolean}} AuditEventList */
 export function assertAuditEventList(value) {
   if (!isRecord(value) || !Array.isArray(value.items) ||
       !Number.isInteger(value.count) || value.count < 0 || value.count !== value.items.length ||
-      typeof value.truncated !== "boolean" || value.source !== "task-lifecycle-records" ||
+      !Number.isInteger(value.total) || value.total < value.count ||
+      !Number.isInteger(value.limit) || value.limit < 1 || value.limit > 100 || value.count > value.limit ||
+      !(value.next_cursor === null || (typeof value.next_cursor === "string" && /^(?:0|[1-9]\d{0,14})$/.test(value.next_cursor))) ||
+      value.truncated !== (value.next_cursor !== null) || typeof value.truncated !== "boolean" || value.source !== "task-lifecycle-records" ||
       value.storage !== "ephemeral-memory" || value.durable !== false) {
     throw new ContractError("Audit event response does not match the expected local-only contract.");
   }

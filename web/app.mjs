@@ -1,4 +1,5 @@
 import { ConsoleApiClient } from "./api-client.mjs";
+import { filterTasks, filterAuditEvents, summarizeTasks, inspectTask } from "./operator-workbench.mjs";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const content = $("#content");
@@ -74,10 +75,135 @@ function renderOverview(data) {
     cards
   );
 }
+function buildTaskWorkbench(data) {
+  const panel = node("section","workbench-panel");
+  const summary = summarizeTasks(data.tasks.items);
+  const summaryGrid = node("div","metric-grid");
+  summaryGrid.append(card("Tasks in process",String(summary.total),"Current in-memory task records"),
+    card("Validated",String(summary.byStatus.VALIDATED ?? 0),"Schema and TEST_ONLY checks passed"),
+    card("Not dispatched",String(summary.notDispatched),"No external work has been sent"));
+  panel.append(sectionHeading("TASK WORKBENCH","Task inspection","Search and inspect local task metadata. This panel is read-only; task envelopes and secrets are never rendered."),summaryGrid);
+  const controls = node("div","workbench-controls");
+  const search = node("input","workbench-input");
+  search.type = "search"; search.placeholder = "Search task ID, type or status"; search.setAttribute("aria-label","Search tasks");
+  const statusFilter = node("select","workbench-select");
+  statusFilter.setAttribute("aria-label","Filter tasks by status");
+  const all = node("option"); all.value = "all"; all.textContent = "All statuses"; statusFilter.append(all);
+  for (const value of [...new Set(data.tasks.items.map(task => task.status).filter(Boolean))].sort()) {
+    const option = node("option"); option.value = value; option.textContent = value; statusFilter.append(option);
+  }
+  controls.append(search,statusFilter);
+  const list = node("div","data-list");
+  const detail = node("section","task-detail");
+  const refresh = () => {
+    list.replaceChildren();
+    const matches = filterTasks(data.tasks.items,{query:search.value,status:statusFilter.value});
+    if (!matches.length) list.append(node("p","empty-state","No tasks match the current filters."));
+    for (const task of matches) {
+      const button = node("button","data-row task-select");
+      button.type = "button"; button.dataset.taskId = task.task_id;
+      const left = node("div");
+      left.append(node("strong","",escapeText(task.task_id)),node("p","muted",escapeText(task.task_type)));
+      button.append(left,node("span","status-chip",escapeText(task.status)));
+      if (selectedTaskId === task.task_id) button.classList.add("selected");
+      list.append(button);
+    }
+    detail.replaceChildren();
+    const selected = data.tasks.items.find(task => task.task_id === selectedTaskId);
+    const safe = inspectTask(selected);
+    if (!safe) {
+      detail.append(node("p","empty-state","Select a task to inspect its recorded metadata."));
+      return;
+    }
+    detail.append(node("h3","",safe.task_id),node("p","muted",safe.task_type),
+      node("p","",`Status: ${safe.status}`),
+      node("p","",`Received: ${safe.received_at || "Not recorded"}`),
+      node("p","",`Execution: ${safe.execution_status}`),
+      node("p","muted",`Storage: ${safe.storage}`),
+      node("p","notice","Inspection is read-only. VALIDATED does not mean executed; NOT_DISPATCHED means no external work was sent."));
+    detail.append(sectionHeading("LIFECYCLE","Recorded transitions","Transitions recorded for this task in the current process."));
+    if (!safe.events.length) detail.append(node("p","empty-state","No lifecycle transitions are recorded."));
+    for (const event of safe.events) {
+      const row = node("article","data-row");
+      row.append(node("strong","",`#${event.sequence} · ${event.from} → ${event.to}`),
+        node("span","status-chip",event.at || "time unavailable"));
+      const reason = node("p","muted",`${event.actor} — ${event.reason}`);
+      row.append(reason); detail.append(row);
+    }
+  };
+  search.addEventListener("input",refresh);
+  statusFilter.addEventListener("change",refresh);
+  list.addEventListener("click",event => {
+    const button = event.target.closest("[data-task-id]");
+    if (!button) return;
+    selectedTaskId = button.dataset.taskId;
+    refresh();
+  });
+  panel.append(controls,list,detail);
+  refresh();
+  return panel;
+}
+let selectedTaskId = null;
+function buildAuditWorkbench(data) {
+  const panel = node("section","workbench-panel");
+  panel.append(sectionHeading("AUDIT TRAIL","Task lifecycle history",
+    "Read-only events from local task records. The feed is ephemeral, process-local and is not a durable audit ledger."));
+  const controls = node("div","workbench-controls");
+  const search = node("input","workbench-input");
+  search.type = "search"; search.placeholder = "Search this page by task, actor, transition or reason"; search.setAttribute("aria-label","Search audit events on this page");
+  const list = node("div","data-list");
+  const pagination = node("div","pagination-controls");
+  const previous = node("button","secondary-button","Previous page"); previous.type = "button";
+  const next = node("button","secondary-button","Next page"); next.type = "button";
+  const pageLabel = node("span","muted","Page 1");
+  const notice = node("p","muted","");
+  controls.append(search);
+  pagination.append(previous,pageLabel,next);
+  let cursors = [null];
+  let pageIndex = 0;
+  let current = data.audit;
+  const render = () => {
+    list.replaceChildren();
+    const matches = filterAuditEvents(current.items,search.value);
+    if (!matches.length) list.append(node("p","empty-state",current.items.length ? "No events match this page filter." : "No lifecycle events are available on this page."));
+    for (const event of [...matches].reverse()) {
+      const row = node("article","data-row audit-row");
+      const detail = node("div","audit-detail");
+      detail.append(node("strong","",escapeText(event.task_id)),
+        node("p","muted",`${escapeText(event.from)} → ${escapeText(event.to)} · ${escapeText(event.at)}`),
+        node("p","muted",`${escapeText(event.actor)} — ${escapeText(event.reason)}`));
+      row.append(detail,node("span","status-chip",`#${event.sequence}`));
+      list.append(row);
+    }
+    pageLabel.textContent = `Page ${pageIndex + 1} · ${current.count} of ${current.total ?? current.count} events`;
+    previous.disabled = pageIndex === 0;
+    next.disabled = !current.next_cursor || source !== "api";
+    notice.textContent = current.truncated ? "More events are available. Use Next page to continue." : "End of currently available event feed.";
+  };
+  search.addEventListener("input",render);
+  previous.addEventListener("click",async()=>{
+    if (pageIndex === 0) return;
+    pageIndex -= 1;
+    try { current = await api.getAuditEvents({limit:current.limit ?? 50,cursor:cursors[pageIndex]}); render(); }
+    catch(error) { notice.textContent = `Could not load previous page: ${error.code ?? "API_ERROR"}`; }
+  });
+  next.addEventListener("click",async()=>{
+    if (!current.next_cursor || source !== "api") return;
+    const cursor = current.next_cursor;
+    try {
+      const page = await api.getAuditEvents({limit:current.limit ?? 50,cursor});
+      cursors = cursors.slice(0,pageIndex+1); cursors.push(cursor); pageIndex += 1;
+      current = page; render();
+    } catch(error) { notice.textContent = `Could not load next page: ${error.code ?? "API_ERROR"}`; }
+  });
+  panel.append(controls,list,pagination,notice);
+  render();
+  return panel;
+}
 function renderConsole(data) {
   content.replaceChildren(
-    sectionHeading("SETA OPERATIONS","SETA Console","The existing local development API is read-only from this browser interface."),
-    node("div","notice", "Local development only. The existing API uses ephemeral in-memory task records, is not production-ready and does not dispatch external work.")
+    sectionHeading("SETA OPERATIONS","SETA Console","A local operator workspace for inspecting task records and lifecycle evidence."),
+    node("div","notice", "Local development only. Task and audit records use ephemeral in-memory storage. The browser interface is read-only; it does not submit, dispatch, cancel or execute tasks.")
   );
   const grid = node("div","metric-grid");
   grid.append(card("API status",data.health.status,data.health.environment),
@@ -93,35 +219,7 @@ function renderConsole(data) {
     row.append(left,node("span","status-chip",escapeText(service.maturity ?? service.status)));
     list.append(row);
   }
-  content.append(list,sectionHeading("TASK VISIBILITY","Local task records", "Read-only view. The interface does not submit, dispatch, cancel or execute tasks."));
-  if (!data.tasks.items.length) content.append(node("p","empty-state","No task records were returned by this data source."));
-  else {
-    const tasks = node("div","data-list");
-    for (const task of data.tasks.items) {
-      const row = node("article","data-row");
-      row.append(node("strong","",escapeText(task.task_id)),node("span","status-chip",escapeText(task.status)));
-      tasks.append(row);
-    }
-    content.append(tasks);
-  }
-  content.append(sectionHeading("AUDIT TRAIL","Task lifecycle history",
-    "Read-only events derived from local task records. This feed is ephemeral, process-local and is not a durable audit ledger."));
-  if (!data.audit.items.length) {
-    content.append(node("p","empty-state","No lifecycle events have been recorded in this process."));
-  } else {
-    const audit = node("div","data-list");
-    for (const event of [...data.audit.items].reverse()) {
-      const row = node("article","data-row audit-row");
-      const detail = node("div","audit-detail");
-      detail.append(node("strong","",escapeText(event.task_id)),
-        node("p","muted",`${escapeText(event.from)} → ${escapeText(event.to)} · ${escapeText(event.at)}`),
-        node("p","muted",`${escapeText(event.actor)} — ${escapeText(event.reason)}`));
-      row.append(detail,node("span","status-chip",`#${event.sequence}`));
-      audit.append(row);
-    }
-    content.append(audit);
-  }
-  if (data.audit.truncated) content.append(node("p","muted","Audit feed is limited to the latest 1,000 lifecycle events."));
+  content.append(list,buildTaskWorkbench(data),buildAuditWorkbench(data));
 }
 function renderWorkspace(key) {
   const [name,group,description] = views[key] ?? views.overview;

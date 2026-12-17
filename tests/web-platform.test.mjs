@@ -11,7 +11,7 @@ const response = (value, status = 200) => ({
 const health = { service:"console.seta",status:"ok",environment:"local-development",storage:"ephemeral-memory",production_ready:false,external_dispatch:false };
 const services = { items:[],count:0,source:"static-repository-catalogue",live_health_probed:false };
 const tasks = { items:[],count:0,storage:"ephemeral-memory" };
-const audit = { items:[{event_id:"task-one:1",task_id:"task-one",sequence:1,from:"RECEIVED",to:"VALIDATED",at:"2026-12-09T20:00:00.000Z",actor:"console.local",reason:"TEST_ONLY validation passed"}],count:1,truncated:false,source:"task-lifecycle-records",storage:"ephemeral-memory",durable:false };
+const audit = { items:[{event_id:"task-one:1",task_id:"task-one",sequence:1,from:"RECEIVED",to:"VALIDATED",at:"2026-12-09T20:00:00.000Z",actor:"console.local",reason:"TEST_ONLY validation passed"}],count:1,total:1,limit:50,next_cursor:null,truncated:false,source:"task-lifecycle-records",storage:"ephemeral-memory",durable:false };
 
 test("runtime contract guards accept valid Console response shapes", () => {
   assert.equal(assertHealth(health),health);
@@ -24,13 +24,14 @@ test("runtime contract guards reject malformed and inconsistent data", () => {
   assert.throws(() => assertServiceList({items:[{}],count:0}),ContractError);
   assert.throws(() => assertTaskList({items:{},count:0}),ContractError);
   assert.throws(() => assertAuditEventList({...audit,durable:true}),ContractError);
+  assert.throws(() => assertAuditEventList({...audit,next_cursor:"not-a-cursor",truncated:true}),ContractError);
   assert.throws(() => assertAuditEventList({...audit,items:[{...audit.items[0],sequence:0}]}),ContractError);
 });
 test("client performs only allowlisted same-origin GET requests", async () => {
   const calls=[];
   const client=new ConsoleApiClient({fetchImpl:async(path,options)=>{calls.push({path,options});return response(path==="/health"?health:path==="/v1/services"?services:path==="/v1/tasks"?tasks:audit);}});
   await client.getHealth(); await client.getServices(); await client.getTasks(); await client.getAuditEvents();
-  assert.deepEqual(calls.map(x=>x.path),["/health","/v1/services","/v1/tasks","/v1/audit/events"]);
+  assert.deepEqual(calls.map(x=>x.path),["/health","/v1/services","/v1/tasks","/v1/audit/events?limit=50"]);
   for(const call of calls){assert.equal(call.options.method,"GET");assert.equal(call.options.credentials,"same-origin");}
 });
 test("client normalizes HTTP and invalid JSON failures", async () => {
@@ -53,4 +54,14 @@ test("client aborts a request that exceeds its timeout budget", async () => {
     signal.addEventListener("abort",()=>reject(Object.assign(new Error("aborted"),{name:"AbortError"})),{once:true});
   })});
   await assert.rejects(()=>client.getHealth(),e=>e.code==="TIMEOUT");
+});
+
+
+test("audit client requests bounded pages and validates cursor options", async () => {
+  const calls=[];
+  const client=new ConsoleApiClient({fetchImpl:async(path,options)=>{calls.push({path,options});return response(audit);}});
+  await client.getAuditEvents({limit:25,cursor:"50"});
+  assert.equal(calls[0].path,"/v1/audit/events?limit=25&cursor=50");
+  assert.throws(()=>client.getAuditEvents({limit:101}),e=>e.code==="INVALID_AUDIT_OPTIONS");
+  assert.throws(()=>client.getAuditEvents({cursor:"../health"}),e=>e.code==="INVALID_AUDIT_OPTIONS");
 });

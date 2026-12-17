@@ -104,27 +104,54 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
       }
 
       if (method === "GET" && url.pathname === "/v1/audit/events") {
-        const allEvents = [];
-        for (const task of tasks.values()) {
-          for (const event of task.events) {
-            allEvents.push({
-              event_id: `${task.task_id}:${event.sequence}`,
-              task_id: task.task_id,
-              sequence: event.sequence,
-              from: event.from,
-              to: event.to,
-              at: event.at,
-              actor: event.actor,
-              reason: event.reason
-            });
+        const allowedParameters = new Set(["limit", "cursor"]);
+        for (const key of url.searchParams.keys()) {
+          if (!allowedParameters.has(key)) {
+            sendJson(response, 400, failure("INVALID_AUDIT_QUERY", "Only limit and cursor query parameters are supported."));
+            return;
           }
         }
-        const truncated = allEvents.length > 1000;
-        const items = truncated ? allEvents.slice(-1000) : allEvents;
+        const rawLimit = url.searchParams.get("limit") ?? "50";
+        const rawCursor = url.searchParams.get("cursor") ?? "0";
+        if (!/^(?:[1-9]\d{0,2})$/.test(rawLimit) || Number(rawLimit) > 100 ||
+            !/^(?:0|[1-9]\d{0,14})$/.test(rawCursor) || !Number.isSafeInteger(Number(rawCursor))) {
+          sendJson(response, 400, failure("INVALID_AUDIT_QUERY", "Use a limit from 1 to 100 and a non-negative numeric cursor."));
+          return;
+        }
+        const limit = Number(rawLimit);
+        const offset = Number(rawCursor);
+        const items = [];
+        let total = 0;
+        for (const task of tasks.values()) {
+          for (const event of task.events) {
+            if (total >= offset && items.length < limit) {
+              items.push({
+                event_id: `${task.task_id}:${event.sequence}`,
+                task_id: task.task_id,
+                sequence: event.sequence,
+                from: event.from,
+                to: event.to,
+                at: event.at,
+                actor: event.actor,
+                reason: event.reason
+              });
+            }
+            total += 1;
+          }
+        }
+        if (offset > total) {
+          sendJson(response, 400, failure("INVALID_AUDIT_QUERY", "The cursor is beyond the end of the available event feed."));
+          return;
+        }
+        const nextOffset = offset + items.length;
+        const nextCursor = nextOffset < total ? String(nextOffset) : null;
         sendJson(response, 200, {
           items,
           count: items.length,
-          truncated,
+          total,
+          limit,
+          next_cursor: nextCursor,
+          truncated: nextCursor !== null,
           source: "task-lifecycle-records",
           storage: "ephemeral-memory",
           durable: false

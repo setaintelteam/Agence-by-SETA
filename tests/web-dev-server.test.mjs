@@ -40,11 +40,13 @@ test("gateway proxies only the read-only Console endpoints",async()=>{
     const tasks=await fetch(`http://127.0.0.1:${webPort}/v1/tasks`);
     assert.equal(tasks.status,200);
     assert.equal((await tasks.json()).storage,"ephemeral-memory");
-    const audit=await fetch(`http://127.0.0.1:${webPort}/v1/audit/events`);
+    const audit=await fetch(`http://127.0.0.1:${webPort}/v1/audit/events?limit=1&cursor=0`);
     assert.equal(audit.status,200);
     const auditBody=await audit.json();
     assert.equal(auditBody.source,"task-lifecycle-records");
     assert.equal(auditBody.durable,false);
+    assert.equal(auditBody.limit,1);
+    assert.equal(auditBody.next_cursor,null);
     const unknown=await fetch(`http://127.0.0.1:${webPort}/v1/tasks/private-id`);
     assert.equal(unknown.status,404);
     const post=await fetch(`http://127.0.0.1:${webPort}/v1/tasks`,{method:"POST"});
