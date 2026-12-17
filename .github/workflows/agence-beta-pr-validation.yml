@@ -30,6 +30,7 @@ on:
       - "schemas/**"
       - "examples/**"
       - "console/**"
+      - "docs/**"
       - ".github/workflows/**"
 
 permissions:
