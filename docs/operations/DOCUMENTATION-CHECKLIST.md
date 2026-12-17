@@ -516,7 +516,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Isolated tests include a child process exiting while holding a lock.
 - [x] Adapter-specific validation command added to `validate:all`.
 - [x] Architecture, ownership protocol, fault matrix, sprint plan/log and PR workflow updated.
-- [ ] Exact final PR hosted Node.js 22 clean install and aggregate validation pass.
+- [x] Exact implementation revision `47835020ae81dbc9127abb1fc5d2da3a97deae70` passed aggregate run #49951690127, registry/authorization run #49951689812 and Task Envelope/node-tests run #49951689901.
 - [ ] Human review; no merge, release, production writer integration or deployment.
 
 **Acceptance:** local TEST_ONLY adapter only; no TTL, stale takeover, automated cleanup, distributed lock, fsync or SF-001 durability claim.
