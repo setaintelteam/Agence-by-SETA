@@ -22,6 +22,9 @@ test("loopback gateway serves the Agence shell with defensive headers",async()=>
     assert.equal(response.headers.get("x-content-type-options"),"nosniff");
     assert.match(response.headers.get("content-security-policy"),/frame-ancestors 'none'/);
     assert.match(await response.text(),/Agence by SETA/);
+    const workbench=await fetch(`http://127.0.0.1:${port}/operator-workbench.mjs`);
+    assert.equal(workbench.status,200);
+    assert.match(await workbench.text(),/filterTasks/);
   } finally { await stop(server); }
 });
 
@@ -47,6 +50,17 @@ test("gateway proxies only the read-only Console endpoints",async()=>{
     assert.equal(auditBody.durable,false);
     assert.equal(auditBody.limit,1);
     assert.equal(auditBody.next_cursor,null);
+    const atlas=await fetch(`http://127.0.0.1:${webPort}/v1/atlas/projects?limit=10`);
+    assert.equal(atlas.status,200);
+    const atlasBody=await atlas.json();
+    assert.equal(atlasBody.source,"atlas-project-registry");
+    assert.equal(atlasBody.storage,"ephemeral-memory");
+    assert.equal(atlasBody.durable,false);
+    assert.equal(atlasBody.count,0);
+    const atlasMissing=await fetch(`http://127.0.0.1:${webPort}/v1/atlas/projects/atlas-missing`);
+    assert.equal(atlasMissing.status,404);
+    const atlasQuery=await fetch(`http://127.0.0.1:${webPort}/v1/atlas/projects?secret=1`);
+    assert.equal(atlasQuery.status,400);
     const unknown=await fetch(`http://127.0.0.1:${webPort}/v1/tasks/private-id`);
     assert.equal(unknown.status,404);
     const post=await fetch(`http://127.0.0.1:${webPort}/v1/tasks`,{method:"POST"});
