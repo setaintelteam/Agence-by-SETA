@@ -18,6 +18,7 @@ on:
       - "docs/operations/SPRINT-038-*.md"
       - "docs/operations/SPRINT-039-*.md"
       - "docs/operations/SPRINT-040-*.md"
+      - "docs/architecture/ATLAS-REPOSITORY-SNAPSHOT-001.md"
       - "package.json"
       - ".github/workflows/agence-web-platform.yml"
   pull_request:
