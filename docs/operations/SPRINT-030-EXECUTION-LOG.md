@@ -1,7 +1,7 @@
 # Sprint 030 — Execution Log
 
 **Date opened:** 2026-12-16  
-**Status:** Draft PR #73 open; hosted verification pending on latest corrected fixture head  
+**Status:** Draft PR #73 open; exact-head hosted aggregate validation passed  
 **Branch:** `sprint-030/checkpoint-process-crash-qualification`  
 **Base:** `sprint-029/checkpoint-recovery-fault-qualification`  
 **Tracking issue:** [#72](https://github.com/setaintelteam/Agence-by-SETA/issues/72)
@@ -32,7 +32,7 @@ node --test tests/task-engine-persistence.test.mjs
 npm run validate:all
 ```
 
-Exact-head hosted results remain pending. PR #73 current head: `07af243f81273c0dd9e10685387b30780a1020b6`. Latest observed workflow run: not yet visible The earlier queued run on the prior fixture revision is not accepted as final evidence.
+Exact-head hosted validation passed on final head `8ecf2eda35a5f34229d1140a57e210b1a383a08a`: run [#49949772963](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49949772963), completed with conclusion `success`. Observed steps: checkout, Node.js 22 setup, `npm ci --ignore-scripts --no-audit --no-fund`, and `npm run validate:all` all succeeded. No numeric test count is claimed because this run's visible job metadata does not provide one.
 
 ## Boundaries
 
@@ -52,4 +52,4 @@ Exact-head hosted results remain pending. PR #73 current head: `07af243f81273c0d
 
 ## Next task
 
-Design orphan-temp recovery and post-rename ambiguous-acknowledgement policy, then add platform-specific filesystem qualification. Keep multi-writer and durable storage work separate.
+Next dependency: Sprint 031 inventories checkpoint temporary-file candidates without deleting them. Since the current single-writer implementation has no process lock or lease, active-writer status cannot be proven; automatic cleanup remains prohibited until a reviewed ownership/locking protocol exists.
