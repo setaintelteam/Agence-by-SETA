@@ -141,3 +141,9 @@ export class InMemoryProjectRegistry {
     return clone(next);
   }
 }
+
+/** Returns false when a project collection contains missing or duplicate IDs. */
+export function hasUniqueProjectIds(projects) {
+  if (!Array.isArray(projects) || projects.some(project => !project || typeof project.id !== "string")) return false;
+  return new Set(projects.map(project => project.id)).size === projects.length;
+}
