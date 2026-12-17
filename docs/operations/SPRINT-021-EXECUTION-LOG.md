@@ -16,6 +16,10 @@
 
 ## Kickoff artifacts
 
+Draft pull request: [#102 — Sprint 021: SETA Trillion RALM-XT research foundation](https://github.com/setaintelteam/Agence-by-SETA/pull/102). The PR is open as a draft and has not been merged.
+
+Verified kickoff changes: 8 files changed, 628 additions, 0 deletions at PR creation. Files were fetched again from the working branch after writes. This verifies repository presence, not runtime correctness.
+
 - [x] Sprint 021 plan drafted.
 - [x] RALM-XT architecture draft created.
 - [x] RSU-001 semantic-state contract drafted.
@@ -26,8 +30,8 @@
 - [ ] Simulation, digital-reality and swarm interface contracts.
 - [ ] Threat model and evaluation protocol.
 - [ ] CPU reference prototype and reproducible tests.
-- [ ] README and documentation index updates.
-- [ ] Pull request and review.
+- [x] README and documentation index updates.
+- [x] Draft pull request opened (#102); review and merge remain pending.
 
 ## Maturity snapshot
 
