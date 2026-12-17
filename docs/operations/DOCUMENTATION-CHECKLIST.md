@@ -487,7 +487,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Added tests for matching files, unrelated lookalikes, directory/symlink exclusions, stable ordering, missing parent and no mutation.
 - [x] Recovery matrix explicitly prohibits automatic cleanup without a reviewed lock/lease protocol.
 - [x] Read-only PR validation target added for Sprint 030 in child and base workflows.
-- [x] Exact final PR #75 head `7f42e9f9a533579d48e7c2dacc40a75dccab9fcb` passed hosted aggregate validation run #49950207090; Node.js 22, clean lockfile install and `npm run validate:all` succeeded.
+- [x] PR #75 head `58d1dc3e4efe3770ebf2aa9186a499fd088b8ba3` passed hosted aggregate validation run #49950331661; Node.js 22, clean lockfile install and `npm run validate:all` succeeded.
 - [ ] Human review; no merge, tag, release or deployment.
 
 **Acceptance:** inventory is strictly read-only. No automatic deletion, age-based liveness inference, cross-process locking, fsync, power-loss or SF-001 durability claim.
