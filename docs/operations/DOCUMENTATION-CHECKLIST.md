@@ -425,3 +425,19 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Obtain independent domain review for each concept before approval or activation.
 
 **Acceptance:** partner and concept records are schema-valid and semantically conservative. No partner is represented as committed, no concept is represented as funded or active, and regulated research remains blocked pending applicable independent review and authorization.
+
+
+## Sprint 041 — Unified ATLAS + Console integration qualification
+
+- [x] Sprint 041 integration plan and execution log created — `docs/operations/SPRINT-041-PLAN.md`, `docs/operations/SPRINT-041-EXECUTION-LOG.md`.
+- [x] Combined integration boundary documented — `docs/architecture/ATLAS-CONSOLE-INTEGRATION-001.md`.
+- [x] Shared ancestor and Sprint 040 source heads recorded.
+- [x] Initial shared-path overlap register recorded.
+- [ ] Reconcile server routes, gateway allowlists, browser API clients, contracts and UI behavior in one candidate.
+- [ ] Preserve opt-in local persistence and imported read-only repository snapshot boundaries.
+- [ ] Run focused combined ATLAS/Console tests on the integration candidate.
+- [ ] Run complete repository suite on Node.js 20 and 22 against the exact final candidate SHA.
+- [ ] Record manual iPad/Safari touch, keyboard and VoiceOver acceptance.
+- [ ] Obtain owner review before any merge, release or deployment.
+
+**Acceptance:** both Sprint 040 feature sets coexist in one exact, fully tested candidate; branch-specific checks are not substituted for combined-tree evidence. No production readiness, SF-001 durability, live GitHub connection or external execution is inferred.
