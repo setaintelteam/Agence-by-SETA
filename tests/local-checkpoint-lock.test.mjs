@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import {
   acquireLocalCheckpointLock,
@@ -71,6 +71,32 @@ test("missing or malformed owner metadata remains held and unreclaimable", async
   const release = await releaseLocalCheckpointLock(malformed, "any-token");
   assert.equal(release.released, false);
   assert.equal(release.code, "CHECKPOINT_LOCK_OWNER_MISMATCH");
+}));
+
+test("separate child processes contend for one exclusive lock", async () => withTempRoot(async (root) => {
+  const lock = path.join(root, "contended.lock");
+  const holder = spawn(process.execPath, [childFixture, lock, "--hold"], { stdio: ["pipe", "pipe", "pipe"] });
+  let output = "";
+  holder.stdout.setEncoding("utf8");
+  holder.stdout.on("data", (chunk) => { output += chunk; });
+  try {
+    await new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => reject(new Error("child did not acquire lock in time")), 5000);
+      holder.stdout.on("data", () => {
+        if (output.includes("ACQUIRED")) { clearTimeout(timeout); resolve(); }
+      });
+      holder.once("error", reject);
+      holder.once("exit", (code) => { if (!output.includes("ACQUIRED")) reject(new Error(`holder exited ${code}: ${output}`)); });
+    });
+    const contender = spawnSync(process.execPath, [childFixture, lock], { encoding: "utf8" });
+    assert.equal(contender.status, 2);
+    assert.equal(contender.stdout.trim(), "HELD:VALID");
+  } finally {
+    if (holder.exitCode === null) {
+      holder.stdin.write("release");
+      await new Promise((resolve) => holder.once("exit", resolve));
+    }
+  }
 }));
 
 test("child-process exit leaves a held lock and later acquisition fails closed", async () => withTempRoot(async (root) => {
