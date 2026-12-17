@@ -48,10 +48,12 @@ Verified kickoff changes: 8 files changed, 628 additions, 0 deletions at PR crea
 - [x] `scripts/validate-ralm-foundation.mjs` added with schema and BigInt accounting checks.
 - [x] `npm run validate:ralm-foundation` added to `package.json` and `npm run validate:all`.
 - [x] Parameter-space, runtime and evaluation documents added and indexed.
-- [ ] Execute validator in supported Node.js 20+ environment and capture output.
+- [ ] Execute `npm run validate:ralm-foundation` in supported Node.js 20+ environment and capture output.
 - [ ] Execute full repository validation and inspect CI result for current PR head.
 
 ## Maturity snapshot
+
+| SRA CPU scalar reference kernel | L3 source | `src/ralm/sra-reference.mjs`; tests added but not yet executed |
 
 | Artifact | Current maturity | Evidence |
 |---|---|---|
