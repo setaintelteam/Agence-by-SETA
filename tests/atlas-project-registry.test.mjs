@@ -86,8 +86,10 @@ test("returns stable not-found errors", () => {
   assert.throws(() => store.get("atlas-demo-01"),code("PROJECT_NOT_FOUND"));
   assert.throws(() => store.transition("atlas-demo-01","active",{expectedRevision:1}),code("PROJECT_NOT_FOUND"));
 });
-test("rejects unbounded list limits", () => {
+test("rejects unbounded limits and malformed list filters", () => {
   const store = registry();
   assert.throws(() => store.list({limit:0}),code("INVALID_LIMIT"));
   assert.throws(() => store.list({limit:501}),code("INVALID_LIMIT"));
+  assert.throws(() => store.list({tag:42}),code("INVALID_FILTER"));
+  assert.throws(() => store.list({workspace:42}),code("INVALID_FILTER"));
 });
