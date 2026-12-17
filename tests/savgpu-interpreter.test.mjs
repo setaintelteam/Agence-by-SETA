@@ -51,7 +51,7 @@ test("rejects division by zero and integer overflow", () => {
     { op: "CONST", dst: 2, value: "7" },
     { op: "MUL", dst: 0, a: 1, b: 2 },
     { op: "HALT" }
-  ], { maxIntegerBits: 6 }), /bit width/);
+  ], { maxIntegerBits: 5 }), /bit width/);
 });
 
 test("rejects malformed constants, registers and unsupported opcodes", () => {
