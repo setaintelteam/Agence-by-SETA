@@ -95,6 +95,8 @@ export class InMemoryProjectRegistry {
       throw new ProjectRegistryError("INVALID_LIMIT", "limit must be an integer from 1 to 500.");
     }
     if (status !== undefined && !STATUSES.has(status)) throw new ProjectRegistryError("INVALID_STATUS", "Project status filter is not supported.");
+    if (workspace !== undefined && (typeof workspace !== "string" || workspace.length > 80)) throw new ProjectRegistryError("INVALID_FILTER", "workspace filter must be a string of at most 80 characters.");
+    if (tag !== undefined && (typeof tag !== "string" || tag.length > 40)) throw new ProjectRegistryError("INVALID_FILTER", "tag filter must be a string of at most 40 characters.");
     const rows = [...this.#projects.values()].filter(project =>
       (status === undefined || project.status === status) &&
       (workspace === undefined || project.workspace === workspace) &&
