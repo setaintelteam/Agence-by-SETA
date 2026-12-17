@@ -27,7 +27,7 @@ export function analyzeSpectrum(samples, { sampleRateHz, maxSamples = 1024 } = {
       bin: k,
       frequency_hz: (k * sampleRateHz) / n,
       magnitude,
-      phase_radians: Math.atan2(-imaginary, real)
+      phase_radians: Math.atan2(imaginary, real)
     }));
   }
   const dominant = bins.reduce((best, bin) => bin.magnitude > best.magnitude ? bin : best, bins[0]);
