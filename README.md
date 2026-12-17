@@ -29,6 +29,8 @@ Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” T
 - [Agence platform expansion sprint 002](docs/operations/SPRINT-WEB-002-PLAN.md)
 - [Sprint 036 integrated task audit trail plan](docs/operations/SPRINT-036-PLAN.md)
 - [Sprint 036 execution log](docs/operations/SPRINT-036-EXECUTION-LOG.md)
+- [Sprint 037 operator workbench plan](docs/operations/SPRINT-037-PLAN.md)
+- [Sprint 037 execution log](docs/operations/SPRINT-037-EXECUTION-LOG.md)
 - [Agence web platform architecture 002](docs/architecture/AGENCE-WEB-PLATFORM-002.md)
 - [Agence web local integration runbook](docs/operations/WEB-PLATFORM-INTEGRATION-RUNBOOK.md)
 - [Agence web application](web/README.md)
