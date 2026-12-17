@@ -1,4 +1,5 @@
 import test from "node:test";
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import * as nodeFs from "node:fs";
@@ -92,7 +93,6 @@ test("rejects oversized backup text before parsing or touching the destination",
 });
 
 test("rejects a structurally invalid snapshot even when its checksum is internally consistent",t=>{
- const {createHash}=await import("node:crypto");
  const path=fixture(t),store=new FileAtlasProjectStore({filePath:path});
  const invalid=snapshot();invalid.projects[0].unknown_field="not allowed";
  const checksum=createHash("sha256").update(JSON.stringify(invalid),"utf8").digest("hex");
