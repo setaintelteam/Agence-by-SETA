@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { hostname } from "node:os";
-import { mkdir, readFile, unlink, rmdir, stat, writeFile } from "node:fs/promises";
+import { mkdir, readFile, unlink, rmdir, stat, lstat, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const OWNER_KEYS = ["schema_version", "owner_token", "process_id", "hostname", "acquired_at", "purpose"];
@@ -27,7 +27,10 @@ function validOwner(owner) {
 
 async function readOwner(lockDirectory) {
   try {
-    const owner = JSON.parse(await readFile(path.join(lockDirectory, "owner.json"), "utf8"));
+    const ownerPath = path.join(lockDirectory, "owner.json");
+    const ownerInfo = await lstat(ownerPath);
+    if (!ownerInfo.isFile()) return { ownerStatus: "INVALID", owner: null };
+    const owner = JSON.parse(await readFile(ownerPath, "utf8"));
     return validOwner(owner)
       ? { ownerStatus: "VALID", owner: { ...owner } }
       : { ownerStatus: "INVALID", owner: null };
@@ -91,7 +94,7 @@ export async function acquireLocalCheckpointLock(lockDirectory) {
 /** Read-only inspection. Missing or malformed metadata never makes a lock reclaimable. */
 export async function inspectLocalCheckpointLock(lockDirectory) {
   try {
-    const info = await stat(lockDirectory);
+    const info = await lstat(lockDirectory);
     if (!info.isDirectory()) return { status: "NOT_A_LOCK_DIRECTORY", ownerStatus: "INVALID", owner: null };
     const existing = await readOwner(lockDirectory);
     return { status: "HELD", ...existing };
