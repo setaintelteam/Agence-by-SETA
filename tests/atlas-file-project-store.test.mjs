@@ -17,3 +17,53 @@ test("rejects history that references a missing project or mismatched revision",
 test("enforces configured byte bounds before writing",t=>{ const store=new FileAtlasProjectStore({filePath:fixture(t),maxBytes:1024}); assert.throws(()=>store.save({...snapshot(),history:Array.from({length:10},(_,i)=>({...snapshot().history[0],event_id:"event-"+i}))}),e=>e.code==="STORE_TOO_LARGE"); });
 
 test("rename failure preserves the previous snapshot and cleans the temporary file",t=>{ const path=fixture(t); const initial=new FileAtlasProjectStore({filePath:path}); initial.save(snapshot()); const failingFs={...nodeFs,renameSync(){throw new Error("injected rename failure");}}; const failing=new FileAtlasProjectStore({filePath:path,fs:failingFs}); const changed=snapshot(); changed.projects[0].name="Changed"; assert.throws(()=>failing.save(changed),e=>e.code==="STORE_WRITE_FAILED"); assert.equal(initial.load().projects[0].name,"ATLAS Demo"); assert.deepEqual(readdirSync(dirname(path)),[ "projects.json" ]); });
+
+
+test("creates a checksummed backup and restores it into a separate store",t=>{
+ const sourcePath=fixture(t),targetPath=fixture(t);
+ const source=new FileAtlasProjectStore({filePath:sourcePath});source.save(snapshot());
+ const backup=source.createBackup();
+ const envelope=JSON.parse(backup);
+ assert.equal(envelope.format,"seta-atlas-project-backup");
+ assert.match(envelope.checksum,/^[a-f0-9]{64}$/);
+ const target=new FileAtlasProjectStore({filePath:targetPath});
+ const result=target.restoreBackup(backup);
+ assert.deepEqual(result,{restored:true,projects:1,history_events:1,checksum:envelope.checksum});
+ assert.deepEqual(target.load(),snapshot());
+});
+
+test("rejects altered backup contents and unsupported backup envelopes",t=>{
+ const path=fixture(t),store=new FileAtlasProjectStore({filePath:path});
+ const sourcePath=fixture(t),source=new FileAtlasProjectStore({filePath:sourcePath});source.save(snapshot());
+ const altered=JSON.parse(source.createBackup());altered.snapshot.projects[0].name="tampered";
+ assert.throws(()=>store.restoreBackup(JSON.stringify(altered)),e=>e.code==="BACKUP_CHECKSUM_MISMATCH");
+ assert.throws(()=>store.restoreBackup(JSON.stringify({format:"wrong",version:1,checksum:"0".repeat(64),snapshot:snapshot()})),e=>e.code==="INVALID_BACKUP");
+ assert.deepEqual(store.load(),{format:"seta-atlas-project-store",version:1,projects:[],history:[]});
+});
+
+test("failed restore commit preserves the existing destination snapshot",t=>{
+ const targetPath=fixture(t),sourcePath=fixture(t);
+ const target=new FileAtlasProjectStore({filePath:targetPath});target.save(snapshot());
+ const source=new FileAtlasProjectStore({filePath:sourcePath});const changed=snapshot();changed.projects[0].name="Backup version";source.save(changed);
+ const failingFs={...nodeFs,renameSync(){throw new Error("injected restore rename failure");}};
+ const failing=new FileAtlasProjectStore({filePath:targetPath,fs:failingFs});
+ assert.throws(()=>failing.restoreBackup(source.createBackup()),e=>e.code==="STORE_WRITE_FAILED");
+ assert.equal(target.load().projects[0].name,"ATLAS Demo");
+ assert.deepEqual(readdirSync(dirname(targetPath)),["projects.json"]);
+});
+
+test("write interruption points preserve the last committed file",t=>{
+ const failureModes=["open","write","close"];
+ for(const mode of failureModes){
+  const path=fixture(t),stable=new FileAtlasProjectStore({filePath:path});stable.save(snapshot());
+  const failingFs={...nodeFs};
+  if(mode==="open") failingFs.openSync=()=>{throw new Error("injected open failure");};
+  if(mode==="write") failingFs.writeFileSync=(fd,data,encoding)=>{nodeFs.writeFileSync(fd,String(data).slice(0,12),encoding);throw new Error("injected partial write");};
+  if(mode==="close") failingFs.closeSync=fd=>{nodeFs.closeSync(fd);throw new Error("injected close failure");};
+  const failing=new FileAtlasProjectStore({filePath:path,fs:failingFs});
+  const changed=snapshot();changed.projects[0].name="Uncommitted";
+  assert.throws(()=>failing.save(changed),e=>e.code==="STORE_WRITE_FAILED",mode);
+  assert.equal(stable.load().projects[0].name,"ATLAS Demo",mode);
+  assert.deepEqual(readdirSync(dirname(path)),["projects.json"],mode);
+ }
+});
