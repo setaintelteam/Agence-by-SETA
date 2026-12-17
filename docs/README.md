@@ -46,6 +46,15 @@ This directory contains the operating documentation for Agence by SETA.
 - [Engineering plan](operations/SPRINT-040-PLAN.md)
 - [Execution log](operations/SPRINT-040-EXECUTION-LOG.md)
 
+## Sprint 041 — ATLAS complete index and safe preview
+- [Engineering plan](operations/SPRINT-041-PLAN.md)
+- [Execution log](operations/SPRINT-041-EXECUTION-LOG.md)
+
+## Sprint 042 — ATLAS snapshot intelligence and refresh safety
+- [Engineering plan](operations/SPRINT-042-PLAN.md)
+- [Execution log](operations/SPRINT-042-EXECUTION-LOG.md)
+- [Architecture contract](architecture/ATLAS-SNAPSHOT-INTELLIGENCE-AND-REFRESH-001.md)
+
 ## SETA institutional growth and funding
 - [Institutional Growth & Research Master Plan 001](strategy/SETA-INSTITUTIONAL-GROWTH-MASTER-PLAN-001.md)
 - [Agence Multi-Agent Operating Model 001](operations/AGENCE-MULTI-AGENT-OPERATING-MODEL-001.md)

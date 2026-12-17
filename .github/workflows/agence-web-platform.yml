@@ -2,13 +2,14 @@ name: Agence web platform checks
 
 on:
   push:
-    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination", "sprint-038/console-safe-projections-refresh", "sprint-039/atlas-project-catalogue-workspace", "sprint-040/atlas-repository-explorer", "sprint-041/atlas-complete-index-preview"]
+    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination", "sprint-038/console-safe-projections-refresh", "sprint-039/atlas-project-catalogue-workspace", "sprint-040/atlas-repository-explorer", "sprint-041/atlas-complete-index-preview", "sprint-042/atlas-secure-snapshot-intelligence"]
     paths:
       - "web/**"
       - "src/web/**"
       - "src/console/**"
       - "src/atlas/**"
       - "tests/console/**"
+      - "tests/atlas-*.test.mjs"
       - "tests/web-platform.test.mjs"
       - "tests/web-dev-server.test.mjs"
       - "tests/operator-workbench.test.mjs"
@@ -21,12 +22,14 @@ on:
       - "docs/architecture/ATLAS-REPOSITORY-SNAPSHOT-001.md"
       - "docs/architecture/ATLAS-REPOSITORY-INDEX-AND-PREVIEW-001.md"
       - "docs/operations/SPRINT-041-*.md"
+      - "docs/operations/SPRINT-042-*.md"
+      - "docs/architecture/ATLAS-SNAPSHOT-INTELLIGENCE-AND-REFRESH-001.md"
       - "console/README.md"
       - "docs/README.md"
       - "package.json"
       - ".github/workflows/agence-web-platform.yml"
   pull_request:
-    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination", "sprint-038/console-safe-projections-refresh", "sprint-039/atlas-project-catalogue-workspace", "sprint-040/atlas-repository-explorer"]
+    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination", "sprint-038/console-safe-projections-refresh", "sprint-039/atlas-project-catalogue-workspace", "sprint-040/atlas-repository-explorer", "sprint-041/atlas-complete-index-preview"]
     paths:
       - "web/**"
       - "src/web/**"
