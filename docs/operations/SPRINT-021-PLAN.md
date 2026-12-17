@@ -105,14 +105,14 @@ The phrase “one trillion parameters” must not be used without an explicit qu
 ## Definition of done
 
 - [ ] Existing SETA arithmetic, model, memory and vGPU work inventoried.
-- [ ] RSU contract and schema specified.
-- [ ] SRA math, units and test vectors specified.
-- [ ] SAvGPU CPU virtual-machine contract specified.
-- [ ] Parameter address-space terminology and accounting specified.
+- [x] RSU contract and initial JSON Schema/fixture/validator added; runtime validation pending.
+- [x] SRA math, units and test vectors specified; numerical implementation pending.
+- [x] SAvGPU CPU virtual-machine contract specified; interpreter not implemented.
+- [x] Parameter address-space terminology, schema and accounting fixture specified; address derivation implementation pending.
 - [ ] Token-independent core and language adapter boundaries specified.
-- [ ] Chat, simulation, digital-reality and swarm interfaces specified.
+- [x] Chat, simulation, digital-reality and swarm runtime contracts drafted; integration not implemented.
 - [ ] Safety, privacy, provenance and authorization boundaries documented.
-- [ ] Evaluation and ablation plan specified.
+- [x] Evaluation and ablation plan specified; no results claimed.
 - [ ] CPU-only prototype implemented and reproducibly tested, or blocker documented.
 - [ ] Docs index and README updated.
 - [ ] Execution log includes commit and validation evidence.
