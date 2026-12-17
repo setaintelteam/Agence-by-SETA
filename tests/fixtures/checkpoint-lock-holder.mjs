@@ -1,3 +1,4 @@
+import { writeSync } from "node:fs";
 import { acquireLocalCheckpointLock } from "../src/books/local-checkpoint-lock.mjs";
 
 const lockDirectory = process.argv[2];
@@ -7,6 +8,6 @@ if (!result.acquired) {
   process.stdout.write(`HELD:${result.ownerStatus}\n`);
   process.exit(2);
 }
-process.stdout.write("ACQUIRED\n");
+writeSync(1, "ACQUIRED\n");
 // Deliberately exit without release to model an interrupted owner.
 process.exit(0);
