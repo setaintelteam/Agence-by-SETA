@@ -32,7 +32,7 @@ No local Node.js execution is claimed. Hosted Agence web platform checks passed 
 - Pull-request workflow [#49961424655](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49961424655): Node.js 20 and 22 passed.
 - On each Node.js version: focused web tests **35 passed, 0 failed**; ATLAS schema/service validation passed and its test stage reported **30 passed, 0 failed**; complete repository suite **240 passed, 0 failed**.
 
-This execution-log update is documentation-only and requires final exact-head CI revalidation. Any source/test changes after a passing run require revalidation on the new head.
+The CI workflow's Sprint 041 documentation path filters were corrected in commit `46d65880417a8e908d8187da38c3854496f5ea5c`. This final execution-log update is documentation-only; exact-head revalidation is required on the resulting branch head. Any source/test changes after a passing run require revalidation on the new head.
 
 ## Boundaries
 
