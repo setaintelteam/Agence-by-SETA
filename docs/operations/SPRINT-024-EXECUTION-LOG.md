@@ -2,7 +2,7 @@
 
 **Branch:** `sprint/024-touch-fluidic-workspace`  
 **Base:** `sprint/023-fluidic-panel-engine`  
-**Status:** Implementation committed; final CI and physical-device verification pending.
+**Status:** Implementation committed; GitHub Actions validation passed on the implementation head. Physical-device verification remains pending.
 
 ## Baseline safeguards
 
@@ -23,7 +23,8 @@
 
 ## Verification status
 
-- Source and workflow changes are committed on this branch.
+- Source, workflow, tests and documentation are committed on this branch.
+- Node.js 20 web prototype, panel-engine and workspace validation commands all completed successfully in the workflow.
 - GitHub Actions must finish against the latest commit before CI is called green.
 - Automated tests assert expected source hooks and safety boundaries; they do not simulate a real browser's pointer stream.
 - iPad Safari, Android, desktop browser, screen-reader and performance testing have not been performed in this sprint.
