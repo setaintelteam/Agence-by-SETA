@@ -87,7 +87,8 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
           service: "console.seta",
           status: "ok",
           environment: "local-development",
-          storage: "ephemeral-memory",
+          storage: atlasProjects.storage,
+          atlas_durable: false,
           production_ready: false,
           external_dispatch: false
         });
@@ -125,10 +126,33 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
             ...(url.searchParams.has("tag") ? { tag: url.searchParams.get("tag") } : {}),
             ...(rawLimit !== null ? { limit: Number(rawLimit) } : {})
           });
-          sendJson(response, 200, { ...result, source: "atlas-project-registry" });
+          sendJson(response, 200, { ...result, source: "atlas-project-registry", storage: atlasProjects.storage, durable: false });
         } catch (error) {
           if (!(error instanceof AtlasProjectError)) throw error;
           sendJson(response, 400, failure(error.code, error.message));
+        }
+        return;
+      }
+
+      if (method === "GET" && url.pathname.startsWith("/v1/atlas/projects/") && url.pathname.endsWith("/history")) {
+        let projectId;
+        try { projectId = decodeURIComponent(url.pathname.slice("/v1/atlas/projects/".length, -"/history".length)); }
+        catch { sendJson(response, 400, failure("INVALID_PROJECT_ID", "Project identifier encoding is invalid.")); return; }
+        const allowed = new Set(["limit","before_revision"]);
+        const keys = [...url.searchParams.keys()];
+        if (keys.some(key => !allowed.has(key) || keys.filter(candidate=>candidate===key).length>1)) {
+          sendJson(response, 400, failure("INVALID_HISTORY_QUERY", "Only unique limit and before_revision parameters are supported.")); return;
+        }
+        const rawLimit=url.searchParams.get("limit"), rawBefore=url.searchParams.get("before_revision");
+        if ((rawLimit!==null && !/^(?:[1-9]\\d{0,2})$/.test(rawLimit)) || (rawBefore!==null && !/^[1-9]\\d{0,14}$/.test(rawBefore))) {
+          sendJson(response, 400, failure("INVALID_HISTORY_QUERY", "History limit must be 1–100 and before_revision a positive integer.")); return;
+        }
+        try {
+          const history=atlasProjects.history(projectId,{...(rawLimit!==null?{limit:Number(rawLimit)}:{}),...(rawBefore!==null?{beforeRevision:Number(rawBefore)}:{})});
+          sendJson(response,200,{project_id:projectId,...history});
+        } catch(error) {
+          if (!(error instanceof AtlasProjectError)) throw error;
+          sendJson(response,error.code==="PROJECT_NOT_FOUND"?404:400,failure(error.code,error.message));
         }
         return;
       }
@@ -142,7 +166,7 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
         }
         try {
           const project = atlasProjects.get(projectId);
-          sendJson(response, 200, { project, source: "atlas-project-registry", storage: "ephemeral-memory", durable: false });
+          sendJson(response, 200, { project, source: "atlas-project-registry", storage: atlasProjects.storage, durable: false });
         } catch (error) {
           if (!(error instanceof AtlasProjectError)) throw error;
           sendJson(response, error.code === "PROJECT_NOT_FOUND" ? 404 : 400, failure(error.code, error.message));
