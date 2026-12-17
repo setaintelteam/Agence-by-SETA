@@ -23,11 +23,16 @@
 - Added registry persistence/restart/conflict tests, history API tests and gateway route tests.
 - Added architecture and sprint documentation; CI and package validation updated.
 
-## Validation
+## Validation — exact candidate before this log-only commit
 
-- First hosted Node.js 20/22 runs exercised the new tests and exposed two query-validation issues: the gateway/history path test and the history limit/cursor validation. The first failure was caused by the history-limit parser rejecting numeric values; after correcting that parser, the next run identified that an invalid limit was not rejected before project lookup.
-- The history endpoint now validates the 1–100 limit and positive revision cursor before looking up the project. A fresh exact-head hosted run is still required to confirm the correction.
-- No local Node.js execution is claimed.
+Candidate source/test head: `c1d500d5b80bf2752c90583a10525d72d2f3dc81`.
+
+- Push workflow [#49960725722](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49960725722): Node.js 20 and 22 both passed focused web tests (35/35), ATLAS validation (26/26) and full repository suite (236/236).
+- Pull-request workflow [#49960731882](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49960731882): both Node.js 20 and 22 matrix jobs passed focused web tests, ATLAS validation and the full 236-test repository suite.
+- Task Envelope Tests [#49960731804](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49960731804): passed.
+- Registry and Authorization Tests [#49960731795](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49960731795): passed.
+
+This execution-log update is documentation-only. Its resulting exact head still requires a final workflow run. No local Node.js execution is claimed.
 
 ## Known limitations
 
