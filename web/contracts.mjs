@@ -59,3 +59,27 @@ export function assertAuditEventList(value) {
   }
   return value;
 }
+
+
+/** @typedef {{project_id:string,name:string,description:string,maturity:string,status:string,repository:{name:string,path:string,ref:string},capabilities:{repository_api:boolean,clone:boolean,build:boolean,deploy:boolean,external_execution:boolean}}} AtlasProject */
+export function assertAtlasProjectCatalogue(value) {
+  if (!isRecord(value) || value.schema_version !== "1.0.0" ||
+      value.source !== "checked-in-synthetic-catalogue" || value.live_repository_connection !== false ||
+      !Array.isArray(value.items) || !Number.isInteger(value.count) || value.count !== value.items.length) {
+    throw new ContractError("ATLAS project catalogue does not match the expected versioned read-only contract.");
+  }
+  const ids = new Set();
+  for (const project of value.items) {
+    if (!isRecord(project) || typeof project.project_id !== "string" || !project.project_id ||
+        ids.has(project.project_id) || typeof project.name !== "string" ||
+        typeof project.description !== "string" || typeof project.maturity !== "string" ||
+        typeof project.status !== "string" || !isRecord(project.repository) ||
+        typeof project.repository.name !== "string" || typeof project.repository.path !== "string" ||
+        typeof project.repository.ref !== "string" || !isRecord(project.capabilities) ||
+        ["repository_api","clone","build","deploy","external_execution"].some(key => project.capabilities[key] !== false)) {
+      throw new ContractError("ATLAS project entry does not match the safe catalogue contract.");
+    }
+    ids.add(project.project_id);
+  }
+  return value;
+}
