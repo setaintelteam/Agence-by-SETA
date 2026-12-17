@@ -27,7 +27,7 @@ on:
       - "package.json"
       - ".github/workflows/agence-web-platform.yml"
   pull_request:
-    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination", "sprint-038/atlas-project-service-integration", "sprint-039/atlas-local-persistence-history"]
+    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination", "sprint-038/atlas-project-service-integration", "sprint-039/atlas-local-persistence-history", "sprint-040/atlas-opt-in-persistence-revisions", "sprint-041/atlas-snapshot-integrity-recovery"]
     paths:
       - "web/**"
       - "src/web/**"
