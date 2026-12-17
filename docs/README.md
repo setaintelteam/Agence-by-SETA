@@ -3,6 +3,11 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [Sprint 021 — Fluidic Intelligence 300X XXXXXL plan](operations/SPRINT-021-PLAN.md)
+- [Sprint 021 execution log](operations/SPRINT-021-EXECUTION-LOG.md)
+- [Fluidic Intelligence 300X architecture](architecture/AGENCE-FLUIDIC-INTELLIGENCE-300X-ARCHITECTURE-001.md)
+- [Fluidic GUI interaction contract](architecture/AGENCE-FLUIDIC-GUI-INTERACTION-CONTRACT-001.md)
+- [Fluidic Graphics Engine architecture](architecture/AGENCE-FLUIDIC-GRAPHICS-ENGINE-001.md)
 - [Sprint 020 XXXXXL shared cross-platform client foundation plan](operations/SPRINT-020-PLAN.md)
 - [Sprint 020 execution log](operations/SPRINT-020-EXECUTION-LOG.md)
 - [Sprint 019 XXXXXL cross-platform client and store distribution plan](operations/SPRINT-019-PLAN.md)
