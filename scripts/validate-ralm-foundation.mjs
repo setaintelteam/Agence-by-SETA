@@ -25,7 +25,7 @@ function expect(name, actual, expected, errors = []) {
 }
 
 expect("synthetic RSU observation fixture", validateRsu(rsuFixture), true, validateRsu.errors);
-expect("reject RSU missing provenance", validateRsu(({ provenance, ...rest }) => rest)(rsuFixture), false, validateRsu.errors);
+expect("reject RSU missing provenance", validateRsu((({ provenance, ...rest }) => rest)(rsuFixture)), false, validateRsu.errors);
 expect("reject RSU confidence outside [0,1]", validateRsu({ ...rsuFixture, confidence: { value: 1.2, calibration: "uncalibrated" } }), false, validateRsu.errors);
 expect("reject relation without object reference", validateRsu({ ...rsuFixture, kind: "relation", payload: { subject_id: "planet:p001", predicate: "has_property" } }), false, validateRsu.errors);
 expect("reject unsupported processing permission", validateRsu({ ...rsuFixture, permissions: { ...rsuFixture.permissions, processing: ["execute-code"] } }), false, validateRsu.errors);
