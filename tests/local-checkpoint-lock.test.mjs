@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, rm, writeFile, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
@@ -119,6 +119,18 @@ test("does not recursively delete unexpected files during release", async () => 
   await assert.rejects(releaseLocalCheckpointLock(lock, first.ownerToken), (error) =>
     error.code === "CHECKPOINT_LOCK_DIRECTORY_NOT_EMPTY");
   assert.equal(await readFile(path.join(lock, "unexpected.txt"), "utf8"), "preserve");
+}));
+
+test("does not follow a symlink used as a lock directory", async () => withTempRoot(async (root) => {
+  const realLock = path.join(root, "real.lock");
+  const aliasLock = path.join(root, "alias.lock");
+  const first = await acquireLocalCheckpointLock(realLock);
+  await symlink(realLock, aliasLock, "dir");
+  const inspection = await inspectLocalCheckpointLock(aliasLock);
+  assert.equal(inspection.status, "NOT_A_LOCK_DIRECTORY");
+  const release = await releaseLocalCheckpointLock(aliasLock, first.ownerToken);
+  assert.equal(release.released, false);
+  assert.equal((await inspectLocalCheckpointLock(realLock)).ownerStatus, "VALID");
 }));
 
 test("requires an existing parent directory", async () => withTempRoot(async (root) => {
