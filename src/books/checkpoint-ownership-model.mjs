@@ -7,12 +7,16 @@ function fail(message, code) {
 }
 
 function validateOwner(owner) {
+  const expectedKeys = ["schema_version", "owner_token", "process_id", "hostname", "acquired_at", "purpose"];
   if (!owner || typeof owner !== "object" || Array.isArray(owner)
+    || Object.keys(owner).sort().join("|") !== expectedKeys.sort().join("|")
     || owner.schema_version !== "1.0.0"
     || typeof owner.owner_token !== "string" || !OWNER_TOKEN.test(owner.owner_token)
     || !Number.isSafeInteger(owner.process_id) || owner.process_id < 1
     || typeof owner.hostname !== "string" || owner.hostname.length < 1 || owner.hostname.length > 255
-    || typeof owner.acquired_at !== "string" || Number.isNaN(Date.parse(owner.acquired_at))
+    || typeof owner.acquired_at !== "string"
+    || !/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$/.test(owner.acquired_at)
+    || Number.isNaN(Date.parse(owner.acquired_at))
     || owner.purpose !== "checkpoint-write") {
     fail("Malformed checkpoint owner record", "INVALID_CHECKPOINT_OWNER");
   }
