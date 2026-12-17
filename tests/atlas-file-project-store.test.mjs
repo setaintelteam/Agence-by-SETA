@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import * as nodeFs from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { AtlasFileStoreError, FileAtlasProjectStore } from "../src/atlas/file-project-store.mjs";
 
 const project = { id:"atlas-demo-01", name:"ATLAS Demo", description:"Synthetic persisted project.", owner:"test-owner", workspace:"engineering", tags:["atlas"], status:"planned", created_at:"2026-12-16T00:00:00.000Z", updated_at:"2026-12-16T00:00:00.000Z", revision:1 };
@@ -16,4 +16,4 @@ test("rejects malformed JSON and unknown or duplicate project records",t=>{ cons
 test("rejects history that references a missing project or mismatched revision",t=>{ const store=new FileAtlasProjectStore({filePath:fixture(t)}); const value=snapshot(); value.history[0].revision=2; assert.throws(()=>store.save(value),e=>e.code==="INVALID_SNAPSHOT"); });
 test("enforces configured byte bounds before writing",t=>{ const store=new FileAtlasProjectStore({filePath:fixture(t),maxBytes:1024}); assert.throws(()=>store.save({...snapshot(),history:Array.from({length:10},(_,i)=>({...snapshot().history[0],event_id:"event-"+i}))}),e=>e.code==="STORE_TOO_LARGE"); });
 
-test("rename failure preserves the previous snapshot and cleans the temporary file",t=>{ const path=fixture(t); const initial=new FileAtlasProjectStore({filePath:path}); initial.save(snapshot()); const failingFs={...nodeFs,renameSync(){throw new Error("injected rename failure");}}; const failing=new FileAtlasProjectStore({filePath:path,fs:failingFs}); const changed=snapshot(); changed.projects[0].name="Changed"; assert.throws(()=>failing.save(changed),e=>e.code==="STORE_WRITE_FAILED"); assert.equal(initial.load().projects[0].name,"ATLAS Demo"); assert.deepEqual(readdirSync(join(path,"..")),[ "projects.json" ]); });
+test("rename failure preserves the previous snapshot and cleans the temporary file",t=>{ const path=fixture(t); const initial=new FileAtlasProjectStore({filePath:path}); initial.save(snapshot()); const failingFs={...nodeFs,renameSync(){throw new Error("injected rename failure");}}; const failing=new FileAtlasProjectStore({filePath:path,fs:failingFs}); const changed=snapshot(); changed.projects[0].name="Changed"; assert.throws(()=>failing.save(changed),e=>e.code==="STORE_WRITE_FAILED"); assert.equal(initial.load().projects[0].name,"ATLAS Demo"); assert.deepEqual(readdirSync(dirname(path)),[ "projects.json" ]); });
