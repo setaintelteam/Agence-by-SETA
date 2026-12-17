@@ -1,0 +1,20 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:seta:schemas:artifact-provenance:1.0.0",
+  "title":"Agence Artifact Provenance Record 1.0.0",
+  "description":"Evidence record for a build artifact. A record is a claim until independently verified.",
+  "type":"object","additionalProperties":false,
+  "required":["record_version","product","platform","release_version","source_commit","artifact_filename","artifact_sha256","builder","build","verification","publication_authorized"],
+  "properties":{
+    "record_version":{"const":"1.0.0"},"product":{"const":"Agence by SETA"},
+    "platform":{"enum":["ios","ipados","macos","android","windows","linux"]},
+    "release_version":{"type":"string","maxLength":64},
+    "source_commit":{"type":"string","pattern":"^[a-f0-9]{40}$"},
+    "artifact_filename":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+    "artifact_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "builder":{"type":"object","additionalProperties":false,"required":["name","version","identity_status"],"properties":{"name":{"type":"string","minLength":1,"maxLength":100},"version":{"type":"string","maxLength":64},"identity_status":{"enum":["unverified","verified_by_trusted_system"]}}},
+    "build":{"type":"object","additionalProperties":false,"required":["started_at","completed_at","workflow_run_id"],"properties":{"started_at":{"type":"string","format":"date-time"},"completed_at":{"type":"string","format":"date-time"},"workflow_run_id":{"type":"string","maxLength":128}}},
+    "verification":{"type":"object","additionalProperties":false,"required":["digest_checked","signature_checked","review_status"],"properties":{"digest_checked":{"type":"boolean"},"signature_checked":{"type":"boolean"},"review_status":{"enum":["pending","passed","failed"]}}},
+    "publication_authorized":{"const":false}
+  }
+}
