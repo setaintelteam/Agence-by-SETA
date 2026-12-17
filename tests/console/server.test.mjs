@@ -129,3 +129,21 @@ test("unknown routes return 404", async () => {
   assert.equal(response.status, 404);
   assert.equal(body.error.code, "ROUTE_NOT_FOUND");
 });
+
+
+test("read-only audit feed exposes bounded lifecycle events without claiming durable storage", async () => {
+  const response = await get("/v1/audit/events");
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(body.source, "task-lifecycle-records");
+  assert.equal(body.storage, "ephemeral-memory");
+  assert.equal(body.durable, false);
+  assert.equal(body.truncated, false);
+  assert.equal(body.count, body.items.length);
+  const event = body.items.find(item => item.task_id === fixture.task_id);
+  assert.ok(event);
+  assert.equal(event.event_id, `${fixture.task_id}:1`);
+  assert.equal(event.from, "RECEIVED");
+  assert.equal(event.to, "VALIDATED");
+  assert.equal(event.actor, "console.seta.local-development");
+});

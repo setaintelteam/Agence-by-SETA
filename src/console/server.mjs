@@ -103,6 +103,35 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
         return;
       }
 
+      if (method === "GET" && url.pathname === "/v1/audit/events") {
+        const allEvents = [];
+        for (const task of tasks.values()) {
+          for (const event of task.events) {
+            allEvents.push({
+              event_id: `${task.task_id}:${event.sequence}`,
+              task_id: task.task_id,
+              sequence: event.sequence,
+              from: event.from,
+              to: event.to,
+              at: event.at,
+              actor: event.actor,
+              reason: event.reason
+            });
+          }
+        }
+        const truncated = allEvents.length > 1000;
+        const items = truncated ? allEvents.slice(-1000) : allEvents;
+        sendJson(response, 200, {
+          items,
+          count: items.length,
+          truncated,
+          source: "task-lifecycle-records",
+          storage: "ephemeral-memory",
+          durable: false
+        });
+        return;
+      }
+
       if (method === "GET" && url.pathname === "/v1/tasks") {
         const items = Array.from(tasks.values());
         sendJson(response, 200, { items, count: items.length, storage: "ephemeral-memory" });

@@ -34,3 +34,25 @@ export function assertTaskList(value) {
   }
   return value;
 }
+
+
+/** @typedef {{event_id:string,task_id:string,sequence:number,from:string,to:string,at:string,actor:string,reason:string}} AuditEvent */
+/** @typedef {{items:AuditEvent[],count:number,truncated:boolean,source:string,storage:string,durable:boolean}} AuditEventList */
+export function assertAuditEventList(value) {
+  if (!isRecord(value) || !Array.isArray(value.items) ||
+      !Number.isInteger(value.count) || value.count < 0 || value.count !== value.items.length ||
+      typeof value.truncated !== "boolean" || value.source !== "task-lifecycle-records" ||
+      value.storage !== "ephemeral-memory" || value.durable !== false) {
+    throw new ContractError("Audit event response does not match the expected local-only contract.");
+  }
+  for (const event of value.items) {
+    if (!isRecord(event) || typeof event.event_id !== "string" ||
+        typeof event.task_id !== "string" || !Number.isInteger(event.sequence) || event.sequence < 1 ||
+        typeof event.from !== "string" || typeof event.to !== "string" ||
+        typeof event.at !== "string" || typeof event.actor !== "string" ||
+        typeof event.reason !== "string") {
+      throw new ContractError("Audit event item does not match the expected contract.");
+    }
+  }
+  return value;
+}
