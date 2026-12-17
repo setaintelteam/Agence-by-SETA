@@ -65,10 +65,23 @@
             <div><h2 id="fluidicWorkspaceTitle">Fluidic canvas</h2><p>Move panels by dragging their headers. Resize from the lower corner, or use the keyboard and panel controls.</p></div>
             <span class="workspace-revision" id="workspaceRevision">Local demo layout</span>
           </div>
-          <div class="workspace-legend"><span><i></i> Floating panel</span><span>Touch · Pointer · Keyboard</span><span>Changes remain in memory for this page session</span></div>
+          <div class="workspace-preset-tools" aria-label="Workspace layout presets">
+            <label for="workspacePresetName">Preset name</label>
+            <input id="workspacePresetName" maxlength="48" placeholder="e.g. Research desk">
+            <button type="button" id="workspacePresetSave">Save current</button>
+            <label for="workspacePresetSelect">Saved layouts</label>
+            <select id="workspacePresetSelect"><option value="">Choose a saved layout</option></select>
+            <button type="button" id="workspacePresetLoad">Restore</button>
+            <button type="button" id="workspacePresetExport">Export JSON</button>
+            <button type="button" id="workspacePresetImport">Import JSON</button>
+            <button type="button" id="workspacePresetDelete">Delete</button>
+            <button type="button" id="workspacePresetReset">Reset starter</button>
+            <input id="workspacePresetFile" type="file" accept="application/json,.json" hidden aria-label="Choose an Agence workspace preset JSON file">
+          </div>
+          <div class="workspace-legend"><span><i></i> Floating panel</span><span>Touch · Pointer · Keyboard</span><span>Presets save locally in this browser</span></div>
           <div class="workspace-hidden-panels" id="hiddenPanelControls" aria-label="Hidden panel controls"></div>
           <div class="fluidic-stage-scroll"><div class="fluidic-stage" id="fluidicStage" aria-label="Interactive panel workspace"></div></div>
-          <p class="workspace-footnote">This workspace is a local interaction prototype. Layout changes are not saved to an account, synced, or sent to an agent.</p>
+          <p class="workspace-footnote">This workspace is a local interaction prototype. Named presets stay in this browser only. Export a JSON file to transfer a layout; no account sync or agent dispatch is connected.</p>
         </section>
 
         <section class="metric-grid" aria-label="Workspace overview metrics">
