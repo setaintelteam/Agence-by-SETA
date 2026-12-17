@@ -257,11 +257,12 @@ function renderAtlas(data) {
   const projectList=node("div","data-list");
   const pathList=node("div","data-list");
   const projectHeading=sectionHeading("PROJECT LINKS","Catalogue relationships","Project references are descriptive; this snapshot does not prove branch-specific project ownership.");
+  const projectRows=[];
   for(const project of catalogue.items){
     const row=node("article","data-row atlas-project");
     const left=node("div");
     left.append(node("h3","",project.name),node("p","muted",project.description),node("p","muted",`${project.project_id} · ${project.repository.path} @ ${project.repository.ref}`));
-    row.append(left,node("span","status-chip",project.maturity));projectList.append(row);
+    row.append(left,node("span","status-chip",project.maturity));projectRows.push({project,row});projectList.append(row);
   }
   const renderPaths=()=>{
     pathList.replaceChildren();
@@ -283,9 +284,10 @@ function renderAtlas(data) {
   });
   projectSelect.addEventListener("change",()=>{
     const selected=catalogue.items.find(p=>p.project_id===projectSelect.value);
+    for(const entry of projectRows)entry.row.hidden=projectSelect.value!=="all"&&entry.project.project_id!==projectSelect.value;
     projectHeading.querySelector("p").textContent=selected?`Repository reference for ${selected.name}: ${selected.repository.path} @ ${selected.repository.ref}. Project-to-repository mapping remains descriptive metadata.`:"Project references are descriptive; this snapshot does not prove branch-specific project ownership.";
   });
-  content.append(summary,metadata,sectionHeading("PROJECT LINKS","Catalogue relationships","Connect the project catalogue to repository references."),projectControls,projectList,sectionHeading("REPOSITORY TREE","File and directory metadata","Paths, object IDs and file sizes from the imported commit tree. File contents are not exposed by this endpoint."),pathList,node("div","notice","Read-only snapshot only. The branch selector changes the displayed branch metadata but does not retrieve a different branch tree. The connected GitHub integration was used to import this snapshot; the application itself has no live GitHub API connection, credentials, file-content reader, repository write access, clone, build, deployment or execution capability."));
+  content.append(summary,metadata,projectHeading,projectControls,projectList,sectionHeading("REPOSITORY TREE","File and directory metadata","Paths, object IDs and file sizes from the imported commit tree. File contents are not exposed by this endpoint."),pathList,node("div","notice","Read-only snapshot only. The branch selector changes the displayed branch metadata but does not retrieve a different branch tree. The connected GitHub integration was used to import this snapshot; the application itself has no live GitHub API connection, credentials, file-content reader, repository write access, clone, build, deployment or execution capability."));
   renderPaths();
 }
 function renderWorkspace(key) {
