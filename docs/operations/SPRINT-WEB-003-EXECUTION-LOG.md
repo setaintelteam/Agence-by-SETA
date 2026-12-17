@@ -13,13 +13,14 @@
 - Added `src/atlas/project-registry.mjs`, a bounded process-local ATLAS project registry reference model.
 - Added strict project field and identifier validation, duplicate/capacity rejection, defensive snapshots, bounded filtered listing, optimistic revision checks and explicit lifecycle transitions.
 - Added focused Node tests for valid paths, malformed input, capacity, filters, revision conflicts, lifecycle rules and not-found behavior.
+- Added Draft 2020-12 project schema, synthetic fixture, Ajv validator and aggregate `validate:atlas-registry` script.
 - Added ATLAS project service contract and maturity boundaries.
 - Added Agence identity/workspace security architecture decision with default-deny and server-side authorization requirements.
 - Added XXL sprint plan and explicit deferred-work list.
 
 ## Validation status
 
-The tests are committed as part of the repository's `node --test` discovery pattern. No test result is claimed in this log until GitHub Actions reports success for the exact final sprint head.
+The focused registry and schema tests are included in `npm run validate:atlas-registry`; the aggregate `npm run validate:all` now invokes that validator before the full Node test suite. No test result is claimed in this log until GitHub Actions reports success for the exact final sprint head.
 
 ## Boundaries retained
 
