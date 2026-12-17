@@ -3,6 +3,8 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [Sprint 021 XXXXXL SETA Trillion Resonance Fluidic Intelligence plan](operations/SPRINT-021-PLAN.md)
+- [Sprint 021 execution log](operations/SPRINT-021-EXECUTION-LOG.md)
 - [Sprint 020 XXXXXL shared cross-platform client foundation plan](operations/SPRINT-020-PLAN.md)
 - [Sprint 020 execution log](operations/SPRINT-020-EXECUTION-LOG.md)
 - [Sprint 019 XXXXXL cross-platform client and store distribution plan](operations/SPRINT-019-PLAN.md)
@@ -41,6 +43,7 @@ This directory contains the operating documentation for Agence by SETA.
 - Validate both registers with npm run validate:partner-concepts; included in npm run validate:all. Partner and concept records are not evidence of a committed relationship, funded project, or permission to conduct regulated research.
 
 ## Architecture
+- [SETA RALM-XT 001 — Resonance Fluidic Intelligence Architecture](architecture/SETA-RALM-XT-001.md)
 - [Agence Client Domain and API Contract 001](architecture/AGENCE-CLIENT-DOMAIN-API-CONTRACT-001.md)
 - [Agence cross-platform client and distribution architecture 001](architecture/AGENCE-CLIENT-PLATFORM-ARCHITECTURE-001.md)
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
@@ -94,6 +97,9 @@ This directory contains the operating documentation for Agence by SETA.
 - [Funding opportunity register schema 1.0.0](../schemas/funding-opportunity-register/1.0.0.schema.json), [synthetic starter register](../examples/funding/opportunity-register-synthetic-1.0.0.json), [validator](../scripts/validate-funding-opportunity-register.mjs), and [tests](../tests/funding-opportunity-register.test.mjs); run npm run validate:funding-opportunities; included in validate:all. Starter opportunities are leads, not eligibility determinations.
 
 ## Specifications
+- [RSU-001 — Resonance Semantic Unit](../specs/ralm/RSU-001.md)
+- [SRA-001 — SETA Resonance Arithmetic](../specs/ralm/SRA-001.md)
+- [SAvGPU-001 — SETA Arithmetic Virtual GPU](../specs/ralm/SAvGPU-001.md)
 - [Task Envelope 001](../specs/agence/SETA-TASK-ENVELOPE-001.md)
 - [Task Lifecycle 001](../specs/agence/SETA-TASK-LIFECYCLE-001.md)
 - [SF-001 persistence qualification plan](../specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md)
