@@ -25,13 +25,31 @@ Verified kickoff changes: 8 files changed, 628 additions, 0 deletions at PR crea
 - [x] RSU-001 semantic-state contract drafted.
 - [x] SRA-001 resonance arithmetic contract drafted.
 - [x] SAvGPU-001 CPU virtual execution contract drafted.
-- [ ] Parameter address-space schema and accounting fixture.
-- [ ] Existing TRINE/TRIKA and arithmetic engine compatibility inventory.
-- [ ] Simulation, digital-reality and swarm interface contracts.
-- [ ] Threat model and evaluation protocol.
+- [x] Parameter address-space schema and accounting fixture.
+- [x] Initial compatibility inventory completed for TRINE, SETA-VH-001, simulation workloads, worksheet replay and model catalog; deeper code-level integration inventory remains open.
+- [x] Conversation, simulation, digital-reality and swarm runtime contracts drafted.
+- [x] Evaluation protocol drafted; threat model remains open.
 - [ ] CPU reference prototype and reproducible tests.
 - [x] README and documentation index updates.
 - [x] Draft pull request opened (#102); review and merge remain pending.
+
+## Repository compatibility inventory
+
+- `specs/sreek-os/SETA-VH-001.md`: virtual resource accounting model; explicitly not a hypervisor, physical GPU allocator or durable backend. In-memory lifecycle and unverified Haskell build remain limitations.
+- `trine/README.md`: balanced-ternary Haskell reference package uses arbitrary-precision Haskell `Integer`; compiler, parser, register machine and direct trit ALU are not claimed. GHC/Cabal build remains unverified.
+- `docs/architecture/RESEARCH-SIMULATION-WORKLOADS-001.md`: simulation workload requirements and reproducibility contracts exist; no general simulation scheduler or fleet is claimed.
+- `src/books/computation-replay.mjs`: deterministic, bounded worksheet replay exists; it is not a general RALM execution engine.
+- `schemas/model-catalog/1.0.0.schema.json`: model metadata catalog exists; it does not establish that listed models are trained, approved or locally executable.
+
+## New schema and validation work
+
+- [x] RSU 1.0.0 JSON Schema and synthetic observation fixture added.
+- [x] Trillion address-space 1.0.0 JSON Schema and illustrative accounting fixture added.
+- [x] `scripts/validate-ralm-foundation.mjs` added with schema and BigInt accounting checks.
+- [x] `npm run validate:ralm-foundation` added to `package.json` and `npm run validate:all`.
+- [x] Parameter-space, runtime and evaluation documents added and indexed.
+- [ ] Execute validator in supported Node.js 20+ environment and capture output.
+- [ ] Execute full repository validation and inspect CI result for current PR head.
 
 ## Maturity snapshot
 
@@ -50,6 +68,13 @@ Verified kickoff changes: 8 files changed, 628 additions, 0 deletions at PR crea
 
 No engineering hours are claimed as verified solely from planning or document generation. Update actual hours only when supported by completed work and evidence.
 
+## Current pull request state
+
+- Draft PR: [#102](https://github.com/setaintelteam/Agence-by-SETA/pull/102).
+- Latest observed PR head at this log update may advance with subsequent commits; refresh PR metadata before merge.
+- GitHub reported the PR mergeable at the last metadata check. No merge was performed.
+- Earlier pull-request workflow runs were observed in progress for a prior head; no successful validation result is recorded for the latest head.
+
 ## Blockers and limitations
 
 - Need inventory of existing TRINE, TRIKA, arithmetic engine, Book-OS, model catalog and SETA-VH/FVGPU artifacts.
@@ -60,13 +85,14 @@ No engineering hours are claimed as verified solely from planning or document ge
 
 ## Next actions
 
-1. Complete repository inventory and link reuse opportunities.
-2. Define parameter-address derivation, collision handling, and count metrics.
-3. Add RSU JSON Schema and synthetic fixtures.
-4. Define simulation and swarm message contracts.
-5. Establish evaluation baselines and CPU resource measurements.
-6. Implement a bounded CPU proof of concept only after the contracts stabilize.
-7. Update README/index and open a draft PR after validation.
+1. Complete deeper TRINE/TRIKA and virtual arithmetic source inventory.
+2. Implement deterministic RSU canonicalization and a bounded state graph prototype.
+3. Implement a CPU SRA reference kernel and test vectors.
+4. Define and implement parameter-address derivation, collision behavior and quota enforcement.
+5. Define and test swarm and digital-reality message schemas.
+6. Add threat model and explicit data-retention/deletion tests.
+7. Run `npm run validate:ralm-foundation` and `npm run validate:all` in Node.js 20+ and capture evidence.
+8. Build a small CPU-only vertical slice and benchmark against non-resonant baselines.
 
 ## Evidence rule
 
