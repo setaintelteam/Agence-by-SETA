@@ -58,6 +58,8 @@ test("rejects malformed constants, registers and unsupported opcodes", () => {
   assert.throws(() => executeArithmeticProgram([{ op: "CONST", dst: 0, value: "01" }, { op: "HALT" }]), /canonical/);
   assert.throws(() => executeArithmeticProgram([{ op: "ADD", dst: 0, a: 0, b: 99 }, { op: "HALT" }]), /out of range/);
   assert.throws(() => executeArithmeticProgram([{ op: "EXEC", code: "bad" }, { op: "HALT" }]), /unsupported/);
+  assert.throws(() => executeArithmeticProgram([{ op: "CONST", dst: 0, value: "1", code: "bad" }, { op: "HALT" }]), /unsupported instruction field/);
+  assert.throws(() => executeArithmeticProgram([{ op: "ADD", dst: 0, a: 0 }, { op: "HALT" }]), /missing instruction field/);
 });
 
 test("requires HALT and rejects instructions after HALT", () => {
