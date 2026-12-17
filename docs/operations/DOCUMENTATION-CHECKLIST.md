@@ -440,3 +440,27 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Record maintainer decision before creating a beta tag/release.
 
 **Acceptance:** a beta release claim requires exact-SHA test evidence and a recorded human release decision. Beta.1 is local-only and TEST_ONLY; it does not imply production identity, durable persistence, external dispatch, hosted UI, or deployed autonomous agents.
+
+
+## Sprint 025–028 — Agence beta hardening and integration stack
+
+- [x] Sprint 025 hardening workstream and release-evidence branch recorded; PR #? remains subject to repository reconciliation.
+- [x] Sprint 026 integration map, SF-001 adapter boundary, VERA identity boundary, orchestration contract, and audit event schema are present on the stacked dependency branch; PR #65 remains open and unmerged.
+- [x] Sprint 027 in-memory audit event ledger and semantic conformance tests are present on the stacked dependency branch; hosted aggregate run #49509048058 reported 207 passed, 0 failed; PR #66 remains open and unmerged.
+- [x] Sprint 028 TEST_ONLY task/audit/checkpoint integration is present on the stacked dependency branch; hosted aggregate run #49510402306 reported 211 passed, 0 failed on implementation SHA `b12eb28c58e65727b162ef968d3259ad09020d5d`; PR #67 remains open and unmerged.
+- [ ] Human review and dependency-ordered integration of PRs #65–#67; no automatic merge.
+
+**Acceptance:** stacked branch evidence does not mean the work is on `main`; preserve draft/unmerged status until human review and exact-head checks are confirmed.
+
+## Sprint 029 — Checkpoint recovery fault qualification
+
+- [x] Sprint 029 plan, execution log and bounded acceptance criteria created — `docs/operations/SPRINT-029-PLAN.md`, `docs/operations/SPRINT-029-EXECUTION-LOG.md`.
+- [x] Checkpoint recovery fault matrix documents tested and unqualified failure points — `docs/architecture/CHECKPOINT-RECOVERY-FAULT-MATRIX-001.md`.
+- [x] Added deterministic pre-write temporary-file creation failure test; prior checkpoint preservation and absence of temp artifacts are asserted.
+- [x] Read-only PR validation workflow now targets the Sprint 028 dependency branch.
+- [ ] Run focused checkpoint persistence tests on the exact final PR commit.
+- [ ] Run `npm ci --ignore-scripts --no-audit --no-fund` and `npm run validate:all` in hosted CI on the exact final PR commit.
+- [ ] Separately qualify open/write/flush/close, abrupt process termination, platform/filesystem behavior, backup/restore and concurrency.
+- [ ] Human review before integration; no merge, tag, release or deployment in this sprint.
+
+**Acceptance:** only the pre-write failure case may be marked verified after exact-SHA CI passes. No fsync, power-loss durability, universal atomic replacement, cross-process locking, SF-001 durability or immutable audit claims.
