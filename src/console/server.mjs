@@ -137,7 +137,13 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
       }
 
       if (method === "GET" && url.pathname.startsWith("/v1/tasks/")) {
-        const taskId = decodeURIComponent(url.pathname.slice("/v1/tasks/".length));
+        let taskId;
+        try {
+          taskId = decodeURIComponent(url.pathname.slice("/v1/tasks/".length));
+        } catch {
+          sendJson(response, 400, failure("INVALID_TASK_ID_ENCODING", "The task identifier must use valid URL encoding."));
+          return;
+        }
         const task = tasks.get(taskId);
         if (!task) {
           sendJson(response, 404, failure("TASK_NOT_FOUND", "No task with that identifier exists in this process."));

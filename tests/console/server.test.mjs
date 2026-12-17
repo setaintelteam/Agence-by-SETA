@@ -221,3 +221,19 @@ test("console responses are not cached and suppress referrer leakage", async () 
   assert.equal(response.headers.get("cache-control"), "no-store");
   assert.equal(response.headers.get("referrer-policy"), "no-referrer");
 });
+
+
+test("malformed percent-encoding in task lookup returns a client error, not an internal error", async () => {
+  const response = await get("/v1/tasks/%E0%A4%A");
+  const body = await response.json();
+  assert.equal(response.status, 400);
+  assert.equal(body.error.code, "INVALID_TASK_ID_ENCODING");
+  assert.equal(body.error.message, "The task identifier must use valid URL encoding.");
+});
+
+test("well-formed but unknown task identifiers return a not-found response", async () => {
+  const response = await get("/v1/tasks/SETA-TASK-DOES-NOT-EXIST");
+  const body = await response.json();
+  assert.equal(response.status, 404);
+  assert.equal(body.error.code, "TASK_NOT_FOUND");
+});

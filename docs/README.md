@@ -45,6 +45,11 @@ This directory contains the operating documentation for Agence by SETA.
 - [Execution log](operations/SPRINT-034-EXECUTION-LOG.md)
 - [Integration evidence matrix](operations/SPRINT-034-EVIDENCE-MATRIX.md)
 
+
+## Sprint 035 — Console API hardening
+- [Engineering plan](operations/SPRINT-035-PLAN.md)
+- [Execution log](operations/SPRINT-035-EXECUTION-LOG.md)
+
 ## Beta release acceleration
 - [Sprint 033 plan — full beta integration and release campaign](operations/SPRINT-033-PLAN.md)
 - [Sprint 033 execution log](operations/SPRINT-033-EXECUTION-LOG.md)

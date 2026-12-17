@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - sprint-034/integrated-beta-engineering
+      - sprint-035/console-api-hardening
     paths:
       - "package.json"
       - "package-lock.json"
@@ -18,6 +19,7 @@ on:
   pull_request:
     branches:
       - sprint-033/beta-release-integration
+      - sprint-034/integrated-beta-engineering
     paths:
       - "package.json"
       - "package-lock.json"
@@ -27,6 +29,7 @@ on:
       - "schemas/**"
       - "examples/**"
       - "console/**"
+      - "docs/operations/**"
       - ".github/workflows/agence-sprint-034-beta.yml"
   workflow_dispatch:
 
