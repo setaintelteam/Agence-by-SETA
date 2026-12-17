@@ -40,6 +40,11 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 004 execution log](operations/SPRINT-004-EXECUTION-LOG.md)
 - [Sprint 005 plan](operations/SPRINT-005-PLAN.md)
 
+## Beta release acceleration
+- [Sprint 033 plan — full beta integration and release campaign](operations/SPRINT-033-PLAN.md)
+- [Sprint 033 execution log](operations/SPRINT-033-EXECUTION-LOG.md)
+- [Beta readiness matrix 001](operations/BETA-READINESS-MATRIX-001.md)
+
 ## SETA institutional growth and funding
 - [Institutional Growth & Research Master Plan 001](strategy/SETA-INSTITUTIONAL-GROWTH-MASTER-PLAN-001.md)
 - [Agence Multi-Agent Operating Model 001](operations/AGENCE-MULTI-AGENT-OPERATING-MODEL-001.md)
