@@ -19,7 +19,7 @@
 - [x] Client Domain and API Contract 001 created.
 - [x] Workspace snapshot JSON Schema 1.0.0 created.
 - [x] Synthetic workspace snapshot fixture created.
-- [ ] Validate schema/fixture using repository Ajv tooling.
+- [x] Added Ajv-based client workspace validation script and wired it into `validate:all`; execution evidence remains pending.
 - [ ] Add negative fixtures and validator tests.
 - [ ] Add API error schema and fixtures.
 - [ ] Complete offline/sync contract and tests.
