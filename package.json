@@ -25,7 +25,8 @@
     "validate:funding-opportunities": "node scripts/validate-funding-opportunity-register.mjs && node --test tests/funding-opportunity-register.test.mjs",
     "validate:partner-concepts": "node scripts/validate-partner-and-concept-registers.mjs",
     "validate:ish": "node scripts/validate-ish-edition.mjs",
-    "validate:balanced-ternary": "node --test tests/balanced-ternary.test.mjs"
+    "validate:balanced-ternary": "node --test tests/balanced-ternary.test.mjs",
+    "test:web": "node --test tests/web-platform.test.mjs tests/web-shell.test.mjs"
   },
   "engines": {
     "node": ">=20"
