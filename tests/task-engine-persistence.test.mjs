@@ -1,4 +1,6 @@
 import test from "node:test";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, writeSync, closeSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -71,6 +73,42 @@ test("preserves the previous checkpoint after a simulated write interruption bef
       writeSync() { throw new Error("simulated process interruption during temp write"); }
     }), /simulated process interruption/);
     assert.equal(readFileSync(checkpointPath, "utf8"), originalBytes);
+    assert.deepEqual(readdirSync(dir), ["run.json"]);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+
+test("child exit before rename preserves destination and leaves an orphan temp file", () => {
+  const dir = mkdtempSync(join(tmpdir(), "agence-checkpoint-crash-before-"));
+  const checkpointPath = join(dir, "run.json");
+  const originalPayload = { graph_sha256: "c".repeat(64), completed: [], idempotency: [] };
+  const replacementPayload = { ...originalPayload, marker: "replacement-before-rename" };
+  const childFixture = new URL("./fixtures/checkpoint-crash-child.mjs", import.meta.url);
+  try {
+    saveTaskCheckpoint(checkpointPath, originalPayload);
+    const originalBytes = readFileSync(checkpointPath, "utf8");
+    const child = spawnSync(process.execPath, [fileURLToPath(childFixture), checkpointPath, JSON.stringify(replacementPayload), "exit-before-rename"], { encoding: "utf8" });
+    assert.equal(child.status, 73, child.stderr);
+    assert.equal(readFileSync(checkpointPath, "utf8"), originalBytes);
+    const leftovers = readdirSync(dir);
+    assert.equal(leftovers.length, 2);
+    assert.ok(leftovers.some((name) => name.endsWith(".tmp")));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("child exit immediately after rename leaves a complete replacement checkpoint", () => {
+  const dir = mkdtempSync(join(tmpdir(), "agence-checkpoint-crash-after-"));
+  const checkpointPath = join(dir, "run.json");
+  const originalPayload = { graph_sha256: "d".repeat(64), completed: [], idempotency: [] };
+  const replacementPayload = { ...originalPayload, marker: "replacement-after-rename" };
+  const childFixture = new URL("./fixtures/checkpoint-crash-child.mjs", import.meta.url);
+  try {
+    saveTaskCheckpoint(checkpointPath, originalPayload);
+    const child = spawnSync(process.execPath, [fileURLToPath(childFixture), checkpointPath, JSON.stringify(replacementPayload), "exit-after-rename"], { encoding: "utf8" });
+    assert.equal(child.status, 74, child.stderr);
+    const stored = JSON.parse(readFileSync(checkpointPath, "utf8"));
+    assert.equal(stored.payload.marker, "replacement-after-rename");
+    assert.equal(stored.payload_sha256, sha256(stored.payload));
     assert.deepEqual(readdirSync(dir), ["run.json"]);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
