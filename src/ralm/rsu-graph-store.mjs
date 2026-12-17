@@ -51,8 +51,8 @@ export class RsuGraphStore {
     const serialized = canonicalizeRsu(record);
     const bytes = Buffer.byteLength(serialized, "utf8");
     if (bytes > this.#maxBytes) throw new RangeError("RSU exceeds configured byte limit");
-    if (this.#records.size >= this.#maxRecords) throw new RangeError("RSU graph record quota reached");
     if (this.#records.has(record.rsu_id)) throw new Error("RSU identifier already exists");
+    if (this.#records.size >= this.#maxRecords) throw new RangeError("RSU graph record quota reached");
     const scope = scopeKey(record.scope);
     const stored = clone(record);
     const digest = digestRsu(stored);
