@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { InMemoryProjectRegistry, ProjectRegistryError } from "../src/atlas/project-registry.mjs";
+import { InMemoryProjectRegistry, ProjectRegistryError, hasUniqueProjectIds } from "../src/atlas/project-registry.mjs";
 
 function fixture(overrides = {}) {
   return { id:"atlas-demo-01", name:"ATLAS Demonstration", description:"Synthetic project used for local contract tests.", owner:"test-owner", workspace:"engineering", tags:["SETA","demo"], ...overrides };
@@ -92,4 +92,11 @@ test("rejects unbounded limits and malformed list filters", () => {
   assert.throws(() => store.list({limit:501}),code("INVALID_LIMIT"));
   assert.throws(() => store.list({tag:42}),code("INVALID_FILTER"));
   assert.throws(() => store.list({workspace:42}),code("INVALID_FILTER"));
+});
+
+test("project ID uniqueness helper rejects duplicate and malformed collections", () => {
+  assert.equal(hasUniqueProjectIds([{id:"atlas-one"},{id:"atlas-two"}]),true);
+  assert.equal(hasUniqueProjectIds([{id:"atlas-one"},{id:"atlas-one"}]),false);
+  assert.equal(hasUniqueProjectIds([{name:"missing-id"}]),false);
+  assert.equal(hasUniqueProjectIds(null),false);
 });
