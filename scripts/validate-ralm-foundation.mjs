@@ -4,7 +4,7 @@ import addFormats from "ajv-formats";
 
 const root = new URL("../", import.meta.url);
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, root), "utf8"));
-const ajv = new Ajv2020({ allErrors: true, strict: true });
+const ajv = new Ajv2020({ allErrors: true, strict: true, allowUnionTypes: true });
 addFormats(ajv, { mode: "full" });
 
 const rsuSchema = readJson("schemas/ralm/rsu/1.0.0.schema.json");
