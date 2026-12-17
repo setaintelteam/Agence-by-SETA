@@ -283,6 +283,7 @@ function setView(key) {
   }
   if (key === "overview") renderOverview(window.__agenceData);
   else if (key === "console") renderConsole(window.__agenceData);
+  else if (key === "atlas") renderAtlas(window.__agenceData);
   else renderWorkspace(key);
   history.replaceState(null,"",key === "overview" ? location.pathname + (source === "api" ? "?source=api" : "") : `#${key}${source === "api" ? "?source=api" : ""}`);
   $("#sidebar").classList.remove("open");
