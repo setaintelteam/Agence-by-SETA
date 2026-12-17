@@ -16,6 +16,15 @@ function registerIndex(value, registerCount, name) {
   return value;
 }
 
+function assertInstructionKeys(instruction, allowed) {
+  for (const key of Object.keys(instruction)) {
+    if (!allowed.includes(key)) throw new TypeError(`unsupported instruction field: ${key}`);
+  }
+  for (const key of allowed) {
+    if (key !== "op" && !Object.hasOwn(instruction, key)) throw new TypeError(`missing instruction field: ${key}`);
+  }
+}
+
 function checkBits(value, maxBits) {
   const magnitude = value < 0n ? -value : value;
   if (magnitude !== 0n && magnitude.toString(2).length > maxBits) {
@@ -48,6 +57,7 @@ export function executeArithmeticProgram(program, {
     executed += 1;
     switch (op) {
       case "CONST": {
+        assertInstructionKeys(instruction, ["op", "dst", "value"]);
         const dst = registerIndex(instruction.dst, registerCount, "dst");
         if (typeof instruction.value !== "string" || !/^(0|-?[1-9][0-9]*)$/.test(instruction.value)) throw new TypeError("CONST value must be a canonical base-10 integer string");
         const digits = instruction.value.startsWith("-") ? instruction.value.length - 1 : instruction.value.length;
@@ -59,6 +69,7 @@ export function executeArithmeticProgram(program, {
       case "SUB":
       case "MUL":
       case "DIV_TRUNC": {
+        assertInstructionKeys(instruction, ["op", "dst", "a", "b"]);
         const dst = registerIndex(instruction.dst, registerCount, "dst");
         const a = registers[registerIndex(instruction.a, registerCount, "a")];
         const b = registers[registerIndex(instruction.b, registerCount, "b")];
@@ -68,11 +79,13 @@ export function executeArithmeticProgram(program, {
         break;
       }
       case "NEG": {
+        assertInstructionKeys(instruction, ["op", "dst", "a"]);
         const dst = registerIndex(instruction.dst, registerCount, "dst");
         registers[dst] = checkBits(-registers[registerIndex(instruction.a, registerCount, "a")], maxIntegerBits);
         break;
       }
       case "HALT":
+        assertInstructionKeys(instruction, ["op"]);
         halted = true;
         break;
       default:
