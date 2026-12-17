@@ -162,3 +162,11 @@ export function compareResonance(left, right, weights = { feature: 0.6, phase: 0
     interpretation: "heuristic similarity only; not a measure of truth, consciousness or intelligence"
   };
 }
+
+export function compareSemanticUnits(packet, leftUnitId, rightUnitId, weights) {
+  validateSemanticPacket(packet);
+  const left = packet.units.find((unit) => unit.unit_id === leftUnitId);
+  const right = packet.units.find((unit) => unit.unit_id === rightUnitId);
+  if (!left || !right) fail("both semantic unit IDs must exist in the packet");
+  return compareResonance(left, right, weights);
+}
