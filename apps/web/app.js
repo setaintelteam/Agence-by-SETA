@@ -220,7 +220,7 @@ function initFluidicWorkspace() {
     if (!id) return;
     const panel = panelEngine.get(id);
     if (panel.dock !== "float") return;
-    if (event.target.closest("button")) return;
+    if (event.target.closest("button") && !resizeHandle) return;
     const rect = stage.getBoundingClientRect();
     const start = { x: event.clientX, y: event.clientY, panelX: panel.x, panelY: panel.y, width: panel.width, height: panel.height };
     const mode = resizeHandle ? "resize" : "move";
