@@ -1,6 +1,6 @@
-import { assertHealth, assertServiceList, assertTaskList, assertAuditEventList, ContractError } from "./contracts.mjs";
+import { assertHealth, assertServiceList, assertTaskList, assertAuditEventList, assertAtlasProjectList, assertAtlasProjectDetail, ContractError } from "./contracts.mjs";
 
-const ALLOWED_PATHS = new Set(["/health", "/v1/services", "/v1/tasks", "/v1/audit/events"]);
+const ALLOWED_PATHS = new Set(["/health", "/v1/services", "/v1/tasks", "/v1/audit/events", "/v1/atlas/projects"]);
 const DEFAULT_TIMEOUT_MS = 5000;
 const MAX_RESPONSE_BYTES = 1024 * 1024;
 
@@ -18,12 +18,14 @@ export class ConsoleApiClient {
     this.fetchImpl = fetchImpl;
     this.timeoutMs = timeoutMs;
   }
-  async #get(path, guard, allowQuery = false) {
+  async #get(path, guard, allowedQueryKeys = []) {
     let parsed;
     try { parsed = new URL(path, "http://agence.local"); }
     catch { throw new ApiClientError("Endpoint is not in the read-only allowlist.", { code: "PATH_NOT_ALLOWED" }); }
-    if (parsed.origin !== "http://agence.local" || !ALLOWED_PATHS.has(parsed.pathname) ||
-        (parsed.search && (!allowQuery || [...parsed.searchParams.keys()].some(key => !["limit", "cursor"].includes(key))))) {
+    const allowedPath = ALLOWED_PATHS.has(parsed.pathname) || /^\\/v1\\/atlas\\/projects\\/[a-z0-9][a-z0-9._-]{1,63}$/.test(parsed.pathname);
+    const keys = [...parsed.searchParams.keys()];
+    if (parsed.origin !== "http://agence.local" || !allowedPath ||
+        (parsed.search && (keys.some(key => !allowedQueryKeys.includes(key)) || new Set(keys).size !== keys.length))) {
       throw new ApiClientError("Endpoint is not in the read-only allowlist.", { code: "PATH_NOT_ALLOWED" });
     }
     const controller = new AbortController();
@@ -72,6 +74,26 @@ export class ConsoleApiClient {
     }
     const query = new URLSearchParams({ limit: String(limit) });
     if (cursor !== null) query.set("cursor", cursor);
-    return this.#get(`/v1/audit/events?${query}`, assertAuditEventList, true);
+    return this.#get(`/v1/audit/events?${query}`, assertAuditEventList, ["limit", "cursor"]);
   }
 }
+
+  getAtlasProjects({ status, workspace, tag, limit = 100 } = {}) {
+    if (!Number.isInteger(limit) || limit < 1 || limit > 500 ||
+        (status !== undefined && !["planned","active","paused","archived"].includes(status)) ||
+        (workspace !== undefined && (typeof workspace !== "string" || workspace.length > 80)) ||
+        (tag !== undefined && (typeof tag !== "string" || tag.length > 40))) {
+      throw new ApiClientError("ATLAS project query options are invalid.", { code: "INVALID_PROJECT_OPTIONS" });
+    }
+    const query = new URLSearchParams({ limit: String(limit) });
+    if (status !== undefined) query.set("status", status);
+    if (workspace !== undefined) query.set("workspace", workspace);
+    if (tag !== undefined) query.set("tag", tag);
+    return this.#get(`/v1/atlas/projects?${query}`, assertAtlasProjectList, ["limit","status","workspace","tag"]);
+  }
+  getAtlasProject(id) {
+    if (typeof id !== "string" || !/^[a-z0-9][a-z0-9._-]{1,63}$/.test(id)) {
+      throw new ApiClientError("ATLAS project identifier is invalid.", { code: "INVALID_PROJECT_ID" });
+    }
+    return this.#get(`/v1/atlas/projects/${encodeURIComponent(id)}`, assertAtlasProjectDetail);
+  }
