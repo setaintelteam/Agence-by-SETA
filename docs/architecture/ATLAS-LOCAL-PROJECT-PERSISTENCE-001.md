@@ -51,7 +51,7 @@ Future format changes require a new explicit version, a deterministic migration 
 - [x] Persist creation/update revision snapshots and expose bounded read-only history queries (Sprint 040).
 - [ ] Test write interruption, rename failure, malformed/corrupt snapshots and restart reload.
 - [ ] Qualify behavior on supported operating systems/filesystems.
-- [ ] Define backup/restore and recovery procedure.
+- [x] Define checksummed backup/restore primitives and operator recovery procedure (Sprint 041; local-only; not a managed backup service).
 - [ ] Complete workspace authentication and authorization before hosted or multi-user use.
 
 **Maturity boundary:** restart-surviving local files are not proof of durable database semantics or SF-001 readiness.
