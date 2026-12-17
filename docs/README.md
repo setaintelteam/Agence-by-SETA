@@ -3,6 +3,8 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [Sprint 022 XXXXXL SETA Resonance Computing Engine plan](../specs/ralm/SPRINT-022-IMPLEMENTATION-PLAN.md)
+- [Sprint 022 execution log](operations/SPRINT-022-EXECUTION-LOG.md)
 - [Sprint 021 XXXXXL SETA Trillion Resonance Fluidic Intelligence plan](operations/SPRINT-021-PLAN.md)
 - [Sprint 021 execution log](operations/SPRINT-021-EXECUTION-LOG.md)
 - [Sprint 020 XXXXXL shared cross-platform client foundation plan](operations/SPRINT-020-PLAN.md)
@@ -98,6 +100,9 @@ This directory contains the operating documentation for Agence by SETA.
 - [Funding opportunity register schema 1.0.0](../schemas/funding-opportunity-register/1.0.0.schema.json), [synthetic starter register](../examples/funding/opportunity-register-synthetic-1.0.0.json), [validator](../scripts/validate-funding-opportunity-register.mjs), and [tests](../tests/funding-opportunity-register.test.mjs); run npm run validate:funding-opportunities; included in validate:all. Starter opportunities are leads, not eligibility determinations.
 
 ## Specifications
+- [SAvGPU-ISA-001 CPU reference instruction set](../specs/ralm/SAvGPU-ISA-001.md), [interpreter](../src/ralm/savgpu-interpreter.mjs), and [tests](../tests/savgpu-interpreter.test.mjs).
+- [RSU-GRAPH-001 bounded semantic graph](../specs/ralm/RSU-GRAPH-001.md), [implementation](../src/ralm/rsu-graph-store.mjs), and [tests](../tests/rsu-graph-store.test.mjs).
+- [SRA-SPECTRUM-001 bounded spectrum reference](../specs/ralm/SRA-SPECTRUM-001.md), [implementation](../src/ralm/sra-spectrum.mjs), and [tests](../tests/sra-spectrum.test.mjs).
 - [RALM Parameter Space 001](../specs/ralm/PARAMETER-SPACE-001.md)
 - [RALM Runtime Contracts 001](../specs/ralm/RUNTIME-001.md)
 - [RSU JSON Schema 1.0.0](../schemas/ralm/rsu/1.0.0.schema.json), [synthetic observation fixture](../examples/ralm/rsu-observation-synthetic-1.0.0.json), and [validator](../scripts/validate-ralm-foundation.mjs).
