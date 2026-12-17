@@ -1,6 +1,6 @@
-import { assertHealth, assertServiceList, assertTaskList, ContractError } from "./contracts.mjs";
+import { assertHealth, assertServiceList, assertTaskList, assertAuditEventList, ContractError } from "./contracts.mjs";
 
-const ALLOWED_PATHS = new Set(["/health", "/v1/services", "/v1/tasks"]);
+const ALLOWED_PATHS = new Set(["/health", "/v1/services", "/v1/tasks", "/v1/audit/events"]);
 const DEFAULT_TIMEOUT_MS = 5000;
 const MAX_RESPONSE_BYTES = 1024 * 1024;
 
@@ -59,4 +59,5 @@ export class ConsoleApiClient {
   getHealth() { return this.#get("/health", assertHealth); }
   getServices() { return this.#get("/v1/services", assertServiceList); }
   getTasks() { return this.#get("/v1/tasks", assertTaskList); }
+  getAuditEvents() { return this.#get("/v1/audit/events", assertAuditEventList); }
 }
