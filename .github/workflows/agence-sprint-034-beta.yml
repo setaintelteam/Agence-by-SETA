@@ -5,6 +5,7 @@ on:
     branches:
       - sprint-034/integrated-beta-engineering
       - sprint-035/console-api-hardening
+      - sprint-036/console-operator-journey
     paths:
       - "package.json"
       - "package-lock.json"
@@ -20,6 +21,7 @@ on:
     branches:
       - sprint-033/beta-release-integration
       - sprint-034/integrated-beta-engineering
+      - sprint-035/console-api-hardening
     paths:
       - "package.json"
       - "package-lock.json"
