@@ -5,6 +5,7 @@ This directory contains the operating documentation for Agence by SETA.
 ## Delivery control
 - [Sprint 041 — Unified ATLAS + Console integration plan](operations/SPRINT-041-PLAN.md)
 - [Sprint 041 execution log](operations/SPRINT-041-EXECUTION-LOG.md)
+- [Sprint 041 source reconciliation register](operations/SPRINT-041-RECONCILIATION-REGISTER.md)
 - [Sprint 014 plan — evidence-backed task lifecycle and reproducible engineering](operations/SPRINT-014-PLAN.md)
 - [Sprint 014 execution log](operations/SPRINT-014-EXECUTION-LOG.md)
 - [Sprint 017 funding intelligence execution log](operations/SPRINT-017-EXECUTION-LOG.md)
@@ -28,25 +29,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 004 execution log](operations/SPRINT-004-EXECUTION-LOG.md)
 - [Sprint 005 plan](operations/SPRINT-005-PLAN.md)
 
-## Sprint 036 — Integrated task audit trail
-- [Engineering plan](operations/SPRINT-036-PLAN.md)
-- [Execution log](operations/SPRINT-036-EXECUTION-LOG.md)
-
-## Sprint 037 — Operator workbench and audit pagination
-- [Engineering plan](operations/SPRINT-037-PLAN.md)
-- [Execution log](operations/SPRINT-037-EXECUTION-LOG.md)
-
-## SETA institutional growth and funding
-- [Institutional Growth & Research Master Plan 001](strategy/SETA-INSTITUTIONAL-GROWTH-MASTER-PLAN-001.md)
-- [Agence Multi-Agent Operating Model 001](operations/AGENCE-MULTI-AGENT-OPERATING-MODEL-001.md)
-- [GPT Business, API Budget & Revenue Incentive Plan 001](finance/SETA-GPT-BUSINESS-AND-REVENUE-INCENTIVE-PLAN-001.md)
-- [Funding Opportunity Watchlist — 2026-12-14](funding/SETA-OPPORTUNITY-WATCHLIST-2026-12-14.md)
-- [SETA Grants Readiness Plan 001](funding/SETA-GRANTS-READINESS-001.md)
-- [Partner directory schema 1.0.0](../schemas/partner-directory/1.0.0.schema.json), [synthetic partner register](../examples/partners/partner-directory-synthetic-1.0.0.json)
-- [Research concept-note schema 1.0.0](../schemas/research-concept-note/1.0.0.schema.json), [three proposed concept records](../examples/research-concepts/concept-notes-synthetic-1.0.0.json)
-- Validate both registers with npm run validate:partner-concepts; included in npm run validate:all. Partner and concept records are not evidence of a committed relationship, funded project, or permission to conduct regulated research.
-
 ## Architecture
+- [ATLAS + Console Integration 001](architecture/ATLAS-CONSOLE-INTEGRATION-001.md)
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [Free and on-device model integration 001](architecture/FREE-AND-ON-DEVICE-MODEL-INTEGRATION-001.md)
@@ -94,7 +78,6 @@ This directory contains the operating documentation for Agence by SETA.
 - [Role registry schema 1.0.0](../schemas/developer-agent/role-registry/1.0.0.schema.json)
 - [Role registry fixture](../examples/developer-agent/role-registry-1.0.0.json)
 - Validate with npm run validate:agent-registry; included in npm run validate:all.
-- Validate with npm run validate:agent-registry; included in npm run validate:all.
 - [Funding opportunity register schema 1.0.0](../schemas/funding-opportunity-register/1.0.0.schema.json), [synthetic starter register](../examples/funding/opportunity-register-synthetic-1.0.0.json), [validator](../scripts/validate-funding-opportunity-register.mjs), and [tests](../tests/funding-opportunity-register.test.mjs); run npm run validate:funding-opportunities; included in validate:all. Starter opportunities are leads, not eligibility determinations.
 
 ## Specifications
@@ -105,54 +88,6 @@ This directory contains the operating documentation for Agence by SETA.
 - [SETA ARK-001 preservation tablet package](../specs/ark/README.md)
 - TRINE and TRIKA language baselines are maintained under specs/.
 
-## Arithmetic book series
-- [Book interchange envelope schema 1.0.0](../schemas/book-interchange/1.0.0.schema.json)
-- [Research workload schema 1.0.0](../schemas/research-workload/1.0.0.schema.json)
-- [Twelve-book catalogue fixture](../examples/arithmetic-books/catalogue-1.0.0.json)
-- [Arithmetic book contract validator](../scripts/validate-arithmetic-book-contracts.mjs) — run with npm run validate:arithmetic-books; included in npm run validate:book-os and validate:all.
-- [Arithmetic worksheet schema 1.0.0](../schemas/arithmetic-worksheet/1.0.0.schema.json)
-- [Offline arithmetic worksheet runtime](../src/books/arithmetic-runtime.mjs), [engagement-rate example](../examples/arithmetic-worksheets/engagement-rate-1.0.0.json), and [printable worksheet page](../books/arithmetic-worksheets/SOCIAL-ENGAGEMENT-RATE-001.md)
-- [Worksheet runtime tests](../tests/arithmetic-runtime.test.mjs) and [validator](../scripts/validate-arithmetic-worksheets.mjs); included in validate:book-os and validate:all.
-- [Offline computation replay engine](../src/books/computation-replay.mjs) and [replay execution tests](../tests/computation-replay.test.mjs).
-- [Task graph schema 1.0.0](../schemas/task-graph/1.0.0.schema.json), [two-step example](../examples/task-graph/engagement-workflow-1.0.0.json), [runtime](../src/books/task-engine.mjs) and [validator](../scripts/validate-task-graph.mjs); run npm run validate:task-graph; included in validate:book-os and validate:all.
-- [Deterministic computation replay runtime](../src/books/computation-replay.mjs) and [tests](../tests/computation-replay.test.mjs); replay execution is included in npm run validate:computation-runs.
-- [Computation replay schema 1.0.0](../schemas/computation-run/1.0.0.schema.json), [illustrative fixture](../examples/computation-run/worksheet-percent-replay-001.json), [validator](../scripts/validate-computation-runs.mjs) and [tests](../tests/computation-run.test.mjs). Run npm run validate:computation-runs; included in validate:book-os and validate:all. Replay records document computations; they do not prove broader claims.
-- [Proof record schema 1.0.0](../schemas/proof-record/1.0.0.schema.json), [conjecture fixture](../examples/proof-record/claim-prime-conjecture-1.0.0.json), [validator](../scripts/validate-proof-records.mjs) and [tests](../tests/proof-record.test.mjs). Run npm run validate:proof-records; included in validate:book-os and validate:all. Schema validation is not mathematical proof.
-- Twelve-book scope and evidence model: [Arithmetic Book Series 001](architecture/ARITHMETIC-BOOK-SERIES-001.md)
-- Reader exchange contract: [Book Interchange Protocol 001](architecture/BOOK-INTERCHANGE-PROTOCOL-001.md)
-- Workload and scientific reproducibility: [Research Simulation Workloads 001](architecture/RESEARCH-SIMULATION-WORKLOADS-001.md)
-- The local read-only book registry and offline worksheet evaluator have source implementations. PUSH/SYNC, remote execution and provider integrations remain unimplemented.
-
-## Vitalistics and continuity books
-- [VITALISTICS-001 — Arithmetic Book of Living Systems](../books/vitalistics/VITALISTICS-001.md)
-- [CONTINUITY-001 — Arithmetic Book of Persistence and Renewal](../books/continuity/CONTINUITY-001.md)
-- Both are L1/L2 documentation baselines. Machine-readable manifests, worksheet fixtures, validators, runtime integration and scientific/operational validation remain open.
-
-## Tik.red live intelligence foundation
-- [Tik.red architecture](architecture/TIK-RED-001.md)
-- [Tik.red Sprint 001 plan](operations/TIK-RED-SPRINT-001.md)
-- [Tik.red Sprint 001 execution log](operations/TIK-RED-SPRINT-001-EXECUTION-LOG.md)
-- [Source authorization schema](../schemas/tik-red/source-authorization/1.0.0.schema.json)
-- [Non-identifying observation schema](../schemas/tik-red/observation/1.0.0.schema.json)
-- [Nonsexual task schema](../schemas/tik-red/task/1.0.0.schema.json)
-- [Offline policy and compensation runtime](../src/tik-red/offline-runtime.mjs)
-- [Offline runtime tests](../tests/tik-red-offline-runtime.test.mjs)
-- [Synthetic source fixture](../examples/tik-red/source-authorization-synthetic-1.0.0.json)
-- [Synthetic observation fixture](../examples/tik-red/observation-synthetic-1.0.0.json)
-
-## Haskell packages
-- [TRINE arithmetic package](../trine/README.md)
-- [SETA-VH-001 package](../seta-vh/README.md)
-
 ## Status convention
 
 Use L0–L6 maturity levels from the repository README and attach evidence to every implementation, test, integration or release claim. A document existing does not mean the described capability is implemented.
-
-- [Provider Adapter Schema 1.0.0](../schemas/provider-adapter/1.0.0.schema.json)
-- [Book Manifest Schema 1.0.0](../schemas/book-manifest/1.0.0.schema.json)
-- [Book Manifest Fixture](../examples/book-manifest/agence-book-os-core-1.0.0.json)
-- [Model Catalog Schema 1.0.0](../schemas/model-catalog/1.0.0.schema.json)
-- [Skill Registry Schema 1.0.0](../schemas/skill-registry/1.0.0.schema.json)
-- [Model Catalog Fixture](../examples/model-catalog/huggingface-metadata-only.json)
-- [Skill Registry Fixture](../examples/skill-registry/sample-reader.json)
-- Validate with npm run validate:model-skill-catalog; included in npm run validate:all.
