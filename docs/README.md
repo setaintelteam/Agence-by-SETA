@@ -3,6 +3,9 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [Sprint 039 plan — beta integration readiness and release gates](operations/SPRINT-039-PLAN.md)
+- [Sprint 039 integration readiness ledger](operations/SPRINT-039-INTEGRATION-READINESS-LEDGER.md)
+- [Sprint 039 execution log](operations/SPRINT-039-EXECUTION-LOG.md)
 - [Sprint 014 plan — evidence-backed task lifecycle and reproducible engineering](operations/SPRINT-014-PLAN.md)
 - [Sprint 014 execution log](operations/SPRINT-014-EXECUTION-LOG.md)
 - [Sprint 017 funding intelligence execution log](operations/SPRINT-017-EXECUTION-LOG.md)
