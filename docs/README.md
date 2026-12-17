@@ -3,6 +3,8 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [Sprint 024 — Touch-First Fluidic Workspace XXXXXL plan](operations/SPRINT-024-PLAN.md)
+- [Sprint 024 execution log](operations/SPRINT-024-EXECUTION-LOG.md)
 - [Sprint 023 — Fluidic Panel Engine XXXXXL plan](operations/SPRINT-023-PLAN.md)
 - [Sprint 023 execution log](operations/SPRINT-023-EXECUTION-LOG.md)
 - [Sprint 022 — Fluidic Web Experience plan](operations/SPRINT-022-PLAN.md)
