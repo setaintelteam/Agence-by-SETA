@@ -6,6 +6,7 @@ on:
       - sprint-024/agence-beta-release
       - sprint-025/agence-beta-hardening
       - sprint-026/agence-integration-beta-finalization
+      - sprint-027/audit-event-runtime-conformance
     paths:
       - "package.json"
       - "scripts/**"
@@ -39,6 +40,7 @@ jobs:
       - name: Run aggregate validation
         run: npm run validate:all
       - name: Commit verified lockfile to sprint branch
+        if: github.event_name == 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
