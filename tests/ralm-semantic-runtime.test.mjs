@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { compareResonance, SparseVirtualParameterBank, validateSemanticPacket } from "../src/ralm/semantic-runtime.mjs";
+import { compareResonance, compareSemanticUnits, SparseVirtualParameterBank, validateSemanticPacket } from "../src/ralm/semantic-runtime.mjs";
 
 const fixture = JSON.parse(readFileSync(new URL("../examples/ralm/semantic-packet-synthetic-1.0.0.json", import.meta.url), "utf8"));
 
@@ -28,7 +28,7 @@ test("semantic packet enforces declared feature dimension and bounded values", (
   assert.throws(() => validateSemanticPacket(oversized), /outside permitted/);
 });
 
-test("virtual bank supports one trillion addressable positions without dense allocation", () => {
+test("packet-scoped comparison resolves only units inside a validated packet", () => {\n  const result = compareSemanticUnits(fixture, "unit:alpha", "unit:beta");\n  assert.ok(result.score > 0.9);\n  assert.throws(() => compareSemanticUnits(fixture, "unit:alpha", "unit:missing"), /must exist/);\n});\n\ntest("virtual bank supports one trillion addressable positions without dense allocation", () => {
   const bank = new SparseVirtualParameterBank({ capacity: 1_000_000_000_000n, maxActiveEntries: 3 });
   assert.equal(bank.capacity, "1000000000000");
   assert.equal(bank.activeCount, 0);
