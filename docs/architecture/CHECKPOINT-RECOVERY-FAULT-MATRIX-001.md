@@ -34,6 +34,17 @@ The writer serializes a versioned checkpoint envelope, opens a uniquely named sa
 
 No fsync, directory fsync, power-loss durability, kernel-crash recovery, universal atomic replacement, filesystem portability, cross-process locking, multi-writer consistency, backup/restore, SF-001 durability or immutable audit guarantee.
 
+## Sprint 031 — report-only temporary-file inventory
+
+- `inspectTaskCheckpointTemps(checkpointPath)` scans only the checkpoint's parent directory.
+- It accepts only names matching the exact checkpoint basename, a canonical UUID token and the `.tmp` suffix.
+- It uses `lstat` and reports regular files only; symlinks and directories are excluded.
+- Results are sorted and include path, byte size, modification time and `writer_liveness: unknown`.
+- The function is read-only. It does not remove, rename, truncate or quarantine any file.
+- A matching file is a candidate, not proof of abandonment. The writer has no process lock or lease; file age and filename cannot establish that a writer is inactive.
+
+**Cleanup policy:** automatic cleanup is intentionally unavailable. Do not delete a candidate until a separately reviewed ownership/locking protocol can prove no writer is using it and a recovery policy is approved.
+
 ## Next qualification
 
 1. Define safe orphan-temp discovery and cleanup rules that never delete the active checkpoint or a live writer's temp file.

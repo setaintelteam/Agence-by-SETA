@@ -1,5 +1,5 @@
-import { existsSync, mkdirSync, readFileSync, renameSync, openSync, writeSync, closeSync, unlinkSync, lstatSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { existsSync, mkdirSync, readFileSync, renameSync, openSync, writeSync, closeSync, unlinkSync, lstatSync, readdirSync } from "node:fs";
+import { basename, dirname, resolve, join } from "node:path";
 import { randomUUID } from "node:crypto";
 import { sha256 } from "./computation-replay.mjs";
 import { runTaskGraph } from "./task-engine.mjs";
@@ -53,6 +53,47 @@ export function loadTaskCheckpoint(checkpointPath, tasks) {
   let parsed;
   try { parsed = JSON.parse(readFileSync(path, "utf8")); } catch { fail("Checkpoint is not valid JSON"); }
   return validateEnvelope(parsed, graphDigest(tasks), tasks);
+}
+
+
+/**
+ * Read-only inventory of checkpoint temp-file candidates.
+ * Writer liveness cannot be established without a cross-process lock/lease;
+ * callers must not automatically delete returned candidates.
+ */
+export function inspectTaskCheckpointTemps(checkpointPath) {
+  const path = resolve(checkpointPath);
+  const directory = dirname(path);
+  const prefix = `${basename(path)}.`;
+  let names;
+  try {
+    names = readdirSync(directory);
+  } catch (error) {
+    if (error?.code === "ENOENT") return [];
+    throw error;
+  }
+  const candidates = [];
+  for (const name of names) {
+    if (!name.startsWith(prefix) || !name.endsWith(".tmp")) continue;
+    const token = name.slice(prefix.length, -4);
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(token)) continue;
+    const candidatePath = join(directory, name);
+    let stat;
+    try {
+      stat = lstatSync(candidatePath);
+    } catch (error) {
+      if (error?.code === "ENOENT") continue;
+      throw error;
+    }
+    if (!stat.isFile() || stat.isSymbolicLink()) continue;
+    candidates.push({
+      path: candidatePath,
+      size_bytes: stat.size,
+      modified_at_ms: stat.mtimeMs,
+      writer_liveness: "unknown"
+    });
+  }
+  return candidates.sort((left, right) => left.path.localeCompare(right.path));
 }
 
 /**
