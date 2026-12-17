@@ -94,10 +94,10 @@ export class FileAtlasProjectStore {
     const snapshot = this.load();
     const canonical = JSON.stringify(snapshot);
     const checksum = createHash("sha256").update(canonical, "utf8").digest("hex");
-    return JSON.stringify({ format: BACKUP_FORMAT, version: BACKUP_VERSION, checksum, snapshot }, null, 2);
+    return JSON.stringify({ format: BACKUP_FORMAT, version: BACKUP_VERSION, checksum, snapshot });
   }
   restoreBackup(backupText) {
-    if (typeof backupText !== "string" || Buffer.byteLength(backupText, "utf8") > this.#maxBytes) {
+    if (typeof backupText !== "string" || Buffer.byteLength(backupText, "utf8") > this.#maxBytes + 4096) {
       throw new AtlasFileStoreError("INVALID_BACKUP", "ATLAS backup is missing or exceeds the configured size limit.");
     }
     let backup;
