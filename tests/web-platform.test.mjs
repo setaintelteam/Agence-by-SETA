@@ -62,6 +62,6 @@ test("audit client requests bounded pages and validates cursor options", async (
   const client=new ConsoleApiClient({fetchImpl:async(path,options)=>{calls.push({path,options});return response(audit);}});
   await client.getAuditEvents({limit:25,cursor:"50"});
   assert.equal(calls[0].path,"/v1/audit/events?limit=25&cursor=50");
-  await assert.rejects(()=>client.getAuditEvents({limit:101}),e=>e.code==="INVALID_AUDIT_OPTIONS");
-  await assert.rejects(()=>client.getAuditEvents({cursor:"../health"}),e=>e.code==="INVALID_AUDIT_OPTIONS");
+  assert.throws(()=>client.getAuditEvents({limit:101}),e=>e.code==="INVALID_AUDIT_OPTIONS");
+  assert.throws(()=>client.getAuditEvents({cursor:"../health"}),e=>e.code==="INVALID_AUDIT_OPTIONS");
 });
