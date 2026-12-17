@@ -22,6 +22,7 @@ test("panel controls expose pointer, touch-compatible and keyboard alternatives"
   assert.match(app, /ArrowLeft.*ArrowRight.*ArrowUp.*ArrowDown/s);
   assert.match(app, /shiftKey \? 80 : 24/);
   assert.match(app, /data-action="resize"/);
+  assert.match(app, /closest\("button"\) && !resizeHandle/);
 });
 
 test("workspace is responsive, scrollable and respects reduced motion", () => {
