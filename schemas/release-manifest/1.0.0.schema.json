@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:release-manifest:1.0.0",
+  "title": "Agence Release Manifest 1.0.0",
+  "description": "Machine-readable metadata for a candidate release. Contains no secrets and does not authorize publication.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifest_version", "product", "release_version", "source_commit", "channel", "artifacts", "approval"],
+  "properties": {
+    "manifest_version": { "const": "1.0.0" },
+    "product": { "const": "Agence by SETA" },
+    "release_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([+-][A-Za-z0-9.-]+)?$", "maxLength": 64 },
+    "source_commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+    "channel": { "enum": ["internal_test", "closed_test", "production_candidate"] },
+    "artifacts": {
+      "type": "array", "minItems": 1, "maxItems": 12,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["platform", "format", "filename", "sha256", "build_number"],
+        "properties": {
+          "platform": { "enum": ["ios", "ipados", "macos", "windows", "linux", "android"] },
+          "format": { "type": "string", "minLength": 2, "maxLength": 32 },
+          "filename": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$" },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "build_number": { "type": "string", "pattern": "^[0-9A-Za-z.-]{1,40}$" }
+        }
+      }
+    },
+    "approval": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mode", "production_promotion_authorized"],
+      "properties": {
+        "mode": { "enum": ["dry_run", "human_approval_required"] },
+        "production_promotion_authorized": { "const": false }
+      }
+    },
+    "notes": { "type": "string", "maxLength": 1000 }
+  }
+}
