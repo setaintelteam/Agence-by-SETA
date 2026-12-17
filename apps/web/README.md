@@ -12,7 +12,7 @@ From the repository root, use Node.js 20 or later:
 node scripts/serve-web.mjs
 ```
 
-Then open http://127.0.0.1:4173 in a browser. Stop with Ctrl+C.
+Then open http://127.0.0.1:4173 in a browser. Stop with Ctrl+C. Run checks with `npm run validate:web`.
 
 ## Included interactions
 
