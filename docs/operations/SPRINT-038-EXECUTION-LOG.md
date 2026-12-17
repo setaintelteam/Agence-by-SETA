@@ -21,7 +21,7 @@
 - Node.js 20: focused web tests passed; ATLAS schema/domain/API/client tests passed; full repository suite **220 passed, 0 failed**.
 - Node.js 22: focused web tests passed; ATLAS schema/domain/API/client tests passed; full repository suite **220 passed, 0 failed**.
 - The initial run #49958291926 found the Console API returned 404 for unsupported project write methods. The route now explicitly returns HTTP 405 with `Allow: GET`; the regression suite passed on the corrected implementation.
-- Subsequent commits updated only sprint documentation and workflow path filters; they did not alter the runtime implementation. The implementation SHA above is the source/test tree verified by the matrix. The final source/test qualification is being repeated after the last regression-test addition.
+- Final source/test candidate `27772d19c347e2712b4fbd599eafda2c5991f2cc` passed GitHub Actions run [#49958502085](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958502085) on both Node.js 20 and 22. Each runtime passed the focused web tests, ATLAS schema/domain/API/client checks, and the complete repository suite (**220 passed, 0 failed**). This final run includes the duplicate-query regression test added after the initial successful run.
 
 Manual iPad/Safari visual, keyboard and screen-reader acceptance remains outstanding.
 
