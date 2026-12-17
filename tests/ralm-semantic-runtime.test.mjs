@@ -28,7 +28,13 @@ test("semantic packet enforces declared feature dimension and bounded values", (
   assert.throws(() => validateSemanticPacket(oversized), /outside permitted/);
 });
 
-test("packet-scoped comparison resolves only units inside a validated packet", () => {\n  const result = compareSemanticUnits(fixture, "unit:alpha", "unit:beta");\n  assert.ok(result.score > 0.9);\n  assert.throws(() => compareSemanticUnits(fixture, "unit:alpha", "unit:missing"), /must exist/);\n});\n\ntest("virtual bank supports one trillion addressable positions without dense allocation", () => {
+test("packet-scoped comparison resolves only units inside a validated packet", () => {
+  const result = compareSemanticUnits(fixture, "unit:alpha", "unit:beta");
+  assert.ok(result.score > 0.9);
+  assert.throws(() => compareSemanticUnits(fixture, "unit:alpha", "unit:missing"), /must exist/);
+});
+
+test("virtual bank supports one trillion addressable positions without dense allocation", () => {
   const bank = new SparseVirtualParameterBank({ capacity: 1_000_000_000_000n, maxActiveEntries: 3 });
   assert.equal(bank.capacity, "1000000000000");
   assert.equal(bank.activeCount, 0);
