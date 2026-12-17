@@ -460,7 +460,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Added a fault matrix distinguishing injected write exceptions from real process termination and unqualified durability behavior.
 - [x] Read-only PR validation workflow target enabled for PRs targeting Sprint 028; base-branch workflow update committed at `dc6173e21ea62cb240a1baffbee29a6f900677a8`.
 - [x] Hosted PR validation run #49949351776 passed on tested commit `afc494f9fc3a77f8e2685134548bd31d5ac02739`: Node.js 22, clean `npm ci --ignore-scripts --no-audit --no-fund`, `npm run validate:all`, 212 passed / 0 failed / 0 skipped.
-- [ ] Capture the final-head rerun after the test-description clarification.
+- [x] Final-head hosted validation run #49949500653 passed on code/test SHA `f00afb665fd607dcd2c4a03b7f6cb6bad8b2265a`: Node.js 22, clean `npm ci --ignore-scripts --no-audit --no-fund`, `npm run validate:all`, 212 passed / 0 failed / 0 skipped.
 - [ ] Qualify abrupt process termination, platform/filesystem behavior, backup/restore and concurrency separately.
 - [ ] Human review before integration; no merge, tag, release or deployment.
 
