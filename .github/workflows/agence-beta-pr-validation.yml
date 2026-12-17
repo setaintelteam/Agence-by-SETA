@@ -18,6 +18,7 @@ on:
     branches:
       - sprint-026/agence-integration-beta-finalization
       - sprint-027/audit-event-runtime-conformance
+      - sprint-028/task-audit-checkpoint-integration
     paths:
       - "package.json"
       - "scripts/**"
