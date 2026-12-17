@@ -13,7 +13,7 @@
     "validate:model-skill-catalog": "node scripts/validate-model-skill-catalog.mjs",
     "validate:proof-records": "node scripts/validate-proof-records.mjs",
     "validate:book-os": "npm run validate:book-manifest && npm run validate:model-skill-catalog && npm run validate:arithmetic-books && npm run validate:balanced-ternary && npm run validate:arithmetic-worksheets && npm run validate:proof-records && npm run validate:computation-runs && npm run validate:task-graph",
-    "validate:all": "npm run validate:ish && npm run validate:package && npm run validate:sf-master-registry && npm run validate:schema && npm run validate:client-workspace && npm run validate:registry && npm run validate:agent-registry && npm run validate:funding-opportunities && npm run validate:partner-concepts && npm run validate:web && npm run validate:panel-engine && npm run validate:book-os && npm test",
+    "validate:all": "npm run validate:ish && npm run validate:package && npm run validate:sf-master-registry && npm run validate:schema && npm run validate:client-workspace && npm run validate:registry && npm run validate:agent-registry && npm run validate:funding-opportunities && npm run validate:partner-concepts && npm run validate:web && npm run validate:panel-engine && npm run validate:fluidic-workspace && npm run validate:book-os && npm test",
     "validate:agent-registry": "node scripts/validate-developer-agent-role-registry.mjs",
     "validate:arithmetic-books": "node scripts/validate-arithmetic-book-contracts.mjs && node scripts/validate-arithmetic-book-manifests.mjs",
     "validate:arithmetic-worksheets": "node scripts/validate-arithmetic-worksheets.mjs",
@@ -29,7 +29,8 @@
     "validate:client-workspace": "node scripts/validate-client-workspace.mjs",
     "web:dev": "node scripts/serve-web.mjs",
     "validate:web": "node --check apps/web/app.js && node --check scripts/serve-web.mjs && node scripts/validate-web-prototype.mjs && node --test tests/web-prototype.test.mjs tests/web-server.test.mjs",
-    "validate:panel-engine": "node --check apps/web/panel-engine.js && node --test tests/panel-engine.test.mjs"
+    "validate:panel-engine": "node --check apps/web/panel-engine.js && node --test tests/panel-engine.test.mjs",
+    "validate:fluidic-workspace": "node --check apps/web/app.js && node --test tests/fluidic-workspace-interaction.test.mjs"
   },
   "engines": {
     "node": ">=20"
