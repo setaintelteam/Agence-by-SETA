@@ -11,7 +11,7 @@ The local checkpoint adapter stores a versioned JSON envelope containing:
 - idempotency keys, request fingerprints and replay results;
 - a SHA-256 digest over the checkpoint payload.
 
-The adapter writes a temporary file in the same directory and atomically renames it over the checkpoint. The default file mode is owner read/write (0600). A checkpoint is rejected if its checksum is invalid, it is not a regular file, exceeds 8 MiB, or belongs to a different graph. Each completed task is checkpointed before the scheduler advances.
+The adapter writes a temporary file in the same directory, opens it exclusively with owner-only permissions (0600), writes the complete buffer (handling short writes), closes it, and renames it over the checkpoint. The file-operation boundary is injectable for deterministic create, partial-write, close and rename failure tests. A checkpoint is rejected if its checksum is invalid, it is not a regular file, exceeds 8 MiB, or belongs to a different graph. Each completed task is checkpointed before the scheduler advances.
 
 This is a single-writer local file store, not a database, replicated ledger, backup, or crash-proof distributed transaction. Filesystem durability semantics vary by platform. Protect the containing directory and do not share it between untrusted users.
 
@@ -26,7 +26,7 @@ The scheduler accepts one to three attempts. It retries only explicitly allowlis
 ## Limits and safety
 
 - Local filesystem only; no database, network queue, tenant isolation, locking across processes, remote workers or production dispatch.
-- Atomic rename is used; no fsync-based power-loss guarantee is claimed.
+- Same-directory rename is used as an atomic-replacement strategy where supported by the filesystem; no fsync-based power-loss guarantee is claimed. The interrupted-write test injects an exception and is not an actual process termination.
 - Checkpoint SHA-256 detects accidental/tampered content changes only when the attacker cannot rewrite both payload and digest. It does not authenticate authorship.
 - No hard execution timeout. The existing synchronous evaluator remains non-preemptive.
 - Checkpoint files may contain task inputs and outputs. Do not store personal, clinical, credential or confidential data.
