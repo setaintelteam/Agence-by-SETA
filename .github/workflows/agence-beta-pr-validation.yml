@@ -19,6 +19,7 @@ on:
       - sprint-026/agence-integration-beta-finalization
       - sprint-027/audit-event-runtime-conformance
       - sprint-028/task-audit-checkpoint-integration
+      - sprint-029/checkpoint-recovery-fault-qualification
     paths:
       - "package.json"
       - "scripts/**"
