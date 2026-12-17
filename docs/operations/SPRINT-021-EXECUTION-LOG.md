@@ -70,6 +70,8 @@ No engineering hours are claimed as verified solely from planning or document ge
 
 ## Current pull request state
 
+Latest observed snapshot before this log update: 17 changed files, 1,533 additions and 2 deletions across 24 commits; PR remained draft and GitHub reported it mergeable. The latest observed head had no combined commit status entries and no pull-request workflow runs returned. Therefore CI is not verified for the latest head.
+
 - Draft PR: [#102](https://github.com/setaintelteam/Agence-by-SETA/pull/102).
 - Latest observed PR head at this log update may advance with subsequent commits; refresh PR metadata before merge.
 - GitHub reported the PR mergeable at the last metadata check. No merge was performed.
