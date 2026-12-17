@@ -68,7 +68,7 @@ export class ConsoleApiClient {
   getAtlasProjects() { return this.#get("/v1/atlas/projects", assertAtlasProjectCatalogue); }
   getAtlasRepositorySnapshot() { return this.#get("/v1/atlas/repository-snapshot", assertAtlasRepositorySnapshot); }
   getAtlasFilePreview(path) {
-    if (typeof path !== "string" || !path || path.startsWith("/") || path.split("/").some(part => !part || part === "." || part === "..") || path.includes("\\\\")) {
+    if (typeof path !== "string" || !path || path.startsWith("/") || path.split("/").some(part => !part || part === "." || part === "..") || path.includes(String.fromCharCode(92))) {
       throw new ApiClientError("ATLAS preview path is invalid.", { code: "INVALID_ATLAS_PREVIEW_PATH" });
     }
     const query = new URLSearchParams({ path });
