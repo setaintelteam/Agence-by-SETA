@@ -36,6 +36,9 @@ on:
       - "examples/atlas/**"
       - "scripts/validate-atlas-project-service.mjs"
       - "tests/web-*.test.mjs"
+      - "docs/architecture/ATLAS-READ-ONLY-PROJECT-SERVICE-001.md"
+      - "docs/operations/SPRINT-038-*.md"
+      - "docs/README.md"
       - "package.json"
       - ".github/workflows/agence-web-platform.yml"
   workflow_dispatch:
