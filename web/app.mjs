@@ -230,7 +230,7 @@ function renderAtlasWorkspace(data) {
   const summary = node("div","metric-grid");
   summary.append(card("Projects",String(result.count),"Matching catalogue records"),
     card("Storage",result.storage,result.durable ? "Durable store" : "Process-local; cleared on restart"),
-    card("Source",result.source,"Demo data is synthetic"));
+    card("Source",result.source,source === "demo" ? "Synthetic preview data" : "Local API response"));
   panel.append(summary);
   const notice = node("p","notice",source === "api"
     ? "API mode: records come from the local ATLAS project service. No create, update, delete, repository clone or deployment controls are enabled."
