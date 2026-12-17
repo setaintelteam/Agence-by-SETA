@@ -1,0 +1,26 @@
+{
+  "record_version": "1.0.0",
+  "space_id": "seta.ralm-xt.address-space.demo",
+  "space_kind": "addressable_parameter_state_positions",
+  "counts": {
+    "stored_trainable_parameters": "1000000000",
+    "generated_value_positions": "900000000000",
+    "dynamic_state_positions": "99000000000",
+    "total_addressable_positions": "1000000000000",
+    "active_working_set_positions": "250000"
+  },
+  "generator": {
+    "generator_id": "ralm-xt-procedural-generator",
+    "version": "0.1.0",
+    "deterministic": true,
+    "address_derivation": "versioned namespace + canonical address + deterministic generator; algorithm pending implementation",
+    "seed_ref": "synthetic-seed-001"
+  },
+  "independent_trained_weight_equivalence": false,
+  "maturity": "concept",
+  "notes": [
+    "Illustrative architecture fixture only; no model weights or trillion-position memory are instantiated.",
+    "Counts describe a disjoint accounting partition; generated positions are not independent trained weights.",
+    "A validator must confirm total = stored + generated + dynamic and active <= total."
+  ]
+}
