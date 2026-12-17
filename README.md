@@ -8,6 +8,12 @@ Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” T
 
 ## Project planning
 
+- [Sprint 021 — Fluidic Intelligence 300X XXXXL plan](docs/operations/SPRINT-021-PLAN.md)
+- [Sprint 021 execution log](docs/operations/SPRINT-021-EXECUTION-LOG.md)
+- [Fluidic Intelligence 300X architecture](docs/architecture/AGENCE-FLUIDIC-INTELLIGENCE-300X-ARCHITECTURE-001.md)
+- [Fluidic GUI interaction contract](docs/architecture/AGENCE-FLUIDIC-GUI-INTERACTION-CONTRACT-001.md)
+- [Fluidic Graphics Engine architecture](docs/architecture/AGENCE-FLUIDIC-GRAPHICS-ENGINE-001.md)
+
 - [Sprint 020 XXXXXL shared cross-platform client foundation plan](docs/operations/SPRINT-020-PLAN.md)
 - [Sprint 020 execution log](docs/operations/SPRINT-020-EXECUTION-LOG.md)
 - [Agence Client Domain and API Contract 001](docs/architecture/AGENCE-CLIENT-DOMAIN-API-CONTRACT-001.md)
