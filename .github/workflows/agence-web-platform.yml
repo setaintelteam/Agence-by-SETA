@@ -17,7 +17,8 @@ on:
       - "tests/web-*.test.mjs"
       - "tests/web-dev-server.test.mjs"
       - "docs/architecture/AGENCE-WEB-PLATFORM-002.md"
-      - "docs/architecture/ATLAS-READ-ONLY-PROJECT-SERVICE-001.md",
+      - "docs/architecture/ATLAS-READ-ONLY-PROJECT-SERVICE-001.md"
+      - "docs/architecture/ATLAS-LOCAL-PROJECT-PERSISTENCE-001.md"
       - "docs/architecture/ATLAS-LOCAL-PROJECT-PERSISTENCE-001.md"
       - "docs/operations/SPRINT-038-*.md"
       - "docs/operations/SPRINT-039-*.md"
@@ -40,6 +41,8 @@ on:
       - "tests/web-*.test.mjs"
       - "docs/architecture/ATLAS-READ-ONLY-PROJECT-SERVICE-001.md"
       - "docs/operations/SPRINT-038-*.md"
+      - "docs/architecture/ATLAS-LOCAL-PROJECT-PERSISTENCE-001.md"
+      - "docs/operations/SPRINT-039-*.md"
       - "docs/README.md"
       - "package.json"
       - ".github/workflows/agence-web-platform.yml"
