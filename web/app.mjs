@@ -5,6 +5,7 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const content = $("#content");
 const title = $("#page-title");
 const status = $("#source-status");
+const refreshButton = $("#refresh-button");
 const nav = $("#primary-nav");
 const params = new URLSearchParams(location.search);
 const source = params.get("source") === "api" ? "api" : "demo";
@@ -243,7 +244,9 @@ function renderWorkspace(key) {
   }
   content.append(grid,node("div","notice","Not connected: no live repository operations, agent execution, durable SF-001 storage, identity administration or infrastructure controls are exposed."));
 }
+let currentView = "overview";
 function setView(key) {
+  currentView = key;
   const [name] = views[key] ?? views.overview;
   title.textContent = name;
   for (const button of nav.querySelectorAll("[data-view]")) {
@@ -281,8 +284,24 @@ content.addEventListener("click",event => {
   if (button) setView(button.dataset.navigate);
 });
 $("#menu-button").addEventListener("click",() => $("#sidebar").classList.toggle("open"));
+refreshButton.addEventListener("click", async () => {
+  if (source !== "api" || refreshButton.disabled) return;
+  refreshButton.disabled = true;
+  refreshButton.textContent = "Refreshing…";
+  try {
+    window.__agenceData = await loadData();
+    setView(currentView);
+  } catch (error) {
+    status.textContent = `API mode · ${error.code ?? "error"}`;
+    status.dataset.state = "error";
+  } finally {
+    refreshButton.disabled = false;
+    refreshButton.textContent = "Refresh data";
+  }
+});
 (async () => {
   if (source === "demo") {
+    refreshButton.hidden = true;
     status.textContent = "Demo mode · synthetic data";
     status.dataset.state = "demo";
   }
