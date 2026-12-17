@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "rsu_id": "rsu:planet:p001:temperature-trend",
+  "kind": "observation",
+  "payload": {
+    "label": "Surface temperature trend",
+    "description": "Illustrative synthetic observation: decreasing trend over a declared interval.",
+    "value": "decreasing",
+    "unit": "trend"
+  },
+  "scope": {
+    "scope_type": "simulation",
+    "scope_id": "synthetic-planet-lab"
+  },
+  "temporal": {
+    "start": "2026-01-01T00:00:00Z",
+    "end": "2026-02-01T00:00:00Z",
+    "timebase": "UTC",
+    "timezone": "UTC"
+  },
+  "spatial": null,
+  "confidence": {
+    "value": 0.7,
+    "calibration": "uncalibrated"
+  },
+  "provenance": {
+    "source_type": "simulation",
+    "source_id": "synthetic-planet-generator-v1",
+    "observed_at": "2026-12-16T00:00:00Z",
+    "transformation": "synthetic-fixture"
+  },
+  "status": "candidate",
+  "permissions": {
+    "visibility": "workspace",
+    "processing": [
+      "parse",
+      "retrieve",
+      "reason",
+      "simulate"
+    ]
+  }
+}
