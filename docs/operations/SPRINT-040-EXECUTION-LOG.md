@@ -1,0 +1,30 @@
+# Sprint 040 — Execution Log
+
+## Status
+Implementation candidate prepared on `sprint-040/atlas-repository-explorer`. Automated qualification is pending until CI completes on the exact final commit. Draft PR only; no merge, deployment or release.
+
+## Delivered
+- Added `src/atlas/repository-snapshot.mjs` with a bounded GitHub-read metadata snapshot anchored to commit `2d41a424be2de0ee1c49ce6c7a151c5dd2c2628a`.
+- Captured repository identity, tree SHA, three selected branch records, 32 selected tree entries and the source-reported total of 516 tree entries.
+- Added `GET /v1/atlas/repository-snapshot`; unsupported query parameters are rejected.
+- Added loopback gateway allowlisting, `assertAtlasRepositorySnapshot`, and `ConsoleApiClient.getAtlasRepositorySnapshot()`.
+- Integrated repository metadata into the ATLAS view: project relationship filtering, branch metadata selection, path search, object IDs, byte sizes and snapshot/truncation disclosures.
+- Added server, gateway, client and contract tests for route behavior, invalid queries, unsafe paths and disabled write/clone/build/deploy/execution capabilities.
+- Added Sprint 040 plan and execution record.
+
+## Provenance and limitations
+- Snapshot content was retrieved read-only through the connected GitHub integration. The Agence application itself does not have a live GitHub API connection.
+- Source commit: `2d41a424be2de0ee1c49ce6c7a151c5dd2c2628a`.
+- Source tree response: 516 entries, not truncated by GitHub.
+- Checked-in UI snapshot: 32 entries, intentionally truncated.
+- Branch listing response: first 100 observed records; only selected branch metadata is included and marked truncated.
+- Capture timestamp was not supplied; stored as null.
+- Branch selector changes metadata only; the tree remains anchored to the snapshot commit.
+- No file-content reader, credential, write access, clone, build, deployment, external execution or durable storage was introduced.
+
+## Verification
+Pending exact-head GitHub Actions qualification. Do not mark this sprint complete until the focused Node 20/22 workflow and full repository suite pass on the final head SHA.
+
+## Remaining acceptance
+- Manual iPad/Safari layout, keyboard navigation and VoiceOver review.
+- Review snapshot freshness and branch list pagination design before any future provider-backed refresh work.
