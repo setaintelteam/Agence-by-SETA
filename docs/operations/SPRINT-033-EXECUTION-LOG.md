@@ -36,7 +36,7 @@ Expected hosted commands:
 npm ci --ignore-scripts --no-audit --no-fund
 npm run validate:all
 ```
-Exact-head hosted result pending.
+First hosted run on pre-fix head `9a69cba85232051b6802e9e429f33c39b61720d9` failed: the registry/authorization workflow exposed a syntax error in the new lock-adapter test wrapper (`tests/local-checkpoint-lock.test.mjs`, missing arrow-function wrapper). The error was corrected in commit `dfd82fbcc4b7057be5205d7a552f1b71ed18810a`. No runtime test pass is claimed from the failed revision. Validation for the corrected head is pending; rerun evidence must match the corrected head.
 
 ## Safety boundaries
 
