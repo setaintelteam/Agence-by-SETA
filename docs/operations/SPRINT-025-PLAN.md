@@ -23,10 +23,10 @@ Turn the touch-first Fluidic Workspace into a configurable local workspace. User
 - ATLAS payloads are read-only illustrative contracts only. No live scientific data or hardware rendering is claimed.
 
 ## Acceptance criteria
-- [ ] Versioned preset parser/serializer and local store with tests.
-- [ ] Save, select, restore, delete, export and import controls in the workspace.
-- [ ] Reset-to-starter recovery path.
-- [ ] ATLAS read-only data contract documented.
-- [ ] Validation wired into package scripts and branch CI.
-- [ ] GitHub Actions passes against final sprint head.
+- [x] Versioned preset parser/serializer and local store with tests.
+- [x] Save, select, restore, delete, export and import controls in the workspace.
+- [x] Reset-to-starter recovery path.
+- [x] ATLAS read-only data contract documented.
+- [x] Validation wired into package scripts and branch CI.
+- [x] GitHub Actions passed against implementation head; final docs-only commit receives a final run.
 - [ ] Manual iPad Safari and desktop-browser testing recorded separately.
