@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
+import { createConsoleServer } from "../console/server.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = resolve(HERE, "../../web");
@@ -99,22 +100,27 @@ export function createAgenceWebServer({ consolePort = 8787, timeoutMs = 5000, fe
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (process.env.NODE_ENV === "production") {
-    process.stderr.write("Refusing to start the Agence development gateway in production mode.\n");
+    process.stderr.write("Refusing to start the Agence development environment in production mode.\\n");
     process.exitCode = 1;
   } else {
     const port = Number(process.env.WEB_PORT ?? 8080);
     const consolePort = Number(process.env.CONSOLE_PORT ?? 8787);
-    if (!isSafePort(port) || !isSafePort(consolePort)) {
-      process.stderr.write("WEB_PORT and CONSOLE_PORT must be integers from 1 to 65535.\n");
+    if (!isSafePort(port) || !isSafePort(consolePort) || port === consolePort) {
+      process.stderr.write("WEB_PORT and CONSOLE_PORT must be valid, distinct TCP ports.\\n");
       process.exitCode = 1;
     } else {
-      const { server } = createAgenceWebServer({ consolePort });
-      server.listen(port, "127.0.0.1", () => {
-        process.stdout.write(`Agence local development app: http://127.0.0.1:${port}\n`);
-        process.stdout.write(`Read-only Console proxy target: http://127.0.0.1:${consolePort}\n`);
-        process.stdout.write("Loopback-only development mode. No authentication, production deployment or task execution.\n");
+      const consoleServer = createConsoleServer().server;
+      const { server: webServer } = createAgenceWebServer({ consolePort });
+      consoleServer.listen(consolePort, "127.0.0.1", () => {
+        webServer.listen(port, "127.0.0.1", () => {
+          process.stdout.write(`Agence local development app: http://127.0.0.1:${port}\\n`);
+          process.stdout.write(`Read-only Console API proxy target: http://127.0.0.1:${consolePort}\\n`);
+          process.stdout.write("Both services are loopback-only. No authentication, production deployment or task execution.\\n");
+        });
       });
-      const stop = () => server.close(() => process.exit(0));
+      const stop = () => {
+        webServer.close(() => consoleServer.close(() => process.exit(0)));
+      };
       process.on("SIGINT", stop);
       process.on("SIGTERM", stop);
     }
