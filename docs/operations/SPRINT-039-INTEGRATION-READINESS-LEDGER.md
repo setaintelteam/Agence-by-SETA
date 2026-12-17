@@ -13,13 +13,13 @@
 | Sprint 036 task audit | #90 | `bf17ecc3ca746660cf56fca7c863c77f746c609a` | #87 | PR description reports exact implementation validation; final branch SHA requires review. |
 | Sprint 037 operator workbench | #92 | `c730af576e47c74515441a7ca6bd218a4b5945ec` | #90 | Exact-head web, Task Envelope and Registry/Authorization checks passed. |
 | Sprint 038 safe projections | #93 | `3cb9d735eba61af76835a4162ec0af3eec0bc984` | #92 | Exact-head web PR/push and Task Envelope checks passed. |
-| Sprint 038 ATLAS service | #96 | `27772d19c347e2712b4fbd599eafda2c5991f2cc` | #92 | Exact-head web PR, Task Envelope and Registry/Authorization checks passed. |
+| Sprint 038 ATLAS service | #96 | `daed9b1ffb6cce5bcca3ba859a9ddbd822aa66e8` | #92 | Exact-head web PR, Task Envelope and Registry/Authorization checks passed. |
 
 ## Exact workflow evidence
 
 - PR #92: [#49957638934](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49957638934), [#49957638929](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49957638929), [#49957639069](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49957639069).
 - PR #93: [#49958089318](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958089318), [#49958086688](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958086688), [#49958089331](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958089331).
-- PR #96: [#49958508453](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958508453), [#49958508340](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958508340), [#49958508334](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958508334).
+- PR #96: [#49958583426](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958508453), [#49958583326](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958508340), [#49958583374](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958508334).
 
 All listed run IDs completed successfully on the exact heads listed in the table. The evidence is per-branch only.
 
