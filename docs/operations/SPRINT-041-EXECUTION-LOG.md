@@ -56,3 +56,11 @@ Passing checks on PR #103 and PR #104 qualify their respective heads only. They 
 ## Safety and cost
 
 $0 new spend. TEST_ONLY/local scope. Persistence remains local and opt-in, not SF-001 or production durable. Repository snapshot remains imported and read-only. No credentials, live provider calls, external dispatch, deployment, release or merge.
+
+## CI bootstrap baseline — exact initial candidate
+
+Initial CI bootstrap candidate: `685d7f27d7b062c270ccf64caeb230acb26a184b`.
+
+- Sprint 041 qualification workflow [#49961446562](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49961446562): Node.js 20 and Node.js 22 both passed the focused web tests and `npm run validate:all`.
+- This run validates the Sprint 041 planning/bootstrap branch on top of its PR base. It does **not** include the Sprint 040 persistence/revision or repository-explorer source branches and is not combined-feature qualification.
+- Any later source or workflow change requires another exact-head run.
