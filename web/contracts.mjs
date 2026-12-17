@@ -83,3 +83,42 @@ export function assertAtlasProjectCatalogue(value) {
   }
   return value;
 }
+
+
+/** @typedef {{schema_version:string,source:string,live_connection:false,repository:{full_name:string,html_url:string,default_branch:string,visibility:string},snapshot:{commit_sha:string,tree_sha:string,captured_at:string|null,provenance:string},branch_snapshot:{items:unknown[],observed_count:number,items_included:number,truncated:boolean},tree_snapshot:{items:unknown[],total_entries:number,items_included:number,truncated:boolean},capabilities:Record<string,boolean>}} AtlasRepositorySnapshot */
+export function assertAtlasRepositorySnapshot(value) {
+  const sha = v => typeof v === "string" && /^[a-f0-9]{40}$/.test(v);
+  if (!isRecord(value) || value.schema_version !== "1.0.0" || value.source !== "github-read-snapshot" || value.live_connection !== false ||
+      !isRecord(value.repository) || value.repository.full_name !== "setaintelteam/Agence-by-SETA" ||
+      typeof value.repository.html_url !== "string" || value.repository.default_branch !== "main" ||
+      !isRecord(value.snapshot) || !sha(value.snapshot.commit_sha) || !sha(value.snapshot.tree_sha) ||
+      !(value.snapshot.captured_at === null || (typeof value.snapshot.captured_at === "string" && !Number.isNaN(Date.parse(value.snapshot.captured_at)))) ||
+      typeof value.snapshot.provenance !== "string" || !value.snapshot.provenance ||
+      !isRecord(value.branch_snapshot) || !Array.isArray(value.branch_snapshot.items) ||
+      !Number.isInteger(value.branch_snapshot.observed_count) || value.branch_snapshot.observed_count < value.branch_snapshot.items.length ||
+      value.branch_snapshot.items_included !== value.branch_snapshot.items.length || typeof value.branch_snapshot.truncated !== "boolean" ||
+      !isRecord(value.tree_snapshot) || !Array.isArray(value.tree_snapshot.items) ||
+      !Number.isInteger(value.tree_snapshot.total_entries) || value.tree_snapshot.total_entries < value.tree_snapshot.items.length ||
+      value.tree_snapshot.items_included !== value.tree_snapshot.items.length || typeof value.tree_snapshot.truncated !== "boolean" ||
+      !isRecord(value.capabilities) || ["read_repository_api","read_file_contents","write_repository","clone","build","deploy","external_execution"].some(key => value.capabilities[key] !== false)) {
+    throw new ContractError("ATLAS repository snapshot does not match the versioned, imported read-only contract.");
+  }
+  const branchNames = new Set();
+  for (const item of value.branch_snapshot.items) {
+    if (!isRecord(item) || typeof item.name !== "string" || !item.name || branchNames.has(item.name) || !sha(item.commit_sha) || typeof item.default !== "boolean") {
+      throw new ContractError("ATLAS branch metadata is invalid or duplicated.");
+    }
+    branchNames.add(item.name);
+  }
+  const paths = new Set();
+  for (const item of value.tree_snapshot.items) {
+    if (!isRecord(item) || typeof item.path !== "string" || !item.path || item.path.startsWith("/") ||
+        item.path.includes("\\\\") || item.path.split("/").some(part => !part || part === "." || part === "..") ||
+        paths.has(item.path) || !["blob","tree"].includes(item.type) || !sha(item.sha) ||
+        (item.size !== undefined && (!Number.isInteger(item.size) || item.size < 0))) {
+      throw new ContractError("ATLAS repository tree contains an invalid or unsafe path entry.");
+    }
+    paths.add(item.path);
+  }
+  return value;
+}
