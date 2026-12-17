@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "review_id": "SSM-A11Y-ANIM001",
+  "animation_id": "ANIM-001",
+  "reviewer": "UNASSIGNED",
+  "checks": [
+    {
+      "check_id": "CAPTIONS",
+      "result": "NOT_TESTED",
+      "notes": "Awaiting preview."
+    },
+    {
+      "check_id": "COLOR_NOT_ONLY_CUE",
+      "result": "NOT_TESTED",
+      "notes": "Awaiting preview."
+    },
+    {
+      "check_id": "SMALL_SCREEN",
+      "result": "NOT_TESTED",
+      "notes": "Awaiting device review."
+    }
+  ],
+  "issues": [
+    {
+      "severity": "MAJOR",
+      "description": "No rendered preview exists for review.",
+      "status": "OPEN"
+    }
+  ],
+  "decision": "PENDING",
+  "reviewed_at": "2026-12-16T20:30:00Z"
+}
