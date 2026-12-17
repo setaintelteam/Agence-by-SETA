@@ -1,0 +1,21 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:seta:schemas:release-plan:1.0.0",
+  "title":"Agence Local Release Plan 1.0.0",
+  "description":"Local-only evidence summary; never grants publication authority.",
+  "type":"object","additionalProperties":false,
+  "required":["plan_version","product","release_version","source_commit","channel","execution_mode","network_access","publication_authorized","result","summary","artifacts"],
+  "properties":{
+    "plan_version":{"const":"1.0.0"},"product":{"const":"Agence by SETA"},
+    "release_version":{"type":"string"},"source_commit":{"type":"string","pattern":"^[a-f0-9]{40}$"},
+    "channel":{"enum":["internal_test","closed_test","production_candidate"]},
+    "execution_mode":{"const":"local_dry_run"},"network_access":{"const":"not_used"},"publication_authorized":{"const":false},
+    "result":{"enum":["ready_for_human_review","blocked"]},
+    "summary":{"type":"object","additionalProperties":false,"required":["total","verified","blocked"],"properties":{"total":{"type":"integer","minimum":1},"verified":{"type":"integer","minimum":0},"blocked":{"type":"integer","minimum":0}}},
+    "artifacts":{"type":"array","minItems":1,"maxItems":12,"items":{"type":"object","additionalProperties":false,"required":["platform","filename","status"],"properties":{
+      "platform":{"enum":["ios","ipados","macos","windows","linux","android"]},"filename":{"type":"string"},
+      "expected_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"actual_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+      "status":{"enum":["verified","missing","digest_mismatch","not_a_file","unreadable","rejected_unsafe_path","rejected_symlink_escape"]},"detail":{"type":"string"}
+    }}}
+  }
+}
