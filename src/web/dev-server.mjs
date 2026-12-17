@@ -3,6 +3,8 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { createConsoleServer } from "../console/server.mjs";
+import { InMemoryAtlasProjectRegistry } from "../atlas/project-registry.mjs";
+import { FileAtlasProjectStore } from "../atlas/file-project-store.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WEB_ROOT = resolve(HERE, "../../web");
@@ -68,9 +70,11 @@ export function createAgenceWebServer({ consolePort = 8787, timeoutMs = 5000, fe
     }
 
     const atlasDetail = /^\/v1\/atlas\/projects\/[a-z0-9][a-z0-9._-]{1,63}$/.test(pathname);
-    if (API_PATHS.has(pathname) || atlasDetail) {
+    const atlasHistory = /^\/v1\/atlas\/projects\/[a-z0-9][a-z0-9._-]{1,63}\/history$/.test(pathname);
+    if (API_PATHS.has(pathname) || atlasDetail || atlasHistory) {
       const allowedQuery = pathname === "/v1/audit/events" ? ["limit","cursor"]
-        : pathname === "/v1/atlas/projects" ? ["limit","status","workspace","tag"] : [];
+        : pathname === "/v1/atlas/projects" ? ["limit","status","workspace","tag"]
+        : atlasHistory ? ["limit","before_revision"] : [];
       if (parsedUrl.search && [...parsedUrl.searchParams.keys()].some(key => !allowedQuery.includes(key))) {
         json(response, 400, { error: { code: "INVALID_QUERY", message: "Query parameters are not allowed for this route." } });
         return;
@@ -118,7 +122,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       process.stderr.write("WEB_PORT and CONSOLE_PORT must be valid, distinct TCP ports.\\n");
       process.exitCode = 1;
     } else {
-      const consoleServer = createConsoleServer().server;
+      const storePath = process.env.ATLAS_PROJECT_STORE_PATH;
+      const atlasProjects = new InMemoryAtlasProjectRegistry({ ...(storePath ? {store:new FileAtlasProjectStore({filePath:storePath})} : {}) });
+      const consoleServer = createConsoleServer({atlasProjects}).server;
       const { server: webServer } = createAgenceWebServer({ consolePort });
       consoleServer.listen(consolePort, "127.0.0.1", () => {
         webServer.listen(port, "127.0.0.1", () => {
