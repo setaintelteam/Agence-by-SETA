@@ -243,3 +243,29 @@ test("ATLAS catalogue rejects unsupported query parameters", async () => {
   assert.equal(response.status, 400);
   assert.equal(body.error.code, "INVALID_ATLAS_QUERY");
 });
+
+
+test("ATLAS repository snapshot endpoint exposes bounded imported metadata only", async () => {
+  const response = await get("/v1/atlas/repository-snapshot");
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(body.schema_version, "1.0.0");
+  assert.equal(body.source, "github-read-snapshot");
+  assert.equal(body.live_connection, false);
+  assert.equal(body.repository.full_name, "setaintelteam/Agence-by-SETA");
+  assert.equal(body.tree_snapshot.total_entries, 516);
+  assert.equal(body.tree_snapshot.truncated, true);
+  assert.ok(body.tree_snapshot.items.length <= 100);
+  assert.equal(body.capabilities.write_repository, false);
+  assert.equal(body.capabilities.clone, false);
+  assert.equal(body.capabilities.build, false);
+  assert.equal(body.capabilities.deploy, false);
+  assert.equal(body.capabilities.external_execution, false);
+});
+
+test("ATLAS repository snapshot rejects query parameters", async () => {
+  const response = await get("/v1/atlas/repository-snapshot?ref=main");
+  const body = await response.json();
+  assert.equal(response.status, 400);
+  assert.equal(body.error.code, "INVALID_ATLAS_SNAPSHOT_QUERY");
+});

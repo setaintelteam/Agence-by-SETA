@@ -25,7 +25,15 @@ const demo = {
     { project_id:"atlas-workspace",name:"ATLAS Workspace",description:"Project catalogue and engineering workspace foundations.",maturity:"L2 contract baseline",status:"Catalogue integration",repository:{path:"setaintelteam/Agence-by-SETA",ref:"sprint-039/atlas-project-catalogue-workspace"},capabilities:{repository_api:false,clone:false,build:false,deploy:false,external_execution:false} },
     { project_id:"sf-001-registry",name:"SF-001 Arithmetic Registry",description:"Arithmetic records and persistence qualification contracts.",maturity:"L2 specification",status:"Persistence unverified",repository:{path:"setaintelteam/Agence-by-SETA",ref:"main"},capabilities:{repository_api:false,clone:false,build:false,deploy:false,external_execution:false} },
     { project_id:"trine-trika-languages",name:"TRINE and TRIKA",description:"Balanced-ternary and threefold language specifications.",maturity:"L2 specification",status:"Specification",repository:{path:"setaintelteam/Agence-by-SETA",ref:"main"},capabilities:{repository_api:false,clone:false,build:false,deploy:false,external_execution:false} }
-  ] }
+  ] },
+  atlasRepositorySnapshot: {
+    schema_version:"1.0.0",source:"synthetic-demo",live_connection:false,
+    repository:{full_name:"setaintelteam/Agence-by-SETA",html_url:"https://github.com/setaintelteam/Agence-by-SETA",default_branch:"main",visibility:"public"},
+    snapshot:{commit_sha:"2d41a424be2de0ee1c49ce6c7a151c5dd2c2628a",tree_sha:"21f67e154b46928b75a44487c1eac7b84b6b7023",captured_at:null,provenance:"Synthetic preview data based on an imported metadata snapshot."},
+    branch_snapshot:{items:[{name:"main",commit_sha:"80dfe9b8ca4a42ce821687c9870b0a3c40a0aa00",default:true},{name:"sprint-039/atlas-project-catalogue-workspace",commit_sha:"2d41a424be2de0ee1c49ce6c7a151c5dd2c2628a",default:false},{name:"sprint-040/atlas-repository-explorer",commit_sha:"2d41a424be2de0ee1c49ce6c7a151c5dd2c2628a",default:false}],observed_count:3,items_included:3,truncated:false},
+    tree_snapshot:{items:[{path:"src/atlas/catalog.mjs",type:"blob",mode:"100644",sha:"70e2d740151f54a260155409cd173b71ee7aca65",size:2472},{path:"src/atlas/repository-snapshot.mjs",type:"blob",mode:"100644",sha:"70e2d740151f54a260155409cd173b71ee7aca65",size:0},{path:"src/console/server.mjs",type:"blob",mode:"100644",sha:"c17f628237963b3e21e1386838502d0615066cd3",size:11059},{path:"src/web/dev-server.mjs",type:"blob",mode:"100644",sha:"9640a89da993315b613718d2b194ee645cbb5495",size:6499},{path:"web/app.mjs",type:"blob",mode:"100644",sha:"c1e23d8c3423102d974ba9abfcfac44429711f2f",size:21751},{path:"web/api-client.mjs",type:"blob",mode:"100644",sha:"d5db8c8c11298a99ffa6ce4c36eec26cc44ac8e7",size:4093},{path:"web/contracts.mjs",type:"blob",mode:"100644",sha:"8450f6cde685ea49ff203b46c39cfb78c4230ed3",size:5028},{path:"tests/console/server.test.mjs",type:"blob",mode:"100644",sha:"45a0669b3a2cd3de403b851bf2d38c6a4b211bd0",size:9403}],total_entries:516,items_included:8,truncated:true},
+    capabilities:{read_repository_api:false,read_file_contents:false,write_repository:false,clone:false,build:false,deploy:false,external_execution:false}
+  }
 };
 const views = {
   overview: ["Overview","Agence","A unified SETA workspace for intelligence, operations and engineering."],
@@ -230,28 +238,57 @@ function renderConsole(data) {
 }
 function renderAtlas(data) {
   const catalogue = data.atlasProjects;
-  content.replaceChildren(sectionHeading("ATLAS ENGINEERING","Project catalogue","Versioned project metadata from the checked-in catalogue. Repository references are descriptive only; no live GitHub operations are connected."));
+  const snapshot = data.atlasRepositorySnapshot;
+  content.replaceChildren(sectionHeading("ATLAS ENGINEERING","Repository explorer","Browse a bounded, read-only repository metadata snapshot linked to the ATLAS project catalogue. This is not a live repository session."));
   const summary = node("div","metric-grid");
-  summary.append(card("Catalogue version",catalogue.schema_version,"Versioned read-only contract"),card("Projects",String(catalogue.count),"Catalogue entries"),card("Live repository API","Disabled","No GitHub API connection"),card("Build / deploy","Disabled","No external operations"));
-  const controls = node("div","workbench-controls");
-  const search = node("input","workbench-input"); search.type="search"; search.placeholder="Search project, repository or status"; search.setAttribute("aria-label","Search ATLAS projects");
-  const list = node("div","data-list");
-  const render = () => {
-    list.replaceChildren();
+  summary.append(card("Catalogue projects",String(catalogue.count),"Project registry"),card("Snapshot entries",String(snapshot.tree_snapshot.items_included),snapshot.tree_snapshot.truncated ? `of ${snapshot.tree_snapshot.total_entries} · partial` : "Complete imported tree"),card("Branches included",String(snapshot.branch_snapshot.items_included),snapshot.branch_snapshot.truncated ? "Partial branch listing" : "Snapshot branch list"),card("Repository writes","Disabled","No clone, commit, build or deploy"));
+  const metadata=node("div","notice");
+  metadata.textContent=`Repository: ${snapshot.repository.full_name} · Snapshot commit: ${snapshot.snapshot.commit_sha.slice(0,12)} · Source: ${snapshot.source} · Live connection: no · Capture time: ${snapshot.snapshot.captured_at ?? "not supplied"}`;
+  const projectControls=node("div","workbench-controls");
+  const projectSelect=node("select","workbench-select");
+  projectSelect.setAttribute("aria-label","Filter by ATLAS project");
+  const allProjects=node("option"); allProjects.value="all"; allProjects.textContent="All projects"; projectSelect.append(allProjects);
+  for(const project of catalogue.items){const option=node("option");option.value=project.project_id;option.textContent=project.name;projectSelect.append(option);}
+  const branchSelect=node("select","workbench-select");
+  branchSelect.setAttribute("aria-label","Choose a branch from this snapshot");
+  for(const branch of snapshot.branch_snapshot.items){const option=node("option");option.value=branch.name;option.textContent=branch.name+(branch.default?" · default":"");branchSelect.append(option);}
+  const search=node("input","workbench-input");search.type="search";search.placeholder="Filter repository paths";search.setAttribute("aria-label","Filter repository paths");
+  projectControls.append(projectSelect,branchSelect,search);
+  const projectList=node("div","data-list");
+  const pathList=node("div","data-list");
+  const projectHeading=sectionHeading("PROJECT LINKS","Catalogue relationships","Project references are descriptive; this snapshot does not prove branch-specific project ownership.");
+  const projectRows=[];
+  for(const project of catalogue.items){
+    const row=node("article","data-row atlas-project");
+    const left=node("div");
+    left.append(node("h3","",project.name),node("p","muted",project.description),node("p","muted",`${project.project_id} · ${project.repository.path} @ ${project.repository.ref}`));
+    row.append(left,node("span","status-chip",project.maturity));projectRows.push({project,row});projectList.append(row);
+  }
+  const renderPaths=()=>{
+    pathList.replaceChildren();
     const q=search.value.trim().toLowerCase();
-    const matches=catalogue.items.filter(p=>[p.name,p.project_id,p.description,p.status,p.maturity,p.repository.path].some(v=>String(v).toLowerCase().includes(q)));
-    if(!matches.length) list.append(node("p","empty-state","No catalogue projects match this search."));
-    for(const p of matches){
-      const row=node("article","data-row atlas-project");
+    const matches=snapshot.tree_snapshot.items.filter(entry=>entry.path.toLowerCase().includes(q));
+    if(!matches.length)pathList.append(node("p","empty-state","No paths match this filter."));
+    for(const entry of matches){
+      const row=node("article","data-row");
       const left=node("div");
-      left.append(node("h3","",p.name),node("p","muted",p.description),node("p","muted",`ID: ${p.project_id} · ${p.status}`),node("p","muted",`Repository reference: ${p.repository.path} @ ${p.repository.ref}`));
-      row.append(left,node("span","status-chip",p.maturity)); list.append(row);
+      left.append(node("strong","",entry.path),node("p","muted",`${entry.type} · ${entry.mode} · ${entry.sha.slice(0,12)}`));
+      row.append(left,node("span","status-chip",entry.size===undefined?"directory":`${entry.size.toLocaleString()} bytes`));
+      pathList.append(row);
     }
+    if(snapshot.tree_snapshot.truncated)pathList.append(node("p","muted",`Showing ${snapshot.tree_snapshot.items_included} of ${snapshot.tree_snapshot.total_entries} repository tree entries. This imported snapshot is intentionally bounded.`));
   };
-  search.addEventListener("input",render);
-  controls.append(search);
-  content.append(summary,controls,list,node("div","notice","Repository references are metadata only. Repository API access, cloning, builds, deployment and external execution are disabled. Catalogue entries are planning records, not proof of implementation or live project state."));
-  render();
+  search.addEventListener("input",renderPaths);
+  branchSelect.addEventListener("change",()=>{
+    metadata.textContent=`Repository: ${snapshot.repository.full_name} · Selected snapshot branch: ${branchSelect.value} · Commit: ${snapshot.branch_snapshot.items.find(b=>b.name===branchSelect.value)?.commit_sha.slice(0,12) ?? "unavailable"} · Branch selector changes metadata only; it does not fetch another tree.`;
+  });
+  projectSelect.addEventListener("change",()=>{
+    const selected=catalogue.items.find(p=>p.project_id===projectSelect.value);
+    for(const entry of projectRows)entry.row.hidden=projectSelect.value!=="all"&&entry.project.project_id!==projectSelect.value;
+    projectHeading.querySelector("p").textContent=selected?`Repository reference for ${selected.name}: ${selected.repository.path} @ ${selected.repository.ref}. Project-to-repository mapping remains descriptive metadata.`:"Project references are descriptive; this snapshot does not prove branch-specific project ownership.";
+  });
+  content.append(summary,metadata,projectHeading,projectControls,projectList,sectionHeading("REPOSITORY TREE","File and directory metadata","Paths, object IDs and file sizes from the imported commit tree. File contents are not exposed by this endpoint."),pathList,node("div","notice","Read-only snapshot only. The branch selector changes the displayed branch metadata but does not retrieve a different branch tree. The connected GitHub integration was used to import this snapshot; the application itself has no live GitHub API connection, credentials, file-content reader, repository write access, clone, build, deployment or execution capability."));
+  renderPaths();
 }
 function renderWorkspace(key) {
   const [name,group,description] = views[key] ?? views.overview;
@@ -297,10 +334,10 @@ async function loadData() {
   if (source === "demo") return demo;
   status.textContent = "API mode · connecting";
   try {
-    const [health,services,tasks,audit,atlasProjects] = await Promise.all([api.getHealth(),api.getServices(),api.getTasks(),api.getAuditEvents(),api.getAtlasProjects()]);
+    const [health,services,tasks,audit,atlasProjects,atlasRepositorySnapshot] = await Promise.all([api.getHealth(),api.getServices(),api.getTasks(),api.getAuditEvents(),api.getAtlasProjects(),api.getAtlasRepositorySnapshot()]);
     status.textContent = "API mode · connected";
     status.dataset.state = "connected";
-    return {health,services,tasks,audit,atlasProjects};
+    return {health,services,tasks,audit,atlasProjects,atlasRepositorySnapshot};
   } catch (error) {
     status.textContent = `API mode · ${error.code ?? "error"}`;
     status.dataset.state = "error";

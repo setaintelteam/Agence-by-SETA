@@ -74,3 +74,11 @@ The service catalogue is a declaration, not a runtime discovery system. Each ser
 7. Complete threat model, security review, integration tests, rollback tests, and explicit release approval.
 
 Do not mark production readiness until all release gates in the security specification have evidence.
+
+
+## ATLAS repository snapshot
+
+- `GET /v1/atlas/repository-snapshot` returns a versioned, bounded imported metadata snapshot for the Agence-by-SETA repository.
+- The response identifies the source commit and tree, includes selected branch and tree metadata, and marks partial listings explicitly.
+- The checked-in snapshot is not a live GitHub connection. No file-content route, GitHub credential, write operation, clone, build, deployment or external execution is exposed.
+- Query parameters are rejected. The endpoint is read-only and is intended for the ATLAS repository explorer UI.

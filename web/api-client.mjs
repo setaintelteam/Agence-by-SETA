@@ -1,6 +1,6 @@
-import { assertHealth, assertServiceList, assertTaskList, assertAuditEventList, assertAtlasProjectCatalogue, ContractError } from "./contracts.mjs";
+import { assertHealth, assertServiceList, assertTaskList, assertAuditEventList, assertAtlasProjectCatalogue, assertAtlasRepositorySnapshot, ContractError } from "./contracts.mjs";
 
-const ALLOWED_PATHS = new Set(["/health", "/v1/services", "/v1/tasks", "/v1/audit/events", "/v1/atlas/projects"]);
+const ALLOWED_PATHS = new Set(["/health", "/v1/services", "/v1/tasks", "/v1/audit/events", "/v1/atlas/projects", "/v1/atlas/repository-snapshot"]);
 const DEFAULT_TIMEOUT_MS = 5000;
 const MAX_RESPONSE_BYTES = 1024 * 1024;
 
@@ -66,6 +66,7 @@ export class ConsoleApiClient {
   getServices() { return this.#get("/v1/services", assertServiceList); }
   getTasks() { return this.#get("/v1/tasks", assertTaskList); }
   getAtlasProjects() { return this.#get("/v1/atlas/projects", assertAtlasProjectCatalogue); }
+  getAtlasRepositorySnapshot() { return this.#get("/v1/atlas/repository-snapshot", assertAtlasRepositorySnapshot); }
   getAuditEvents({ limit = 50, cursor = null } = {}) {
     if (!Number.isInteger(limit) || limit < 1 || limit > 100 ||
         !(cursor === null || (typeof cursor === "string" && /^(?:0|[1-9]\d{0,14})$/.test(cursor)))) {

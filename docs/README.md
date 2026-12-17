@@ -42,6 +42,10 @@ This directory contains the operating documentation for Agence by SETA.
 - [Engineering plan](operations/SPRINT-039-PLAN.md)
 - [Execution log](operations/SPRINT-039-EXECUTION-LOG.md)
 
+## Sprint 040 — ATLAS repository explorer
+- [Engineering plan](operations/SPRINT-040-PLAN.md)
+- [Execution log](operations/SPRINT-040-EXECUTION-LOG.md)
+
 ## SETA institutional growth and funding
 - [Institutional Growth & Research Master Plan 001](strategy/SETA-INSTITUTIONAL-GROWTH-MASTER-PLAN-001.md)
 - [Agence Multi-Agent Operating Model 001](operations/AGENCE-MULTI-AGENT-OPERATING-MODEL-001.md)
@@ -53,6 +57,7 @@ This directory contains the operating documentation for Agence by SETA.
 - Validate both registers with npm run validate:partner-concepts; included in npm run validate:all. Partner and concept records are not evidence of a committed relationship, funded project, or permission to conduct regulated research.
 
 ## Architecture
+- [ATLAS Repository Snapshot 001](architecture/ATLAS-REPOSITORY-SNAPSHOT-001.md)
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [Free and on-device model integration 001](architecture/FREE-AND-ON-DEVICE-MODEL-INTEGRATION-001.md)
