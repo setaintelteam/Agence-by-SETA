@@ -2,7 +2,7 @@ name: Agence web platform checks
 
 on:
   push:
-    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination", "sprint-038/console-safe-projections-refresh", "sprint-039/atlas-project-catalogue-workspace"]
+    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination", "sprint-038/console-safe-projections-refresh", "sprint-039/atlas-project-catalogue-workspace", "sprint-040/atlas-repository-explorer"]
     paths:
       - "web/**"
       - "src/web/**"
@@ -20,7 +20,7 @@ on:
       - "package.json"
       - ".github/workflows/agence-web-platform.yml"
   pull_request:
-    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination", "sprint-038/console-safe-projections-refresh"]
+    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination", "sprint-038/console-safe-projections-refresh", "sprint-039/atlas-project-catalogue-workspace", "sprint-040/atlas-repository-explorer"]
     paths:
       - "web/**"
       - "src/web/**"
