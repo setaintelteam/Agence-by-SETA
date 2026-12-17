@@ -8,6 +8,13 @@ Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” T
 
 ## Project planning
 
+- [Sprint 021 XXXXXL SETA Trillion Resonance Fluidic Intelligence plan](docs/operations/SPRINT-021-PLAN.md)
+- [Sprint 021 execution log](docs/operations/SPRINT-021-EXECUTION-LOG.md)
+- [SETA RALM-XT 001 — Resonance Fluidic Intelligence Architecture](docs/architecture/SETA-RALM-XT-001.md)
+- [RSU-001 semantic-state contract](specs/ralm/RSU-001.md)
+- [SRA-001 resonance arithmetic contract](specs/ralm/SRA-001.md)
+- [SAvGPU-001 arithmetic virtual GPU contract](specs/ralm/SAvGPU-001.md)
+
 - [Sprint 020 XXXXXL shared cross-platform client foundation plan](docs/operations/SPRINT-020-PLAN.md)
 - [Sprint 020 execution log](docs/operations/SPRINT-020-EXECUTION-LOG.md)
 - [Agence Client Domain and API Contract 001](docs/architecture/AGENCE-CLIENT-DOMAIN-API-CONTRACT-001.md)
