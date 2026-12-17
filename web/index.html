@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1422">
+  <meta name="description" content="Agence by SETA — unified intelligence, Console and ATLAS workspace.">
+  <title>Agence by SETA</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Agence home">
+        <span class="brand-mark">A</span><span><strong>AGENCE</strong><small>BY SETA</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE <span class="demo-pill">PREVIEW</span></div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="home"><span>⌂</span>Overview</button>
+        <button class="nav-item" data-view="intelligence"><span>✳</span>Intelligence</button>
+        <div class="nav-group-label">SETA ENVIRONMENTS</div>
+        <button class="nav-item" data-view="console"><span>⌘</span>SETA Console</button>
+        <button class="nav-item" data-view="atlas"><span>◇</span>ATLAS</button>
+        <button class="nav-item" data-view="sf001"><span>▦</span>SF-001 Registry</button>
+        <div class="nav-group-label">ECOSYSTEM</div>
+        <button class="nav-item" data-view="developer"><span>⌘</span>Developer</button>
+        <button class="nav-item" data-view="research"><span>◎</span>Research & Vitalistics</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-view="settings"><span>⚙</span>Settings</button>
+        <div class="user-card"><div class="avatar">S</div><div><strong>SETA Workspace</strong><small>Demo session · no account</small></div></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" aria-label="Toggle navigation">☰</button>
+        <div class="crumb"><span>Agence</span><b>/</b><strong id="crumbName">Overview</strong></div>
+        <div class="top-actions"><span class="connection"><i></i> Prototype · Offline</span><button class="top-avatar" data-view="settings" aria-label="Settings">S</button></div>
+      </header>
+      <div class="content" id="content" tabindex="-1">
+        <section class="hero">
+          <div><div class="eyebrow">SETA INTELLIGENCE ENVIRONMENT <span class="demo-pill">DEMO DATA</span></div>
+          <h1>One workspace.<br><em>Everything connected.</em></h1>
+          <p>Agence brings intelligence, operations and development together. SETA Console and ATLAS are integrated workspaces within one environment.</p>
+          <div class="hero-actions"><button class="primary-button" data-view="intelligence">Explore Intelligence <span>→</span></button><button class="secondary-button" data-view="atlas">Open ATLAS</button></div></div>
+          <div class="orbit-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">A</div><span class="orbit-node node-one">AI</span><span class="orbit-node node-two">C</span><span class="orbit-node node-three">⌘</span></div>
+        </section>
+        <section class="section-head"><div><div class="eyebrow">UNIFIED ENVIRONMENT</div><h2>Workspaces</h2></div><span class="muted">All systems · one Agence</span></section>
+        <div class="workspace-grid">
+          <button class="workspace-card intelligence-card" data-view="intelligence"><span class="card-icon">✳</span><span class="card-tag">AGENCE CORE</span><h3>Intelligence</h3><p>Agents, skills, workflows and coordinated research.</p><span class="card-link">Explore workspace →</span></button>
+          <button class="workspace-card console-card" data-view="console"><span class="card-icon">⌘</span><span class="card-tag">OPERATIONS</span><h3>SETA Console</h3><p>Service catalogue, task oversight, policy and system health.</p><span class="card-link">Open Console →</span></button>
+          <button class="workspace-card atlas-card" data-view="atlas"><span class="card-icon">◇</span><span class="card-tag">ENGINEERING</span><h3>ATLAS</h3><p>Projects, repositories, simulations and development tools.</p><span class="card-link">Enter ATLAS →</span></button>
+          <button class="workspace-card registry-card" data-view="sf001"><span class="card-icon">▦</span><span class="card-tag">DATA FOUNDATION</span><h3>SF-001</h3><p>Arithmetic records, registry contracts and provenance.</p><span class="card-link">View registry →</span></button>
+        </div>
+        <section class="section-head"><div><div class="eyebrow">WORKSPACE SNAPSHOT</div><h2>Environment overview</h2></div><span class="demo-note">Illustrative values · not live telemetry</span></section>
+        <div class="metric-grid"><article class="metric"><span>Documented domains</span><strong>12</strong><small>Architecture workstreams</small></article><article class="metric"><span>Core workspaces</span><strong>3</strong><small>Agence · Console · ATLAS</small></article><article class="metric"><span>Live integrations</span><strong>—</strong><small>Not connected in prototype</small></article><article class="metric"><span>Execution mode</span><strong>TEST</strong><small>No live actions enabled</small></article></div>
+        <section class="lower-grid"><article class="panel"><div class="panel-heading"><div><div class="eyebrow">SYSTEM MAP</div><h3>Connected by design</h3></div><span class="status-chip">Architecture preview</span></div><div class="system-map"><div class="map-root">AGENCE</div><div class="map-branches"><div><b>SETA CONSOLE</b><small>Governance · Operations</small></div><div><b>ATLAS</b><small>Projects · Engineering</small></div><div><b>INTELLIGENCE</b><small>Agents · Workflows</small></div></div><div class="map-foundation">SHARED FOUNDATION · IDENTITY · API · SF-001 · AUDIT</div></div></article><article class="panel"><div class="panel-heading"><div><div class="eyebrow">NEXT MILESTONE</div><h3>From prototype to platform</h3></div></div><ol class="milestone-list"><li><i>01</i><span><b>Typed API contracts</b><small>Define the stable service boundary</small></span></li><li><i>02</i><span><b>Secure identity</b><small>Provider redirect and server sessions</small></span></li><li><i>03</i><span><b>Read-only integrations</b><small>Connect Console and ATLAS safely</small></span></li></ol></article></section>
+        <footer>AGENCE BY SETA <span>Unified intelligence · operations · engineering</span><span>Prototype build 001</span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
