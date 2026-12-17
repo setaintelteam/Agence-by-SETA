@@ -14,7 +14,7 @@ const STATIC_FILES = new Map([
   ["/api-client.mjs", ["api-client.mjs", "text/javascript; charset=utf-8"]],
   ["/contracts.mjs", ["contracts.mjs", "text/javascript; charset=utf-8"]]
 ]);
-const API_PATHS = new Set(["/health", "/v1/services", "/v1/tasks", "/v1/audit/events", "/v1/atlas/projects", "/v1/atlas/repository-snapshot"]);
+const API_PATHS = new Set(["/health", "/v1/services", "/v1/tasks", "/v1/audit/events", "/v1/atlas/projects", "/v1/atlas/repository-snapshot", "/v1/atlas/file-preview"]);
 const MAX_RESPONSE_BYTES = 1024 * 1024;
 
 function headers(response, type = "application/json; charset=utf-8") {
@@ -67,8 +67,8 @@ export function createAgenceWebServer({ consolePort = 8787, timeoutMs = 5000, fe
     }
 
     if (API_PATHS.has(pathname)) {
-      if (parsedUrl.search && (pathname !== "/v1/audit/events" || [...parsedUrl.searchParams.keys()].some(key => !["limit", "cursor"].includes(key)))) {
-        json(response, 400, { error: { code: "INVALID_QUERY", message: "Only audit limit and cursor parameters are supported." } });
+      if (parsedUrl.search && ((pathname === "/v1/audit/events" && [...parsedUrl.searchParams.keys()].some(key => !["limit", "cursor"].includes(key))) || (pathname === "/v1/atlas/file-preview" && ([...parsedUrl.searchParams.keys()].some(key => key !== "path") || parsedUrl.searchParams.getAll("path").length !== 1)) || !["/v1/audit/events", "/v1/atlas/file-preview"].includes(pathname))) {
+        json(response, 400, { error: { code: "INVALID_QUERY", message: "Query parameters are not allowed for this endpoint." } });
         return;
       }
       const controller = new AbortController();
