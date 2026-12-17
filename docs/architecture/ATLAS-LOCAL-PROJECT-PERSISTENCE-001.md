@@ -46,9 +46,9 @@ Future format changes require a new explicit version, a deterministic migration 
 
 ## Release gates
 
-- [ ] Integrate the adapter with the project registry behind explicit local configuration.
-- [ ] Add project update semantics with expected-revision conflict checks.
-- [ ] Persist append-only revision history and expose read-only history queries.
+- [x] Integrate the adapter with the project registry behind explicit local configuration (Sprint 040; opt-in only).
+- [x] Add project update semantics with expected-revision conflict checks (in-process only; no HTTP mutation route).
+- [x] Persist creation/update revision snapshots and expose bounded read-only history queries (Sprint 040).
 - [ ] Test write interruption, rename failure, malformed/corrupt snapshots and restart reload.
 - [ ] Qualify behavior on supported operating systems/filesystems.
 - [ ] Define backup/restore and recovery procedure.
