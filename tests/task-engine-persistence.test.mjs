@@ -60,7 +60,7 @@ test("preserves the previous checkpoint and removes temp files after create, wri
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
-test("preserves the previous checkpoint after an interrupted replacement", () => {
+test("preserves the previous checkpoint after a simulated write interruption before rename", () => {
   const dir = mkdtempSync(join(tmpdir(), "agence-checkpoint-interrupt-"));
   const checkpointPath = join(dir, "run.json");
   const originalPayload = { graph_sha256: "b".repeat(64), completed: [], idempotency: [] };
