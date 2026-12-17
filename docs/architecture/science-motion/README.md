@@ -56,6 +56,21 @@ Do not duplicate or silently redefine these systems. New integration requirement
 
 **Milestone status:** draft contracts and prototype briefs committed to the milestone branch. A schema and semantic validation harness, fixture and tests have been added to the repository. Execution in the repository's Node/AJV environment is still pending; no passing test result is claimed. No renderer, agent handlers, scientific simulation engine or publishing adapter is claimed implemented.
 
+## Milestone 003 — large documentation sprint
+
+- [Master Architecture 001](MASTER-ARCHITECTURE-001.md)
+- [Research Evidence and Provenance Standard 001](RESEARCH-EVIDENCE-AND-PROVENANCE-001.md)
+- [Scientific Model Cards and Simulation Governance 001](SCIENTIFIC-MODEL-CARDS-AND-SIMULATION-001.md)
+- [Domain Methods and Research Map 001](DOMAIN-METHODS-AND-RESEARCH-MAP-001.md)
+- [Agence Agent Workflow and Governance 001](AGENT-WORKFLOW-AND-GOVERNANCE-001.md)
+- [Storyboard, Scene Composition and Render Pipeline 001](STORYBOARD-AND-RENDER-PIPELINE-001.md)
+- [Quality, Accessibility and Release Readiness 001](QUALITY-ACCESSIBILITY-AND-RELEASE-001.md)
+- [Content Editorial, Attribution and Rights Standard 001](CONTENT-EDITORIAL-AND-RIGHTS-001.md)
+- [Roadmap and Acceptance Framework 001](ROADMAP-AND-ACCEPTANCE-001.md)
+- [Sprint 003 plan and execution log](SPRINT-003-PLAN-AND-EXECUTION-LOG.md)
+
+**Sprint status:** documentation draft set added on the dedicated sprint branch. Readback and link checks are pending. Node/AJV tests, renderer execution, scientific domain review and rights review have not been performed in this sprint.
+
 ## Core operating principles
 
 - Evidence before spectacle: visuals must not overstate what a source or model establishes.
