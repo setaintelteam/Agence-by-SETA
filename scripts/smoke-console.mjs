@@ -69,6 +69,23 @@ try {
   const lookup = await lookupResponse.json();
   assert.equal(lookup.task.status, "VALIDATED");
 
+  const listResponse = await request("/v1/tasks");
+  assert.equal(listResponse.status, 200);
+  const taskList = await listResponse.json();
+  assert.equal(taskList.storage, "ephemeral-memory");
+  assert.equal(taskList.count, 1, "an identical replay must not create a duplicate task");
+  assert.equal(taskList.items[0].task_id, fixture.task_id);
+
+  const unknownLookup = await request("/v1/tasks/SETA-BETA-SMOKE-UNKNOWN");
+  assert.equal(unknownLookup.status, 404);
+  const unknownResult = await unknownLookup.json();
+  assert.equal(unknownResult.error.code, "TASK_NOT_FOUND");
+
+  const malformedLookup = await request("/v1/tasks/%E0%A4%A");
+  assert.equal(malformedLookup.status, 400);
+  const malformedResult = await malformedLookup.json();
+  assert.equal(malformedResult.error.code, "INVALID_TASK_ID_ENCODING");
+
   const live = {
     ...fixture,
     task_id: "SETA-BETA-SMOKE-LIVE-DENY",
@@ -91,7 +108,13 @@ try {
   const liveResult = await liveResponse.json();
   assert.equal(liveResult.error.code, "EXECUTION_MODE_NOT_ENABLED");
 
-  console.log("console.seta smoke test passed: loopback, health, catalogue, TEST_ONLY intake, replay, lookup, and live-mode denial.");
+  const finalListResponse = await request("/v1/tasks");
+  const finalList = await finalListResponse.json();
+  assert.equal(finalListResponse.status, 200);
+  assert.equal(finalList.count, 1, "a denied live request must not create a task");
+  assert.equal(finalList.items[0].task_id, fixture.task_id);
+
+  console.log("console.seta smoke test passed: loopback, health, catalogue, TEST_ONLY intake, replay, list, lookup, error handling, live-mode denial and no-dispatch boundaries.");
 } finally {
   await new Promise(resolve => server.close(resolve));
 }
