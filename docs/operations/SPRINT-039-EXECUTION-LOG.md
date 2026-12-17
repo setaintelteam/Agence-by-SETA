@@ -20,9 +20,11 @@
 
 ## Validation
 
-- Hosted CI has not yet been observed for the final branch head.
+- An initial push-triggered workflow attempt failed before any job details were available; inspection found and corrected a malformed path-filter entry in the workflow YAML.
+- The corrected workflow is committed and includes Sprint 039 source, tests and documentation paths plus the Sprint 038 base branch for pull-request validation.
+- The connector has not yet returned a subsequent workflow run or status for the corrected exact head. Hosted CI qualification therefore remains pending.
 - No local Node.js test execution is claimed.
-- Exact-head Node.js 20/22 focused and full-suite results will be recorded after workflow completion.
+- Exact-head Node.js 20/22 focused and full-suite results will be recorded only after a successful hosted run.
 
 ## Known limitations and next work
 
