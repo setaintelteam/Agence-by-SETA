@@ -5,6 +5,7 @@ on:
     branches:
       - sprint/022-fluidic-web-experience
       - sprint/023-fluidic-panel-engine
+      - sprint/024-touch-fluidic-workspace
   pull_request:
     branches:
       - main
@@ -30,4 +31,4 @@ jobs:
         with:
           node-version: 20
       - name: Validate web prototype
-        run: npm run validate:web && npm run validate:panel-engine
+        run: npm run validate:web && npm run validate:panel-engine && npm run validate:fluidic-workspace
