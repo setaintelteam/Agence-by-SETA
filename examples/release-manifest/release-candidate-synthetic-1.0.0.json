@@ -1,0 +1,28 @@
+{
+  "manifest_version": "1.0.0",
+  "product": "Agence by SETA",
+  "release_version": "0.1.0-preview.1",
+  "source_commit": "0123456789abcdef0123456789abcdef01234567",
+  "channel": "internal_test",
+  "artifacts": [
+    {
+      "platform": "android",
+      "format": "aab",
+      "filename": "agence-android-preview.aab",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "build_number": "1"
+    },
+    {
+      "platform": "ios",
+      "format": "ipa",
+      "filename": "agence-ios-preview.ipa",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "build_number": "1"
+    }
+  ],
+  "approval": {
+    "mode": "dry_run",
+    "production_promotion_authorized": false
+  },
+  "notes": "Synthetic fixture only. No real binaries, signatures, accounts or store uploads."
+}
