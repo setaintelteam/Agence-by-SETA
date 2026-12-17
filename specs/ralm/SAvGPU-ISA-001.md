@@ -18,7 +18,7 @@ A deterministic software interpreter running on a host CPU. It uses a fixed regi
 | NEG | dst, a | Exact negation |
 | HALT | none | End program |
 
-Uninitialized registers are zero. The output register is selected by the host. Programs must terminate with HALT and may not contain instructions after it.
+Uninitialized registers are zero. The output register is selected by the host. Programs must terminate with HALT and may not contain instructions after it. Every opcode has an exact operand-key set; missing or extra fields are rejected. Constants reject noncanonical forms such as leading zeros and negative zero.
 
 ## Resource bounds
 
