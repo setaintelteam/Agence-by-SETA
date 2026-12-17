@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "SSM-RUN-ANIM001-001",
+  "model_ref": "SSM-MODEL-BT-001",
+  "solver": {
+    "name": "SETA arithmetic reference evaluator",
+    "version": "0.1.0",
+    "method": "Exact positional integer evaluation"
+  },
+  "parameters": [
+    {
+      "name": "base",
+      "value": 3,
+      "unit": "dimensionless"
+    },
+    {
+      "name": "digits",
+      "value": "+0−",
+      "unit": "symbol sequence"
+    }
+  ],
+  "initial_conditions": [
+    "Validated input string +0−."
+  ],
+  "boundary_conditions": [
+    "Finite numeral; no truncation."
+  ],
+  "status": "SUCCEEDED",
+  "started_at": "2026-12-16T20:10:00Z",
+  "completed_at": "2026-12-16T20:10:00Z",
+  "warnings": [
+    "Illustrative fixture; not a recorded production execution."
+  ]
+}
