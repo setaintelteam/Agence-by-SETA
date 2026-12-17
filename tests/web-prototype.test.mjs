@@ -26,6 +26,7 @@ test("web styles include responsive and reduced-motion behavior", () => {
   assert.match(css, /@media\(max-width:760px\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /:focus-visible/);
+  assert.equal(css.includes('@import url('), false);
 });
 
 test("static server binds to loopback and rejects non-GET methods", () => {
