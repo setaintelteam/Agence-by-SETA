@@ -33,7 +33,7 @@ writeFileSync("./atlas-projects-backup.json", backupText, {
 
 Choose a new backup filename each time. Copy the backup to a separate protected location. The example path is illustrative; the operator chooses the actual destination.
 
-## Restore rehearsal
+## Host operating-system notes\n\n- Prefer a local filesystem path for the live store; network shares, removable drives and cloud-synchronized folders are not qualified.\n- Use Node.js path APIs and environment variables rather than manually joining path separators.\n- POSIX shells commonly use `export ATLAS_PROJECT_STORE_PATH=/path/to/projects.json`.\n- PowerShell commonly uses `$env:ATLAS_PROJECT_STORE_PATH = 'C:\\path\\to\\projects.json'`.\n- The `0o600` creation mode is a POSIX permission request; Windows ACLs must be evaluated separately.\n- iPadOS Safari is a browser client, not a Node.js host for this local file-store adapter. Its acceptance covers the Console UI and operator workflow, not direct local execution of the Node.js store.\n\n## Restore rehearsal
 
 1. Preserve a separate copy of the current live store before testing restore.
 2. Keep the Console stopped; do not run concurrent writers.
