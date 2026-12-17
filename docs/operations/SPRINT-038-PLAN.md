@@ -29,7 +29,7 @@
 - [ ] Automated tests cover valid, invalid, boundary and unsupported-method cases.
 - [ ] Exact-head CI passes focused web tests and complete repository tests.
 
-**Qualification evidence:** implementation commit `1141be1` passed the Node.js 20/22 workflow matrix, including 220/220 full-suite tests on each runtime. A documentation/workflow-only final commit is triggering a final exact-head rerun.
+**Qualification evidence:** implementation commit `1141be1` passed the Node.js 20/22 workflow matrix, including 220/220 full-suite tests on each runtime. Later commits changed documentation and workflow path filters only; the runtime source and tests are verified by the recorded matrix run. The last regression-test addition will trigger another source/test qualification.
 
 ## Maturity and constraints
 
