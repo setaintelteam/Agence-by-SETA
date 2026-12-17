@@ -59,3 +59,37 @@ export function assertAuditEventList(value) {
   }
   return value;
 }
+
+/** @typedef {{id:string,name:string,description:string,owner:string,workspace:string,tags:string[],status:string,created_at:string,updated_at:string,revision:number}} AtlasProject */
+export function assertAtlasProject(value) {
+  if (!isRecord(value) || !/^[a-z0-9][a-z0-9._-]{1,63}$/.test(value.id ?? "") ||
+      typeof value.name !== "string" || typeof value.description !== "string" ||
+      typeof value.owner !== "string" || typeof value.workspace !== "string" ||
+      !Array.isArray(value.tags) || value.tags.some(tag => typeof tag !== "string") ||
+      !["planned","active","paused","archived"].includes(value.status) ||
+      typeof value.created_at !== "string" || Number.isNaN(Date.parse(value.created_at)) ||
+      typeof value.updated_at !== "string" || Number.isNaN(Date.parse(value.updated_at)) ||
+      !Number.isInteger(value.revision) || value.revision < 1) {
+    throw new ContractError("ATLAS project record does not match the expected contract.");
+  }
+  return value;
+}
+export function assertAtlasProjectList(value) {
+  if (!isRecord(value) || !Array.isArray(value.items) ||
+      !Number.isInteger(value.count) || value.count < value.items.length ||
+      typeof value.truncated !== "boolean" || value.truncated !== (value.count > value.items.length) ||
+      value.storage !== "ephemeral-memory" || value.durable !== false ||
+      value.source !== "atlas-project-registry") {
+    throw new ContractError("ATLAS project list does not match the local-only contract.");
+  }
+  for (const project of value.items) assertAtlasProject(project);
+  return value;
+}
+export function assertAtlasProjectDetail(value) {
+  if (!isRecord(value) || value.source !== "atlas-project-registry" ||
+      value.storage !== "ephemeral-memory" || value.durable !== false) {
+    throw new ContractError("ATLAS project detail does not match the local-only contract.");
+  }
+  assertAtlasProject(value.project);
+  return value;
+}
