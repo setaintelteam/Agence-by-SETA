@@ -37,5 +37,7 @@ jobs:
         run: npm install --ignore-scripts --no-audit --no-fund
       - name: Run focused web tests
         run: npm run test:web
+      - name: Validate ATLAS project registry schema and reference model
+        run: npm run validate:atlas-registry
       - name: Run complete repository test suite
         run: npm test
