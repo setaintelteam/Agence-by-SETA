@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "model_id": "SSM-MODEL-BT-001",
+  "title": "Balanced ternary positional evaluation",
+  "version": "1.0.0",
+  "domain": "ARITHMETIC",
+  "category": "ANALYTICAL",
+  "intended_use": "Evaluate finite balanced-ternary numerals as exact integers.",
+  "prohibited_interpretations": [
+    "Do not interpret digit symbols as measured physical quantities."
+  ],
+  "system_boundary": "Finite base-three positional numerals with digit values −1, 0 and +1.",
+  "variables": [
+    {
+      "name": "digit",
+      "unit": "integer coefficient",
+      "description": "One balanced-ternary digit."
+    },
+    {
+      "name": "place_value",
+      "unit": "power of three",
+      "description": "Position weight."
+    }
+  ],
+  "equations_or_algorithm": [
+    "value = sum(digit_i * 3^i)"
+  ],
+  "assumptions": [
+    "Finite numeral with a fixed digit order."
+  ],
+  "initial_conditions": [
+    "Input numeral is syntactically valid."
+  ],
+  "verification_methods": [
+    "Compare against independent decimal evaluation."
+  ],
+  "validation_evidence": [
+    "Known-answer test vectors are required before approval."
+  ],
+  "uncertainty": "No numerical uncertainty for exact integer evaluation within supported range.",
+  "limitations": [
+    "This card does not specify machine word overflow behavior."
+  ],
+  "approval_state": "DRAFT"
+}
