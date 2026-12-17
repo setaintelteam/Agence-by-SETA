@@ -505,3 +505,18 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Human review; no merge, tag, release or deployment.
 
 **Acceptance:** reference model only; non-expiring claims; no automatic stale takeover, cleanup, multi-writer, distributed lock, fsync or SF-001 durability claim.
+
+
+## Sprint 033 — local checkpoint lock adapter
+
+- [x] Local Node.js adapter added using atomic non-recursive lock-directory creation.
+- [x] Cryptographically random owner token and exclusive owner metadata creation added.
+- [x] Fail-closed behavior for existing, missing, malformed or unreadable lock metadata.
+- [x] Owner-token-checked release; unknown files preserved by non-recursive directory removal.
+- [x] Isolated tests include a child process exiting while holding a lock.
+- [x] Adapter-specific validation command added to `validate:all`.
+- [x] Architecture, ownership protocol, fault matrix, sprint plan/log and PR workflow updated.
+- [ ] Exact final PR hosted Node.js 22 clean install and aggregate validation pass.
+- [ ] Human review; no merge, release, production writer integration or deployment.
+
+**Acceptance:** local TEST_ONLY adapter only; no TTL, stale takeover, automated cleanup, distributed lock, fsync or SF-001 durability claim.
