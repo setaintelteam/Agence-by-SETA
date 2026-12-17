@@ -19,6 +19,27 @@ const task = {
 };
 
 
+
+test("preserves the previous checkpoint when temporary-file creation fails before writing", () => {
+  const dir = mkdtempSync(join(tmpdir(), "agence-checkpoint-create-fault-"));
+  const checkpointPath = join(dir, "run.json");
+  const originalPayload = { graph_sha256: "b".repeat(64), completed: [], idempotency: [] };
+  const replacementPayload = { ...originalPayload, marker: "must-not-replace" };
+  try {
+    saveTaskCheckpoint(checkpointPath, originalPayload);
+    const originalBytes = readFileSync(checkpointPath, "utf8");
+
+    assert.throws(() => saveTaskCheckpoint(checkpointPath, replacementPayload, {
+      writeFileSync() {
+        throw new Error("injected temporary-file creation failure");
+      }
+    }), /injected temporary-file creation failure/);
+
+    assert.equal(readFileSync(checkpointPath, "utf8"), originalBytes);
+    assert.deepEqual(readdirSync(dir), ["run.json"]);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test("preserves the previous checkpoint and removes temp files after write or rename failures", () => {
   const dir = mkdtempSync(join(tmpdir(), "agence-checkpoint-fault-"));
   const checkpointPath = join(dir, "run.json");
