@@ -65,6 +65,8 @@ export function compareAtlasSnapshots(previous, next) {
   const newBranches = requireCompleteInventory(next, "branch");
   const oldTree = requireCompleteInventory(previous, "tree");
   const newTree = requireCompleteInventory(next, "tree");
+  const branches = classify(oldBranches, newBranches, "name", branchValue);
+  const tree = classify(oldTree, newTree, "path", treeValue);
   const defaultBranches = items => items.filter(item => item.default === true);
   if (defaultBranches(oldBranches).length !== 1 || defaultBranches(newBranches).length !== 1) {
     throw new Error("each snapshot must identify exactly one default branch");
@@ -74,8 +76,8 @@ export function compareAtlasSnapshots(previous, next) {
     repository: newRepo,
     previous: { commit_sha: previous.snapshot.commit_sha, tree_sha: previous.snapshot.tree_sha },
     next: { commit_sha: next.snapshot.commit_sha, tree_sha: next.snapshot.tree_sha },
-    branches: classify(oldBranches, newBranches, "name", branchValue),
-    tree: classify(oldTree, newTree, "path", treeValue)
+    branches,
+    tree
   });
 }
 
