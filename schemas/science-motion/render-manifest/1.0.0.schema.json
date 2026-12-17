@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:science-motion:render-manifest:1.0.0",
+  "title": "SETA Science Motion Render Manifest 1.0.0",
+  "description": "Versioned machine-readable contract. Structural validation does not establish scientific truth or grant publication approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "render_id",
+    "animation_id",
+    "scene_ref",
+    "renderer",
+    "output",
+    "status",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "render_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9._:-]{2,119}$"
+    },
+    "animation_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9._:-]{2,119}$"
+    },
+    "scene_ref": {
+      "type": "string",
+      "format": "uri"
+    },
+    "scene_sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "renderer": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "configuration_ref": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "uri",
+        "width",
+        "height",
+        "frame_rate",
+        "duration_ms",
+        "container"
+      ],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "frame_rate": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "container": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "video_codec": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "audio_codec": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "additionalProperties": false
+    },
+    "asset_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9._:-]{2,119}$"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    },
+    "reproducibility": {
+      "enum": [
+        "DETERMINISTIC",
+        "TOLERANCE_BASED",
+        "NONDETERMINISTIC",
+        "NOT_ASSESSED"
+      ]
+    },
+    "status": {
+      "enum": [
+        "PLANNED",
+        "RENDERING",
+        "SUCCEEDED",
+        "FAILED",
+        "REVIEW_REQUIRED"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
