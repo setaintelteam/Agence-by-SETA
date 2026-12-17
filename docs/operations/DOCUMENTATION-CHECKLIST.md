@@ -40,13 +40,13 @@
 - [x] Task Lifecycle v1 specification — `specs/agence/SETA-TASK-LIFECYCLE-001.md`.
 - [x] Task Envelope JSON Schema and test fixture — `schemas/task-envelope/` and `examples/task-envelope/`.
 - [x] Local validator and lifecycle helper exist — `src/task-envelope/`.
-- [ ] OpenAPI/API surface specification for service endpoints and error responses.
+- [x] Initial platform-neutral client read-model/API contract — `docs/architecture/AGENCE-CLIENT-DOMAIN-API-CONTRACT-001.md` (draft; server endpoints and identity remain open).\n- [ ] OpenAPI/API surface specification for implemented service endpoints and error responses.
 - [ ] Versioning, compatibility, deprecation, and migration policy for all public contracts.
 - [x] Initial operation/capability registry contract — `docs/governance/OPERATION-AND-CAPABILITY-REGISTRY-001.md` (proposal only; no legacy numeric meanings assigned).
 - [x] Draft operation-registry JSON Schema and proposed fixture — `schemas/operation-registry/` and `examples/operation-registry/` (structural checks only; Ajv conformance and negative fixtures open).
 - [ ] Approved task-type catalogue and reviewed numeric compatibility mappings.
 - [ ] Result/evidence envelope and canonical evidence-reference format.
-- [x] Standards-based Draft 2020-12 schema validation script exists — `scripts/validate-task-envelope-schema.mjs`; hosted execution and broader fuzz/property coverage remain open.
+- [x] Standards-based Draft 2020-12 schema validation script exists — `scripts/validate-task-envelope-schema.mjs`; hosted execution and broader fuzz/property coverage remain open.\n- [x] Initial client workspace snapshot schema, synthetic fixture and validator script exist — `schemas/client-workspace/1.0.0.schema.json`, `examples/client-workspace/` and `scripts/validate-client-workspace.mjs`; execution evidence is pending.
 
 **Acceptance:** all externally exchanged records are versioned, schema-validated, documented with examples, and covered by automated compatibility tests.
 
