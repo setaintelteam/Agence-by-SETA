@@ -46,7 +46,7 @@
 ## Verification update
 
 - Fetched all seven added/updated paths back from the sprint branch; each returned non-empty content and a Git blob SHA.
-- Compared sprint branch against main: branch is 7 commits ahead, 0 behind; seven files changed (five additions, two index updates); 471 insertions and 0 deletions.
+- Compared sprint branch against main: branch is 8 commits ahead, 0 behind; seven files changed (five additions, two index updates); 485 insertions and 0 deletions.
 - Confirmed main remains at the original inspected commit during this sprint work.
 - No existing files were deleted or replaced; root README and docs index received additive links only.
 - No source code, package dependencies, CI workflows, runtime configuration or production infrastructure were changed.
