@@ -8,7 +8,7 @@ const payload = JSON.parse(payloadJson);
 if (mode === "exit-before-rename") {
   saveTaskCheckpoint(checkpointPath, payload, {
     writeSync(fd, buffer, offset, length, position) {
-      writeSync(fd, buffer, Math.min(8, length), position);
+      writeSync(fd, buffer, offset, Math.min(8, length), position);
       process.exit(73);
     }
   });
