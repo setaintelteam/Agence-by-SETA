@@ -48,8 +48,14 @@ export class RsuGraphStore {
 
   insert(record) {
     if (!this.#validate(record)) throw new TypeError("RSU schema validation failed");
+    let raw;
+    try { raw = JSON.stringify(record); } catch { throw new TypeError("RSU record must be acyclic JSON data"); }
+    if (typeof raw !== "string") throw new TypeError("RSU record must be JSON serializable");
+    const rawBytes = Buffer.byteLength(raw, "utf8");
+    if (rawBytes > this.#maxBytes) throw new RangeError("RSU exceeds configured byte limit");
     const serialized = canonicalizeRsu(record);
     const bytes = Buffer.byteLength(serialized, "utf8");
+    if (bytes > this.#maxBytes) throw new RangeError("RSU exceeds configured byte limit");
     if (bytes > this.#maxBytes) throw new RangeError("RSU exceeds configured byte limit");
     if (this.#records.has(record.rsu_id)) throw new Error("RSU identifier already exists");
     if (this.#records.size >= this.#maxRecords) throw new RangeError("RSU graph record quota reached");
