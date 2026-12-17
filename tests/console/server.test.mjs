@@ -215,3 +215,31 @@ test("task list and detail expose only an explicit safe projection", async () =>
     assert.equal(task.events.length, 1);
   }
 });
+
+
+test("ATLAS project catalogue is versioned, synthetic and explicitly read-only", async () => {
+  const response = await get("/v1/atlas/projects");
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(body.schema_version, "1.0.0");
+  assert.equal(body.source, "checked-in-synthetic-catalogue");
+  assert.equal(body.live_repository_connection, false);
+  assert.equal(body.count, body.items.length);
+  assert.ok(body.items.some(project => project.project_id === "atlas-workspace"));
+  for (const project of body.items) {
+    assert.equal(project.capabilities.repository_api, false);
+    assert.equal(project.capabilities.clone, false);
+    assert.equal(project.capabilities.build, false);
+    assert.equal(project.capabilities.deploy, false);
+    assert.equal(project.capabilities.external_execution, false);
+    assert.ok(project.repository.path);
+    assert.ok(project.repository.ref);
+  }
+});
+
+test("ATLAS catalogue rejects unsupported query parameters", async () => {
+  const response = await get("/v1/atlas/projects?state=active");
+  const body = await response.json();
+  assert.equal(response.status, 400);
+  assert.equal(body.error.code, "INVALID_ATLAS_QUERY");
+});
