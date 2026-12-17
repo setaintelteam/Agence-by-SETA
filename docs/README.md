@@ -43,6 +43,7 @@ This directory contains the operating documentation for Agence by SETA.
 - Validate both registers with npm run validate:partner-concepts; included in npm run validate:all. Partner and concept records are not evidence of a committed relationship, funded project, or permission to conduct regulated research.
 
 ## Architecture
+- [SETA RALM-XT Evaluation Protocol 001](architecture/SETA-RALM-XT-EVALUATION-001.md)
 - [SETA RALM-XT 001 — Resonance Fluidic Intelligence Architecture](architecture/SETA-RALM-XT-001.md)
 - [Agence Client Domain and API Contract 001](architecture/AGENCE-CLIENT-DOMAIN-API-CONTRACT-001.md)
 - [Agence cross-platform client and distribution architecture 001](architecture/AGENCE-CLIENT-PLATFORM-ARCHITECTURE-001.md)
@@ -97,6 +98,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [Funding opportunity register schema 1.0.0](../schemas/funding-opportunity-register/1.0.0.schema.json), [synthetic starter register](../examples/funding/opportunity-register-synthetic-1.0.0.json), [validator](../scripts/validate-funding-opportunity-register.mjs), and [tests](../tests/funding-opportunity-register.test.mjs); run npm run validate:funding-opportunities; included in validate:all. Starter opportunities are leads, not eligibility determinations.
 
 ## Specifications
+- [RALM Parameter Space 001](../specs/ralm/PARAMETER-SPACE-001.md)
+- [RALM Runtime Contracts 001](../specs/ralm/RUNTIME-001.md)
 - [RSU JSON Schema 1.0.0](../schemas/ralm/rsu/1.0.0.schema.json), [synthetic observation fixture](../examples/ralm/rsu-observation-synthetic-1.0.0.json), and [validator](../scripts/validate-ralm-foundation.mjs).
 - [RALM parameter-space accounting schema 1.0.0](../schemas/ralm/parameter-space/1.0.0.schema.json) and [trillion-position concept fixture](../examples/ralm/parameter-space-trillion-concept-1.0.0.json). Run `npm run validate:ralm-foundation`; included in `npm run validate:all`.
 - [RSU-001 — Resonance Semantic Unit](../specs/ralm/RSU-001.md)
