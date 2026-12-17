@@ -26,7 +26,8 @@
     "validate:partner-concepts": "node scripts/validate-partner-and-concept-registers.mjs",
     "smoke:console": "node scripts/smoke-console.mjs",
     "validate:audit-events": "node --test tests/audit-event-schema.test.mjs tests/audit-event-ledger.test.mjs",
-    "validate:task-audit-integration": "node --test tests/task-audit-integration.test.mjs"
+    "validate:task-audit-integration": "node --test tests/task-audit-integration.test.mjs",
+    "validate:checkpoint-ownership": "node scripts/validate-checkpoint-ownership-contract.mjs && node --test tests/checkpoint-ownership-protocol.test.mjs"
   },
   "engines": {
     "node": ">=20"
