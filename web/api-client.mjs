@@ -1,4 +1,4 @@
-import { assertHealth, assertServiceList, assertTaskList } from "./contracts.mjs";
+import { assertHealth, assertServiceList, assertTaskList, ContractError } from "./contracts.mjs";
 
 const ALLOWED_PATHS = new Set(["/health", "/v1/services", "/v1/tasks"]);
 const DEFAULT_TIMEOUT_MS = 5000;
@@ -49,7 +49,7 @@ export class ConsoleApiClient {
       catch { throw new ApiClientError("The Console API returned invalid JSON.", { code: "INVALID_JSON" }); }
       return guard(data);
     } catch (error) {
-      if (error instanceof ApiClientError) throw error;
+      if (error instanceof ApiClientError || error instanceof ContractError) throw error;
       if (error?.name === "AbortError") throw new ApiClientError("The Console API request timed out.", { code: "TIMEOUT" });
       throw new ApiClientError("The Console API could not be reached.", { code: "NETWORK_ERROR" });
     } finally {
