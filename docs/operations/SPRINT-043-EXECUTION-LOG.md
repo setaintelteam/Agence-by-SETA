@@ -2,7 +2,7 @@
 
 **Branch:** `sprint-043/atlas-workspace-security-operations`
 **Parent:** Sprint 042 PR #112, head `01169a2a15acc9675abed04290646f009d5da282`.
-**Status:** documentation implementation in progress.
+**Status:** documentation baseline committed; hosted validation and final PR inspection pending.
 
 ## Initial inspection
 
@@ -39,3 +39,11 @@
 ## Operational boundary
 
 No merge, deployment, release, remote exposure, live mutation, external dispatch, agent execution, or new paid infrastructure.
+
+## Documentation completion
+
+- Added the ATLAS workspace security and controlled-operations architecture.
+- Added the controlled-change and approval runbook.
+- Indexed Sprint 043 artifacts in `docs/README.md`.
+- Added Sprint 043 evidence gates to `docs/operations/DOCUMENTATION-CHECKLIST.md`.
+- Runtime and API source remain unchanged; current project service remains read-only.
