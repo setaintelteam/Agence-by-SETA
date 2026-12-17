@@ -45,6 +45,16 @@ This directory contains the operating documentation for Agence by SETA.
 - [Fluid Arithmetic and Scientific Visualization](architecture/science-motion/FLUID-SCIENTIFIC-VISUALIZATION-001.md)
 - [Short-form Reels and Shorts production pipeline](architecture/science-motion/SHORT-FORM-PRODUCTION-PIPELINE-001.md)
 - [Animation record template](architecture/science-motion/ANIMATION-RECORD-TEMPLATE-001.md)
+- [Science Motion master architecture](architecture/science-motion/MASTER-ARCHITECTURE-001.md)
+- [Science Motion evidence and provenance standard](architecture/science-motion/RESEARCH-EVIDENCE-AND-PROVENANCE-001.md)
+- [Science Motion model cards and simulation governance](architecture/science-motion/SCIENTIFIC-MODEL-CARDS-AND-SIMULATION-001.md)
+- [Science Motion domain methods and research map](architecture/science-motion/DOMAIN-METHODS-AND-RESEARCH-MAP-001.md)
+- [Science Motion agent workflow and governance](architecture/science-motion/AGENT-WORKFLOW-AND-GOVERNANCE-001.md)
+- [Science Motion storyboard and render pipeline](architecture/science-motion/STORYBOARD-AND-RENDER-PIPELINE-001.md)
+- [Science Motion quality, accessibility and release standard](architecture/science-motion/QUALITY-ACCESSIBILITY-AND-RELEASE-001.md)
+- [Science Motion editorial and rights standard](architecture/science-motion/CONTENT-EDITORIAL-AND-RIGHTS-001.md)
+- [Science Motion roadmap and acceptance framework](architecture/science-motion/ROADMAP-AND-ACCEPTANCE-001.md)
+- [Science Motion Sprint 003 plan and execution log](architecture/science-motion/SPRINT-003-PLAN-AND-EXECUTION-LOG.md)
 
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
