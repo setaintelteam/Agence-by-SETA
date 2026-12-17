@@ -25,7 +25,7 @@
 - Ported the existing create, partial-write, close, rename and interrupted-write simulation tests; removed the initially drafted duplicate pre-write test.
 - Added a fault matrix that explicitly states the interrupted-write case is not an actual process kill.
 - Updated Sprint 029 plan and master checklist.
-- Added Sprint 028 as a PR validation target in the child branch. The base branch's workflow also needs this target before the PR event can run against the updated workflow; that dependency update is recorded separately.
+- Added Sprint 028 as a PR validation target in the child branch. Also updated the base branch workflow on `sprint-028/task-audit-checkpoint-integration` at commit `dc6173e21ea62cb240a1baffbee29a6f900677a8`; this is required because pull-request events use the base branch workflow definition. The child branch was then advanced with this log update to trigger a fresh synchronize event.
 
 ## Validation
 
