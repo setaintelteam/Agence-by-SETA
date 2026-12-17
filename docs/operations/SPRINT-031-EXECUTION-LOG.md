@@ -1,7 +1,7 @@
 # Sprint 031 — Execution Log
 
 **Date opened:** 2026-12-17  
-**Status:** Draft PR #75 open; exact-head hosted validation pending  
+**Status:** Draft PR #75 open; exact-head hosted aggregate validation passed  
 **Branch:** `sprint-031/checkpoint-temp-inventory`  
 **Base:** `sprint-030/checkpoint-process-crash-qualification`  
 **Tracking:** [Issue #74](https://github.com/setaintelteam/Agence-by-SETA/issues/74)
@@ -34,7 +34,7 @@ npm ci --ignore-scripts --no-audit --no-fund
 node --test tests/task-engine-persistence.test.mjs
 npm run validate:all
 ```
-Exact-head hosted results pending. Initial PR run [#49950089012](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49950089012) was observed in progress on initial implementation SHA `84bbfeeb27d8134aa87ebd94908a03cf2ac4cbcf`. The PR validation workflow now includes `docs/**` in path filters so the final documentation-updated PR head is also validated.
+Exact final PR #75 head `7f42e9f9a533579d48e7c2dacc40a75dccab9fcb` passed hosted aggregate validation in run [#49950207090](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49950207090), completed with conclusion `success`. Observed steps: checkout, Node.js 22 setup, `npm ci --ignore-scripts --no-audit --no-fund`, and `npm run validate:all` all succeeded. No numeric test count is claimed because the run metadata does not expose one. Earlier runs on initial branch heads are not substituted for this exact-head result.
 
 ## Safety boundaries
 
