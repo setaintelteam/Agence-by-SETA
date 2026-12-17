@@ -1,0 +1,13 @@
+{
+  "profile_version":"1.0.0",
+  "product":"Agence by SETA",
+  "publication_authorized":false,
+  "profiles":[
+    {"platform":"ios","package_formats":["ipa"],"minimum_evidence":["source_commit","artifact_sha256","build_log","dependency_inventory","signing_verification","privacy_review","accessibility_review","platform_smoke_test"],"signing_required":true,"distribution_channels":["testflight","app_store"]},
+    {"platform":"ipados","package_formats":["ipa"],"minimum_evidence":["source_commit","artifact_sha256","build_log","dependency_inventory","signing_verification","privacy_review","accessibility_review","platform_smoke_test"],"signing_required":true,"distribution_channels":["testflight","app_store"]},
+    {"platform":"macos","package_formats":["pkg","dmg","app-archive"],"minimum_evidence":["source_commit","artifact_sha256","build_log","dependency_inventory","software_bill_of_materials","signing_verification","privacy_review","accessibility_review","platform_smoke_test","installer_metadata"],"signing_required":true,"distribution_channels":["notarized-direct","mac_app_store"]},
+    {"platform":"android","package_formats":["aab","apk"],"minimum_evidence":["source_commit","artifact_sha256","build_log","dependency_inventory","software_bill_of_materials","signing_verification","privacy_review","accessibility_review","platform_smoke_test"],"signing_required":true,"distribution_channels":["play_internal","play_closed","play_production"]},
+    {"platform":"windows","package_formats":["msix","msi","exe"],"minimum_evidence":["source_commit","artifact_sha256","build_log","dependency_inventory","software_bill_of_materials","signing_verification","privacy_review","accessibility_review","platform_smoke_test","installer_metadata"],"signing_required":true,"distribution_channels":["ms_store","signed_direct"]},
+    {"platform":"linux","package_formats":["deb","rpm","appimage","flatpak"],"minimum_evidence":["source_commit","artifact_sha256","build_log","dependency_inventory","software_bill_of_materials","signing_verification","privacy_review","accessibility_review","platform_smoke_test","installer_metadata"],"signing_required":true,"distribution_channels":["deb_repository","rpm_repository","flathub","appimage_direct"]}
+  ]
+}
