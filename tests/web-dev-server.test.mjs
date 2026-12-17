@@ -46,6 +46,14 @@ test("gateway proxies only the read-only Console endpoints",async()=>{
     assert.equal(atlasBody.schema_version,"1.0.0");
     assert.equal(atlasBody.live_repository_connection,false);
     assert.ok(atlasBody.items.some(project=>project.project_id==="atlas-workspace"));
+    const snapshot=await fetch(`http://127.0.0.1:${webPort}/v1/atlas/repository-snapshot`);
+    assert.equal(snapshot.status,200);
+    const snapshotBody=await snapshot.json();
+    assert.equal(snapshotBody.source,"github-read-snapshot");
+    assert.equal(snapshotBody.live_connection,false);
+    assert.equal(snapshotBody.tree_snapshot.truncated,true);
+    const snapshotQuery=await fetch(`http://127.0.0.1:${webPort}/v1/atlas/repository-snapshot?ref=main`);
+    assert.equal(snapshotQuery.status,400);
     const atlasQuery=await fetch(`http://127.0.0.1:${webPort}/v1/atlas/projects?state=active`);
     assert.equal(atlasQuery.status,400);
     const audit=await fetch(`http://127.0.0.1:${webPort}/v1/audit/events?limit=1&cursor=0`);
