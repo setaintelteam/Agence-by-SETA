@@ -2,7 +2,7 @@
 
 **Tracking:** [Issue #97](https://github.com/setaintelteam/Agence-by-SETA/issues/97)  
 **Branch:** `sprint-039/beta-integration-readiness-ledger`  
-**Parent candidate:** Sprint 038 ATLAS service PR #96, exact head `27772d19c347e2712b4fbd599eafda2c5991f2cc`  
+**Parent candidate:** Sprint 038 ATLAS service PR #96, exact head `daed9b1ffb6cce5bcca3ba859a9ddbd822aa66e8`  
 **Status:** Documentation and integration governance sprint; no merge or release.
 
 ## Mission
@@ -16,7 +16,7 @@ Create a source-linked, exact-SHA integration ledger for the current Agence beta
 - PR #90 — Sprint 036 integrated task audit trail: `bf17ecc3ca746660cf56fca7c863c77f746c609a`, based on PR #87.
 - PR #92 — Sprint 037 operator workbench: `c730af576e47c74515441a7ca6bd218a4b5945ec`, based on PR #90.
 - PR #93 — Sprint 038 safe task projections and refresh: `3cb9d735eba61af76835a4162ec0af3eec0bc984`, based on PR #92.
-- PR #96 — Sprint 038 ATLAS project service: `27772d19c347e2712b4fbd599eafda2c5991f2cc`, based on PR #92.
+- PR #96 — Sprint 038 ATLAS project service: `daed9b1ffb6cce5bcca3ba859a9ddbd822aa66e8`, based on PR #92.
 - PRs #93 and #96 are sibling branches. Neither contains the other's changes by virtue of sharing a parent.
 - PR #89 (WEB-003 platform/ATLAS foundation) is another child of PR #87 and must be reconciled with the newer ATLAS service work.
 - PR #95 and older checkpoint/console sprint PRs form a separate older branch chain. They are not presumed integrated into the WEB-002/Console/ATLAS chain.
@@ -28,7 +28,7 @@ Create a source-linked, exact-SHA integration ledger for the current Agence beta
 |---|---|---|
 | #92 Sprint 037 | `c730af576e47c74515441a7ca6bd218a4b5945ec` | Web platform Node 20/22 passed in #49957638934; Task Envelope passed #49957638929; Registry/Authorization passed #49957639069. |
 | #93 Sprint 038 | `3cb9d735eba61af76835a4162ec0af3eec0bc984` | Web platform PR checks passed #49958089318; push checks passed #49958086688; Task Envelope passed #49958089331. |
-| #96 Sprint 038 | `27772d19c347e2712b4fbd599eafda2c5991f2cc` | Web platform PR checks passed #49958508453; Registry/Authorization passed #49958508340; Task Envelope passed #49958508334. |
+| #96 Sprint 038 | `daed9b1ffb6cce5bcca3ba859a9ddbd822aa66e8` | Web platform PR checks passed #49958508453; Registry/Authorization passed #49958508340; Task Envelope passed #49958508334. |
 
 These checks qualify each listed branch individually. They do not qualify a combined merge result, main, a release artifact, or browser acceptance.
 
