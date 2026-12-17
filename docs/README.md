@@ -3,6 +3,8 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [Sprint 041 — Unified ATLAS + Console integration plan](operations/SPRINT-041-PLAN.md)
+- [Sprint 041 execution log](operations/SPRINT-041-EXECUTION-LOG.md)
 - [Sprint 014 plan — evidence-backed task lifecycle and reproducible engineering](operations/SPRINT-014-PLAN.md)
 - [Sprint 014 execution log](operations/SPRINT-014-EXECUTION-LOG.md)
 - [Sprint 017 funding intelligence execution log](operations/SPRINT-017-EXECUTION-LOG.md)
