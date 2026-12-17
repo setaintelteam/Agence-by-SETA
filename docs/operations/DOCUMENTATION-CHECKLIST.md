@@ -501,7 +501,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Pure reference state model and transition tests added; no filesystem lock or process inspection.
 - [x] Ajv validator and `validate:checkpoint-ownership` aggregate command added.
 - [x] Recovery matrix and PR workflow updated for Sprint 031 base.
-- [x] Implementation head `d13146d9fcf80442db80894b2370e0391f206ea2` passed hosted aggregate run #49950904122 and node-tests run #49950904176; Node.js 22, clean lockfile install, `npm run validate:all`, and the focused schema/test workflow all succeeded.
+- [x] Documentation-updated PR head `5dd11c17667b329f2373f88ccaa8fadec4ec8eea` passed hosted aggregate run #49951000192, node-tests run #49951000312, and registry/authorization run #49951000216; Node.js 22, clean lockfile install, `npm run validate:all`, and focused schema/test workflows all succeeded.
 - [ ] Human review; no merge, tag, release or deployment.
 
 **Acceptance:** reference model only; non-expiring claims; no automatic stale takeover, cleanup, multi-writer, distributed lock, fsync or SF-001 durability claim.
