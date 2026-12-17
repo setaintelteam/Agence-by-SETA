@@ -42,6 +42,10 @@ Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” T
 - [Agence Book-OS 001](docs/architecture/BOOK-OS-001.md)
 - [SETA ARK-001 preservation tablet package](specs/ark/README.md)
 
+- [Sprint 033 plan — full beta integration and release campaign](docs/operations/SPRINT-033-PLAN.md)
+- [Sprint 033 execution log](docs/operations/SPRINT-033-EXECUTION-LOG.md)
+- [Beta readiness matrix 001](docs/operations/BETA-READINESS-MATRIX-001.md)
+
 ## Current engineering posture
 
 This repository is being established incrementally. Do not infer that a documented component is implemented or deployed.
