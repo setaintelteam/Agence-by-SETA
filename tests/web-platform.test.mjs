@@ -22,6 +22,7 @@ test("runtime contract guards accept valid Console response shapes", () => {
   assert.equal(assertAuditEventList(audit),audit);
   assert.equal(assertAtlasProjectCatalogue(atlasProjects),atlasProjects);
   assert.equal(assertAtlasRepositorySnapshot(getAtlasRepositorySnapshot()).schema_version,"1.0.0");
+  assert.equal(getAtlasRepositorySnapshot().snapshot.tree_sha,"21f67e154b46928b75a44487c1eac7b84b6b7023");
 });
 test("runtime contract guards reject malformed and inconsistent data", () => {
   assert.throws(() => assertHealth({status:"ok"}),ContractError);
