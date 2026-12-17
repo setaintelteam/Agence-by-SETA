@@ -13,7 +13,7 @@
     "validate:model-skill-catalog": "node scripts/validate-model-skill-catalog.mjs",
     "validate:proof-records": "node scripts/validate-proof-records.mjs",
     "validate:book-os": "npm run validate:book-manifest && npm run validate:model-skill-catalog && npm run validate:arithmetic-books && npm run validate:balanced-ternary && npm run validate:arithmetic-worksheets && npm run validate:proof-records && npm run validate:computation-runs && npm run validate:task-graph",
-    "validate:all": "npm run validate:ish && npm run validate:package && npm run validate:sf-master-registry && npm run validate:schema && npm run validate:registry && npm run validate:agent-registry && npm run validate:funding-opportunities && npm run validate:partner-concepts && npm run validate:book-os && npm test",
+    "validate:all": "npm run validate:ish && npm run validate:package && npm run validate:sf-master-registry && npm run validate:schema && npm run validate:registry && npm run validate:agent-registry && npm run validate:atlas-registry && npm run validate:funding-opportunities && npm run validate:partner-concepts && npm run validate:book-os && npm test",
     "validate:agent-registry": "node scripts/validate-developer-agent-role-registry.mjs",
     "validate:arithmetic-books": "node scripts/validate-arithmetic-book-contracts.mjs && node scripts/validate-arithmetic-book-manifests.mjs",
     "validate:arithmetic-worksheets": "node scripts/validate-arithmetic-worksheets.mjs",
@@ -27,7 +27,8 @@
     "validate:ish": "node scripts/validate-ish-edition.mjs",
     "validate:balanced-ternary": "node --test tests/balanced-ternary.test.mjs",
     "test:web": "node --test tests/web-platform.test.mjs tests/web-shell.test.mjs tests/web-dev-server.test.mjs",
-    "agence:web:dev": "node src/web/dev-server.mjs"
+    "agence:web:dev": "node src/web/dev-server.mjs",
+    "validate:atlas-registry": "node scripts/validate-atlas-project-registry.mjs && node --test tests/atlas-project-registry.test.mjs tests/atlas-project-registry-schema.test.mjs"
   },
   "engines": {
     "node": ">=20"
