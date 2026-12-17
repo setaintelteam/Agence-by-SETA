@@ -7,24 +7,20 @@
 Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” This repository is the engineering record; connected automation platforms such as Make are downstream execution/orchestration systems, not substitutes for version-controlled source, schemas, tests, and evidence.
 
 ## Project planning
-
 - [Sprint 022 XXXXXL SETA Resonance Computing Engine plan](specs/ralm/SPRINT-022-IMPLEMENTATION-PLAN.md)
+- [Sprint 022 SETA Resonance Computing Engine execution log](docs/operations/SPRINT-022-EXECUTION-LOG.md)
+- [Sprint 021 SETA Trillion RALM-XT research plan](docs/operations/SPRINT-021-PLAN.md)
+- [Sprint 021 RALM-XT execution log](docs/operations/SPRINT-021-EXECUTION-LOG.md)
+- [SETA RALM-XT architecture](docs/architecture/SETA-RALM-XT-001.md)
+- [Sprint 022 store release automation and signing readiness plan](docs/operations/SPRINT-022-PLAN.md)
 - [Sprint 022 execution log](docs/operations/SPRINT-022-EXECUTION-LOG.md)
-- [SAvGPU CPU reference ISA](specs/ralm/SAvGPU-ISA-001.md)
-- [RSU bounded semantic graph store](specs/ralm/RSU-GRAPH-001.md)
-- [SRA spectrum reference](specs/ralm/SRA-SPECTRUM-001.md)
-- [Composed RALM CPU task runtime](specs/ralm/RALM-CPU-RUNTIME-001.md)
-- [TRINE–SAvGPU numeric bridge proposal](specs/ralm/TRINE-SAvGPU-BRIDGE-001.md)
+- [Store Distribution Automation 001](docs/architecture/AGENCE-STORE-DISTRIBUTION-AUTOMATION-001.md)
 
-- [Sprint 021 XXXXXL SETA Trillion Resonance Fluidic Intelligence plan](docs/operations/SPRINT-021-PLAN.md)
+- [Sprint 021 XXXXXL client contract hardening and offline safety plan](docs/operations/SPRINT-021-PLAN.md)
 - [Sprint 021 execution log](docs/operations/SPRINT-021-EXECUTION-LOG.md)
-- [SETA RALM-XT 001 — Resonance Fluidic Intelligence Architecture](docs/architecture/SETA-RALM-XT-001.md)
-- [RSU-001 semantic-state contract](specs/ralm/RSU-001.md)
-- [SRA-001 resonance arithmetic contract](specs/ralm/SRA-001.md)
-- [SAvGPU-001 arithmetic virtual GPU contract](specs/ralm/SAvGPU-001.md)
-- [RALM parameter address-space accounting](specs/ralm/PARAMETER-SPACE-001.md)
-- [RALM conversation, simulation, digital-reality and swarm runtime contracts](specs/ralm/RUNTIME-001.md)
-- [RALM-XT evaluation protocol](docs/architecture/SETA-RALM-XT-EVALUATION-001.md)
+- [Offline sync and cache safety 001](docs/architecture/AGENCE-OFFLINE-SYNC-AND-CACHE-SAFETY-001.md)
+- [Six-platform acceptance matrix 001](docs/architecture/AGENCE-SIX-PLATFORM-ACCEPTANCE-MATRIX-001.md)
+- [Client API Error 1.0.0 schema and regression tests](schemas/client-api-error/1.0.0.schema.json)
 
 - [Sprint 020 XXXXXL shared cross-platform client foundation plan](docs/operations/SPRINT-020-PLAN.md)
 - [Sprint 020 execution log](docs/operations/SPRINT-020-EXECUTION-LOG.md)
