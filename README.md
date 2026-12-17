@@ -8,6 +8,10 @@ Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” T
 
 ## Project planning
 
+- [Cross-platform client and distribution architecture — iOS, iPadOS, macOS, Windows, Linux, Android and store automation](docs/architecture/AGENCE-CLIENT-PLATFORM-ARCHITECTURE-001.md)
+- [Sprint 019 XXXXXL cross-platform program plan](docs/operations/SPRINT-019-PLAN.md)
+- [Sprint 019 execution log](docs/operations/SPRINT-019-EXECUTION-LOG.md)
+
 - [Documentation index](docs/README.md)
 - [Documentation completion checklist](docs/operations/DOCUMENTATION-CHECKLIST.md)
 - [Sprint 001 plan](docs/operations/SPRINT-001-PLAN.md)
