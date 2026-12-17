@@ -22,18 +22,17 @@
 - Updated persistence/revision-history architecture gates, documentation checklist and documentation index.
 - Updated workflow branch/path filters to run the web-platform suite for Sprint 041 changes and pull requests targeting Sprint 040/041.
 
-## Validation status
+## Validation — implementation/test head
 
-No local Node.js execution is claimed. Hosted validation is pending for the final PR head.
+**Candidate SHA:** `9fe50f4ff4aa0d30474fe82921c0323b90be933b`.
 
-Required exact-head checks:
-- Focused ATLAS file-store and persistence tests.
-- `npm run validate:atlas-projects`.
-- `npm test` complete repository suite.
-- Node.js 20 and 22 matrix on the Agence web platform workflow.
-- Task Envelope Tests and Registry/Authorization Tests.
+No local Node.js execution is claimed. Hosted Agence web platform checks passed on this candidate:
 
-Record run IDs, exact commit SHA, and test totals here after the final workflow run. Any source/test changes after a passing run require revalidation on the new head.
+- Push workflow [#49961408719](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49961408719): Node.js 20 and 22 passed.
+- Pull-request workflow [#49961424655](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49961424655): Node.js 20 and 22 passed.
+- On each Node.js version: focused web tests **35 passed, 0 failed**; ATLAS schema/service validation passed and its test stage reported **30 passed, 0 failed**; complete repository suite **240 passed, 0 failed**.
+
+This execution-log update is documentation-only and requires final exact-head CI revalidation. Any source/test changes after a passing run require revalidation on the new head.
 
 ## Boundaries
 
