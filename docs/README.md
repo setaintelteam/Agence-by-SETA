@@ -34,6 +34,10 @@ This directory contains the operating documentation for Agence by SETA.
 - [Engineering plan](operations/SPRINT-037-PLAN.md)
 - [Execution log](operations/SPRINT-037-EXECUTION-LOG.md)
 
+## Sprint 038 — Console safe projections and refresh
+- [Engineering plan](operations/SPRINT-038-PLAN.md)
+- [Execution log](operations/SPRINT-038-EXECUTION-LOG.md)
+
 ## SETA institutional growth and funding
 - [Institutional Growth & Research Master Plan 001](strategy/SETA-INSTITUTIONAL-GROWTH-MASTER-PLAN-001.md)
 - [Agence Multi-Agent Operating Model 001](operations/AGENCE-MULTI-AGENT-OPERATING-MODEL-001.md)

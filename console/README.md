@@ -40,9 +40,13 @@ The development API listens on http://127.0.0.1:8787 by default. Set PORT to cha
 |---|---|---|
 | GET | /health | Liveness and implementation boundary |
 | GET | /v1/services | Declared SETA service catalogue |
-| GET | /v1/tasks | Tasks accepted in this process |
-| GET | /v1/tasks/{task_id} | One accepted task |
+| GET | /v1/tasks | Safe metadata projection of tasks accepted in this process |
+| GET | /v1/tasks/{task_id} | Safe metadata projection of one accepted task |
 | POST | /v1/tasks | Validate and record a test-only task in memory |
+
+Browser-facing GET task routes return an explicit allowlisted projection: task ID/type/status, lifecycle events, received time, execution status and storage label. They do not return the submitted envelope, authorization object or idempotency key. The POST intake response is a separate local intake response and should not be treated as a browser read API.
+
+The Agence web app offers a manual API-mode refresh that reloads health, services, tasks and the first audit page together. A failed refresh leaves the previous snapshot visible and marks the source status as an error; demo data is never substituted for an explicitly requested API connection.
 
 POST /v1/tasks accepts the existing SETA Task Envelope 1.0.0. Only simulation/test modes with TEST_ONLY authorization are accepted. Live mode and APPROVED execution are not enabled in this local server. A successful response means only that local validation and in-memory intake succeeded; it does not mean a task was dispatched or completed.
 

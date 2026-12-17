@@ -186,3 +186,32 @@ test("audit feed rejects malformed, excessive and unsupported pagination paramet
     assert.equal(body.error.code, "INVALID_AUDIT_QUERY", path);
   }
 });
+
+
+test("task list and detail expose only an explicit safe projection", async () => {
+  const sentinel = "DO_NOT_EXPOSE_AUTH_SECRET_038";
+  const privateFixture = {
+    ...fixture,
+    task_id: "SETA-TASK-SAFE-PROJECTION-0038",
+    idempotency_key: "PRIVATE-IDEMPOTENCY-KEY-0038",
+    authorization: { ...fixture.authorization, approver: sentinel }
+  };
+  const accepted = await post(privateFixture);
+  assert.equal(accepted.status, 201);
+
+  for (const path of ["/v1/tasks", "/v1/tasks/SETA-TASK-SAFE-PROJECTION-0038"]) {
+    const response = await get(path);
+    const raw = await response.text();
+    const body = JSON.parse(raw);
+    assert.equal(response.status, 200);
+    assert.equal(raw.includes(sentinel), false);
+    assert.equal(raw.includes("PRIVATE-IDEMPOTENCY-KEY-0038"), false);
+    const task = path === "/v1/tasks" ? body.items.find(item => item.task_id === privateFixture.task_id) : body.task;
+    assert.ok(task);
+    assert.equal(Object.hasOwn(task, "envelope"), false);
+    assert.equal(Object.hasOwn(task, "authorization"), false);
+    assert.equal(Object.hasOwn(task, "idempotency_key"), false);
+    assert.equal(task.execution_status, "NOT_DISPATCHED");
+    assert.equal(task.events.length, 1);
+  }
+});

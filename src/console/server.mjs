@@ -62,6 +62,25 @@ function readJson(request, maxBytes) {
   });
 }
 
+function projectTask(task) {
+  return {
+    task_id: String(task.task_id ?? ""),
+    task_type: String(task.task_type ?? ""),
+    status: String(task.status ?? "UNKNOWN"),
+    events: Array.isArray(task.events) ? task.events.map(event => ({
+      sequence: Number(event.sequence),
+      from: String(event.from ?? ""),
+      to: String(event.to ?? ""),
+      at: String(event.at ?? ""),
+      actor: String(event.actor ?? ""),
+      reason: String(event.reason ?? "")
+    })) : [],
+    received_at: String(task.received_at ?? ""),
+    execution_status: String(task.execution_status ?? "UNKNOWN"),
+    storage: String(task.storage ?? "unknown")
+  };
+}
+
 function stableStringify(value) {
   if (Array.isArray(value)) return "[" + value.map(stableStringify).join(",") + "]";
   if (value !== null && typeof value === "object") {
@@ -160,7 +179,7 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
       }
 
       if (method === "GET" && url.pathname === "/v1/tasks") {
-        const items = Array.from(tasks.values());
+        const items = Array.from(tasks.values(), projectTask);
         sendJson(response, 200, { items, count: items.length, storage: "ephemeral-memory" });
         return;
       }
@@ -172,7 +191,7 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
           sendJson(response, 404, failure("TASK_NOT_FOUND", "No task with that identifier exists in this process."));
           return;
         }
-        sendJson(response, 200, { task, storage: "ephemeral-memory" });
+        sendJson(response, 200, { task: projectTask(task), storage: "ephemeral-memory" });
         return;
       }
 
