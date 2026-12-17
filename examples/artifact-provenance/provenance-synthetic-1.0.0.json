@@ -1,0 +1,13 @@
+{
+  "record_version":"1.0.0",
+  "product":"Agence by SETA",
+  "platform":"linux",
+  "release_version":"0.1.0-preview.1",
+  "source_commit":"0123456789abcdef0123456789abcdef01234567",
+  "artifact_filename":"agence-linux-preview.AppImage",
+  "artifact_sha256":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "builder":{"name":"synthetic-example-builder","version":"0.0.0","identity_status":"unverified"},
+  "build":{"started_at":"2026-12-16T12:00:00Z","completed_at":"2026-12-16T12:01:00Z","workflow_run_id":"synthetic-run-000"},
+  "verification":{"digest_checked":false,"signature_checked":false,"review_status":"pending"},
+  "publication_authorized":false
+}
