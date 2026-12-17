@@ -18,8 +18,14 @@ export class ConsoleApiClient {
     this.fetchImpl = fetchImpl;
     this.timeoutMs = timeoutMs;
   }
-  async #get(path, guard) {
-    if (!ALLOWED_PATHS.has(path)) throw new ApiClientError("Endpoint is not in the read-only allowlist.", { code: "PATH_NOT_ALLOWED" });
+  async #get(path, guard, allowQuery = false) {
+    let parsed;
+    try { parsed = new URL(path, "http://agence.local"); }
+    catch { throw new ApiClientError("Endpoint is not in the read-only allowlist.", { code: "PATH_NOT_ALLOWED" }); }
+    if (parsed.origin !== "http://agence.local" || !ALLOWED_PATHS.has(parsed.pathname) ||
+        (parsed.search && (!allowQuery || [...parsed.searchParams.keys()].some(key => !["limit", "cursor"].includes(key))))) {
+      throw new ApiClientError("Endpoint is not in the read-only allowlist.", { code: "PATH_NOT_ALLOWED" });
+    }
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), this.timeoutMs);
     try {
@@ -59,5 +65,13 @@ export class ConsoleApiClient {
   getHealth() { return this.#get("/health", assertHealth); }
   getServices() { return this.#get("/v1/services", assertServiceList); }
   getTasks() { return this.#get("/v1/tasks", assertTaskList); }
-  getAuditEvents() { return this.#get("/v1/audit/events", assertAuditEventList); }
+  getAuditEvents({ limit = 50, cursor = null } = {}) {
+    if (!Number.isInteger(limit) || limit < 1 || limit > 100 ||
+        !(cursor === null || (typeof cursor === "string" && /^(?:0|[1-9]\\d{0,14})$/.test(cursor)))) {
+      throw new ApiClientError("Audit pagination options are invalid.", { code: "INVALID_AUDIT_OPTIONS" });
+    }
+    const query = new URLSearchParams({ limit: String(limit) });
+    if (cursor !== null) query.set("cursor", cursor);
+    return this.#get(`/v1/audit/events?${query}`, assertAuditEventList, true);
+  }
 }
