@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "storyboard_id": "SSM-STORY-ANIM001",
+  "animation_id": "ANIM-001",
+  "learning_objective": "Explain how balanced-ternary place values combine to represent an integer.",
+  "central_question": "How do three possible digit values encode a number?",
+  "audience_level": "GENERAL",
+  "scenes": [
+    {
+      "scene_id": "scene-intro",
+      "duration_ms": 5000,
+      "purpose": "Introduce the three allowed digit values.",
+      "narration": "Balanced ternary uses three digit values: negative one, zero and positive one.",
+      "on_screen_text": [
+        "−1",
+        "0",
+        "+1"
+      ],
+      "visual_description": "Three clearly labeled symbols appear on a neutral number line.",
+      "claim_refs": [
+        "SSM-CLAIM-TERNARY-001"
+      ],
+      "transition": "CUT",
+      "accessibility_notes": [
+        "Narration is captioned.",
+        "Meaning is not conveyed by color alone."
+      ]
+    }
+  ],
+  "total_duration_ms": 5000,
+  "status": "DRAFT"
+}
