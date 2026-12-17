@@ -1,7 +1,7 @@
 # Sprint 030 — Execution Log
 
 **Date opened:** 2026-12-16  
-**Status:** Implementation submitted; hosted verification pending  
+**Status:** Draft PR #73 open; hosted verification pending on latest corrected fixture head  
 **Branch:** `sprint-030/checkpoint-process-crash-qualification`  
 **Base:** `sprint-029/checkpoint-recovery-fault-qualification`  
 **Tracking issue:** [#72](https://github.com/setaintelteam/Agence-by-SETA/issues/72)
@@ -23,7 +23,7 @@
 
 ## Commands and verification
 
-No local shell/Node runtime is available through the GitHub connector. No local command is claimed as executed.
+No local shell/Node runtime is available through the GitHub connector. No local command is claimed as executed. A source review caught and corrected the child fixture's positional writeSync arguments before treating the hosted run as evidence; the latest branch head is the corrected version.
 
 Hosted CI is expected to run:
 ```bash
@@ -32,7 +32,7 @@ node --test tests/task-engine-persistence.test.mjs
 npm run validate:all
 ```
 
-Exact-head hosted results remain pending.
+Exact-head hosted results remain pending. PR #73 current head: `07af243f81273c0dd9e10685387b30780a1020b6`. Latest observed workflow run: not yet visible The earlier queued run on the prior fixture revision is not accepted as final evidence.
 
 ## Boundaries
 
