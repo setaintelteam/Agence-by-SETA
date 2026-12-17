@@ -113,8 +113,8 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
         }
         const rawLimit = url.searchParams.get("limit") ?? "50";
         const rawCursor = url.searchParams.get("cursor") ?? "0";
-        if (!/^(?:[1-9]\\d{0,2})$/.test(rawLimit) || Number(rawLimit) > 100 ||
-            !/^(?:0|[1-9]\\d{0,14})$/.test(rawCursor) || !Number.isSafeInteger(Number(rawCursor))) {
+        if (!/^(?:[1-9]\d{0,2})$/.test(rawLimit) || Number(rawLimit) > 100 ||
+            !/^(?:0|[1-9]\d{0,14})$/.test(rawCursor) || !Number.isSafeInteger(Number(rawCursor))) {
           sendJson(response, 400, failure("INVALID_AUDIT_QUERY", "Use a limit from 1 to 100 and a non-negative numeric cursor."));
           return;
         }
