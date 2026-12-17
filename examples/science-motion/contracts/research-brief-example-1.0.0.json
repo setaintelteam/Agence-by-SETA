@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "brief_id": "SSM-BRIEF-ANIM001",
+  "title": "The three digits of balanced ternary",
+  "question": "How do the balanced-ternary digits −, 0 and + represent values?",
+  "learning_objective": "Explain the place-value interpretation of a balanced-ternary numeral using a verified example.",
+  "audience_level": "GENERAL",
+  "domains": [
+    "ARITHMETIC",
+    "ANIMATION"
+  ],
+  "constraints": [
+    "Use exact integer arithmetic",
+    "Label the decimal equivalent"
+  ],
+  "misconceptions_to_address": [
+    "Zero means unknown"
+  ],
+  "must_not_imply": [
+    "This numeral system is a physical force"
+  ],
+  "created_at": "2026-12-16T20:00:00Z",
+  "status": "DRAFT"
+}
