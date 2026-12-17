@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.example/schemas/clinical-review-record/0.1.0",
+  "title": "SETA Clinical Review Record",
+  "description": "Synthetic-only draft contract. Not a validated clinical instrument or a clinical record system.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "schema_version",
+    "created_at",
+    "assessment",
+    "ai_preparation",
+    "clinical_review",
+    "lifecycle"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "pattern": "^SYNTH-[A-Z0-9-]{3,60}$"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instrument_id",
+        "instrument_version",
+        "responses",
+        "source_label"
+      ],
+      "properties": {
+        "instrument_id": {
+          "enum": [
+            "PFSA-001",
+            "SSI-001"
+          ]
+        },
+        "instrument_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_label": {
+          "const": "participant_self_report"
+        },
+        "responses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "question_id",
+              "response",
+              "recorded_at"
+            ],
+            "properties": {
+              "question_id": {
+                "type": "string"
+              },
+              "response": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "array",
+                  "object",
+                  "null"
+                ]
+              },
+              "recorded_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      }
+    },
+    "ai_preparation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "may_sign",
+        "summary"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_requested",
+            "draft",
+            "failed"
+          ]
+        },
+        "may_sign": {
+          "const": false
+        },
+        "summary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_response_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "clinical_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "clinician_authored",
+        "signature"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_requested",
+            "requested",
+            "accepted",
+            "in_review",
+            "declined",
+            "completed"
+          ]
+        },
+        "clinician_authored": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "clinician_identity_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license_jurisdiction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license_verification_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "encounter_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "scope_and_limitations": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "signature": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "signed_at",
+            "signature_reference"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "unsigned",
+                "signed",
+                "invalidated"
+              ]
+            },
+            "signed_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "signature_reference": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "document_sha256": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[a-fA-F0-9]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "lifecycle": {
+      "enum": [
+        "draft",
+        "participant_shared",
+        "clinician_review",
+        "signed",
+        "addended",
+        "withdrawn"
+      ]
+    }
+  }
+}
