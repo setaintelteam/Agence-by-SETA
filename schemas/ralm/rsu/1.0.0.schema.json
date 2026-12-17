@@ -318,7 +318,24 @@
               "predicate",
               "object_id"
             ],
-            "type": "object"
+            "type": "object",
+            "properties": {
+              "subject_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "predicate": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "object_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            }
           }
         }
       }
@@ -343,7 +360,14 @@
             "required": [
               "label"
             ],
-            "type": "object"
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            }
           }
         }
       }
@@ -365,7 +389,14 @@
             "required": [
               "action_ref"
             ],
-            "type": "object"
+            "type": "object",
+            "properties": {
+              "action_ref": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            }
           }
         }
       }
