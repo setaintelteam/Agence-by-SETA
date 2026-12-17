@@ -3,6 +3,10 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [Sprint 022 XXXXXL SETA Resonance Computing Engine plan](../specs/ralm/SPRINT-022-IMPLEMENTATION-PLAN.md)
+- [Sprint 022 SETA Resonance Computing Engine execution log](operations/SPRINT-022-EXECUTION-LOG.md)
+- [Sprint 021 SETA Trillion RALM-XT research plan](operations/SPRINT-021-PLAN.md)
+- [Sprint 021 RALM-XT execution log](operations/SPRINT-021-EXECUTION-LOG.md)
 - [Sprint 022 XXXXXL store release automation and signing readiness plan](operations/SPRINT-022-PLAN.md)
 - [Sprint 022 execution log](operations/SPRINT-022-EXECUTION-LOG.md)
 - [Store Distribution Automation 001](architecture/AGENCE-STORE-DISTRIBUTION-AUTOMATION-001.md)
@@ -103,6 +107,16 @@ This directory contains the operating documentation for Agence by SETA.
 - [Funding opportunity register schema 1.0.0](../schemas/funding-opportunity-register/1.0.0.schema.json), [synthetic starter register](../examples/funding/opportunity-register-synthetic-1.0.0.json), [validator](../scripts/validate-funding-opportunity-register.mjs), and [tests](../tests/funding-opportunity-register.test.mjs); run npm run validate:funding-opportunities; included in validate:all. Starter opportunities are leads, not eligibility determinations.
 
 ## Specifications
+- [RALM Parameter Space 001](../specs/ralm/PARAMETER-SPACE-001.md)
+- [RALM Runtime Contracts 001](../specs/ralm/RUNTIME-001.md)
+- [RSU JSON Schema 1.0.0](../schemas/ralm/rsu/1.0.0.schema.json), [synthetic fixture](../examples/ralm/rsu-observation-synthetic-1.0.0.json), and [validator](../scripts/validate-ralm-foundation.mjs).
+- [RSU-001 semantic unit contract](../specs/ralm/RSU-001.md), [graph store contract](../specs/ralm/RSU-GRAPH-001.md), [implementation](../src/ralm/rsu-graph-store.mjs), and [tests](../tests/rsu-graph-store.test.mjs).
+- [SRA-001 resonance arithmetic](../specs/ralm/SRA-001.md), [phase kernel](../src/ralm/sra-reference.mjs), and [tests](../tests/sra-reference.test.mjs).
+- [SRA spectrum contract](../specs/ralm/SRA-SPECTRUM-001.md), [DFT implementation](../src/ralm/sra-spectrum.mjs), and [tests](../tests/sra-spectrum.test.mjs).
+- [SAvGPU contract](../specs/ralm/SAvGPU-001.md), [CPU ISA](../specs/ralm/SAvGPU-ISA-001.md), [interpreter](../src/ralm/savgpu-interpreter.mjs), and [tests](../tests/savgpu-interpreter.test.mjs).
+- [RALM CPU runtime contract](../specs/ralm/RALM-CPU-RUNTIME-001.md), [implementation](../src/ralm/cpu-runtime.mjs), and [tests](../tests/cpu-runtime.test.mjs).
+- [TRINE–SAvGPU numeric bridge proposal](../specs/ralm/TRINE-SAvGPU-BRIDGE-001.md) (design only).
+- [Synthetic CPU benchmark](../scripts/benchmark-ralm-cpu.mjs); run `npm run bench:ralm-cpu`.
 - [Task Envelope 001](../specs/agence/SETA-TASK-ENVELOPE-001.md)
 - [Task Lifecycle 001](../specs/agence/SETA-TASK-LIFECYCLE-001.md)
 - [SF-001 persistence qualification plan](../specs/sf-001/SF-001-PERSISTENCE-QUALIFICATION-PLAN.md)
