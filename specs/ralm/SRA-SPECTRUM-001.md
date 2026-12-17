@@ -9,7 +9,7 @@ An inspectable signal-analysis primitive for SETA Resonance Arithmetic. It estim
 ## Input
 
 - Real finite-valued sample array or typed array.
-- Sample count 2–1,024 by default.
+- Sample count 2–1,024; callers cannot raise the hard implementation ceiling.
 - Positive finite sample rate in hertz.
 - Uniform sample spacing assumed.
 
