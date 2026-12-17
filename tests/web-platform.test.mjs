@@ -1,0 +1,48 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { ConsoleApiClient, ApiClientError } from "../web/api-client.mjs";
+import { assertHealth, assertServiceList, assertTaskList, ContractError } from "../web/contracts.mjs";
+
+const response = (value, status = 200) => ({
+  ok: status >= 200 && status < 300, status,
+  headers: { get: () => null },
+  text: async () => typeof value === "string" ? value : JSON.stringify(value)
+});
+const health = { service:"console.seta",status:"ok",environment:"local-development",storage:"ephemeral-memory",production_ready:false,external_dispatch:false };
+const services = { items:[],count:0,source:"static-repository-catalogue",live_health_probed:false };
+const tasks = { items:[],count:0,storage:"ephemeral-memory" };
+
+test("runtime contract guards accept valid Console response shapes", () => {
+  assert.equal(assertHealth(health),health);
+  assert.equal(assertServiceList(services),services);
+  assert.equal(assertTaskList(tasks),tasks);
+});
+test("runtime contract guards reject malformed and inconsistent data", () => {
+  assert.throws(() => assertHealth({status:"ok"}),ContractError);
+  assert.throws(() => assertServiceList({items:[{}],count:0}),ContractError);
+  assert.throws(() => assertTaskList({items:{},count:0}),ContractError);
+});
+test("client performs only allowlisted same-origin GET requests", async () => {
+  const calls=[];
+  const client=new ConsoleApiClient({fetchImpl:async(path,options)=>{calls.push({path,options});return response(path==="/health"?health:path==="/v1/services"?services:tasks);}});
+  await client.getHealth(); await client.getServices(); await client.getTasks();
+  assert.deepEqual(calls.map(x=>x.path),["/health","/v1/services","/v1/tasks"]);
+  for(const call of calls){assert.equal(call.options.method,"GET");assert.equal(call.options.credentials,"same-origin");}
+  await assert.rejects(()=>client["#get"]?.("/admin",x=>x),TypeError);
+});
+test("client normalizes HTTP and invalid JSON failures", async () => {
+  const http=new ConsoleApiClient({fetchImpl:async()=>response({},503)});
+  await assert.rejects(()=>http.getHealth(),e=>e instanceof ApiClientError && e.code==="HTTP_ERROR" && e.status===503);
+  const json=new ConsoleApiClient({fetchImpl:async()=>response("{broken")});
+  await assert.rejects(()=>json.getHealth(),e=>e.code==="INVALID_JSON");
+});
+test("client rejects unexpected response shapes and unknown routes", async () => {
+  const malformed=new ConsoleApiClient({fetchImpl:async()=>response({items:[],count:99})});
+  await assert.rejects(()=>malformed.getServices(),ContractError);
+  const client=new ConsoleApiClient({fetchImpl:async()=>response(health)});
+  await assert.rejects(()=>client.#get?.("/admin",x=>x));
+});
+test("client enforces bounded timeout configuration", () => {
+  assert.throws(()=>new ConsoleApiClient({fetchImpl:async()=>response(health),timeoutMs:20}),RangeError);
+  assert.throws(()=>new ConsoleApiClient({fetchImpl:async()=>response(health),timeoutMs:40000}),RangeError);
+});
