@@ -12,9 +12,10 @@ const STATIC_FILES = new Map([
   ["/styles.css", ["styles.css", "text/css; charset=utf-8"]],
   ["/app.mjs", ["app.mjs", "text/javascript; charset=utf-8"]],
   ["/api-client.mjs", ["api-client.mjs", "text/javascript; charset=utf-8"]],
-  ["/contracts.mjs", ["contracts.mjs", "text/javascript; charset=utf-8"]]
+  ["/contracts.mjs", ["contracts.mjs", "text/javascript; charset=utf-8"]],
+  ["/operator-workbench.mjs", ["operator-workbench.mjs", "text/javascript; charset=utf-8"]]
 ]);
-const API_PATHS = new Set(["/health", "/v1/services", "/v1/tasks", "/v1/audit/events"]);
+const API_PATHS = new Set(["/health", "/v1/services", "/v1/tasks", "/v1/audit/events", "/v1/atlas/projects"]);
 const MAX_RESPONSE_BYTES = 1024 * 1024;
 
 function headers(response, type = "application/json; charset=utf-8") {
@@ -66,8 +67,11 @@ export function createAgenceWebServer({ consolePort = 8787, timeoutMs = 5000, fe
       return;
     }
 
-    if (API_PATHS.has(pathname)) {
-      if (parsedUrl.search && (pathname !== "/v1/audit/events" || [...parsedUrl.searchParams.keys()].some(key => !["limit", "cursor"].includes(key)))) {
+    const atlasDetail = /^\\/v1\\/atlas\\/projects\\/[a-z0-9][a-z0-9._-]{1,63}$/.test(pathname);
+    if (API_PATHS.has(pathname) || atlasDetail) {
+      const allowedQuery = pathname === "/v1/audit/events" ? ["limit","cursor"]
+        : pathname === "/v1/atlas/projects" ? ["limit","status","workspace","tag"] : [];
+      if (parsedUrl.search && [...parsedUrl.searchParams.keys()].some(key => !allowedQuery.includes(key))) {
         json(response, 400, { error: { code: "INVALID_QUERY", message: "Only audit limit and cursor parameters are supported." } });
         return;
       }
