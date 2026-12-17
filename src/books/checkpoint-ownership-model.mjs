@@ -15,7 +15,7 @@ function validateOwner(owner) {
     || !Number.isSafeInteger(owner.process_id) || owner.process_id < 1
     || typeof owner.hostname !== "string" || owner.hostname.length < 1 || owner.hostname.length > 255
     || typeof owner.acquired_at !== "string"
-    || !/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})$/.test(owner.acquired_at)
+    || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(owner.acquired_at)
     || Number.isNaN(Date.parse(owner.acquired_at))
     || owner.purpose !== "checkpoint-write") {
     fail("Malformed checkpoint owner record", "INVALID_CHECKPOINT_OWNER");
