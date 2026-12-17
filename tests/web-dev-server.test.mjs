@@ -59,6 +59,10 @@ test("gateway proxies only the read-only Console endpoints",async()=>{
     assert.equal(atlasBody.count,0);
     const atlasMissing=await fetch(`http://127.0.0.1:${webPort}/v1/atlas/projects/atlas-missing`);
     assert.equal(atlasMissing.status,404);
+    const historyMissing=await fetch(`http://127.0.0.1:${webPort}/v1/atlas/projects/atlas-missing/history?limit=10`);
+    assert.equal(historyMissing.status,404);
+    const historyBadQuery=await fetch(`http://127.0.0.1:${webPort}/v1/atlas/projects/atlas-missing/history?secret=1`);
+    assert.equal(historyBadQuery.status,400);
     const atlasQuery=await fetch(`http://127.0.0.1:${webPort}/v1/atlas/projects?secret=1`);
     assert.equal(atlasQuery.status,400);
     const unknown=await fetch(`http://127.0.0.1:${webPort}/v1/tasks/private-id`);
