@@ -134,10 +134,12 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
         return;
       }
 
-      const historyRoute = /^\\/v1\\/atlas\\/projects\\/([^/]+)\\/history$/.exec(url.pathname);
-      if (method === "GET" && historyRoute) {
+      const historyPrefix = "/v1/atlas/projects/";
+      const historySuffix = "/history";
+      const isHistoryRoute = url.pathname.startsWith(historyPrefix) && url.pathname.endsWith(historySuffix);
+      if (method === "GET" && isHistoryRoute) {
         let projectId;
-        try { projectId = decodeURIComponent(historyRoute[1]); }
+        try { projectId = decodeURIComponent(url.pathname.slice(historyPrefix.length, url.pathname.length - historySuffix.length)); }
         catch { sendJson(response, 400, failure("INVALID_PROJECT_ID", "Project identifier encoding is invalid.")); return; }
         const allowed = new Set(["limit","before_revision"]);
         const keys = [...url.searchParams.keys()];
