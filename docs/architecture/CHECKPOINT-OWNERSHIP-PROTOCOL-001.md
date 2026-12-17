@@ -1,7 +1,7 @@
 # Checkpoint Ownership Protocol 001
 
 **Version:** 1.0.0  
-**Status:** Sprint 032 design and reference model; no filesystem lock implementation  
+**Status:** Sprint 032 reference protocol; Sprint 033 local test-only adapter implemented  
 **Scope:** Local checkpoint single-writer coordination
 
 ## Decision
@@ -49,7 +49,7 @@ A later implementation must:
 7. Keep lock and checkpoint paths in a directory protected from untrusted writers.
 8. Document platform/filesystem assumptions and test competing processes before claiming concurrency support.
 
-This is a proposed adapter contract, not an assertion that directory creation/rename semantics are already qualified on all filesystems.
+Sprint 033 implements a Node.js local adapter in `src/books/local-checkpoint-lock.mjs` using non-recursive `mkdir`, exclusive owner metadata creation, token-checked release and non-recursive `rmdir`. Its limits and Linux CI test scope are recorded in `docs/architecture/LOCAL-CHECKPOINT-LOCK-ADAPTER-001.md`. This does not certify other filesystems.
 
 ## Crash and operator recovery
 

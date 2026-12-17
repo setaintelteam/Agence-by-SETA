@@ -54,6 +54,14 @@ No fsync, directory fsync, power-loss durability, kernel-crash recovery, univers
 - This is a reference state model only; no filesystem lock or process inspection is implemented.
 - No automatic stale-owner takeover or cleanup. A future operator recovery action requires independent process evidence and explicit human approval.
 
+## Sprint 033 — local filesystem ownership adapter
+
+- `src/books/local-checkpoint-lock.mjs` uses non-recursive `mkdir` as the exclusive acquisition primitive and writes a random UUID owner token to `owner.json` after acquisition.
+- A pre-existing lock directory always remains held. Missing, malformed or unreadable owner metadata is diagnostic only and never authorizes takeover.
+- Release verifies the owner token, unlinks only `owner.json`, and uses non-recursive `rmdir`; unexpected entries are preserved and prevent removal.
+- A child-process exit while holding a lock is tested; a subsequent acquisition remains denied.
+- Tests use isolated temporary directories. This is Linux CI qualification only, not distributed locking, power-loss durability, or a portability certification.
+
 ## Next qualification
 
 1. Define safe orphan-temp discovery and cleanup rules that never delete the active checkpoint or a live writer's temp file.

@@ -13,7 +13,7 @@
     "validate:model-skill-catalog": "node scripts/validate-model-skill-catalog.mjs",
     "validate:proof-records": "node scripts/validate-proof-records.mjs",
     "validate:book-os": "npm run validate:book-manifest && npm run validate:model-skill-catalog && npm run validate:arithmetic-books && npm run validate:arithmetic-worksheets && npm run validate:proof-records && npm run validate:computation-runs && npm run validate:task-graph",
-    "validate:all": "npm run validate:package && npm run validate:sf-master-registry && npm run validate:schema && npm run validate:registry && npm run validate:agent-registry && npm run validate:funding-opportunities && npm run validate:partner-concepts && npm run validate:book-os && npm run validate:audit-events && npm run validate:task-audit-integration && npm run validate:checkpoint-ownership && npm run smoke:console && npm test",
+    "validate:all": "npm run validate:package && npm run validate:sf-master-registry && npm run validate:schema && npm run validate:registry && npm run validate:agent-registry && npm run validate:funding-opportunities && npm run validate:partner-concepts && npm run validate:book-os && npm run validate:audit-events && npm run validate:task-audit-integration && npm run validate:checkpoint-ownership && npm run validate:checkpoint-lock-adapter && npm run smoke:console && npm test",
     "validate:agent-registry": "node scripts/validate-developer-agent-role-registry.mjs",
     "validate:arithmetic-books": "node scripts/validate-arithmetic-book-contracts.mjs && node scripts/validate-arithmetic-book-manifests.mjs",
     "validate:arithmetic-worksheets": "node scripts/validate-arithmetic-worksheets.mjs",
@@ -27,7 +27,8 @@
     "smoke:console": "node scripts/smoke-console.mjs",
     "validate:audit-events": "node --test tests/audit-event-schema.test.mjs tests/audit-event-ledger.test.mjs",
     "validate:task-audit-integration": "node --test tests/task-audit-integration.test.mjs",
-    "validate:checkpoint-ownership": "node scripts/validate-checkpoint-ownership-contract.mjs && node --test tests/checkpoint-ownership-protocol.test.mjs"
+    "validate:checkpoint-ownership": "node scripts/validate-checkpoint-ownership-contract.mjs && node --test tests/checkpoint-ownership-protocol.test.mjs",
+    "validate:checkpoint-lock-adapter": "node --test tests/local-checkpoint-lock.test.mjs"
   },
   "engines": {
     "node": ">=20"
