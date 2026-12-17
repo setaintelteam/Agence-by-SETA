@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:science-motion:storyboard:1.0.0",
+  "title": "SETA Science Motion Storyboard 1.0.0",
+  "description": "Versioned machine-readable contract. Structural validation does not establish scientific truth or grant publication approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "storyboard_id",
+    "animation_id",
+    "learning_objective",
+    "scenes",
+    "status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "storyboard_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9._:-]{2,119}$"
+    },
+    "animation_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9._:-]{2,119}$"
+    },
+    "learning_objective": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "central_question": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "audience_level": {
+      "enum": [
+        "GENERAL",
+        "BEGINNER",
+        "INTERMEDIATE",
+        "ADVANCED"
+      ]
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_id",
+          "duration_ms",
+          "purpose",
+          "visual_description",
+          "claim_refs",
+          "accessibility_notes"
+        ],
+        "properties": {
+          "scene_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{2,79}$"
+          },
+          "duration_ms": {
+            "type": "integer",
+            "minimum": 500,
+            "maximum": 60000
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "narration": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "on_screen_text": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            }
+          },
+          "visual_description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "claim_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9._:-]{2,119}$"
+            }
+          },
+          "transition": {
+            "enum": [
+              "CUT",
+              "FADE",
+              "DISSOLVE",
+              "ZOOM",
+              "NONE"
+            ]
+          },
+          "accessibility_notes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "total_duration_ms": {
+      "type": "integer",
+      "minimum": 5000,
+      "maximum": 180000
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "RESEARCH_REVIEW",
+        "DOMAIN_REVIEW",
+        "APPROVED_FOR_SCENE_AUTHORING",
+        "REJECTED"
+      ]
+    }
+  }
+}
