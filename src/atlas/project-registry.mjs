@@ -75,7 +75,7 @@ export class InMemoryAtlasProjectRegistry {
         throw new AtlasProjectError("STORE_INVALID", "ATLAS project storage has an unsupported or invalid snapshot.");
       }
       for (const item of snapshot.projects) {
-        const record = { ...normalize(item), created_at:item.created_at, updated_at:item.updated_at, revision:item.revision };
+        const record = { ...normalize({id:item.id,name:item.name,description:item.description,owner:item.owner,workspace:item.workspace,tags:item.tags,status:item.status}), created_at:item.created_at, updated_at:item.updated_at, revision:item.revision };
         if (typeof record.created_at !== "string" || Number.isNaN(Date.parse(record.created_at)) || typeof record.updated_at !== "string" || Number.isNaN(Date.parse(record.updated_at)) || !Number.isSafeInteger(record.revision) || record.revision < 1 || this.#items.has(record.id)) {
           throw new AtlasProjectError("STORE_INVALID", "ATLAS project storage contains an invalid project record.");
         }
