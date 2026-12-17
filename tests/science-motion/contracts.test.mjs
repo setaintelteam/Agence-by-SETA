@@ -24,7 +24,7 @@ test("each schema rejects an empty object", () => {
 test("contract identifiers and schema versions are stable", () => {
   for (const file of schemaFiles) {
     const schema = JSON.parse(fs.readFileSync(file, "utf8"));
-    assert.match(schema.$id, /^urn:seta:science-motion:[a-z-]+:1\\.0\\.0$/);
+    assert.match(schema.$id, /^urn:seta:science-motion:[a-z-]+:1\.0\.0$/);
     assert.equal(schema.properties.schema_version.const, "1.0.0");
     assert.equal(schema.additionalProperties, false);
   }
