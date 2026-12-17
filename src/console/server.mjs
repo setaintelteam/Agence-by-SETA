@@ -114,7 +114,7 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
         }
         try {
           const rawLimit = url.searchParams.get("limit");
-          if (rawLimit !== null && !/^(?:[1-9]\\d{0,2})$/.test(rawLimit)) {
+          if (rawLimit !== null && !/^(?:[1-9]\d{0,2})$/.test(rawLimit)) {
             sendJson(response, 400, failure("INVALID_PROJECT_QUERY", "Project limit must be an integer from 1 to 500."));
             return;
           }
