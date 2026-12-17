@@ -11,7 +11,7 @@ export const ATLAS_REPOSITORY_SNAPSHOT = Object.freeze({
   },
   "snapshot": {
     "commit_sha": "2d41a424be2de0ee1c49ce6c7a151c5dd2c2628a",
-    "tree_sha": "2d41a424be2de0ee1c49ce6c7a151c5dd2c2628a",
+    "tree_sha": "21f67e154b46928b75a44487c1eac7b84b6b7023",
     "captured_at": null,
     "provenance": "Fetched read-only through the connected GitHub integration for Sprint 040 planning; source response did not provide a capture timestamp."
   },
