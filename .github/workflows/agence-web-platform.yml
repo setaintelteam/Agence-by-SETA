@@ -2,17 +2,25 @@ name: Agence web platform checks
 
 on:
   push:
-    branches: [main, "feat/agence-platform-expansion-002"]
+    branches: [main, "feat/agence-platform-expansion-002", "feat/agence-platform-expansion-003"]
     paths:
       - "web/**"
       - "src/web/**"
+      - "src/atlas/**"
+      - "schemas/atlas/**"
+      - "examples/atlas/**"
+      - "scripts/validate-atlas-project-registry.mjs"
       - "tests/web-*.test.mjs"
+      - "tests/atlas-*.test.mjs"
       - "tests/web-dev-server.test.mjs"
       - "docs/architecture/AGENCE-WEB-PLATFORM-002.md"
+      - "docs/architecture/ATLAS-PROJECT-SERVICE-001.md"
+      - "docs/architecture/AGENCE-IDENTITY-WORKSPACE-BOUNDARY-003.md"
+      - "docs/operations/SPRINT-WEB-003-*.md"
       - "package.json"
       - ".github/workflows/agence-web-platform.yml"
   pull_request:
-    branches: [main]
+    branches: [main, "feat/agence-platform-expansion-002"]
   workflow_dispatch:
 
 permissions:
@@ -32,5 +40,7 @@ jobs:
         run: npm install --ignore-scripts --no-audit --no-fund
       - name: Run focused web tests
         run: npm run test:web
+      - name: Validate ATLAS project registry schema and reference model
+        run: npm run validate:atlas-registry
       - name: Run complete repository test suite
         run: npm test

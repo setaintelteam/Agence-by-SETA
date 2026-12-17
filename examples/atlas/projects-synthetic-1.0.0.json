@@ -1,0 +1,21 @@
+{
+  "registry_version": "1.0.0",
+  "projects": [
+    {
+      "id": "atlas-septillion-fluidic",
+      "name": "Septillion Fluidic Universe",
+      "description": "Synthetic ATLAS project record for architecture, animation intelligence and research planning.",
+      "owner": "seta-project-owner-reference",
+      "workspace": "engineering",
+      "tags": [
+        "atlas",
+        "fluidic-universe",
+        "synthetic"
+      ],
+      "status": "planned",
+      "created_at": "2026-12-16T18:00:00.000Z",
+      "updated_at": "2026-12-16T18:00:00.000Z",
+      "revision": 1
+    }
+  ]
+}

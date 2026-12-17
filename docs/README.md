@@ -36,6 +36,13 @@ This directory contains the operating documentation for Agence by SETA.
 - [Research concept-note schema 1.0.0](../schemas/research-concept-note/1.0.0.schema.json), [three proposed concept records](../examples/research-concepts/concept-notes-synthetic-1.0.0.json)
 - Validate both registers with npm run validate:partner-concepts; included in npm run validate:all. Partner and concept records are not evidence of a committed relationship, funded project, or permission to conduct regulated research.
 
+## Agence web platform
+- [Agence web platform architecture 002](architecture/AGENCE-WEB-PLATFORM-002.md)
+- [ATLAS Project Service 001](architecture/ATLAS-PROJECT-SERVICE-001.md)
+- [Agence Identity & Workspace Boundary 003](architecture/AGENCE-IDENTITY-WORKSPACE-BOUNDARY-003.md)
+- [WEB-003 XXL sprint plan](operations/SPRINT-WEB-003-PLAN.md)
+- [WEB-003 execution log](operations/SPRINT-WEB-003-EXECUTION-LOG.md)
+
 ## Architecture
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
