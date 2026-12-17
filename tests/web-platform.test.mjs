@@ -93,8 +93,8 @@ test("ATLAS catalogue client rejects unsupported capability claims", async () =>
 test("ATLAS preview client rejects unsafe and arbitrary paths before fetching", async () => {
   const calls=[];
   const client=new ConsoleApiClient({fetchImpl:async(path)=>{calls.push(path);return response(getAtlasFilePreview("README.md"));}});
-  await assert.rejects(()=>client.getAtlasFilePreview("../secrets"),e=>e.code==="INVALID_ATLAS_PREVIEW_PATH");
-  await assert.rejects(()=>client.getAtlasFilePreview("/README.md"),e=>e.code==="INVALID_ATLAS_PREVIEW_PATH");
+  assert.throws(()=>client.getAtlasFilePreview("../secrets"),e=>e.code==="INVALID_ATLAS_PREVIEW_PATH");
+  assert.throws(()=>client.getAtlasFilePreview("/README.md"),e=>e.code==="INVALID_ATLAS_PREVIEW_PATH");
   assert.deepEqual(calls,[]);
   const valid=await client.getAtlasFilePreview("README.md");
   assert.equal(valid.path,"README.md");
