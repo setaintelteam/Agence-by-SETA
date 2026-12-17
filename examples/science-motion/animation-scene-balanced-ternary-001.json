@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0.0",
+  "animation_id": "ANIM-001",
+  "version": "0.1.0",
+  "title": "The Three Digits of SETA Arithmetic",
+  "learning_objective": "Show how the balanced-ternary digits minus, zero and plus encode an exact integer, using the value eight as a worked example.",
+  "classification": "ESTABLISHED_EXPLANATION",
+  "profile": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "frame_rate": 30,
+    "target_duration_ms": 12000,
+    "safe_area_profile": "mobile_vertical_v1"
+  },
+  "sources": [],
+  "provenance_refs": [
+    "docs/architecture/science-motion/ARITHMETIC-ANIMATION-ENGINE-001.md",
+    "src/arithmetic/reference-engine.mjs"
+  ],
+  "review_status": "DRAFT",
+  "scenes": [
+    {
+      "scene_id": "scene-001",
+      "duration_ms": 6000,
+      "purpose": "Introduce the three balanced-ternary digits and show the positional value of +0-.",
+      "narration_text": "Balanced ternary uses three digits: minus one, zero and plus one. Here, plus zero minus represents eight.",
+      "visuals": [
+        {
+          "visual_id": "digit-word",
+          "kind": "text",
+          "text": "+ 0 −",
+          "position": { "x": 0.5, "y": 0.38 },
+          "font_scale": 2.2,
+          "role": "equation"
+        },
+        {
+          "visual_id": "decimal-value",
+          "kind": "text",
+          "text": "8 in base ten",
+          "position": { "x": 0.5, "y": 0.57 },
+          "font_scale": 1.2,
+          "role": "label"
+        },
+        {
+          "visual_id": "place-value",
+          "kind": "text",
+          "text": "1 × 9 + 0 × 3 − 1 × 1 = 8",
+          "position": { "x": 0.5, "y": 0.7 },
+          "font_scale": 0.9,
+          "role": "equation"
+        }
+      ],
+      "motions": [
+        {
+          "motion_id": "reveal-digits",
+          "target_visual_id": "digit-word",
+          "property": "opacity",
+          "start_ms": 0,
+          "duration_ms": 900,
+          "from": 0,
+          "to": 1,
+          "easing": "ease_out"
+        }
+      ],
+      "captions": [
+        {
+          "caption_id": "caption-001",
+          "text": "Three digits: −, 0 and +.",
+          "start_ms": 0,
+          "end_ms": 2200
+        },
+        {
+          "caption_id": "caption-002",
+          "text": "+0− equals eight in base ten.",
+          "start_ms": 2200,
+          "end_ms": 6000
+        }
+      ],
+      "transition_out": "cut"
+    },
+    {
+      "scene_id": "scene-002",
+      "duration_ms": 6000,
+      "purpose": "Explain the positional weights and close with the arithmetic identity.",
+      "narration_text": "Each place is a power of three. Nine plus zero minus one gives eight.",
+      "visuals": [
+        {
+          "visual_id": "place-weights",
+          "kind": "text",
+          "text": "9     3     1",
+          "position": { "x": 0.5, "y": 0.35 },
+          "font_scale": 1.5,
+          "role": "equation"
+        },
+        {
+          "visual_id": "identity",
+          "kind": "text",
+          "text": "(+1 × 9) + (0 × 3) + (−1 × 1) = 8",
+          "position": { "x": 0.5, "y": 0.55 },
+          "font_scale": 0.85,
+          "role": "equation"
+        }
+      ],
+      "motions": [],
+      "captions": [
+        {
+          "caption_id": "caption-003",
+          "text": "The place weights are powers of three.",
+          "start_ms": 0,
+          "end_ms": 2600
+        },
+        {
+          "caption_id": "caption-004",
+          "text": "Nine minus one equals eight.",
+          "start_ms": 2600,
+          "end_ms": 6000
+        }
+      ],
+      "transition_out": "none"
+    }
+  ]
+}
