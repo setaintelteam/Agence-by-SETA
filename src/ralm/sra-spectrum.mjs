@@ -3,6 +3,7 @@ function finite(value, name) {
 }
 
 export function analyzeSpectrum(samples, { sampleRateHz, maxSamples = 1024 } = {}) {
+  if (!Number.isSafeInteger(maxSamples) || maxSamples < 2 || maxSamples > 1024) throw new RangeError("maxSamples must be between 2 and 1024");
   if (!Array.isArray(samples) && !ArrayBuffer.isView(samples)) throw new TypeError("samples must be an array or typed array");
   if (samples.length < 2 || samples.length > maxSamples) throw new RangeError(`sample count must be between 2 and ${maxSamples}`);
   finite(sampleRateHz, "sampleRateHz");
