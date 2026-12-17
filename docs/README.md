@@ -103,7 +103,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [RSU JSON Schema 1.0.0](../schemas/ralm/rsu/1.0.0.schema.json), [synthetic observation fixture](../examples/ralm/rsu-observation-synthetic-1.0.0.json), and [validator](../scripts/validate-ralm-foundation.mjs).
 - [RALM parameter-space accounting schema 1.0.0](../schemas/ralm/parameter-space/1.0.0.schema.json) and [trillion-position concept fixture](../examples/ralm/parameter-space-trillion-concept-1.0.0.json). Run `npm run validate:ralm-foundation`; included in `npm run validate:all`.
 - [RSU-001 — Resonance Semantic Unit](../specs/ralm/RSU-001.md)
-- [SRA-001 — SETA Resonance Arithmetic](../specs/ralm/SRA-001.md)
+- [SRA-001 — SETA Resonance Arithmetic](../specs/ralm/SRA-001.md), [CPU reference kernel](../src/ralm/sra-reference.mjs), and [tests](../tests/sra-reference.test.mjs).
 - [SAvGPU-001 — SETA Arithmetic Virtual GPU](../specs/ralm/SAvGPU-001.md)
 - [Task Envelope 001](../specs/agence/SETA-TASK-ENVELOPE-001.md)
 - [Task Lifecycle 001](../specs/agence/SETA-TASK-LIFECYCLE-001.md)
