@@ -34,5 +34,8 @@ for (const artifact of manifest.artifacts) {
 }
 const verified = results.filter(x => x.status === "verified").length;
 const plan = { plan_version: "1.0.0", product: manifest.product, release_version: manifest.release_version, source_commit: manifest.source_commit, channel: manifest.channel, execution_mode: "local_dry_run", network_access: "not_used", publication_authorized: false, result: verified === results.length ? "ready_for_human_review" : "blocked", summary: { total: results.length, verified, blocked: results.length - verified }, artifacts: results };
+const planSchema = JSON.parse(await readFile(new URL("../schemas/release-plan/1.0.0.schema.json", import.meta.url), "utf8"));
+const validatePlan = new Ajv2020({ allErrors: true, strict: true }).compile(planSchema);
+if (!validatePlan(plan)) fail("internal release plan schema invalid: " + validatePlan.errors.map(e => e.message).join("; "));
 process.stdout.write(JSON.stringify(plan, null, 2) + "\n");
 if (plan.result === "blocked") process.exitCode = 2;
