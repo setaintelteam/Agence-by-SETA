@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "register_id": "SSM-ASSETS-ANIM001",
+  "assets": [
+    {
+      "asset_id": "SSM-ASSET-PLACEHOLDER",
+      "description": "Placeholder entry; no media asset is supplied.",
+      "creator_or_rights_holder": "Not applicable — placeholder only.",
+      "source_uri": "https://example.invalid/placeholder",
+      "license_status": "UNKNOWN",
+      "approval_status": "PENDING",
+      "attribution_text": "Not approved for publication."
+    }
+  ]
+}
