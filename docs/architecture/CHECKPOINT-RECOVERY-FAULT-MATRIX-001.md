@@ -45,6 +45,15 @@ No fsync, directory fsync, power-loss durability, kernel-crash recovery, univers
 
 **Cleanup policy:** automatic cleanup is intentionally unavailable. Do not delete a candidate until a separately reviewed ownership/locking protocol can prove no writer is using it and a recovery policy is approved.
 
+## Sprint 032 — fail-closed ownership reference protocol
+
+- Protocol document: `docs/architecture/CHECKPOINT-OWNERSHIP-PROTOCOL-001.md`.
+- Owner-record schema is Draft 2020-12; it records a UUID token, PID/hostname for diagnostics, acquisition timestamp and checkpoint-write purpose.
+- The pure reference model permits one owner, rejects competing acquisition, and releases only on a matching token.
+- Ownership does not expire with time. PID/hostname/timestamp are not liveness proof.
+- This is a reference state model only; no filesystem lock or process inspection is implemented.
+- No automatic stale-owner takeover or cleanup. A future operator recovery action requires independent process evidence and explicit human approval.
+
 ## Next qualification
 
 1. Define safe orphan-temp discovery and cleanup rules that never delete the active checkpoint or a live writer's temp file.

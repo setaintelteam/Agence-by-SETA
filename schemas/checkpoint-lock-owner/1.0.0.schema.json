@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.invalid/schemas/checkpoint-lock-owner/1.0.0.schema.json",
+  "title": "Checkpoint Lock Owner Record 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "owner_token",
+    "process_id",
+    "hostname",
+    "acquired_at",
+    "purpose"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "owner_token": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "process_id": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "hostname": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "acquired_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "purpose": {
+      "const": "checkpoint-write"
+    }
+  }
+}
