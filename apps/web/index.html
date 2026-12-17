@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Agence by SETA — Fluidic Intelligence web experience prototype.">
+  <title>Agence by SETA — Command Center</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workspace</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="Agence by SETA home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>AGENCE</strong><small>BY SETA</small></span>
+      </a>
+      <div class="workspace-switcher">
+        <span class="workspace-avatar">S</span>
+        <span><strong>SETA Workspace</strong><small>Personal environment</small></span>
+        <span class="chevron" aria-hidden="true">⌄</span>
+      </div>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="primary-nav">
+        <a class="nav-link active" href="#overview" data-view="overview"><span class="nav-icon">⌂</span><span>Command Center</span><kbd>G H</kbd></a>
+        <a class="nav-link" href="#intelligence" data-view="intelligence"><span class="nav-icon">✳</span><span>Intelligence</span></a>
+        <a class="nav-link" href="#workspace" data-view="workspace"><span class="nav-icon">▦</span><span>Fluidic Workspace</span></a>
+        <a class="nav-link" href="#atlas" data-view="atlas"><span class="nav-icon">◎</span><span>ATLAS</span><span class="nav-soon">Preview</span></a>
+        <a class="nav-link" href="#development" data-view="development"><span class="nav-icon">⌘</span><span>Development</span></a>
+      </nav>
+      <p class="nav-label nav-label-spaced">KNOWLEDGE</p>
+      <nav class="primary-nav">
+        <a class="nav-link" href="#knowledge" data-view="knowledge"><span class="nav-icon">▤</span><span>Knowledge</span></a>
+        <a class="nav-link" href="#arithmetic" data-view="arithmetic"><span class="nav-icon">∑</span><span>SETA Arithmetic</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="connection-status"><span class="status-dot"></span><span><strong>Local prototype</strong><small>No remote services connected</small></span></div>
+        <button class="nav-link nav-button" id="settingsButton"><span class="nav-icon">⚙</span><span>Preferences</span></button>
+        <div class="profile-row"><span class="profile-avatar">T</span><span><strong>Workspace owner</strong><small>Prototype session</small></span><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area" id="main">
+      <header class="topbar">
+        <div class="breadcrumb"><button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button><span class="crumb-muted">SETA Workspace</span><span class="crumb-sep">/</span><strong id="currentSection">Command Center</strong></div>
+        <div class="topbar-actions">
+          <span class="environment-pill"><span></span> DEMO ENVIRONMENT</span>
+          <button class="icon-button" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">◐</button>
+          <button class="icon-button command-trigger" id="openCommand" aria-label="Open command palette" title="Command palette">⌘</button>
+          <button class="help-button" id="helpButton">Help <span>↗</span></button>
+        </div>
+      </header>
+
+      <section class="content-wrap">
+        <div class="page-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR INTELLIGENCE ENVIRONMENT</div><h1 id="pageTitle">Good to see you.</h1><p id="pageSubtitle">A clear view of your projects, systems and next steps.</p></div>
+          <div class="heading-actions"><span class="date-chip" id="todayLabel">LOCAL SESSION</span><button class="primary-button" id="newTaskButton"><span>＋</span> New task</button></div>
+        </div>
+
+        <div class="notice-bar"><span class="notice-icon">ⓘ</span><span><strong>Prototype mode.</strong> All displayed activity and metrics are synthetic. Actions stay in this browser and do not dispatch real tasks.</span><button id="dismissNotice" aria-label="Dismiss notice">×</button></div>
+
+        <section class="metric-grid" aria-label="Workspace overview metrics">
+          <article class="metric-card"><div class="metric-top"><span>Active projects</span><span class="metric-icon violet">◈</span></div><div class="metric-value">08</div><div class="metric-foot"><span class="trend-up">↗ 2</span> <span>from last session</span></div><div class="metric-spark spark-a" aria-hidden="true"></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Tasks in progress</span><span class="metric-icon blue">⌁</span></div><div class="metric-value" id="activeTaskCount">12</div><div class="metric-foot"><span class="trend-neutral">● Stable</span><span> synthetic activity</span></div><div class="metric-spark spark-b" aria-hidden="true"></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Systems online</span><span class="metric-icon teal">◎</span></div><div class="metric-value">06<span class="metric-total"> / 08</span></div><div class="metric-foot"><span class="trend-neutral">Declared status</span></div><div class="metric-spark spark-c" aria-hidden="true"></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Knowledge records</span><span class="metric-icon amber">▤</span></div><div class="metric-value">1,284</div><div class="metric-foot"><span class="trend-up">↗ 14</span><span> synthetic additions</span></div><div class="metric-spark spark-d" aria-hidden="true"></div></article>
+        </section>
+
+        <div class="section-row"><div><h2>Workspace activity</h2><p>A synthetic overview of work across your environment.</p></div><div class="segmented" role="group" aria-label="Activity chart period"><button class="segment active" data-period="7">7 days</button><button class="segment" data-period="30">30 days</button><button class="segment" data-period="90">90 days</button></div></div>
+
+        <section class="dashboard-grid">
+          <article class="panel activity-panel">
+            <div class="panel-heading"><div><h3>Activity flow</h3><p>Illustrative task activity · not live telemetry</p></div><button class="more-button" aria-label="Activity options">•••</button></div>
+            <div class="chart-legend"><span><i class="legend-dot legend-one"></i> Completed</span><span><i class="legend-dot legend-two"></i> In progress</span></div>
+            <div class="chart-wrap"><div class="chart-y-labels"><span>40</span><span>30</span><span>20</span><span>10</span><span>0</span></div><svg id="activityChart" viewBox="0 0 680 210" role="img" aria-label="Illustrative activity chart showing completed and in-progress tasks"><defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7c72ff" stop-opacity=".24"/><stop offset="1" stop-color="#7c72ff" stop-opacity="0"/></linearGradient></defs><g class="chart-grid"><path d="M0 10H680 M0 55H680 M0 100H680 M0 145H680 M0 190H680"/></g><path id="chartArea" class="chart-area" d="M0 160 L95 130 L190 145 L285 85 L380 100 L475 50 L570 72 L680 28 L680 190 L0 190Z"/><path id="chartLine" class="chart-line" d="M0 160 L95 130 L190 145 L285 85 L380 100 L475 50 L570 72 L680 28"/><path id="chartSecondary" class="chart-secondary" d="M0 178 L95 168 L190 174 L285 145 L380 156 L475 130 L570 140 L680 112"/></svg></div>
+            <div class="chart-x-labels" id="chartLabels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          </article>
+          <article class="panel focus-panel">
+            <div class="panel-heading"><div><h3>Focus areas</h3><p>Illustrative allocation</p></div><button class="more-button" aria-label="Focus area options">•••</button></div>
+            <div class="focus-ring-wrap"><div class="focus-ring"><div><strong>100%</strong><small>planned focus</small></div></div></div>
+            <div class="focus-list"><div><span><i class="focus-dot dot-violet"></i> Product development</span><strong>38%</strong></div><div><span><i class="focus-dot dot-blue"></i> Research & knowledge</span><strong>27%</strong></div><div><span><i class="focus-dot dot-teal"></i> Systems & operations</span><strong>21%</strong></div><div><span><i class="focus-dot dot-amber"></i> Other</span><strong>14%</strong></div></div>
+          </article>
+        </section>
+
+        <div class="section-row lower-heading"><div><h2>Priority queue</h2><p>Sample tasks to demonstrate the workspace interface.</p></div><button class="text-button" id="viewAllTasks">View all tasks <span>→</span></button></div>
+        <section class="panel task-panel">
+          <div class="task-table-wrap"><table class="task-table"><thead><tr><th>Task</th><th>Workspace</th><th>Status</th><th>Priority</th><th>Updated</th></tr></thead><tbody id="taskRows">
+            <tr><td><span class="task-symbol task-purple">◈</span><span class="task-name">Fluidic GUI foundation</span></td><td>Agence Web</td><td><span class="status-tag in-progress">In progress</span></td><td><span class="priority high">High</span></td><td>Just now</td></tr>
+            <tr><td><span class="task-symbol task-blue">◎</span><span class="task-name">ATLAS visualization research</span></td><td>ATLAS</td><td><span class="status-tag review">In review</span></td><td><span class="priority medium">Medium</span></td><td>2 hours ago</td></tr>
+            <tr><td><span class="task-symbol task-teal">∑</span><span class="task-name">Arithmetic registry checks</span></td><td>SETA Arithmetic</td><td><span class="status-tag completed">Completed</span></td><td><span class="priority low">Low</span></td><td>Yesterday</td></tr>
+            <tr><td><span class="task-symbol task-amber">▤</span><span class="task-name">Knowledge architecture index</span></td><td>Knowledge</td><td><span class="status-tag in-progress">In progress</span></td><td><span class="priority medium">Medium</span></td><td>Yesterday</td></tr>
+          </tbody></table></div>
+          <div class="table-footer"><span id="taskSummary">Showing 4 sample tasks · local demo only</span><span>Workspace data <i class="fresh-dot"></i> Synthetic</span></div>
+        </section>
+
+        <footer class="app-footer"><span>AGENCE BY SETA <span class="footer-sep">/</span> FLUIDIC INTELLIGENCE</span><span>Web experience prototype <span class="footer-sep">·</span> v0.1.0</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="palette-backdrop" id="paletteBackdrop" hidden>
+    <section class="command-palette" role="dialog" aria-modal="true" aria-labelledby="paletteTitle">
+      <div class="palette-input-row"><span class="palette-search">⌕</span><label class="sr-only" id="paletteTitle" for="commandInput">Search commands and workspaces</label><input id="commandInput" type="search" placeholder="Search or run a command…" autocomplete="off"><kbd>ESC</kbd></div>
+      <p class="palette-caption">QUICK ACTIONS</p>
+      <div class="command-list" id="commandList">
+        <button class="command-item" data-command="overview"><span class="command-icon">⌂</span><span><strong>Open Command Center</strong><small>Return to workspace overview</small></span><kbd>↵</kbd></button>
+        <button class="command-item" data-command="intelligence"><span class="command-icon">✳</span><span><strong>Open Intelligence</strong><small>Explore the intelligence workspace</small></span></button>
+        <button class="command-item" data-command="workspace"><span class="command-icon">▦</span><span><strong>Open Fluidic Workspace</strong><small>Arrange your workspace panels</small></span></button>
+        <button class="command-item" data-command="new-task"><span class="command-icon">＋</span><span><strong>Create demo task</strong><small>Add a local sample task</small></span></button>
+        <button class="command-item" data-command="theme"><span class="command-icon">◐</span><span><strong>Toggle appearance</strong><small>Switch light and dark themes</small></span></button>
+      </div>
+      <div class="palette-footer"><span>↑↓ Navigate <span>↵ Select</span></span><span>ESC Close</span></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="taskModal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+      <div class="modal-heading"><div><span class="eyebrow">LOCAL DEMONSTRATION</span><h2 id="taskModalTitle">Create a sample task</h2></div><button class="icon-button" id="closeTaskModal" aria-label="Close dialog">×</button></div>
+      <p class="modal-description">This creates a synthetic task in this browser session only. It does not call the Agence API or dispatch work.</p>
+      <form id="taskForm"><label for="taskTitle">Task title</label><input id="taskTitle" name="title" maxlength="90" required placeholder="e.g. Review fluidic workspace prototype"><label for="taskWorkspace">Workspace</label><select id="taskWorkspace" name="workspace"><option>Agence Web</option><option>ATLAS</option><option>SETA Arithmetic</option><option>Knowledge</option></select><label for="taskPriority">Priority</label><select id="taskPriority" name="priority"><option>Medium</option><option>High</option><option>Low</option></select><div class="modal-actions"><button type="button" class="secondary-button" id="cancelTask">Cancel</button><button class="primary-button" type="submit">Add demo task</button></div></form>
+    </section>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
