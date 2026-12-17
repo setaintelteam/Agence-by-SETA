@@ -27,9 +27,13 @@ The intended chain is:
 
 The asset-rights register is referenced by any stage that uses external or generated assets. IDs are stable references; the schema does not yet enforce cross-file referential integrity. A future semantic validator must verify that referenced claim IDs, scene IDs, model IDs and asset IDs actually exist and belong to the same animation/version.
 
+## Synthetic examples
+
+Matching synthetic fixtures are provided under `examples/science-motion/contracts/`. They demonstrate the shape of each record and are checked by the contract test suite. Placeholder URLs and asset identifiers are intentionally non-operational; they are not evidence of generated media, rights clearance or publication.
+
 ## Validation boundary
 
-The initial validator compiles all eight schemas with the repository's existing AJV 2020 and ajv-formats dependencies. Tests verify schema compilation, rejection of empty objects and stable schema metadata. This does **not** yet validate complete example records, cross-document references, scientific correctness, simulation validity, accessibility quality or release readiness.
+The initial validator compiles all eight schemas with the repository's existing AJV 2020 and ajv-formats dependencies. Tests verify schema compilation, rejection of empty objects, stable schema metadata and the eight matching synthetic fixtures. This does **not** yet validate complete example records, cross-document references, scientific correctness, simulation validity, accessibility quality or release readiness.
 
 ## Versioning
 
