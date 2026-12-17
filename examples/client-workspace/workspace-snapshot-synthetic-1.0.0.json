@@ -1,0 +1,36 @@
+{
+  "contract_version": "1.0.0",
+  "workspace_id": "ws-synthetic-001",
+  "display_name": "SETA Demonstration Workspace",
+  "revision": "rev-synthetic-001",
+  "generated_at": "2026-12-16T23:00:00Z",
+  "tasks": [
+    {
+      "task_id": "task-synthetic-001",
+      "task_type": "agence.documentation.review",
+      "title": "Review cross-platform client contract",
+      "state": "VALIDATED",
+      "mode": "test",
+      "created_at": "2026-12-16T20:00:00Z",
+      "updated_at": "2026-12-16T21:00:00Z",
+      "revision": "task-rev-001",
+      "requires_attention": false
+    },
+    {
+      "task_id": "task-synthetic-002",
+      "task_type": "agence.client.prototype",
+      "title": "Prepare read-only client prototype",
+      "state": "REQUIRES_APPROVAL",
+      "mode": "simulation",
+      "created_at": "2026-12-16T20:30:00Z",
+      "updated_at": "2026-12-16T21:30:00Z",
+      "revision": "task-rev-002",
+      "requires_attention": true
+    }
+  ],
+  "next_cursor": null,
+  "capabilities": [
+    "workspace.read",
+    "task.read"
+  ]
+}
