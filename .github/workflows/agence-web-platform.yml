@@ -5,7 +5,9 @@ on:
     branches: [main, "feat/agence-platform-expansion-002"]
     paths:
       - "web/**"
+      - "src/web/**"
       - "tests/web-*.test.mjs"
+      - "tests/web-dev-server.test.mjs"
       - "docs/architecture/AGENCE-WEB-PLATFORM-002.md"
       - "package.json"
       - ".github/workflows/agence-web-platform.yml"
