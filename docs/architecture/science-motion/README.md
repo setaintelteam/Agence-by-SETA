@@ -85,7 +85,10 @@ Do not duplicate or silently redefine these systems. New integration requirement
 - [Schema compilation validator](../../../scripts/validate-science-motion-contracts.mjs)
 - [Contract schema tests](../../../tests/science-motion/contracts.test.mjs)
 
-**Sprint status:** eight Draft 2020-12 schemas, a schema compilation validator, tests and a contract guide are committed. The contract validator is included in `validate:science-motion` and therefore `validate:all`. Runtime execution is pending.
+**Sprint status:** eight Draft 2020-12 schemas, eight matching synthetic fixtures, a schema compilation validator, tests, a contract guide and execution log are committed. All schemas and fixtures were read back and JSON-parsed; every fixture includes its schema's required top-level fields. The contract validator is included in `validate:science-motion` and therefore `validate:all`. Node/AJV runtime execution remains pending.
+
+- [Sprint 004 execution log](SPRINT-004-EXECUTION-LOG.md)
+- [Eight synthetic machine-readable contract fixtures](../../../examples/science-motion/contracts/)
 
 ## Core operating principles
 
