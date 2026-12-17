@@ -38,7 +38,7 @@ node --test tests/task-engine-persistence.test.mjs
 npm run validate:all
 ```
 
-The previous Sprint 028 run #49510402306 (211 passed, 0 failed) is baseline evidence only; it is not evidence for the Sprint 029 port. The PR #41 hosted run #189 is evidence for the older PR branch only, not this integrated branch. Sprint 029 exact-head CI is pending.
+The previous Sprint 028 run #49510402306 (211 passed, 0 failed) is baseline evidence only; it is not evidence for the Sprint 029 port. The PR #41 hosted run #189 is evidence for the older PR branch only, not this integrated branch.\n\n- Sprint 029 hosted PR validation [run #49949351776](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49949351776) completed successfully on tested commit `afc494f9fc3a77f8e2685134548bd31d5ac02739`.\n- Job `Read-only clean install and aggregate validation` completed checkout, Node.js 22 setup, `npm ci --ignore-scripts --no-audit --no-fund`, and `npm run validate:all` successfully.\n- Aggregate Node test summary: **212 passed, 0 failed, 0 skipped**. This is hosted CI evidence, not a local test run.\n- A subsequent test-name clarification will trigger final-head CI so the exact updated PR head is also verified.
 
 ## Safety and boundaries
 
