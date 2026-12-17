@@ -39,8 +39,8 @@ export class RsuGraphStore {
 
   constructor({ validate, maxRecords = 10_000, maxBytes = 64 * 1024 } = {}) {
     if (typeof validate !== "function") throw new TypeError("validate callback is required");
-    if (!Number.isSafeInteger(maxRecords) || maxRecords < 1) throw new RangeError("maxRecords must be a positive safe integer");
-    if (!Number.isSafeInteger(maxBytes) || maxBytes < 256) throw new RangeError("maxBytes must be at least 256");
+    if (!Number.isSafeInteger(maxRecords) || maxRecords < 1 || maxRecords > 100_000) throw new RangeError("maxRecords must be between 1 and 100000");
+    if (!Number.isSafeInteger(maxBytes) || maxBytes < 256 || maxBytes > 1_048_576) throw new RangeError("maxBytes must be between 256 and 1048576");
     this.#validate = validate;
     this.#maxRecords = maxRecords;
     this.#maxBytes = maxBytes;
