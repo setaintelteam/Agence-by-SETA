@@ -317,7 +317,8 @@
               "subject_id",
               "predicate",
               "object_id"
-            ]
+            ],
+            "type": "object"
           }
         }
       }
@@ -341,7 +342,8 @@
           "payload": {
             "required": [
               "label"
-            ]
+            ],
+            "type": "object"
           }
         }
       }
@@ -362,7 +364,8 @@
           "payload": {
             "required": [
               "action_ref"
-            ]
+            ],
+            "type": "object"
           }
         }
       }
