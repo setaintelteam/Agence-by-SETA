@@ -6,6 +6,9 @@ on:
     paths:
       - "web/**"
       - "src/web/**"
+      - "src/console/**"
+      - "tests/console/**"
+      - "tests/operator-workbench.test.mjs"
       - "tests/web-*.test.mjs"
       - "tests/web-dev-server.test.mjs"
       - "docs/architecture/AGENCE-WEB-PLATFORM-002.md"
@@ -13,6 +16,15 @@ on:
       - ".github/workflows/agence-web-platform.yml"
   pull_request:
     branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history"]
+    paths:
+      - "web/**"
+      - "src/web/**"
+      - "src/console/**"
+      - "tests/console/**"
+      - "tests/operator-workbench.test.mjs"
+      - "tests/web-*.test.mjs"
+      - "package.json"
+      - ".github/workflows/agence-web-platform.yml"
   workflow_dispatch:
 
 permissions:
