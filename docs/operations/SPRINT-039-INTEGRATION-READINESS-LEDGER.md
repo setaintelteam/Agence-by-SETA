@@ -19,7 +19,7 @@
 
 - PR #92: [#49957638934](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49957638934), [#49957638929](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49957638929), [#49957639069](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49957639069).
 - PR #93: [#49958089318](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958089318), [#49958086688](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958086688), [#49958089331](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958089331).
-- PR #96: [#49958583426](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958508453), [#49958583326](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958508340), [#49958583374](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958508334).
+- PR #96: [web PR #49958583426](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958583426), [Registry/Authorization #49958583326](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958583326), [Task Envelope #49958583374](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958583374), [web push #49958577169](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49958577169).
 
 All listed run IDs completed successfully on the exact heads listed in the table. The evidence is per-branch only.
 
