@@ -458,9 +458,9 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [x] Reconciled existing Sprint 015 PR #41 to avoid duplicate work; it already contains file-operation injection for temp creation, partial write, close, rename and an interrupted-write exception simulation.
 - [x] Ported the explicit file-descriptor writer and existing fault tests into the Sprint 028 dependency branch.
 - [x] Added a fault matrix distinguishing injected write exceptions from real process termination and unqualified durability behavior.
-- [x] Read-only PR validation workflow target updated in the Sprint 029 branch; base-branch workflow activation is pending.
-- [ ] Run focused checkpoint persistence tests on exact PR #71 head.
-- [ ] Run clean install and `npm run validate:all` in hosted CI on exact PR #71 head.
+- [x] Read-only PR validation workflow target enabled for PRs targeting Sprint 028; base-branch workflow update committed at `dc6173e21ea62cb240a1baffbee29a6f900677a8`.
+- [x] Hosted PR validation run #49949351776 passed on tested commit `afc494f9fc3a77f8e2685134548bd31d5ac02739`: Node.js 22, clean `npm ci --ignore-scripts --no-audit --no-fund`, `npm run validate:all`, 212 passed / 0 failed / 0 skipped.
+- [ ] Capture the final-head rerun after the test-description clarification.
 - [ ] Qualify abrupt process termination, platform/filesystem behavior, backup/restore and concurrency separately.
 - [ ] Human review before integration; no merge, tag, release or deployment.
 
