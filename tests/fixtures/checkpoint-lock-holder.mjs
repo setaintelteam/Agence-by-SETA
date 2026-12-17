@@ -1,5 +1,5 @@
 import { writeSync } from "node:fs";
-import { acquireLocalCheckpointLock, releaseLocalCheckpointLock } from "../src/books/local-checkpoint-lock.mjs";
+import { acquireLocalCheckpointLock, releaseLocalCheckpointLock } from "../../src/books/local-checkpoint-lock.mjs";
 
 const lockDirectory = process.argv[2];
 if (!lockDirectory) throw new Error("lock directory argument required");
