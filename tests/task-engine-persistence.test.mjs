@@ -1,12 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, writeSync, closeSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { runTaskGraphPersistent, loadTaskCheckpoint, saveTaskCheckpoint } from "../src/books/task-engine-persistence.mjs";
 import { runTaskGraph } from "../src/books/task-engine.mjs";
 import { sha256 } from "../src/books/computation-replay.mjs";
 import { readFileSync as read } from "node:fs";
+import { executeWorksheetReplay as awaitlessReplay } from "../src/books/computation-replay.mjs";
 
 const worksheet = JSON.parse(read(new URL("../examples/arithmetic-worksheets/engagement-rate-1.0.0.json", import.meta.url), "utf8"));
 const provenance = { created_at: "2026-12-12T18:00:00-05:00", recorded_by: "Sprint 010 persistence test" };
@@ -18,29 +19,7 @@ const task = {
   resource_bounds: bounds, provenance
 };
 
-
-
-test("preserves the previous checkpoint when temporary-file creation fails before writing", () => {
-  const dir = mkdtempSync(join(tmpdir(), "agence-checkpoint-create-fault-"));
-  const checkpointPath = join(dir, "run.json");
-  const originalPayload = { graph_sha256: "b".repeat(64), completed: [], idempotency: [] };
-  const replacementPayload = { ...originalPayload, marker: "must-not-replace" };
-  try {
-    saveTaskCheckpoint(checkpointPath, originalPayload);
-    const originalBytes = readFileSync(checkpointPath, "utf8");
-
-    assert.throws(() => saveTaskCheckpoint(checkpointPath, replacementPayload, {
-      writeFileSync() {
-        throw new Error("injected temporary-file creation failure");
-      }
-    }), /injected temporary-file creation failure/);
-
-    assert.equal(readFileSync(checkpointPath, "utf8"), originalBytes);
-    assert.deepEqual(readdirSync(dir), ["run.json"]);
-  } finally { rmSync(dir, { recursive: true, force: true }); }
-});
-
-test("preserves the previous checkpoint and removes temp files after write or rename failures", () => {
+test("preserves the previous checkpoint and removes temp files after create, write, close, and rename failures", () => {
   const dir = mkdtempSync(join(tmpdir(), "agence-checkpoint-fault-"));
   const checkpointPath = join(dir, "run.json");
   const originalPayload = { graph_sha256: "a".repeat(64), completed: [], idempotency: [] };
@@ -50,8 +29,14 @@ test("preserves the previous checkpoint and removes temp files after write or re
     const originalBytes = readFileSync(checkpointPath, "utf8");
 
     assert.throws(() => saveTaskCheckpoint(checkpointPath, replacementPayload, {
-      writeFileSync(path, data, options) {
-        writeFileSync(path, data.slice(0, 12), options);
+      openSync() { throw new Error("injected temp create failure"); }
+    }), /injected temp create failure/);
+    assert.equal(readFileSync(checkpointPath, "utf8"), originalBytes);
+    assert.deepEqual(readdirSync(dir), ["run.json"]);
+
+    assert.throws(() => saveTaskCheckpoint(checkpointPath, replacementPayload, {
+      writeSync(fd, buffer, offset, length, position) {
+        writeSync(fd, buffer, offset, Math.min(8, length), position);
         throw new Error("injected write failure");
       }
     }), /injected write failure/);
@@ -59,8 +44,32 @@ test("preserves the previous checkpoint and removes temp files after write or re
     assert.deepEqual(readdirSync(dir), ["run.json"]);
 
     assert.throws(() => saveTaskCheckpoint(checkpointPath, replacementPayload, {
+      closeSync(fd) {
+        closeSync(fd);
+        throw new Error("injected close failure");
+      }
+    }), /injected close failure/);
+    assert.equal(readFileSync(checkpointPath, "utf8"), originalBytes);
+    assert.deepEqual(readdirSync(dir), ["run.json"]);
+
+    assert.throws(() => saveTaskCheckpoint(checkpointPath, replacementPayload, {
       renameSync() { throw new Error("injected rename failure"); }
     }), /injected rename failure/);
+    assert.equal(readFileSync(checkpointPath, "utf8"), originalBytes);
+    assert.deepEqual(readdirSync(dir), ["run.json"]);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("preserves the previous checkpoint after an interrupted replacement", () => {
+  const dir = mkdtempSync(join(tmpdir(), "agence-checkpoint-interrupt-"));
+  const checkpointPath = join(dir, "run.json");
+  const originalPayload = { graph_sha256: "b".repeat(64), completed: [], idempotency: [] };
+  try {
+    saveTaskCheckpoint(checkpointPath, originalPayload);
+    const originalBytes = readFileSync(checkpointPath, "utf8");
+    assert.throws(() => saveTaskCheckpoint(checkpointPath, { ...originalPayload, marker: "interrupted" }, {
+      writeSync() { throw new Error("simulated process interruption during temp write"); }
+    }), /simulated process interruption/);
     assert.equal(readFileSync(checkpointPath, "utf8"), originalBytes);
     assert.deepEqual(readdirSync(dir), ["run.json"]);
   } finally { rmSync(dir, { recursive: true, force: true }); }
@@ -144,5 +153,3 @@ test("retries only allowlisted transient errors and caps attempts", () => {
   assert.equal(result.results[0].attempts, 3);
   assert.throws(() => runTaskGraph([task], { maxAttempts: 4 }), /1 to 3/);
 });
-
-import { executeWorksheetReplay as awaitlessReplay } from "../src/books/computation-replay.mjs";
