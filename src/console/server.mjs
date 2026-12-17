@@ -150,6 +150,12 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
         return;
       }
 
+      if (url.pathname === "/v1/atlas/projects" || url.pathname.startsWith("/v1/atlas/projects/")) {
+        response.setHeader("allow", "GET");
+        sendJson(response, 405, failure("METHOD_NOT_ALLOWED", "ATLAS project routes are read-only."));
+        return;
+      }
+
       if (method === "GET" && url.pathname === "/v1/audit/events") {
         const allowedParameters = new Set(["limit", "cursor"]);
         for (const key of url.searchParams.keys()) {
