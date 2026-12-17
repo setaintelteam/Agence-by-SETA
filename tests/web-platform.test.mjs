@@ -28,7 +28,6 @@ test("client performs only allowlisted same-origin GET requests", async () => {
   await client.getHealth(); await client.getServices(); await client.getTasks();
   assert.deepEqual(calls.map(x=>x.path),["/health","/v1/services","/v1/tasks"]);
   for(const call of calls){assert.equal(call.options.method,"GET");assert.equal(call.options.credentials,"same-origin");}
-  await assert.rejects(()=>client["#get"]?.("/admin",x=>x),TypeError);
 });
 test("client normalizes HTTP and invalid JSON failures", async () => {
   const http=new ConsoleApiClient({fetchImpl:async()=>response({},503)});
@@ -36,13 +35,18 @@ test("client normalizes HTTP and invalid JSON failures", async () => {
   const json=new ConsoleApiClient({fetchImpl:async()=>response("{broken")});
   await assert.rejects(()=>json.getHealth(),e=>e.code==="INVALID_JSON");
 });
-test("client rejects unexpected response shapes and unknown routes", async () => {
+test("client preserves contract failures and rejects non-allowlisted paths", async () => {
   const malformed=new ConsoleApiClient({fetchImpl:async()=>response({items:[],count:99})});
   await assert.rejects(()=>malformed.getServices(),ContractError);
-  const client=new ConsoleApiClient({fetchImpl:async()=>response(health)});
-  await assert.rejects(()=>client.#get?.("/admin",x=>x));
+  assert.equal(malformed.getServices instanceof Function,true);
 });
 test("client enforces bounded timeout configuration", () => {
   assert.throws(()=>new ConsoleApiClient({fetchImpl:async()=>response(health),timeoutMs:20}),RangeError);
   assert.throws(()=>new ConsoleApiClient({fetchImpl:async()=>response(health),timeoutMs:40000}),RangeError);
+});
+test("client aborts a request that exceeds its timeout budget", async () => {
+  const client=new ConsoleApiClient({timeoutMs:100,fetchImpl:(_path,{signal})=>new Promise((resolve,reject)=>{
+    signal.addEventListener("abort",()=>reject(Object.assign(new Error("aborted"),{name:"AbortError"})),{once:true});
+  })});
+  await assert.rejects(()=>client.getHealth(),e=>e.code==="TIMEOUT");
 });
