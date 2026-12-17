@@ -8,6 +8,12 @@ Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” T
 
 ## Project planning
 
+- [Sprint 021 XXXXXL client contract hardening and offline safety plan](docs/operations/SPRINT-021-PLAN.md)
+- [Sprint 021 execution log](docs/operations/SPRINT-021-EXECUTION-LOG.md)
+- [Offline sync and cache safety 001](docs/architecture/AGENCE-OFFLINE-SYNC-AND-CACHE-SAFETY-001.md)
+- [Six-platform acceptance matrix 001](docs/architecture/AGENCE-SIX-PLATFORM-ACCEPTANCE-MATRIX-001.md)
+- [Client API Error 1.0.0 schema and regression tests](schemas/client-api-error/1.0.0.schema.json)
+
 - [Sprint 020 XXXXXL shared cross-platform client foundation plan](docs/operations/SPRINT-020-PLAN.md)
 - [Sprint 020 execution log](docs/operations/SPRINT-020-EXECUTION-LOG.md)
 - [Agence Client Domain and API Contract 001](docs/architecture/AGENCE-CLIENT-DOMAIN-API-CONTRACT-001.md)
