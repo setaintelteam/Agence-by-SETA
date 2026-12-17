@@ -249,13 +249,18 @@ test("ATLAS repository snapshot endpoint exposes bounded imported metadata only"
   const response = await get("/v1/atlas/repository-snapshot");
   const body = await response.json();
   assert.equal(response.status, 200);
-  assert.equal(body.schema_version, "1.0.0");
+  assert.equal(body.schema_version, "1.1.0");
   assert.equal(body.source, "github-read-snapshot");
   assert.equal(body.live_connection, false);
   assert.equal(body.repository.full_name, "setaintelteam/Agence-by-SETA");
+  assert.equal(body.branch_snapshot.observed_count, 127);
+  assert.equal(body.branch_snapshot.items.length, 127);
+  assert.equal(body.branch_snapshot.truncated, false);
   assert.equal(body.tree_snapshot.total_entries, 516);
-  assert.equal(body.tree_snapshot.truncated, true);
-  assert.ok(body.tree_snapshot.items.length <= 100);
+  assert.equal(body.tree_snapshot.items.length, 516);
+  assert.equal(body.tree_snapshot.truncated, false);
+  assert.equal(body.preview_catalogue.count, 5);
+  assert.equal(body.capabilities.read_file_preview, true);
   assert.equal(body.capabilities.write_repository, false);
   assert.equal(body.capabilities.clone, false);
   assert.equal(body.capabilities.build, false);
@@ -268,4 +273,26 @@ test("ATLAS repository snapshot rejects query parameters", async () => {
   const body = await response.json();
   assert.equal(response.status, 400);
   assert.equal(body.error.code, "INVALID_ATLAS_SNAPSHOT_QUERY");
+});
+
+
+test("ATLAS file preview returns only a bounded explicitly indexed text file", async () => {
+  const response = await get("/v1/atlas/file-preview?path=package.json");
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(body.path, "package.json");
+  assert.equal(body.content_type, "text/plain; charset=utf-8");
+  assert.ok(body.content_bytes <= 12000);
+  assert.match(body.content, /\"scripts\"/);
+  assert.equal(body.source_commit, "2d41a424be2de0ee1c49ce6c7a151c5dd2c2628a");
+});
+
+test("ATLAS file preview rejects arbitrary paths, duplicates and unsupported query parameters", async () => {
+  const unknown = await get("/v1/atlas/file-preview?path=src/console/server.mjs");
+  assert.equal(unknown.status, 404);
+  assert.equal((await unknown.json()).error.code, "ATLAS_PREVIEW_NOT_FOUND");
+  const duplicate = await get("/v1/atlas/file-preview?path=README.md&path=package.json");
+  assert.equal(duplicate.status, 400);
+  const extra = await get("/v1/atlas/file-preview?path=README.md&ref=main");
+  assert.equal(extra.status, 400);
 });
