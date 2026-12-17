@@ -167,3 +167,9 @@ Use L0–L6 maturity levels from the repository README and attach evidence to ev
 - [Model Catalog Fixture](../examples/model-catalog/huggingface-metadata-only.json)
 - [Skill Registry Fixture](../examples/skill-registry/sample-reader.json)
 - Validate with npm run validate:model-skill-catalog; included in npm run validate:all.
+
+
+## Sprint 041 — ATLAS complete repository index and safe file preview
+- [Engineering plan](operations/SPRINT-041-PLAN.md)
+- [Execution log](operations/SPRINT-041-EXECUTION-LOG.md)
+- [Repository index and preview architecture contract](../docs/architecture/ATLAS-REPOSITORY-INDEX-AND-PREVIEW-001.md)
