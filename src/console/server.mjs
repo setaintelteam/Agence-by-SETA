@@ -106,8 +106,9 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
 
       if (method === "GET" && url.pathname === "/v1/atlas/projects") {
         const allowed = new Set(["status", "workspace", "tag", "limit"]);
-        for (const key of url.searchParams.keys()) {
-          if (!allowed.has(key)) {
+        const queryKeys = [...url.searchParams.keys()];
+        for (const key of queryKeys) {
+          if (!allowed.has(key) || queryKeys.filter(candidate => candidate === key).length > 1) {
             sendJson(response, 400, failure("INVALID_PROJECT_QUERY", "Only status, workspace, tag and limit query parameters are supported."));
             return;
           }
@@ -299,6 +300,7 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
           health: "/health",
           services: "/v1/services",
           tasks: "/v1/tasks",
+          atlas_projects: "/v1/atlas/projects",
           production_ready: false
         });
         return;
