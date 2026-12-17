@@ -7,7 +7,7 @@ export function runRalmCpuTask(request, { rsuStore } = {}) {
   if (!rsuStore || typeof rsuStore.get !== "function") throw new TypeError("a scoped RSU store is required");
   const { task_id, scope, rsu_ids = [], signal, arithmetic_program, limits = {} } = request;
   if (typeof task_id !== "string" || task_id.length < 3 || task_id.length > 200) throw new TypeError("task_id must be a bounded identifier");
-  if (!scope || typeof scope.scope_type !== "string" || typeof scope.scope_id !== "string") throw new TypeError("exact task scope is required");
+  if (!scope || !["user", "workspace", "session", "task", "simulation", "public"].includes(scope.scope_type) || typeof scope.scope_id !== "string" || scope.scope_id.length < 1 || scope.scope_id.length > 200) throw new TypeError("valid exact task scope is required");
   if (!Array.isArray(rsu_ids) || rsu_ids.length > 100) throw new RangeError("rsu_ids must be an array of at most 100 identifiers");
 
   const records = rsu_ids.map((id) => {
