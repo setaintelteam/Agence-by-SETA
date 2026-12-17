@@ -21,8 +21,12 @@ Implementation candidate prepared on `sprint-041/atlas-complete-index-preview`. 
 - Capture timestamp was not supplied; stored as null.
 - The Agence application itself has no live GitHub connection, credential, arbitrary file reader, repository write, clone, build, deployment or external execution capability.
 
-## Verification
-Pending exact-final-commit Node 20/22 focused web checks, complete repository tests and Task Envelope workflow.
+## Hosted qualification evidence
+Candidate SHA: `763fe6934a9c215698e33198943aa9714b2e65dc`.
+- [Agence web platform checks — Node 20 + 22, focused web tests and complete repository suite](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49961680860): both matrix jobs passed.
+- Task Envelope workflow [run 49961683676](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49961683676): task-envelope and lifecycle test step passed; workflow completion was pending at the time of this log entry.
+
+This evidence update changes the branch head, so the final documentation commit must be requalified by CI before the sprint is marked fully qualified.
 
 ## Remaining acceptance
 - Manual iPad/Safari visual, keyboard and VoiceOver review.
