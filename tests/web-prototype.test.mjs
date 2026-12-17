@@ -19,6 +19,7 @@ test("web prototype clearly labels synthetic data and local-only actions", () =>
   assert.match(html, /All displayed activity and metrics are synthetic/);
   assert.match(app, /No API request was made/);
   assert.match(app, /local demo only/);
+  assert.match(app, /const activeDialog/);
 });
 
 test("web styles include responsive and reduced-motion behavior", () => {
