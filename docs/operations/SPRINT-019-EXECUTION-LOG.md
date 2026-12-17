@@ -11,7 +11,7 @@
 - [x] Reviewed documentation index and Sprint 013 plan/execution log for conventions and maturity boundaries.
 - [x] Created cross-platform client and distribution architecture baseline.
 - [x] Created 120-hour XXXXXL cross-platform sprint plan.
-- [ ] Add architecture and sprint links to root README and documentation index.
+- [x] Added architecture and sprint links to root README and documentation index (commits 83189006891949e0259bb4260f16ac63ba31bd88 and 1e82512e980241ab2ca64d87b82cbd052f7b91c1).
 - [ ] Complete framework comparison prototype and ADR.
 - [ ] Complete platform feature matrix and minimum OS support policy.
 - [ ] Implement shared contracts and client SDK.
