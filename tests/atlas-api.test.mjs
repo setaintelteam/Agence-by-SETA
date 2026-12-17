@@ -40,7 +40,7 @@ test("ATLAS project routes reject invalid filters and unknown query keys",async(
   const {server}=createConsoleServer();
   try {
     const port=await start(server);
-    for (const query of ["?limit=501","?status=running","?secret=1","?workspace="+ "x".repeat(81)]) {
+    for (const query of ["?limit=501","?status=running","?secret=1","?workspace="+ "x".repeat(81),"?limit=1&limit=2"]) {
       const response=await fetch(`http://127.0.0.1:${port}/v1/atlas/projects${query}`);
       assert.equal(response.status,400,query);
       assert.equal((await response.json()).error.code.startsWith("INVALID_"),true);
