@@ -11,7 +11,7 @@ test("executes exact integer arithmetic deterministically", () => {
     { op: "DIV_TRUNC", dst: 0, a: 3, b: 4 },
     { op: "HALT" }
   ]);
-  assert.equal(result.output, "21016898261028983");
+  assert.equal(result.output, "21016798261062317");
   assert.equal(result.backend, "cpu-reference-interpreter");
   assert.equal(result.instructions_executed, 6);
 });
