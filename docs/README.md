@@ -3,6 +3,11 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [Sprint 021 XXXXXL client contract hardening and offline safety plan](operations/SPRINT-021-PLAN.md)
+- [Sprint 021 execution log](operations/SPRINT-021-EXECUTION-LOG.md)
+- [Client API Error 1.0.0 schema](../schemas/client-api-error/1.0.0.schema.json), [synthetic fixture](../examples/client-api-error/api-error-synthetic-1.0.0.json), and [regression tests](../tests/client-api-error.test.mjs); run npm run validate:client-api-error; included in validate:all.
+- [Offline sync and cache safety 001](architecture/AGENCE-OFFLINE-SYNC-AND-CACHE-SAFETY-001.md)
+- [Six-platform acceptance matrix 001](architecture/AGENCE-SIX-PLATFORM-ACCEPTANCE-MATRIX-001.md)
 - [Sprint 020 XXXXXL shared cross-platform client foundation plan](operations/SPRINT-020-PLAN.md)
 - [Sprint 020 execution log](operations/SPRINT-020-EXECUTION-LOG.md)
 - [Sprint 019 XXXXXL cross-platform client and store distribution plan](operations/SPRINT-019-PLAN.md)
