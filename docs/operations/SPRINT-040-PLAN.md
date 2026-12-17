@@ -14,7 +14,7 @@ Extend the ATLAS project catalogue into a responsive, read-only repository explo
 8. Document refresh/import boundaries and future provider-adapter requirements.
 
 ## Snapshot provenance
-The initial snapshot was read through the connected GitHub integration from `setaintelteam/Agence-by-SETA`, anchored to commit `2d41a424be2de0ee1c49ce6c7a151c5dd2c2628a`. The repository tree response reported 516 entries and was not truncated at source. The checked-in UI fixture intentionally includes only a bounded subset. The branch listing request returned 100 records; the UI fixture includes a small named subset. The source did not provide a trustworthy capture timestamp, so `captured_at` is null rather than fabricated.
+The initial snapshot was read through the connected GitHub integration from `setaintelteam/Agence-by-SETA`, anchored to commit `2d41a424be2de0ee1c49ce6c7a151c5dd2c2628a`. The repository tree response reported 516 entries and was not truncated at source. The checked-in UI fixture intentionally includes only a bounded subset. The branch listing request returned 100 records; the UI fixture includes a small named subset. The verified root tree SHA is `21f67e154b46928b75a44487c1eac7b84b6b7023`. The source did not provide a trustworthy capture timestamp, so `captured_at` is null rather than fabricated.
 
 ## Safety boundaries
 - $0 new spend; preserve the existing repository architecture.
