@@ -14,6 +14,9 @@ Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” T
 - [RSU-001 semantic-state contract](specs/ralm/RSU-001.md)
 - [SRA-001 resonance arithmetic contract](specs/ralm/SRA-001.md)
 - [SAvGPU-001 arithmetic virtual GPU contract](specs/ralm/SAvGPU-001.md)
+- [RALM parameter address-space accounting](specs/ralm/PARAMETER-SPACE-001.md)
+- [RALM conversation, simulation, digital-reality and swarm runtime contracts](specs/ralm/RUNTIME-001.md)
+- [RALM-XT evaluation protocol](docs/architecture/SETA-RALM-XT-EVALUATION-001.md)
 
 - [Sprint 020 XXXXXL shared cross-platform client foundation plan](docs/operations/SPRINT-020-PLAN.md)
 - [Sprint 020 execution log](docs/operations/SPRINT-020-EXECUTION-LOG.md)
