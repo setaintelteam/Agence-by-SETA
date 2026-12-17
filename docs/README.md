@@ -3,6 +3,12 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [Sprint 023 XXXXXL resonance intelligence and sparse arithmetic runtime plan](../specs/ralm/SPRINT-023-IMPLEMENTATION-PLAN.md)
+- [Sprint 023 execution log](operations/SPRINT-023-EXECUTION-LOG.md)
+- [Semantic Representation Unit Packet 001](../specs/ralm/SEMANTIC-PACKET-001.md)
+- [Sparse Virtual Parameter Bank 001](../specs/ralm/SPARSE-VIRTUAL-PARAMETER-BANK-001.md)
+- [Resonance Comparison Reference 001](../specs/ralm/RESONANCE-COMPARISON-001.md)
+- [Semantic packet schema](../schemas/ralm/semantic-packet/1.0.0.schema.json), [synthetic fixture](../examples/ralm/semantic-packet-synthetic-1.0.0.json), [runtime](../src/ralm/semantic-runtime.mjs), [validator](../scripts/validate-ralm-semantic-packet.mjs) and [tests](../tests/ralm-semantic-runtime.test.mjs). Run `npm run validate:ralm-semantic`; included in `validate:all`.
 - [Sprint 022 XXXXXL store release automation and signing readiness plan](operations/SPRINT-022-PLAN.md)
 - [Sprint 022 execution log](operations/SPRINT-022-EXECUTION-LOG.md)
 - [Store Distribution Automation 001](architecture/AGENCE-STORE-DISTRIBUTION-AUTOMATION-001.md)
