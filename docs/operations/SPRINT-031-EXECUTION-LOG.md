@@ -1,7 +1,7 @@
 # Sprint 031 — Execution Log
 
 **Date opened:** 2026-12-17  
-**Status:** Implementation submitted; hosted validation pending  
+**Status:** Draft PR #75 open; exact-head hosted validation pending  
 **Branch:** `sprint-031/checkpoint-temp-inventory`  
 **Base:** `sprint-030/checkpoint-process-crash-qualification`  
 **Tracking:** [Issue #74](https://github.com/setaintelteam/Agence-by-SETA/issues/74)
@@ -34,7 +34,7 @@ npm ci --ignore-scripts --no-audit --no-fund
 node --test tests/task-engine-persistence.test.mjs
 npm run validate:all
 ```
-Exact-head hosted results pending.
+Exact-head hosted results pending. Initial PR run [#49950089012](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49950089012) was observed in progress on initial implementation SHA `84bbfeeb27d8134aa87ebd94908a03cf2ac4cbcf`. The PR validation workflow now includes `docs/**` in path filters so the final documentation-updated PR head is also validated.
 
 ## Safety boundaries
 
