@@ -444,7 +444,7 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 
 ## Sprint 025–028 — Agence beta hardening and integration stack
 
-- [x] Sprint 025 hardening workstream and release-evidence branch recorded; PR #? remains subject to repository reconciliation.
+- [x] Sprint 025 hardening workstream and release-evidence branch recorded; PR #63 remains open and unmerged.
 - [x] Sprint 026 integration map, SF-001 adapter boundary, VERA identity boundary, orchestration contract, and audit event schema are present on the stacked dependency branch; PR #65 remains open and unmerged.
 - [x] Sprint 027 in-memory audit event ledger and semantic conformance tests are present on the stacked dependency branch; hosted aggregate run #49509048058 reported 207 passed, 0 failed; PR #66 remains open and unmerged.
 - [x] Sprint 028 TEST_ONLY task/audit/checkpoint integration is present on the stacked dependency branch; hosted aggregate run #49510402306 reported 211 passed, 0 failed on implementation SHA `b12eb28c58e65727b162ef968d3259ad09020d5d`; PR #67 remains open and unmerged.
@@ -454,13 +454,14 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 
 ## Sprint 029 — Checkpoint recovery fault qualification
 
-- [x] Sprint 029 plan, execution log and bounded acceptance criteria created — `docs/operations/SPRINT-029-PLAN.md`, `docs/operations/SPRINT-029-EXECUTION-LOG.md`.
-- [x] Checkpoint recovery fault matrix documents tested and unqualified failure points — `docs/architecture/CHECKPOINT-RECOVERY-FAULT-MATRIX-001.md`.
-- [x] Added deterministic pre-write temporary-file creation failure test; prior checkpoint preservation and absence of temp artifacts are asserted.
-- [x] Read-only PR validation workflow now targets the Sprint 028 dependency branch.
-- [ ] Run focused checkpoint persistence tests on the exact final PR commit.
-- [ ] Run `npm ci --ignore-scripts --no-audit --no-fund` and `npm run validate:all` in hosted CI on the exact final PR commit.
-- [ ] Separately qualify open/write/flush/close, abrupt process termination, platform/filesystem behavior, backup/restore and concurrency.
-- [ ] Human review before integration; no merge, tag, release or deployment in this sprint.
+- [x] Sprint 029 plan, execution log and tracking issue #70 created.
+- [x] Reconciled existing Sprint 015 PR #41 to avoid duplicate work; it already contains file-operation injection for temp creation, partial write, close, rename and an interrupted-write exception simulation.
+- [x] Ported the explicit file-descriptor writer and existing fault tests into the Sprint 028 dependency branch.
+- [x] Added a fault matrix distinguishing injected write exceptions from real process termination and unqualified durability behavior.
+- [x] Read-only PR validation workflow target updated in the Sprint 029 branch; base-branch workflow activation is pending.
+- [ ] Run focused checkpoint persistence tests on exact PR #71 head.
+- [ ] Run clean install and `npm run validate:all` in hosted CI on exact PR #71 head.
+- [ ] Qualify abrupt process termination, platform/filesystem behavior, backup/restore and concurrency separately.
+- [ ] Human review before integration; no merge, tag, release or deployment.
 
-**Acceptance:** only the pre-write failure case may be marked verified after exact-SHA CI passes. No fsync, power-loss durability, universal atomic replacement, cross-process locking, SF-001 durability or immutable audit claims.
+**Acceptance:** only tests that pass on the exact Sprint 029 head may be marked verified. No fsync, power-loss durability, universal atomic replacement, abrupt-process recovery, cross-process locking, SF-001 durability or immutable audit claims.
