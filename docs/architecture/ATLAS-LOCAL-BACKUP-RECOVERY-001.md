@@ -68,3 +68,10 @@ See [ATLAS Local Backup & Recovery Runbook 001](../operations/ATLAS-LOCAL-BACKUP
 - [ ] Security review before any hosted or multi-user use.
 
 **Maturity boundary:** a tested local backup serialization and restore primitive is not a managed backup system or production recovery guarantee.
+
+
+## Cross-platform qualification
+
+Sprint 042 adds a dedicated CI matrix for Node.js 20 and 22 on GitHub-hosted Ubuntu, Windows and macOS runners. It exercises the local store and registry integration tests, including nested directories and Unicode/spaced paths, followed by ATLAS schema/service validation.
+
+This is qualification of selected Node.js host environments, not certification of every filesystem or mount. iPadOS Safari is a browser/operator acceptance target and does not run this Node.js filesystem adapter locally. POSIX `0o600` creation mode is not equivalent to Windows ACL configuration. See [ATLAS Cross-Platform Recovery Qualification 001](../operations/ATLAS-CROSS-PLATFORM-RECOVERY-QUALIFICATION-001.md).

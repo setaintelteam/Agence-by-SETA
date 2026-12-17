@@ -2,7 +2,7 @@ name: Agence web platform checks
 
 on:
   push:
-    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination", "sprint-038/atlas-project-service-integration", "sprint-039/atlas-local-persistence-history", "sprint-040/atlas-opt-in-persistence-revisions", "sprint-041/atlas-snapshot-integrity-recovery"]
+    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination", "sprint-038/atlas-project-service-integration", "sprint-039/atlas-local-persistence-history", "sprint-040/atlas-opt-in-persistence-revisions", "sprint-041/atlas-snapshot-integrity-recovery", "sprint-042/atlas-cross-platform-recovery-qualification"]
     paths:
       - "web/**"
       - "src/web/**"
@@ -22,6 +22,8 @@ on:
       - "docs/architecture/ATLAS-LOCAL-BACKUP-RECOVERY-001.md"
       - "docs/operations/ATLAS-LOCAL-BACKUP-RECOVERY-RUNBOOK-001.md"
       - "docs/operations/SPRINT-041-*.md"
+      - "docs/operations/SPRINT-042-*.md"
+      - "docs/operations/SPRINT-042-*.md"
       - "docs/architecture/ATLAS-PROJECT-REVISION-HISTORY-001.md"
       - "docs/operations/SPRINT-038-*.md"
       - "docs/operations/SPRINT-039-*.md"
@@ -49,6 +51,7 @@ on:
       - "docs/architecture/ATLAS-LOCAL-BACKUP-RECOVERY-001.md"
       - "docs/operations/ATLAS-LOCAL-BACKUP-RECOVERY-RUNBOOK-001.md"
       - "docs/operations/SPRINT-041-*.md"
+      - "docs/operations/SPRINT-042-*.md"
       - "docs/architecture/ATLAS-PROJECT-REVISION-HISTORY-001.md"
       - "docs/operations/SPRINT-039-*.md"
       - "docs/operations/SPRINT-040-*.md"

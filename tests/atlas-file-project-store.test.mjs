@@ -1,4 +1,5 @@
 import test from "node:test";
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import * as nodeFs from "node:fs";
@@ -66,4 +67,36 @@ test("write interruption points preserve the last committed file",t=>{
   assert.equal(stable.load().projects[0].name,"ATLAS Demo",mode);
   assert.deepEqual(readdirSync(dirname(path)),["projects.json"],mode);
  }
+});
+
+
+test("creates nested directories and round-trips Unicode and spaced file paths",t=>{
+ const root=mkdtempSync(join(tmpdir(),"atlas recovery unicode "));
+ t.after(()=>rmSync(root,{recursive:true,force:true}));
+ const path=join(root,"nested folder","projets-日本語-ñ.json");
+ const store=new FileAtlasProjectStore({filePath:path});
+ const value=snapshot();value.projects[0].name="ATLAS — recuperación 東京";
+ store.save(value);
+ assert.deepEqual(store.load(),value);
+ const backup=store.createBackup();
+ const restoredPath=join(root,"restore folder","restored projects.json");
+ const restored=new FileAtlasProjectStore({filePath:restoredPath});
+ restored.restoreBackup(backup);
+ assert.deepEqual(restored.load(),value);
+});
+
+test("rejects oversized backup text before parsing or touching the destination",t=>{
+ const path=fixture(t),store=new FileAtlasProjectStore({filePath:path,maxBytes:1024});
+ store.save(snapshot());
+ assert.throws(()=>store.restoreBackup(" ".repeat(1024+4097)),e=>e.code==="INVALID_BACKUP");
+ assert.equal(store.load().projects[0].name,"ATLAS Demo");
+});
+
+test("rejects a structurally invalid snapshot even when its checksum is internally consistent",t=>{
+ const path=fixture(t),store=new FileAtlasProjectStore({filePath:path});
+ const invalid=snapshot();invalid.projects[0].unknown_field="not allowed";
+ const checksum=createHash("sha256").update(JSON.stringify(invalid),"utf8").digest("hex");
+ const backup=JSON.stringify({format:"seta-atlas-project-backup",version:1,checksum,snapshot:invalid});
+ assert.throws(()=>store.restoreBackup(backup),e=>e.code==="INVALID_BACKUP");
+ assert.deepEqual(store.load(),{format:"seta-atlas-project-store",version:1,projects:[],history:[]});
 });

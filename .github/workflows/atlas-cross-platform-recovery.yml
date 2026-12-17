@@ -1,0 +1,53 @@
+name: ATLAS cross-platform recovery qualification
+
+on:
+  pull_request:
+    branches: ["sprint-041/atlas-snapshot-integrity-recovery", "sprint-042/atlas-cross-platform-recovery-qualification"]
+    paths:
+      - "src/atlas/file-project-store.mjs"
+      - "src/atlas/project-registry.mjs"
+      - "tests/atlas-file-project-store.test.mjs"
+      - "tests/atlas-persistence-integration.test.mjs"
+      - "docs/architecture/ATLAS-LOCAL-BACKUP-RECOVERY-001.md"
+      - "docs/operations/ATLAS-CROSS-PLATFORM-RECOVERY-QUALIFICATION-001.md"
+      - "docs/operations/ATLAS-LOCAL-BACKUP-RECOVERY-RUNBOOK-001.md"
+      - "docs/operations/SPRINT-042-*.md"
+      - ".github/workflows/atlas-cross-platform-recovery.yml"
+  push:
+    branches: ["sprint-042/atlas-cross-platform-recovery-qualification"]
+    paths:
+      - "src/atlas/file-project-store.mjs"
+      - "src/atlas/project-registry.mjs"
+      - "tests/atlas-file-project-store.test.mjs"
+      - "tests/atlas-persistence-integration.test.mjs"
+      - "docs/architecture/ATLAS-LOCAL-BACKUP-RECOVERY-001.md"
+      - "docs/operations/ATLAS-CROSS-PLATFORM-RECOVERY-QUALIFICATION-001.md"
+      - "docs/operations/ATLAS-LOCAL-BACKUP-RECOVERY-RUNBOOK-001.md"
+      - ".github/workflows/atlas-cross-platform-recovery.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    name: ${{ matrix.os }} / Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [20, 22]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install declared development dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Run ATLAS filesystem and registry integration tests
+        run: node --test tests/atlas-file-project-store.test.mjs tests/atlas-persistence-integration.test.mjs
+      - name: Validate ATLAS project schema and service
+        run: npm run validate:atlas-projects
