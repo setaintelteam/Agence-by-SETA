@@ -26,7 +26,8 @@
     "validate:partner-concepts": "node scripts/validate-partner-and-concept-registers.mjs",
     "validate:ish": "node scripts/validate-ish-edition.mjs",
     "validate:balanced-ternary": "node --test tests/balanced-ternary.test.mjs",
-    "test:web": "node --test tests/web-platform.test.mjs tests/web-shell.test.mjs"
+    "test:web": "node --test tests/web-platform.test.mjs tests/web-shell.test.mjs tests/web-dev-server.test.mjs",
+    "agence:web:dev": "node src/web/dev-server.mjs"
   },
   "engines": {
     "node": ">=20"
