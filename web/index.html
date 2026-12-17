@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1422">
+  <meta name="description" content="Agence by SETA — unified intelligence, operations and engineering workspace.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+  <title>Agence by SETA</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="./" aria-label="Agence home"><span class="brand-mark">A</span><span><strong>AGENCE</strong><small>BY SETA</small></span></a>
+      <p class="nav-caption">UNIFIED WORKSPACE</p>
+      <nav id="primary-nav" aria-label="Primary navigation">
+        <button class="nav-item active" data-view="overview" aria-current="page">⌂ <span>Overview</span></button>
+        <button class="nav-item" data-view="intelligence">✳ <span>Intelligence</span></button>
+        <p class="nav-caption">SETA ENVIRONMENTS</p>
+        <button class="nav-item" data-view="console">⌘ <span>SETA Console</span></button>
+        <button class="nav-item" data-view="atlas">◇ <span>ATLAS</span></button>
+        <button class="nav-item" data-view="registry">▦ <span>SF-001 Registry</span></button>
+        <p class="nav-caption">ECOSYSTEM</p>
+        <button class="nav-item" data-view="developer">⌘ <span>Developer</span></button>
+        <button class="nav-item" data-view="research">◎ <span>Research & Vitalistics</span></button>
+      </nav>
+      <div class="sidebar-bottom"><button class="nav-item" data-view="settings">⚙ <span>Settings</span></button><p class="workspace-foot">Prototype · no account session</p></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button id="menu-button" class="menu-button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumb">AGENCE <span>/</span> <strong id="page-title">Overview</strong></div>
+        <div id="source-status" class="source-status" role="status" aria-live="polite">Loading</div>
+      </header>
+      <section class="content" id="content" aria-live="polite" tabindex="-1">
+        <h1>Loading Agence…</h1>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
