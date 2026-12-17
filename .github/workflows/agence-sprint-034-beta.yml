@@ -1,0 +1,62 @@
+name: Agence Sprint 034 Beta Qualification
+
+on:
+  push:
+    branches:
+      - sprint-034/integrated-beta-engineering
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - "scripts/**"
+      - "src/**"
+      - "tests/**"
+      - "schemas/**"
+      - "examples/**"
+      - "console/**"
+      - "docs/operations/**"
+      - ".github/workflows/agence-sprint-034-beta.yml"
+  pull_request:
+    branches:
+      - sprint-033/beta-release-integration
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - "scripts/**"
+      - "src/**"
+      - "tests/**"
+      - "schemas/**"
+      - "examples/**"
+      - "console/**"
+      - ".github/workflows/agence-sprint-034-beta.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agence-sprint-034-beta-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  beta-qualification:
+    name: Node.js ${{ matrix.node-version }} clean install and aggregate validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20, 22]
+    steps:
+      - name: Check out candidate
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      - name: Install exact locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Validate package manifest
+        run: npm run validate:package
+      - name: Run complete repository validation
+        run: npm run validate:all
