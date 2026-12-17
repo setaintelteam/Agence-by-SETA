@@ -465,3 +465,17 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Human review before integration; no merge, tag, release or deployment.
 
 **Acceptance:** only tests that pass on the exact Sprint 029 head may be marked verified. No fsync, power-loss durability, universal atomic replacement, abrupt-process recovery, cross-process locking, SF-001 durability or immutable audit claims.
+
+
+## Sprint 030 — Checkpoint process-crash qualification
+
+- [x] Sprint 030 plan and execution log created; issue #72 and draft PR #73 opened.
+- [x] Added child-process exit before rename; test asserts old checkpoint remains byte-identical and orphan temp file remains.
+- [x] Added child-process exit immediately after real rename; test asserts replacement envelope is complete despite no caller acknowledgement.
+- [x] Updated checkpoint fault matrix to distinguish process exit from exception injection and power-loss behavior.
+- [x] Read-only PR validation workflow targets Sprint 029; base workflow updated to activate the PR check.
+- [x] Exact final PR #73 head `8ecf2eda35a5f34229d1140a57e210b1a383a08a` passed hosted aggregate validation run #49949772963; Node.js 22, clean lockfile install, and `npm run validate:all` all succeeded.
+- [ ] Human review before integration; no merge, tag, release or deployment.
+
+**Acceptance:** controlled process exits are tested; no kernel-crash, fsync, power-loss, filesystem portability, cross-process locking, backup/restore, SF-001 durability or immutable audit claim.
+
