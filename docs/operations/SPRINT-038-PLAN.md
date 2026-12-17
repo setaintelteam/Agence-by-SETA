@@ -29,6 +29,8 @@
 - [ ] Automated tests cover valid, invalid, boundary and unsupported-method cases.
 - [ ] Exact-head CI passes focused web tests and complete repository tests.
 
+**Qualification evidence:** implementation commit `1141be1` passed the Node.js 20/22 workflow matrix, including 220/220 full-suite tests on each runtime. A documentation/workflow-only final commit is triggering a final exact-head rerun.
+
 ## Maturity and constraints
 
 The registry is in-memory and loses records on restart. It is not SF-001 or production persistence. No authentication, tenant isolation, remote exposure, repository clone, build, deployment, agent execution, dispatch or paid infrastructure is introduced. $0 new spend; synthetic/local data only. No merge, release, tag or deployment without owner approval.
