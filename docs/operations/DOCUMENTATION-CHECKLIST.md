@@ -440,3 +440,28 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Record maintainer decision before creating a beta tag/release.
 
 **Acceptance:** a beta release claim requires exact-SHA test evidence and a recorded human release decision. Beta.1 is local-only and TEST_ONLY; it does not imply production identity, durable persistence, external dispatch, hosted UI, or deployed autonomous agents.
+
+
+## Sprint 025–028 — Agence beta hardening and integration stack
+
+- [x] Sprint 025 hardening workstream and release-evidence branch recorded; PR #63 remains open and unmerged.
+- [x] Sprint 026 integration map, SF-001 adapter boundary, VERA identity boundary, orchestration contract, and audit event schema are present on the stacked dependency branch; PR #65 remains open and unmerged.
+- [x] Sprint 027 in-memory audit event ledger and semantic conformance tests are present on the stacked dependency branch; hosted aggregate run #49509048058 reported 207 passed, 0 failed; PR #66 remains open and unmerged.
+- [x] Sprint 028 TEST_ONLY task/audit/checkpoint integration is present on the stacked dependency branch; hosted aggregate run #49510402306 reported 211 passed, 0 failed on implementation SHA `b12eb28c58e65727b162ef968d3259ad09020d5d`; PR #67 remains open and unmerged.
+- [ ] Human review and dependency-ordered integration of PRs #65–#67; no automatic merge.
+
+**Acceptance:** stacked branch evidence does not mean the work is on `main`; preserve draft/unmerged status until human review and exact-head checks are confirmed.
+
+## Sprint 029 — Checkpoint recovery fault qualification
+
+- [x] Sprint 029 plan, execution log and tracking issue #70 created.
+- [x] Reconciled existing Sprint 015 PR #41 to avoid duplicate work; it already contains file-operation injection for temp creation, partial write, close, rename and an interrupted-write exception simulation.
+- [x] Ported the explicit file-descriptor writer and existing fault tests into the Sprint 028 dependency branch.
+- [x] Added a fault matrix distinguishing injected write exceptions from real process termination and unqualified durability behavior.
+- [x] Read-only PR validation workflow target enabled for PRs targeting Sprint 028; base-branch workflow update committed at `dc6173e21ea62cb240a1baffbee29a6f900677a8`.
+- [x] Hosted PR validation run #49949351776 passed on tested commit `afc494f9fc3a77f8e2685134548bd31d5ac02739`: Node.js 22, clean `npm ci --ignore-scripts --no-audit --no-fund`, `npm run validate:all`, 212 passed / 0 failed / 0 skipped.
+- [x] Final-head hosted validation run #49949500653 passed on code/test SHA `f00afb665fd607dcd2c4a03b7f6cb6bad8b2265a`: Node.js 22, clean `npm ci --ignore-scripts --no-audit --no-fund`, `npm run validate:all`, 212 passed / 0 failed / 0 skipped.
+- [ ] Qualify abrupt process termination, platform/filesystem behavior, backup/restore and concurrency separately.
+- [ ] Human review before integration; no merge, tag, release or deployment.
+
+**Acceptance:** only tests that pass on the exact Sprint 029 head may be marked verified. No fsync, power-loss durability, universal atomic replacement, abrupt-process recovery, cross-process locking, SF-001 durability or immutable audit claims.
