@@ -425,3 +425,20 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Obtain independent domain review for each concept before approval or activation.
 
 **Acceptance:** partner and concept records are schema-valid and semantically conservative. No partner is represented as committed, no concept is represented as funded or active, and regulated research remains blocked pending applicable independent review and authorization.
+
+
+## Sprint 043 — ATLAS workspace security and controlled project operations
+
+- [x] ATLAS workspace security and controlled-operations requirements documented — `docs/architecture/ATLAS-WORKSPACE-SECURITY-AND-OPERATIONS-001.md`.
+- [x] Future controlled-change and approval runbook documented — `docs/operations/ATLAS-CONTROLLED-CHANGE-AND-APPROVAL-RUNBOOK-001.md`.
+- [x] Sprint 043 plan and execution log created and indexed.
+- [x] Current read-only, process-local project service boundary explicitly preserved.
+- [ ] Trusted identity issuer and authoritative workspace membership implemented and independently tested.
+- [ ] Server-side scoped authorization and default-deny enforcement implemented.
+- [ ] Exact-digest approval, expiry, revocation, and independent approver workflow implemented.
+- [ ] Write transaction, revision conflict, idempotency, and ambiguous-outcome reconciliation implemented and tested.
+- [ ] Audit event persistence, integrity, access, retention, and secret redaction qualified.
+- [ ] Cross-workspace isolation, confused-deputy, and concurrency tests pass.
+- [ ] Independent security review and human release authorization complete.
+
+**Acceptance:** this sprint adds requirements and operating documentation only. It does not implement authentication, authorization middleware, write routes, tenant isolation, approval UI, or production security. Keep ATLAS read-only until every applicable implementation and review gate is evidenced.
