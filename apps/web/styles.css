@@ -22,3 +22,10 @@
 @media(prefers-reduced-motion:reduce){.fluidic-panel{transition:none}}
 
 .workspace-hidden-panels{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}.workspace-hidden-panels:empty{display:none}.workspace-hidden-panels button{border:1px solid var(--line);border-radius:7px;background:var(--surface-2);padding:7px 10px;color:var(--accent-2);font-size:9px}
+
+.workspace-preset-tools{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:12px 0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.workspace-preset-tools label{font-size:10px;color:var(--muted)}
+.workspace-preset-tools input:not([type=file]),.workspace-preset-tools select{min-width:125px;max-width:190px;border:1px solid var(--line);border-radius:7px;background:var(--surface-2);color:var(--text);padding:8px;font:inherit;font-size:11px}
+.workspace-preset-tools button{border:1px solid var(--line);border-radius:7px;background:var(--surface-2);color:var(--text);padding:8px 10px;font-size:10px;cursor:pointer}
+.workspace-preset-tools button:focus-visible,.workspace-preset-tools input:focus-visible,.workspace-preset-tools select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:760px){.workspace-preset-tools{align-items:stretch}.workspace-preset-tools input:not([type=file]),.workspace-preset-tools select{flex:1;min-width:100%}.workspace-preset-tools label{width:100%}}
