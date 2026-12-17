@@ -146,8 +146,7 @@ export function compareResonance(left, right, weights = { feature: 0.6, phase: 0
   const feature = (cosine + 1) / 2;
   const phaseDelta = Math.atan2(Math.sin(left.phase_radians - right.phase_radians), Math.cos(left.phase_radians - right.phase_radians));
   const phase = 1 - Math.abs(phaseDelta) / Math.PI;
-  const relativeFrequencyDifference = Math.abs(left.frequency_hz - right.frequency_hz) / Math.max(left.frequency_hz, right.frequency_hz);
-  const frequency = 1 / (1 + relativeFrequencyDifference);
+  const frequency = Math.min(left.frequency_hz, right.frequency_hz) / Math.max(left.frequency_hz, right.frequency_hz);
   const score = (feature * weights.feature + phase * weights.phase + frequency * weights.frequency) / weightTotal;
   return {
     score: round6(score),
