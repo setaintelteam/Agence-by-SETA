@@ -20,7 +20,14 @@
 
 ## Validation status
 
-The focused registry and schema tests are included in `npm run validate:atlas-registry`; the aggregate `npm run validate:all` now invokes that validator before the full Node test suite. No test result is claimed in this log until GitHub Actions reports success for the exact final sprint head.
+- GitHub Actions run [#49957132359](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49957132359) completed successfully on implementation commit `ed9dfa9985b4aa25befa2da89bde5f61628059b7`.
+- Focused web tests: passed.
+- ATLAS project registry schema and reference-model validation: passed.
+- Complete repository Node test suite: **217 passed, 0 failed**.
+- The earlier run #49957037293 correctly exposed a validator defect: JSON Schema did not enforce uniqueness by the `id` property. The implementation was corrected with a dedicated `hasUniqueProjectIds` check and regression coverage; the successful run above verifies the correction.
+- The workflow emits a non-blocking Node.js 20 action-runtime deprecation warning. This does not affect the test result and should be addressed in a later workflow maintenance pass.
+
+The successful run validates the implementation at the recorded commit. Any later documentation-only commit is not represented by that exact SHA; rerun CI if code or workflow behavior changes.
 
 ## Boundaries retained
 
