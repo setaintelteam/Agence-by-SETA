@@ -2,20 +2,25 @@ name: Agence web platform checks
 
 on:
   push:
-    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination"]
+    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination", "sprint-038/atlas-project-service-integration"]
     paths:
       - "web/**"
       - "src/web/**"
       - "src/console/**"
       - "tests/console/**"
       - "tests/operator-workbench.test.mjs"
+      - "tests/atlas-*.test.mjs"
+      - "src/atlas/**"
+      - "schemas/atlas/**"
+      - "examples/atlas/**"
+      - "scripts/validate-atlas-project-service.mjs"
       - "tests/web-*.test.mjs"
       - "tests/web-dev-server.test.mjs"
       - "docs/architecture/AGENCE-WEB-PLATFORM-002.md"
       - "package.json"
       - ".github/workflows/agence-web-platform.yml"
   pull_request:
-    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history"]
+    branches: [main, "feat/agence-platform-expansion-002", "sprint-036/task-audit-operator-history", "sprint-037/operator-workbench-audit-pagination"]
     paths:
       - "web/**"
       - "src/web/**"
@@ -48,5 +53,7 @@ jobs:
         run: npm install --ignore-scripts --no-audit --no-fund
       - name: Run focused web tests
         run: npm run test:web
+      - name: Validate ATLAS project schema and service tests
+        run: npm run validate:atlas-projects
       - name: Run complete repository test suite
         run: npm test
