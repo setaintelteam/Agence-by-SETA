@@ -14,7 +14,7 @@ const STATIC_FILES = new Map([
   ["/api-client.mjs", ["api-client.mjs", "text/javascript; charset=utf-8"]],
   ["/contracts.mjs", ["contracts.mjs", "text/javascript; charset=utf-8"]]
 ]);
-const API_PATHS = new Set(["/health", "/v1/services", "/v1/tasks"]);
+const API_PATHS = new Set(["/health", "/v1/services", "/v1/tasks", "/v1/audit/events"]);
 const MAX_RESPONSE_BYTES = 1024 * 1024;
 
 function headers(response, type = "application/json; charset=utf-8") {
