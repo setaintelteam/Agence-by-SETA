@@ -30,6 +30,7 @@ on:
       - "tests/console/**"
       - "tests/operator-workbench.test.mjs"
       - "tests/web-*.test.mjs"
+      - "docs/operations/SPRINT-040-*.md"
       - "package.json"
       - ".github/workflows/agence-web-platform.yml"
   workflow_dispatch:
