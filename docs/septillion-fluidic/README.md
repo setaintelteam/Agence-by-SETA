@@ -25,6 +25,9 @@ The Neptune fluidic universe is a research and world-building territory within S
 12. [SF-EVENT-001 — Event Record Contract Specification](SF-EVENT-001-EVENT-RECORD-CONTRACT-SPECIFICATION.md)
 13. [SF-FIELD-001 — Field Manifest Contract Specification](SF-FIELD-001-FIELD-MANIFEST-CONTRACT-SPECIFICATION.md)
 14. [SF-DYNAMIC-001 — Dynamic Universe Integration and Validation Plan](SF-DYNAMIC-001-DYNAMIC-UNIVERSE-INTEGRATION-AND-VALIDATION-PLAN.md)
+15. [SF-SCENE-001 — Reconstructable Scene Manifest Specification](SF-SCENE-001-RECONSTRUCTABLE-SCENE-MANIFEST-SPECIFICATION.md)
+16. [SF-ASSET-001 — Creative Asset Registry Specification](SF-ASSET-001-CREATIVE-ASSET-REGISTRY-SPECIFICATION.md)
+17. [SF-ANIM-001 — Arithmetic Animation Intelligence Specification](SF-ANIM-001-ARITHMETIC-ANIMATION-INTELLIGENCE-SPECIFICATION.md)
 
 ## Program divisions
 
