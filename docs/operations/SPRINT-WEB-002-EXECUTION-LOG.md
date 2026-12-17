@@ -43,7 +43,7 @@
 
 ## CI investigation
 
-The first hosted full-suite attempt executed the new web tests successfully (all 11 new tests passed) but failed in an existing schema test because the workflow did not install the repository's declared development dependency `ajv`. The workflow now installs declared development dependencies before running focused web tests and the full suite. A second test tranche adds gateway/proxy integration tests; the hosted retry result remains pending. Do not treat the first failed run as a passing full-suite result.
+The first hosted full-suite attempt executed the new web tests successfully (all 11 new tests passed) but failed in an existing schema test because the workflow did not install the repository's declared development dependency `ajv`. The workflow now installs declared development dependencies before running focused web tests and the full suite. The first run exposed the missing dependency-install step; the workflow was corrected. The subsequent hosted run completed successfully: **202 tests passed, 0 failed**. The run includes the existing repository suite plus the new browser, API-client and loopback-gateway tests. This is automated CI evidence, not yet iPad/desktop browser acceptance or production integration evidence.
 
 ## Verification still required
 
