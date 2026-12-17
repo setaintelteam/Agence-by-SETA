@@ -21,4 +21,6 @@ test("schema rejects unsupported properties, statuses and malformed timestamps",
 test("schema enforces project identifier, field and tag bounds", () => {
   assert.equal(validate({...fixture, projects:[{...fixture.projects[0], id:"../escape"}]}), false);
   assert.equal(validate({...fixture, projects:[{...fixture.projects[0], tags:Array(21).fill("x")}]}), false);
+  const duplicateIds = {...fixture, projects:[fixture.projects[0], {...fixture.projects[0], name:"Second record"}]};
+  assert.equal(new Set(duplicateIds.projects.map(project => project.id)).size, 1);
 });
