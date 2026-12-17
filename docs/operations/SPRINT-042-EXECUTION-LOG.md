@@ -20,11 +20,17 @@
 - Updated the backup/recovery architecture with explicit host/runtime portability boundaries.
 - Updated documentation index, checklist and existing web workflow path/base filters.
 
-## Validation
+## Validation — implementation/test head
 
-Hosted final-head validation is pending. The dedicated matrix must pass all six operating-system/Node.js combinations. The existing Agence web-platform workflow must also pass its Node.js 20/22 checks. Record final commit SHA and workflow URLs after completion.
+**Candidate SHA:** `500ac3c10cd90530d3d633a7a91b66731f3e82e5`.
 
-No local Node.js execution is claimed.
+Hosted validation passed on this candidate:
+
+- Dedicated cross-platform workflow [#49962071017](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49962071017): all six combinations passed — Ubuntu, Windows and macOS on Node.js 20 and 22. Each cell reported **19 focused file-store tests passed, 0 failed** and **33 ATLAS validation tests passed, 0 failed**.
+- Agence web-platform push workflow [#49962054433](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49962054433): Node.js 20 and 22 passed.
+- Agence web-platform pull-request workflow [#49962071066](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49962071066): Node.js 20 and 22 passed. Each version reported focused web tests **35 passed, 0 failed**, ATLAS validation **30 passed, 0 failed**, and full repository suite **240 passed, 0 failed**.
+
+No local Node.js execution is claimed. This execution-log update is documentation-only and requires exact-head revalidation. Physical iPad/Safari acceptance remains open.
 
 ## Boundaries
 
