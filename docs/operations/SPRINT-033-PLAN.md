@@ -1,6 +1,6 @@
 # Sprint 033 — Local Checkpoint Lock Adapter and Process-Contention Qualification
 
-**Status:** Implementation submitted; hosted validation pending  
+**Status:** Implementation submitted; syntax correction committed; hosted revalidation pending  
 **Branch:** `sprint-033/local-checkpoint-lock-adapter`  
 **Base:** `sprint-032/checkpoint-ownership-protocol`  
 **Tracking:** [Issue #78](https://github.com/setaintelteam/Agence-by-SETA/issues/78)
