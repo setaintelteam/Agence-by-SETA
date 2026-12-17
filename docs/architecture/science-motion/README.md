@@ -40,6 +40,16 @@ The platform is more than a social-media posting tool: each video is a rendered 
 
 Do not duplicate or silently redefine these systems. New integration requirements must be versioned and reviewed.
 
+## Milestone 002 — contracts and prototypes
+
+- [Animation Scene Contract 001](ANIMATION-SCENE-CONTRACT-001.md)
+- [Agence Task Integration Contract 001](AGENCE-TASK-INTEGRATION-001.md)
+- [First Ten Prototype Specifications](PROTOTYPE-CATALOGUE-001.md)
+- [Animation Scene JSON Schema 1.0.0](../../../../schemas/animation-scene/1.0.0.schema.json)
+- [Balanced-ternary scene example](../../../../examples/science-motion/animation-scene-balanced-ternary-001.json)
+
+**Milestone status:** draft contracts and prototype briefs committed to the milestone branch. Schema and semantic validation are pending execution in the repository's Node/AJV environment. No renderer, agent handlers, scientific simulation engine or publishing adapter is claimed implemented.
+
 ## Core operating principles
 
 - Evidence before spectacle: visuals must not overstate what a source or model establishes.
