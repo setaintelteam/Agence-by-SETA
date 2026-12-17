@@ -59,6 +59,13 @@ test("rejects duplicate IDs, invalid records and over-quota inserts", () => {
   assert.throws(() => store.insert(entity("entity:b1", "Beta")), /quota/);
 });
 
+test("rejects cyclic RSU input before canonical hashing", () => {
+  const store = new RsuGraphStore({ validate });
+  const cyclic = entity("entity:cycle", "Cycle");
+  cyclic.payload.self = cyclic;
+  assert.throws(() => store.insert(cyclic), /acyclic JSON/);
+});
+
 test("enforces byte and query limits", () => {
   const store = new RsuGraphStore({ validate, maxBytes: 300 });
   assert.throws(() => store.insert(entity("entity:a1", "x".repeat(500))), /byte limit/);
