@@ -1,10 +1,24 @@
 name: Agence Beta PR Validation
 
 on:
+  push:
+    branches:
+      - sprint-028/task-audit-checkpoint-integration
+    paths:
+      - "package.json"
+      - "scripts/**"
+      - "src/**"
+      - "tests/**"
+      - "schemas/**"
+      - "examples/**"
+      - "console/**"
+      - ".github/workflows/**"
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     branches:
       - sprint-026/agence-integration-beta-finalization
+      - sprint-027/audit-event-runtime-conformance
+      - sprint-028/task-audit-checkpoint-integration
     paths:
       - "package.json"
       - "scripts/**"
