@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:science-motion:asset-rights-register:1.0.0",
+  "title": "SETA Science Motion Asset Rights Register 1.0.0",
+  "description": "Versioned machine-readable contract. Structural validation does not establish scientific truth or grant publication approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "register_id",
+    "assets"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "register_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9._:-]{2,119}$"
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "required": [
+          "asset_id",
+          "description",
+          "creator_or_rights_holder",
+          "source_uri",
+          "license_status",
+          "approval_status"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9._:-]{2,119}$"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "creator_or_rights_holder": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "source_uri": {
+            "type": "string",
+            "format": "uri"
+          },
+          "license_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "license_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "license_status": {
+            "enum": [
+              "PUBLIC_DOMAIN",
+              "OPEN_LICENSE",
+              "PERMISSION_GRANTED",
+              "ORIGINAL",
+              "UNKNOWN",
+              "RESTRICTED"
+            ]
+          },
+          "attribution_text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "accessed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "modifications": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            }
+          },
+          "content_sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "approval_status": {
+            "enum": [
+              "PENDING",
+              "APPROVED",
+              "REJECTED",
+              "REPLACE_REQUIRED"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
