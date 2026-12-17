@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:seta:schemas:ralm-parameter-space:1.0.0",
+  "title": "SETA RALM Addressable Parameter/State Space 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_version",
+    "space_id",
+    "space_kind",
+    "counts",
+    "generator",
+    "independent_trained_weight_equivalence",
+    "maturity"
+  ],
+  "properties": {
+    "record_version": {
+      "const": "1.0.0"
+    },
+    "space_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._/-]{2,199}$"
+    },
+    "space_kind": {
+      "const": "addressable_parameter_state_positions"
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stored_trainable_parameters",
+        "generated_value_positions",
+        "dynamic_state_positions",
+        "total_addressable_positions",
+        "active_working_set_positions"
+      ],
+      "properties": {
+        "stored_trainable_parameters": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "generated_value_positions": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "dynamic_state_positions": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "total_addressable_positions": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        },
+        "active_working_set_positions": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$"
+        }
+      }
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generator_id",
+        "version",
+        "deterministic",
+        "address_derivation"
+      ],
+      "properties": {
+        "generator_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "deterministic": {
+          "type": "boolean"
+        },
+        "address_derivation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "seed_ref": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200
+        }
+      }
+    },
+    "independent_trained_weight_equivalence": {
+      "const": false
+    },
+    "maturity": {
+      "enum": [
+        "concept",
+        "specified",
+        "implemented",
+        "tested",
+        "integrated",
+        "released"
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "string",
+        "maxLength": 1000
+      }
+    }
+  }
+}
