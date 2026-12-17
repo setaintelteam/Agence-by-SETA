@@ -13,23 +13,29 @@
 
 ## Implementation
 
-- [ ] Added bounded `GET /v1/audit/events` projection.
-- [ ] Added strict audit response contract and allowlisted browser client method.
-- [ ] Added loopback gateway proxy route.
-- [ ] Added Console UI lifecycle history and explicit ephemeral/non-durable disclosure.
-- [ ] Added Console, API contract/client and gateway regression tests.
-- [ ] Added this sprint plan and indexed documentation.
+- [x] Added bounded `GET /v1/audit/events` projection.
+- [x] Added strict audit response contract and allowlisted browser client method.
+- [x] Added loopback gateway proxy route.
+- [x] Added Console UI lifecycle history and explicit ephemeral/non-durable disclosure.
+- [x] Added Console, API contract/client and gateway regression tests.
+- [x] Added this sprint plan and indexed documentation.
 
-## Commits
+## Candidate evidence
 
-Commit SHAs are recorded in the PR history. Do not infer final qualification from intermediate commits.
+- Qualified candidate SHA: `272141b3fcd31396acbbba317dd8d01a4cd789db`.
+- The PR head contains the audit API, contract, client, gateway, UI, tests and documentation changes.
 
 ## Validation
 
-- [ ] Exact final PR head passed Node.js 20 aggregate validation.
-- [ ] Exact final PR head passed Node.js 22 aggregate validation.
-- [ ] Exact final PR head passed the complete task and web regression workflows.
-- [ ] Manual iPad/Safari visual and accessibility review remains outstanding unless separately recorded.
+- [x] Exact candidate commit `272141b3fcd31396acbbba317dd8d01a4cd789db` passed the Agence web platform workflow: focused web tests and complete repository test suite.
+- [x] The same exact SHA passed the Task Envelope Tests workflow, including task-envelope and lifecycle tests.
+- [x] Both workflows passed on the pull-request event; the web platform workflow also passed on push.
+- [ ] Manual iPad/Safari visual and accessibility review remains outstanding.
+
+Evidence:
+- [Agence web platform checks — push](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49956928092)
+- [Task Envelope Tests — pull request](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49956944296)
+- [Agence web platform checks — pull request](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49956944299)
 
 ## Limitations and remaining beta blockers
 
