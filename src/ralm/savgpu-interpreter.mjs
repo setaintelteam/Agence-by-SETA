@@ -49,7 +49,9 @@ export function executeArithmeticProgram(program, {
     switch (op) {
       case "CONST": {
         const dst = registerIndex(instruction.dst, registerCount, "dst");
-        if (typeof instruction.value !== "string" || !/^-?(0|[1-9][0-9]*)$/.test(instruction.value)) throw new TypeError("CONST value must be a canonical base-10 integer string");
+        if (typeof instruction.value !== "string" || !/^(0|-?[1-9][0-9]*)$/.test(instruction.value)) throw new TypeError("CONST value must be a canonical base-10 integer string");
+        const digits = instruction.value.startsWith("-") ? instruction.value.length - 1 : instruction.value.length;
+        if (digits > Math.ceil(maxIntegerBits * Math.LOG10E * Math.LN2)) throw new RangeError("integer constant exceeds configured bit width");
         registers[dst] = checkBits(BigInt(instruction.value), maxIntegerBits);
         break;
       }
