@@ -25,9 +25,9 @@
 
 ## Validation
 
-- Hosted CI for the final exact branch head has not yet been observed.
+- First hosted Node.js 20/22 runs exercised the new tests and exposed two query-validation issues: the gateway/history path test and the history limit/cursor validation. The first failure was caused by the history-limit parser rejecting numeric values; after correcting that parser, the next run identified that an invalid limit was not rejected before project lookup.
+- The history endpoint now validates the 1–100 limit and positive revision cursor before looking up the project. A fresh exact-head hosted run is still required to confirm the correction.
 - No local Node.js execution is claimed.
-- Record Node.js 20/22 focused and full-suite results here only after hosted runs complete.
 
 ## Known limitations
 
