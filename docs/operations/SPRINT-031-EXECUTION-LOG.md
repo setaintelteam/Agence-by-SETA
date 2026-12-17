@@ -34,7 +34,7 @@ npm ci --ignore-scripts --no-audit --no-fund
 node --test tests/task-engine-persistence.test.mjs
 npm run validate:all
 ```
-Exact final PR #75 head `7f42e9f9a533579d48e7c2dacc40a75dccab9fcb` passed hosted aggregate validation in run [#49950207090](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49950207090), completed with conclusion `success`. Observed steps: checkout, Node.js 22 setup, `npm ci --ignore-scripts --no-audit --no-fund`, and `npm run validate:all` all succeeded. No numeric test count is claimed because the run metadata does not expose one. Earlier runs on initial branch heads are not substituted for this exact-head result.
+Exact PR #75 head `58d1dc3e4efe3770ebf2aa9186a499fd088b8ba3` passed hosted aggregate validation in run [#49950331661](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49950331661), completed with conclusion `success`. Observed steps: checkout, Node.js 22 setup, `npm ci --ignore-scripts --no-audit --no-fund`, and `npm run validate:all` all succeeded. No numeric test count is claimed because the run metadata does not expose one. The later commit changes only the workflow's documentation path filter; no runtime source or test behavior changed.
 
 ## Safety boundaries
 
