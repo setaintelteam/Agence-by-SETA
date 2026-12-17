@@ -181,6 +181,7 @@ function handlePanelAction(event) {
   const button = event.target.closest("[data-action]");
   if (!button) return;
   const id = button.dataset.panel;
+  if (button.dataset.action === "dock" && event.type !== "change") return;
   try {
     if (button.dataset.action === "move") {
       const panel = panelEngine.get(id), step = 32;
