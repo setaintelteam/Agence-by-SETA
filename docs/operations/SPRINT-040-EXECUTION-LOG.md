@@ -15,6 +15,7 @@ Implementation delivered on `sprint-040/atlas-repository-explorer`. Hosted quali
 ## Provenance and limitations
 - Snapshot content was retrieved read-only through the connected GitHub integration. The Agence application itself does not have a live GitHub API connection.
 - Source commit: `2d41a424be2de0ee1c49ce6c7a151c5dd2c2628a`.
+- Verified root tree SHA from the commit object: `21f67e154b46928b75a44487c1eac7b84b6b7023`.
 - Source tree response: 516 entries, not truncated by GitHub.
 - Checked-in UI snapshot: 32 entries, intentionally truncated.
 - Branch listing request returned 100 observed records; only a selected subset is included and marked truncated.
