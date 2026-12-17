@@ -23,6 +23,7 @@ on:
       - sprint-029/checkpoint-recovery-fault-qualification
       - sprint-030/checkpoint-process-crash-qualification
       - sprint-031/checkpoint-temp-inventory
+      - sprint-032/checkpoint-ownership-protocol
     paths:
       - "package.json"
       - "scripts/**"
