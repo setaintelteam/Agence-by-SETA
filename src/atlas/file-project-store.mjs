@@ -1,9 +1,11 @@
 import { closeSync, mkdirSync, openSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 
 const FORMAT = "seta-atlas-project-store";
 const VERSION = 1;
+const BACKUP_FORMAT = "seta-atlas-project-backup";
+const BACKUP_VERSION = 1;
 const MAX_BYTES = 8 * 1024 * 1024;
 const MAX_PROJECTS = 5000;
 const MAX_HISTORY = 20000;
@@ -87,6 +89,36 @@ export class FileAtlasProjectStore {
     try { snapshot = JSON.parse(raw); }
     catch { throw new AtlasFileStoreError("INVALID_SNAPSHOT", "ATLAS project store is not valid JSON."); }
     return structuredClone(validateSnapshot(snapshot));
+  }
+  createBackup() {
+    const snapshot = this.load();
+    const canonical = JSON.stringify(snapshot);
+    const checksum = createHash("sha256").update(canonical, "utf8").digest("hex");
+    return JSON.stringify({ format: BACKUP_FORMAT, version: BACKUP_VERSION, checksum, snapshot });
+  }
+  restoreBackup(backupText) {
+    if (typeof backupText !== "string" || Buffer.byteLength(backupText, "utf8") > this.#maxBytes + 4096) {
+      throw new AtlasFileStoreError("INVALID_BACKUP", "ATLAS backup is missing or exceeds the configured size limit.");
+    }
+    let backup;
+    try { backup = JSON.parse(backupText); }
+    catch { throw new AtlasFileStoreError("INVALID_BACKUP", "ATLAS backup is not valid JSON."); }
+    if (!backup || typeof backup !== "object" || Array.isArray(backup) ||
+        Object.keys(backup).some(key => !["format", "version", "checksum", "snapshot"].includes(key)) ||
+        backup.format !== BACKUP_FORMAT || backup.version !== BACKUP_VERSION ||
+        typeof backup.checksum !== "string" || !/^[a-f0-9]{64}$/.test(backup.checksum)) {
+      throw new AtlasFileStoreError("INVALID_BACKUP", "ATLAS backup envelope is unsupported or invalid.");
+    }
+    let snapshot;
+    try { snapshot = validateSnapshot(backup.snapshot); }
+    catch { throw new AtlasFileStoreError("INVALID_BACKUP", "ATLAS backup snapshot failed structural validation."); }
+    const actual = createHash("sha256").update(JSON.stringify(snapshot), "utf8").digest();
+    const expected = Buffer.from(backup.checksum, "hex");
+    if (!timingSafeEqual(actual, expected)) {
+      throw new AtlasFileStoreError("BACKUP_CHECKSUM_MISMATCH", "ATLAS backup checksum does not match its contents.");
+    }
+    this.save(snapshot);
+    return { restored: true, projects: snapshot.projects.length, history_events: snapshot.history.length, checksum: backup.checksum };
   }
   save(snapshot) {
     validateSnapshot(snapshot);

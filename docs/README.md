@@ -40,6 +40,12 @@ This directory contains the operating documentation for Agence by SETA.
 - [Read-only ATLAS project service architecture](architecture/ATLAS-READ-ONLY-PROJECT-SERVICE-001.md)
 - [Project schema 1.0.0](../schemas/atlas/project/1.0.0.schema.json) and [synthetic fixture](../examples/atlas/project-synthetic-1.0.0.json); validate with `npm run validate:atlas-projects`.
 
+## Sprint 041 — ATLAS snapshot integrity and recovery
+- [Engineering plan](operations/SPRINT-041-PLAN.md)
+- [Execution log](operations/SPRINT-041-EXECUTION-LOG.md)
+- [Backup/recovery architecture](architecture/ATLAS-LOCAL-BACKUP-RECOVERY-001.md)
+- [Operator backup/recovery runbook](operations/ATLAS-LOCAL-BACKUP-RECOVERY-RUNBOOK-001.md)
+
 ## Sprint 040 — ATLAS opt-in persistence and revision history
 - [Engineering plan](operations/SPRINT-040-PLAN.md)
 - [Execution log](operations/SPRINT-040-EXECUTION-LOG.md)
