@@ -68,7 +68,7 @@ export class FileAtlasProjectStore {
   #filePath;
   #maxBytes;
   #fs;
-  constructor({ filePath, maxBytes = MAX_BYTES, fs = { mkdirSync, openSync, readFileSync, renameSync, unlinkSync, writeFileSync } } = {}) {
+  constructor({ filePath, maxBytes = MAX_BYTES, fs = { closeSync, mkdirSync, openSync, readFileSync, renameSync, unlinkSync, writeFileSync } } = {}) {
     if (typeof filePath !== "string" || !filePath.trim()) throw new TypeError("filePath is required.");
     if (!Number.isInteger(maxBytes) || maxBytes < 1024 || maxBytes > MAX_BYTES) throw new RangeError("maxBytes is outside the supported range.");
     this.#filePath = filePath;
@@ -99,11 +99,11 @@ export class FileAtlasProjectStore {
       this.#fs.mkdirSync(parent, { recursive: true });
       descriptor = this.#fs.openSync(temporary, "wx", 0o600);
       this.#fs.writeFileSync(descriptor, raw, "utf8");
-      closeSync(descriptor);
+      this.#fs.closeSync(descriptor);
       descriptor = undefined;
       this.#fs.renameSync(temporary, this.#filePath);
     } catch {
-      if (descriptor !== undefined) { try { closeSync(descriptor); } catch {} }
+      if (descriptor !== undefined) { try { this.#fs.closeSync(descriptor); } catch {} }
       try { this.#fs.unlinkSync(temporary); } catch {}
       throw new AtlasFileStoreError("STORE_WRITE_FAILED", "ATLAS project store could not be committed.");
     }
