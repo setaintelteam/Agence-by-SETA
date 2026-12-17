@@ -36,7 +36,7 @@ test("scene validator rejects caption timing beyond scene duration", () => {
   invalid.scenes[0].captions[0].end_ms = 7000;
   const result = validateAnimationScene(invalid);
   assert.equal(result.valid, false);
-  assert.equal(result.stage, "schema");
+  assert.equal(result.stage, "semantic");
 });
 
 test("scene validator rejects a mismatch between scene total and target duration", () => {
