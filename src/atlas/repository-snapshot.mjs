@@ -13,7 +13,7 @@ export const ATLAS_REPOSITORY_SNAPSHOT = Object.freeze({
     "commit_sha": "2d41a424be2de0ee1c49ce6c7a151c5dd2c2628a",
     "tree_sha": "2d41a424be2de0ee1c49ce6c7a151c5dd2c2628a",
     "captured_at": null,
-    "provenance": "Fetched read-only through the connected GitHub integration for Sprint 040 planning; timestamp was not supplied by the source response."
+    "provenance": "Fetched read-only through the connected GitHub integration for Sprint 040 planning; source response did not provide a capture timestamp."
   },
   "branch_snapshot": {
     "items": [
@@ -28,23 +28,13 @@ export const ATLAS_REPOSITORY_SNAPSHOT = Object.freeze({
         "default": false
       },
       {
-        "name": "feat/agence-platform-expansion-003",
-        "commit_sha": "0a0df774267ae4409e9b34a31f03d4599617dbe0",
-        "default": false
-      },
-      {
-        "name": "migration/make-retirement-inventory",
-        "commit_sha": "e97bdd07f498cd63d0593682298fe552a0c740de",
-        "default": false
-      },
-      {
-        "name": "research/unified-vitalistics-longevity-001",
-        "commit_sha": "4ae0a857f1bc7977fb84dc592b466f09f555b242",
+        "name": "sprint-040/atlas-repository-explorer",
+        "commit_sha": "2d41a424be2de0ee1c49ce6c7a151c5dd2c2628a",
         "default": false
       }
     ],
     "observed_count": 100,
-    "items_included": 5,
+    "items_included": 3,
     "truncated": true
   },
   "tree_snapshot": {
