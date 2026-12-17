@@ -22,6 +22,7 @@ on:
       - sprint-028/task-audit-checkpoint-integration
       - sprint-029/checkpoint-recovery-fault-qualification
       - sprint-030/checkpoint-process-crash-qualification
+      - sprint-031/checkpoint-temp-inventory
     paths:
       - "package.json"
       - "scripts/**"
