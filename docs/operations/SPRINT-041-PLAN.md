@@ -98,3 +98,16 @@ Do not resolve an overlap by blindly taking either branch's file. Preserve both 
 No merge to `main`, production deployment, release, tag, history rewrite, live GitHub provider integration, credential storage, repository write, clone/build/deploy, task dispatch, external agent execution, or new paid infrastructure. No changes to the source PR branches. No assertion of production readiness.
 
 **Sprint posture:** isolated branch, TEST_ONLY/local qualification, $0 new spend. Any 40-hour estimate is a planning ceiling, not elapsed work.
+
+
+## Expanded Sprint 041 scope — four-workstream integration
+
+The source inventory now includes two chained feature lines:
+- Repository explorer PR #104 followed by complete index and safe preview PR #105.
+- Persistence/revision PR #103 followed by snapshot integrity and recovery PR #108.
+
+The integration target is therefore the full #104 → #105 chain plus the full #103 → #108 chain. PR #105 is based on PR #104; PR #108 is based on PR #103. Their exact heads, feature boundaries, test evidence and known limitations are recorded in [the Sprint 041 reconciliation register](SPRINT-041-RECONCILIATION-REGISTER.md).
+
+The original eleven overlapping paths remain the first semantic review set. Additional integration review must cover the file-preview endpoint, repository snapshot expansion, local backup/restore module, persistence store behavior, tests, documentation and workflow path filters.
+
+**Updated acceptance:** one combined candidate must retain all five read-only ATLAS GET surfaces (project list, project detail, history, repository snapshot and exact-allowlist file preview), local opt-in persistence, revision conflict checks, backup/restore integrity validation, and the explicit security/maturity boundaries. No individual source PR's CI is evidence for this combined candidate.
