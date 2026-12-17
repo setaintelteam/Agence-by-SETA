@@ -120,7 +120,7 @@ export function assertAtlasRepositorySnapshot(value) {
   const paths = new Set();
   for (const item of value.tree_snapshot.items) {
     if (!isRecord(item) || typeof item.path !== "string" || !item.path || item.path.startsWith("/") ||
-        item.path.includes("\\\\") || item.path.split("/").some(part => !part || part === "." || part === "..") ||
+        item.path.includes(String.fromCharCode(92)) || item.path.split("/").some(part => !part || part === "." || part === "..") ||
         paths.has(item.path) || !["blob","tree"].includes(item.type) || !sha(item.sha) ||
         (item.size !== undefined && (!Number.isInteger(item.size) || item.size < 0))) {
       throw new ContractError("ATLAS repository tree contains an invalid or unsafe path entry.");
