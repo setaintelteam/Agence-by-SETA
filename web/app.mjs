@@ -16,7 +16,8 @@ const demo = {
     { id: "atlas", name: "ATLAS", maturity: "L1–L2", status: "Architecture", description: "Projects, repositories and simulation workspace." },
     { id: "sf-001", name: "SF-001", maturity: "L2", status: "Persistence unverified", description: "Arithmetic registry and storage contract." }
   ], count: 4, source: "synthetic-demo", live_health_probed: false },
-  tasks: { items: [], count: 0, storage: "sample-only" }
+  tasks: { items: [], count: 0, storage: "sample-only" },
+  audit: { items: [], count: 0, truncated: false, source: "task-lifecycle-records", storage: "ephemeral-memory", durable: false }
 };
 const views = {
   overview: ["Overview","Agence","A unified SETA workspace for intelligence, operations and engineering."],
@@ -103,6 +104,24 @@ function renderConsole(data) {
     }
     content.append(tasks);
   }
+  content.append(sectionHeading("AUDIT TRAIL","Task lifecycle history",
+    "Read-only events derived from local task records. This feed is ephemeral, process-local and is not a durable audit ledger."));
+  if (!data.audit.items.length) {
+    content.append(node("p","empty-state","No lifecycle events have been recorded in this process."));
+  } else {
+    const audit = node("div","data-list");
+    for (const event of [...data.audit.items].reverse()) {
+      const row = node("article","data-row audit-row");
+      const detail = node("div","audit-detail");
+      detail.append(node("strong","",escapeText(event.task_id)),
+        node("p","muted",`${escapeText(event.from)} → ${escapeText(event.to)} · ${escapeText(event.at)}`),
+        node("p","muted",`${escapeText(event.actor)} — ${escapeText(event.reason)}`));
+      row.append(detail,node("span","status-chip",`#${event.sequence}`));
+      audit.append(row);
+    }
+    content.append(audit);
+  }
+  if (data.audit.truncated) content.append(node("p","muted","Audit feed is limited to the latest 1,000 lifecycle events."));
 }
 function renderWorkspace(key) {
   const [name,group,description] = views[key] ?? views.overview;
@@ -145,10 +164,10 @@ async function loadData() {
   if (source === "demo") return demo;
   status.textContent = "API mode · connecting";
   try {
-    const [health,services,tasks] = await Promise.all([api.getHealth(),api.getServices(),api.getTasks()]);
+    const [health,services,tasks,audit] = await Promise.all([api.getHealth(),api.getServices(),api.getTasks(),api.getAuditEvents()]);
     status.textContent = "API mode · connected";
     status.dataset.state = "connected";
-    return {health,services,tasks};
+    return {health,services,tasks,audit};
   } catch (error) {
     status.textContent = `API mode · ${error.code ?? "error"}`;
     status.dataset.state = "error";
