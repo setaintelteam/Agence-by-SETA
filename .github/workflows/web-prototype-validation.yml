@@ -1,0 +1,32 @@
+name: Agence Web Prototype Validation
+
+on:
+  push:
+    branches:
+      - sprint/022-fluidic-web-experience
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agence-web-prototype-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Node.js 20 web prototype checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate web prototype
+        run: npm run validate:web
