@@ -30,7 +30,8 @@
     "validate:ralm-foundation": "node scripts/validate-ralm-foundation.mjs && node --test tests/sra-reference.test.mjs tests/sra-spectrum.test.mjs tests/rsu-graph-store.test.mjs tests/savgpu-interpreter.test.mjs tests/cpu-runtime.test.mjs",
     "validate:rsu": "node --test tests/rsu-graph-store.test.mjs",
     "validate:savgpu": "node --test tests/savgpu-interpreter.test.mjs",
-    "validate:sra-spectrum": "node --test tests/sra-spectrum.test.mjs"
+    "validate:sra-spectrum": "node --test tests/sra-spectrum.test.mjs",
+    "bench:ralm-cpu": "node scripts/benchmark-ralm-cpu.mjs"
   },
   "engines": {
     "node": ">=20"
