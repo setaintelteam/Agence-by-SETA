@@ -42,6 +42,7 @@ This directory contains the operating documentation for Agence by SETA.
 
 ## Sprint 041 — ATLAS snapshot integrity and recovery
 - [Engineering plan](operations/SPRINT-041-PLAN.md)
+- [Execution log](operations/SPRINT-041-EXECUTION-LOG.md)
 - [Backup/recovery architecture](architecture/ATLAS-LOCAL-BACKUP-RECOVERY-001.md)
 - [Operator backup/recovery runbook](operations/ATLAS-LOCAL-BACKUP-RECOVERY-RUNBOOK-001.md)
 
