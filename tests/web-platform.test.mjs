@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { ConsoleApiClient, ApiClientError } from "../web/api-client.mjs";
-import { assertHealth, assertServiceList, assertTaskList, ContractError } from "../web/contracts.mjs";
+import { assertHealth, assertServiceList, assertTaskList, assertAuditEventList, ContractError } from "../web/contracts.mjs";
 
 const response = (value, status = 200) => ({
   ok: status >= 200 && status < 300, status,
@@ -11,22 +11,26 @@ const response = (value, status = 200) => ({
 const health = { service:"console.seta",status:"ok",environment:"local-development",storage:"ephemeral-memory",production_ready:false,external_dispatch:false };
 const services = { items:[],count:0,source:"static-repository-catalogue",live_health_probed:false };
 const tasks = { items:[],count:0,storage:"ephemeral-memory" };
+const audit = { items:[{event_id:"task-one:1",task_id:"task-one",sequence:1,from:"RECEIVED",to:"VALIDATED",at:"2026-12-09T20:00:00.000Z",actor:"console.local",reason:"TEST_ONLY validation passed"}],count:1,truncated:false,source:"task-lifecycle-records",storage:"ephemeral-memory",durable:false };
 
 test("runtime contract guards accept valid Console response shapes", () => {
   assert.equal(assertHealth(health),health);
   assert.equal(assertServiceList(services),services);
   assert.equal(assertTaskList(tasks),tasks);
+  assert.equal(assertAuditEventList(audit),audit);
 });
 test("runtime contract guards reject malformed and inconsistent data", () => {
   assert.throws(() => assertHealth({status:"ok"}),ContractError);
   assert.throws(() => assertServiceList({items:[{}],count:0}),ContractError);
   assert.throws(() => assertTaskList({items:{},count:0}),ContractError);
+  assert.throws(() => assertAuditEventList({...audit,durable:true}),ContractError);
+  assert.throws(() => assertAuditEventList({...audit,items:[{...audit.items[0],sequence:0}]}),ContractError);
 });
 test("client performs only allowlisted same-origin GET requests", async () => {
   const calls=[];
-  const client=new ConsoleApiClient({fetchImpl:async(path,options)=>{calls.push({path,options});return response(path==="/health"?health:path==="/v1/services"?services:tasks);}});
-  await client.getHealth(); await client.getServices(); await client.getTasks();
-  assert.deepEqual(calls.map(x=>x.path),["/health","/v1/services","/v1/tasks"]);
+  const client=new ConsoleApiClient({fetchImpl:async(path,options)=>{calls.push({path,options});return response(path==="/health"?health:path==="/v1/services"?services:path==="/v1/tasks"?tasks:audit);}});
+  await client.getHealth(); await client.getServices(); await client.getTasks(); await client.getAuditEvents();
+  assert.deepEqual(calls.map(x=>x.path),["/health","/v1/services","/v1/tasks","/v1/audit/events"]);
   for(const call of calls){assert.equal(call.options.method,"GET");assert.equal(call.options.credentials,"same-origin");}
 });
 test("client normalizes HTTP and invalid JSON failures", async () => {
