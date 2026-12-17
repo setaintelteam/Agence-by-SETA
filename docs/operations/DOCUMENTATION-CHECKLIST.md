@@ -425,3 +425,22 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Obtain independent domain review for each concept before approval or activation.
 
 **Acceptance:** partner and concept records are schema-valid and semantically conservative. No partner is represented as committed, no concept is represented as funded or active, and regulated research remains blocked pending applicable independent review and authorization.
+
+
+## Sprint 039 — Beta Integration Readiness Ledger & Release Gates
+
+- [x] Exact PR dependency graph and sibling relationships documented — `docs/operations/SPRINT-039-PLAN.md`.
+- [x] Per-PR exact-SHA validation evidence ledger created — `docs/operations/SPRINT-039-INTEGRATION-READINESS-LEDGER.md`.
+- [x] Safe integration order and mandatory post-merge/rebase revalidation defined.
+- [x] Release-candidate freeze manifest requirements defined.
+- [x] Manual iPad/Safari, keyboard and screen-reader acceptance checklist defined.
+- [x] Production no-go gates documented: identity, tenant isolation, durable persistence, SF-001, dispatch, secrets, hosted deployment and rollback.
+- [ ] Compare/reconcile PR #87 base against current main.
+- [ ] Resolve WEB-003 PR #89 versus ATLAS service PR #96 overlap.
+- [ ] Review PR #84 unified shell relationship to WEB-002.
+- [ ] Integrate sibling PRs #93/#96 only in a reviewed order and revalidate the resulting combined SHA.
+- [ ] Reconcile separate older checkpoint/Console branch chain.
+- [ ] Complete manual iPad/Safari visual, keyboard and accessibility review.
+- [ ] Produce one exact-SHA release-candidate manifest after all retained changes are integrated and verified.
+
+**Acceptance:** no combined beta or release-candidate claim until one integrated SHA passes full validation and manual acceptance. Draft PRs remain unmerged; no deployment or release is authorized.
