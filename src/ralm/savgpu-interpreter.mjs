@@ -4,11 +4,6 @@ const DEFAULT_LIMITS = Object.freeze({
   maxIntegerBits: 4096
 });
 
-function integer(value, name) {
-  if (typeof value !== "bigint") throw new TypeError(`${name} must be a BigInt`);
-  return value;
-}
-
 function registerIndex(value, registerCount, name) {
   if (!Number.isSafeInteger(value) || value < 0 || value >= registerCount) {
     throw new RangeError(`${name} register index is out of range`);
