@@ -19,7 +19,13 @@ const demo = {
     { id: "sf-001", name: "SF-001", maturity: "L2", status: "Persistence unverified", description: "Arithmetic registry and storage contract." }
   ], count: 4, source: "synthetic-demo", live_health_probed: false },
   tasks: { items: [], count: 0, storage: "sample-only" },
-  audit: { items: [], count: 0, truncated: false, source: "task-lifecycle-records", storage: "ephemeral-memory", durable: false }
+  audit: { items: [], count: 0, truncated: false, source: "task-lifecycle-records", storage: "ephemeral-memory", durable: false },
+  atlasProjects: { schema_version: "1.0.0", source: "checked-in-synthetic-catalogue", live_repository_connection: false, count: 4, items: [
+    { project_id:"agence-web-platform",name:"Agence Web Platform",description:"Unified application shell and Console workbench.",maturity:"L3 local development",status:"In progress",repository:{path:"setaintelteam/Agence-by-SETA",ref:"sprint-038/console-safe-projections-refresh"},capabilities:{repository_api:false,clone:false,build:false,deploy:false,external_execution:false} },
+    { project_id:"atlas-workspace",name:"ATLAS Workspace",description:"Project catalogue and engineering workspace foundations.",maturity:"L2 contract baseline",status:"Catalogue integration",repository:{path:"setaintelteam/Agence-by-SETA",ref:"sprint-039/atlas-project-catalogue-workspace"},capabilities:{repository_api:false,clone:false,build:false,deploy:false,external_execution:false} },
+    { project_id:"sf-001-registry",name:"SF-001 Arithmetic Registry",description:"Arithmetic records and persistence qualification contracts.",maturity:"L2 specification",status:"Persistence unverified",repository:{path:"setaintelteam/Agence-by-SETA",ref:"main"},capabilities:{repository_api:false,clone:false,build:false,deploy:false,external_execution:false} },
+    { project_id:"trine-trika-languages",name:"TRINE and TRIKA",description:"Balanced-ternary and threefold language specifications.",maturity:"L2 specification",status:"Specification",repository:{path:"setaintelteam/Agence-by-SETA",ref:"main"},capabilities:{repository_api:false,clone:false,build:false,deploy:false,external_execution:false} }
+  ] }
 };
 const views = {
   overview: ["Overview","Agence","A unified SETA workspace for intelligence, operations and engineering."],
@@ -222,6 +228,31 @@ function renderConsole(data) {
   }
   content.append(list,buildTaskWorkbench(data),buildAuditWorkbench(data));
 }
+function renderAtlas(data) {
+  const catalogue = data.atlasProjects;
+  content.replaceChildren(sectionHeading("ATLAS ENGINEERING","Project catalogue","Versioned project metadata from the checked-in catalogue. Repository references are descriptive only; no live GitHub operations are connected."));
+  const summary = node("div","metric-grid");
+  summary.append(card("Catalogue version",catalogue.schema_version,"Versioned read-only contract"),card("Projects",String(catalogue.count),"Catalogue entries"),card("Live repository API","Disabled","No GitHub API connection"),card("Build / deploy","Disabled","No external operations"));
+  const controls = node("div","workbench-controls");
+  const search = node("input","workbench-input"); search.type="search"; search.placeholder="Search project, repository or status"; search.setAttribute("aria-label","Search ATLAS projects");
+  const list = node("div","data-list");
+  const render = () => {
+    list.replaceChildren();
+    const q=search.value.trim().toLowerCase();
+    const matches=catalogue.items.filter(p=>[p.name,p.project_id,p.description,p.status,p.maturity,p.repository.path].some(v=>String(v).toLowerCase().includes(q)));
+    if(!matches.length) list.append(node("p","empty-state","No catalogue projects match this search."));
+    for(const p of matches){
+      const row=node("article","data-row atlas-project");
+      const left=node("div");
+      left.append(node("h3","",p.name),node("p","muted",p.description),node("p","muted",`ID: ${p.project_id} · ${p.status}`),node("p","muted",`Repository reference: ${p.repository.path} @ ${p.repository.ref}`));
+      row.append(left,node("span","status-chip",p.maturity)); list.append(row);
+    }
+  };
+  search.addEventListener("input",render);
+  controls.append(search);
+  content.append(summary,controls,list,node("div","notice","Repository references are metadata only. Repository API access, cloning, builds, deployment and external execution are disabled. Catalogue entries are planning records, not proof of implementation or live project state."));
+  render();
+}
 function renderWorkspace(key) {
   const [name,group,description] = views[key] ?? views.overview;
   content.replaceChildren(sectionHeading(group.toUpperCase(),name,description));
@@ -257,6 +288,7 @@ function setView(key) {
   }
   if (key === "overview") renderOverview(window.__agenceData);
   else if (key === "console") renderConsole(window.__agenceData);
+  else if (key === "atlas") renderAtlas(window.__agenceData);
   else renderWorkspace(key);
   history.replaceState(null,"",key === "overview" ? location.pathname + (source === "api" ? "?source=api" : "") : `#${key}${source === "api" ? "?source=api" : ""}`);
   $("#sidebar").classList.remove("open");
@@ -265,10 +297,10 @@ async function loadData() {
   if (source === "demo") return demo;
   status.textContent = "API mode · connecting";
   try {
-    const [health,services,tasks,audit] = await Promise.all([api.getHealth(),api.getServices(),api.getTasks(),api.getAuditEvents()]);
+    const [health,services,tasks,audit,atlasProjects] = await Promise.all([api.getHealth(),api.getServices(),api.getTasks(),api.getAuditEvents(),api.getAtlasProjects()]);
     status.textContent = "API mode · connected";
     status.dataset.state = "connected";
-    return {health,services,tasks,audit};
+    return {health,services,tasks,audit,atlasProjects};
   } catch (error) {
     status.textContent = `API mode · ${error.code ?? "error"}`;
     status.dataset.state = "error";

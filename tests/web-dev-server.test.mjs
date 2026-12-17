@@ -40,6 +40,14 @@ test("gateway proxies only the read-only Console endpoints",async()=>{
     const tasks=await fetch(`http://127.0.0.1:${webPort}/v1/tasks`);
     assert.equal(tasks.status,200);
     assert.equal((await tasks.json()).storage,"ephemeral-memory");
+    const atlas=await fetch(`http://127.0.0.1:${webPort}/v1/atlas/projects`);
+    assert.equal(atlas.status,200);
+    const atlasBody=await atlas.json();
+    assert.equal(atlasBody.schema_version,"1.0.0");
+    assert.equal(atlasBody.live_repository_connection,false);
+    assert.ok(atlasBody.items.some(project=>project.project_id==="atlas-workspace"));
+    const atlasQuery=await fetch(`http://127.0.0.1:${webPort}/v1/atlas/projects?state=active`);
+    assert.equal(atlasQuery.status,400);
     const audit=await fetch(`http://127.0.0.1:${webPort}/v1/audit/events?limit=1&cursor=0`);
     assert.equal(audit.status,200);
     const auditBody=await audit.json();

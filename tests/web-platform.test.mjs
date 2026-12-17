@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { ConsoleApiClient, ApiClientError } from "../web/api-client.mjs";
-import { assertHealth, assertServiceList, assertTaskList, assertAuditEventList, ContractError } from "../web/contracts.mjs";
+import { assertHealth, assertServiceList, assertTaskList, assertAuditEventList, assertAtlasProjectCatalogue, ContractError } from "../web/contracts.mjs";
 
 const response = (value, status = 200) => ({
   ok: status >= 200 && status < 300, status,
@@ -11,6 +11,7 @@ const response = (value, status = 200) => ({
 const health = { service:"console.seta",status:"ok",environment:"local-development",storage:"ephemeral-memory",production_ready:false,external_dispatch:false };
 const services = { items:[],count:0,source:"static-repository-catalogue",live_health_probed:false };
 const tasks = { items:[],count:0,storage:"ephemeral-memory" };
+const atlasProjects = { schema_version:"1.0.0",source:"checked-in-synthetic-catalogue",live_repository_connection:false,count:1,items:[{project_id:"atlas-one",name:"ATLAS One",description:"Test project",maturity:"L2",status:"Planning",repository:{name:"repo",path:"owner/repo",ref:"main"},capabilities:{repository_api:false,clone:false,build:false,deploy:false,external_execution:false}}] };
 const audit = { items:[{event_id:"task-one:1",task_id:"task-one",sequence:1,from:"RECEIVED",to:"VALIDATED",at:"2026-12-09T20:00:00.000Z",actor:"console.local",reason:"TEST_ONLY validation passed"}],count:1,total:1,limit:50,next_cursor:null,truncated:false,source:"task-lifecycle-records",storage:"ephemeral-memory",durable:false };
 
 test("runtime contract guards accept valid Console response shapes", () => {
@@ -18,6 +19,7 @@ test("runtime contract guards accept valid Console response shapes", () => {
   assert.equal(assertServiceList(services),services);
   assert.equal(assertTaskList(tasks),tasks);
   assert.equal(assertAuditEventList(audit),audit);
+  assert.equal(assertAtlasProjectCatalogue(atlasProjects),atlasProjects);
 });
 test("runtime contract guards reject malformed and inconsistent data", () => {
   assert.throws(() => assertHealth({status:"ok"}),ContractError);
@@ -26,12 +28,14 @@ test("runtime contract guards reject malformed and inconsistent data", () => {
   assert.throws(() => assertAuditEventList({...audit,durable:true}),ContractError);
   assert.throws(() => assertAuditEventList({...audit,next_cursor:"not-a-cursor",truncated:true}),ContractError);
   assert.throws(() => assertAuditEventList({...audit,items:[{...audit.items[0],sequence:0}]}),ContractError);
+  assert.throws(() => assertAtlasProjectCatalogue({...atlasProjects,live_repository_connection:true}),ContractError);
+  assert.throws(() => assertAtlasProjectCatalogue({...atlasProjects,items:[{...atlasProjects.items[0],capabilities:{...atlasProjects.items[0].capabilities,clone:true}}]}),ContractError);
 });
 test("client performs only allowlisted same-origin GET requests", async () => {
   const calls=[];
-  const client=new ConsoleApiClient({fetchImpl:async(path,options)=>{calls.push({path,options});return response(path==="/health"?health:path==="/v1/services"?services:path==="/v1/tasks"?tasks:audit);}});
-  await client.getHealth(); await client.getServices(); await client.getTasks(); await client.getAuditEvents();
-  assert.deepEqual(calls.map(x=>x.path),["/health","/v1/services","/v1/tasks","/v1/audit/events?limit=50"]);
+  const client=new ConsoleApiClient({fetchImpl:async(path,options)=>{calls.push({path,options});return response(path==="/health"?health:path==="/v1/services"?services:path==="/v1/tasks"?tasks:path.startsWith("/v1/audit/events")?audit:atlasProjects);}});
+  await client.getHealth(); await client.getServices(); await client.getTasks(); await client.getAuditEvents(); await client.getAtlasProjects();
+  assert.deepEqual(calls.map(x=>x.path),["/health","/v1/services","/v1/tasks","/v1/audit/events?limit=50","/v1/atlas/projects"]);
   for(const call of calls){assert.equal(call.options.method,"GET");assert.equal(call.options.credentials,"same-origin");}
 });
 test("client normalizes HTTP and invalid JSON failures", async () => {
@@ -64,4 +68,11 @@ test("audit client requests bounded pages and validates cursor options", async (
   assert.equal(calls[0].path,"/v1/audit/events?limit=25&cursor=50");
   assert.throws(()=>client.getAuditEvents({limit:101}),e=>e.code==="INVALID_AUDIT_OPTIONS");
   assert.throws(()=>client.getAuditEvents({cursor:"../health"}),e=>e.code==="INVALID_AUDIT_OPTIONS");
+});
+
+
+test("ATLAS catalogue client rejects unsupported capability claims", async () => {
+  const unsafe={...atlasProjects,items:[{...atlasProjects.items[0],capabilities:{...atlasProjects.items[0].capabilities,deploy:true}}]};
+  const client=new ConsoleApiClient({fetchImpl:async()=>response(unsafe)});
+  await assert.rejects(()=>client.getAtlasProjects(),ContractError);
 });
