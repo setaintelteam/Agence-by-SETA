@@ -32,7 +32,9 @@ function expectInvalid(name, value) {
 }
 
 expectValid("synthetic workspace snapshot", fixture);
-expectValid("empty workspace", { ...fixture, tasks: [], capabilities: undefined });
+const emptyWorkspace = { ...fixture, tasks: [] };
+delete emptyWorkspace.capabilities;
+expectValid("empty workspace", emptyWorkspace);
 expectInvalid("required workspace_id", Object.fromEntries(
   Object.entries(fixture).filter(([key]) => key !== "workspace_id")
 ));
