@@ -89,6 +89,7 @@ export class InMemoryAtlasProjectRegistry {
     try { this.#store.save({format:STORE_FORMAT,version:STORE_VERSION,projects:[...items.values()],history}); }
     catch { throw new AtlasProjectError("STORE_WRITE_FAILED", "ATLAS project change was not committed to storage."); }
   }
+  get storage() { return this.#store ? "local-file" : "ephemeral-memory"; }
   add(project) {
     const record = normalize(project);
     if (this.#items.has(record.id)) throw new AtlasProjectError("PROJECT_EXISTS", "Project identifier already exists.");
