@@ -3,6 +3,7 @@ import { validateTaskEnvelope } from "../task-envelope/validate.mjs";
 import { transitionTaskState } from "../task-envelope/lifecycle.mjs";
 import { SERVICE_CATALOG } from "./registry.mjs";
 import { getAtlasProjectCatalogue } from "../atlas/catalog.mjs";
+import { getAtlasRepositorySnapshot } from "../atlas/repository-snapshot.mjs";
 
 const MAX_BODY_BYTES = 64 * 1024;
 
@@ -129,6 +130,15 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
           return;
         }
         sendJson(response, 200, getAtlasProjectCatalogue());
+        return;
+      }
+
+      if (method === "GET" && url.pathname === "/v1/atlas/repository-snapshot") {
+        if ([...url.searchParams.keys()].length) {
+          sendJson(response, 400, failure("INVALID_ATLAS_SNAPSHOT_QUERY", "The imported ATLAS repository snapshot does not accept query parameters."));
+          return;
+        }
+        sendJson(response, 200, getAtlasRepositorySnapshot());
         return;
       }
 
