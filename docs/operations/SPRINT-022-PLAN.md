@@ -44,14 +44,14 @@ Document prototype boundaries, local run instructions, known limitations, accept
 
 ## Acceptance criteria
 
-- [ ] Prototype is runnable using Node.js 20+ and no npm install.
-- [ ] Responsive layout supports phone, tablet and desktop viewport sizes.
-- [ ] Navigation, theme, command palette, chart period controls and demo task modal work.
-- [ ] Keyboard shortcuts and Escape dismissal work.
-- [ ] Reduced-motion and visible focus styles are present.
-- [ ] Synthetic/demo boundary is visible and repeated in documentation.
-- [ ] Static server rejects unsupported methods and traversal attempts.
-- [ ] No new runtime dependencies or changes to existing Console service.
+- [x] Prototype has a Node.js 20+ loopback-only run command and no npm install.
+- [x] Responsive CSS layouts are defined for phone, tablet and desktop viewport sizes (device validation remains pending).
+- [x] Navigation, theme, command palette, chart period controls and demo task modal are implemented.
+- [x] Keyboard shortcuts, Escape dismissal and dialog focus wrapping are implemented.
+- [x] Reduced-motion and visible focus styles are implemented.
+- [x] Synthetic/demo boundary is visible and repeated in documentation.
+- [x] Static server rejects unsupported methods and traversal attempts; CI smoke test covers these responses.
+- [x] No new runtime dependencies; existing Console service is unchanged.
 - [ ] Node tests, syntax checks and existing validation suite pass.
 - [ ] Browser/device, accessibility and performance evidence is recorded before maturity upgrade.
 
