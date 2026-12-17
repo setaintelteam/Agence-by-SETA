@@ -454,3 +454,15 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Recovery, security, dependency/IP/license, and release review; record human maintainer decision before any release.
 
 **Sprint 026 verification boundary:** hosted aggregate validation is recorded in the Sprint 026 execution log for code SHA `e94732ea5cec7b7d32055aacf6758b9f7e3a2d13` (196 passed, 0 failed). Later branch-head commits were documented as documentation-only at the time recorded. Do not treat that run as verification of later semantic tests or of an integrated audit store. Production, durable SF-001, live identity, and autonomous dispatch remain unestablished.
+
+
+## Sprint 036 — End-to-End Console Operator Journey
+
+- [x] Sprint 036 scope and acceptance gates documented — `docs/operations/SPRINT-036-PLAN.md`.
+- [x] Exact Sprint 035 parent SHA and Node.js 20/22 workflow evidence recorded — `docs/operations/SPRINT-035-EXECUTION-LOG.md`.
+- [ ] Extend the smoke test to verify task listing, replay uniqueness, denied-live non-creation, malformed/unknown lookup, and clean shutdown.
+- [ ] Run `npm run validate:all` on Node.js 20 and 22 at the exact Sprint 036 PR head.
+- [ ] Record exact-SHA workflow evidence in `docs/operations/SPRINT-036-EXECUTION-LOG.md`.
+- [ ] Review beta boundaries and owner release decision separately; this sprint does not authorize release.
+
+**Acceptance:** a reproducible local smoke test exercises the synthetic operator journey and verifies that acceptance remains TEST_ONLY and NOT_DISPATCHED. No production identity, external dispatch, remote binding, durable SF-001, deployment, or release is implied.

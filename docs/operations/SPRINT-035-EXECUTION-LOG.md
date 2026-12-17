@@ -23,11 +23,13 @@
 
 ## Validation
 
-- [ ] Exact Sprint 035 PR head passed Node.js 20.
-- [ ] Exact Sprint 035 PR head passed Node.js 22.
-- [ ] Full aggregate validation passed on exact PR head.
+Exact PR head: `9ba970f4a7a2cfcecc07cd95928a0b996b9ac203`
 
-Do not mark Sprint 035 qualified until the above checks are observed for the final head SHA. A passing earlier commit does not qualify later changes.
+- [x] Node.js 20 clean install, package validation and `npm run validate:all` — [workflow #49952518835](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49952518835), job passed.
+- [x] Node.js 22 clean install, package validation and `npm run validate:all` — [workflow #49952518835](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49952518835), job passed.
+- [x] Task Envelope Tests — [workflow #49952518750](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49952518750), passed.
+
+The exact PR head is qualified for the checks listed above only. This does not close broader beta integration, release, identity, persistence, or deployment gates.
 
 ## Remaining beta blockers
 
