@@ -69,7 +69,18 @@ test("a held claim does not expire based on elapsed wall-clock time", () => {
 
 test("rejects malformed owner records and malformed reference states", () => {
   assert.throws(() => acquireCheckpointOwnership(createCheckpointOwnershipState(), { ...ownerA, owner_token: "bad" }), (error) => error.code === "INVALID_CHECKPOINT_OWNER");
+  assert.throws(() => acquireCheckpointOwnership(createCheckpointOwnershipState(), { ...ownerA, acquired_at: "not-a-date" }), (error) => error.code === "INVALID_CHECKPOINT_OWNER");
+  assert.throws(() => acquireCheckpointOwnership(createCheckpointOwnershipState(), { ...ownerA, unexpected: true }), (error) => error.code === "INVALID_CHECKPOINT_OWNER");
   assert.throws(() => inspectCheckpointOwnership({ schema_version: "1.0.0", generation: -1, owner: null }), (error) => error.code === "INVALID_CHECKPOINT_OWNERSHIP_STATE");
+});
+
+test("reacquisition advances the generation after a valid release", () => {
+  const held = acquireCheckpointOwnership(createCheckpointOwnershipState(), ownerA).state;
+  const released = releaseCheckpointOwnership(held, ownerA.owner_token).state;
+  const reacquired = acquireCheckpointOwnership(released, ownerB);
+  assert.equal(reacquired.acquired, true);
+  assert.equal(reacquired.state.generation, 2);
+  assert.equal(reacquired.state.owner.owner_token, ownerB.owner_token);
 });
 
 test("inspection returns a defensive owner snapshot", () => {
