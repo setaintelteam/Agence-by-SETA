@@ -1,4 +1,5 @@
 import { createPanelEngine } from "./panel-engine.js";
+import { createPresetStore, createWorkspacePreset, parseWorkspacePreset, serializeWorkspacePreset } from "./workspace-presets.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -8,6 +9,7 @@ const panelEngine = createPanelEngine({ width: 1200, height: 760, panels: [
   { id: "context-inspector", title: "Context inspector", x: 590, y: 28, width: 330, height: 260, zIndex: 2 },
   { id: "atlas-preview", title: "ATLAS preview", x: 590, y: 330, width: 520, height: 300, zIndex: 1 }
 ] });
+const starterLayout = panelEngine.snapshot();
 const viewCopy = {
   overview: ["Command Center", "Good to see you.", "A clear view of your projects, systems and next steps."],
   intelligence: ["Intelligence", "Your intelligence workspace.", "Review proposals, explore context and keep decisions visible."],
@@ -202,6 +204,65 @@ function handlePanelAction(event) {
     renderFluidicWorkspace();
   } catch (error) { toast("Panel action unavailable", error.message); }
 }
+function initWorkspacePresets() {
+  const select = $("#workspacePresetSelect"), name = $("#workspacePresetName"), fileInput = $("#workspacePresetFile");
+  let store;
+  try { store = createPresetStore(window.localStorage); }
+  catch { toast("Preset storage unavailable", "This browser session cannot access local storage."); return; }
+  const refresh = selectedId => {
+    const presets = store.list();
+    select.innerHTML = '<option value="">Choose a saved layout</option>' + presets.map(preset => `<option value="${escapeHtml(preset.id)}">${escapeHtml(preset.name)}</option>`).join("");
+    if (selectedId && presets.some(preset => preset.id === selectedId)) select.value = selectedId;
+  };
+  const apply = preset => {
+    panelEngine.restore(preset.snapshot);
+    renderFluidicWorkspace();
+    refresh(preset.id);
+    toast("Workspace restored", `${preset.name} · local browser preset`);
+  };
+  refresh();
+  $("#workspacePresetSave").addEventListener("click", () => {
+    try {
+      const preset = store.save(createWorkspacePreset(name.value, panelEngine.snapshot()));
+      name.value = "";
+      refresh(preset.id);
+      toast("Layout saved", "Stored only in this browser.");
+    } catch (error) { toast("Could not save layout", error.message); }
+  });
+  $("#workspacePresetLoad").addEventListener("click", () => {
+    const preset = store.get(select.value);
+    if (preset) apply(preset); else toast("Choose a saved layout", "No preset was selected.");
+  });
+  $("#workspacePresetDelete").addEventListener("click", () => {
+    if (!select.value) return;
+    store.remove(select.value); refresh(); toast("Preset deleted", "Only the local saved copy was removed.");
+  });
+  $("#workspacePresetExport").addEventListener("click", () => {
+    const preset = store.get(select.value);
+    if (!preset) { toast("Choose a preset to export"); return; }
+    const blob = new Blob([serializeWorkspacePreset(preset)], { type: "application/json" });
+    const url = URL.createObjectURL(blob), anchor = document.createElement("a");
+    anchor.href = url; anchor.download = `${preset.id}.json`; anchor.click(); URL.revokeObjectURL(url);
+    toast("Preset exported", "The JSON file can be imported on another device.");
+  });
+  $("#workspacePresetImport").addEventListener("click", () => fileInput.click());
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files?.[0];
+    if (!file) return;
+    try {
+      if (file.size > 128 * 1024) throw new TypeError("Preset file exceeds the 128 KB limit");
+      const preset = parseWorkspacePreset(await file.text());
+      const saved = store.save(preset);
+      apply(saved);
+    } catch (error) { toast("Preset import rejected", error.message); }
+    finally { fileInput.value = ""; }
+  });
+  $("#workspacePresetReset").addEventListener("click", () => {
+    panelEngine.restore(starterLayout);
+    renderFluidicWorkspace();
+    toast("Starter layout restored", "Saved presets were not changed.");
+  });
+}
 function initFluidicWorkspace() {
   const stage = $("#fluidicStage");
   if (!stage) return;
@@ -265,6 +326,7 @@ function initFluidicWorkspace() {
 }
 function init() {
   initFluidicWorkspace();
+  initWorkspacePresets();
   const savedTheme = localStorage.getItem("agence-theme");
   if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
   const now = new Date();
