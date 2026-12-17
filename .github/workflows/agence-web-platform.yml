@@ -22,6 +22,7 @@ on:
       - "docs/architecture/ATLAS-LOCAL-BACKUP-RECOVERY-001.md"
       - "docs/operations/ATLAS-LOCAL-BACKUP-RECOVERY-RUNBOOK-001.md"
       - "docs/operations/SPRINT-041-*.md"
+      - "docs/operations/SPRINT-042-*.md"
       - "docs/architecture/ATLAS-PROJECT-REVISION-HISTORY-001.md"
       - "docs/operations/SPRINT-038-*.md"
       - "docs/operations/SPRINT-039-*.md"
