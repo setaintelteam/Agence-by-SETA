@@ -38,6 +38,10 @@ npm run validate:all
 ```
 First hosted run on pre-fix head `9a69cba85232051b6802e9e429f33c39b61720d9` failed: the registry/authorization workflow exposed a syntax error in the new lock-adapter test wrapper (`tests/local-checkpoint-lock.test.mjs`, missing arrow-function wrapper). The error was corrected in commit `dfd82fbcc4b7057be5205d7a552f1b71ed18810a`. No runtime test pass is claimed from the failed revision. Validation for the corrected head is pending; rerun evidence must match the corrected head.
 
+## Final documentation-head revalidation
+
+The final documentation-updated PR head `97c748fe515d8abdb0270983a573217934eb9373` passed all three hosted workflows: aggregate run [#49951769520](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49951769520), registry/authorization run [#49951769595](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49951769595), and Task Envelope/node-tests run [#49951769476](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49951769476). All completed `success`. The aggregate run confirmed Node.js 22, clean lockfile installation, and `npm run validate:all`.
+
 ## Safety boundaries
 
 - TEST_ONLY local adapter; no production checkpoint writer integration.
