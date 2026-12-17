@@ -164,6 +164,24 @@ function init() {
       items[state.paletteIndex].focus();
     }
     if (!$("#paletteBackdrop").hidden && event.key === "Enter" && document.activeElement.classList.contains("command-item")) document.activeElement.click();
+    if (event.key === "Tab") {
+      const activeDialog = !$("#taskModal").hidden
+        ? $(".modal-card")
+        : !$("#paletteBackdrop").hidden ? $(".command-palette") : null;
+      if (activeDialog) {
+        const focusable = $('button:not([disabled]), input:not([disabled]), select:not([disabled]), a[href]', activeDialog)
+          .filter(element => !element.hidden);
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
+      }
+    }
   });
   const initialView = location.hash.slice(1);
   if (viewCopy[initialView]) navigate(initialView);
