@@ -1,11 +1,12 @@
 import test from "node:test";
+import { randomUUID } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, writeSync, closeSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, writeSync, closeSync, mkdirSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { runTaskGraphPersistent, loadTaskCheckpoint, saveTaskCheckpoint } from "../src/books/task-engine-persistence.mjs";
+import { runTaskGraphPersistent, loadTaskCheckpoint, saveTaskCheckpoint, inspectTaskCheckpointTemps } from "../src/books/task-engine-persistence.mjs";
 import { runTaskGraph } from "../src/books/task-engine.mjs";
 import { sha256 } from "../src/books/computation-replay.mjs";
 import { readFileSync as read } from "node:fs";
@@ -110,6 +111,41 @@ test("child exit immediately after rename leaves a complete replacement checkpoi
     assert.equal(stored.payload.marker, "replacement-after-rename");
     assert.equal(stored.payload_sha256, sha256(stored.payload));
     assert.deepEqual(readdirSync(dir), ["run.json"]);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+
+test("inventories only canonical regular checkpoint temp files without mutating them", () => {
+  const dir = mkdtempSync(join(tmpdir(), "agence-checkpoint-inventory-"));
+  const checkpointPath = join(dir, "run.json");
+  const uuidA = "11111111-1111-4111-8111-111111111111";
+  const uuidB = "22222222-2222-4222-8222-222222222222";
+  const candidateA = `${checkpointPath}.${uuidA}.tmp`;
+  const candidateB = `${checkpointPath}.${uuidB}.tmp`;
+  const directoryLookalike = `${checkpointPath}.33333333-3333-4333-8333-333333333333.tmp`;
+  const symlinkLookalike = `${checkpointPath}.44444444-4444-4444-8444-444444444444.tmp`;
+  const unrelated = `${checkpointPath}.not-a-uuid.tmp`;
+  try {
+    writeFileSync(candidateB, "orphan-b");
+    writeFileSync(candidateA, "orphan-a");
+    mkdirSync(directoryLookalike);
+    writeFileSync(unrelated, "not-a-candidate");
+    symlinkSync(candidateA, symlinkLookalike);
+    const before = readdirSync(dir).sort();
+    const found = inspectTaskCheckpointTemps(checkpointPath);
+    assert.deepEqual(found.map((entry) => entry.path), [candidateA, candidateB].sort());
+    assert.deepEqual(found.map((entry) => entry.writer_liveness), ["unknown", "unknown"]);
+    assert.deepEqual(found.map((entry) => entry.size_bytes), [8, 8]);
+    assert.deepEqual(readdirSync(dir).sort(), before);
+    assert.equal(readFileSync(candidateA, "utf8"), "orphan-a");
+    assert.equal(readFileSync(candidateB, "utf8"), "orphan-b");
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("returns an empty inventory when the checkpoint parent directory is missing", () => {
+  const dir = mkdtempSync(join(tmpdir(), "agence-checkpoint-inventory-missing-"));
+  try {
+    assert.deepEqual(inspectTaskCheckpointTemps(join(dir, "not-created", "run.json")), []);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
