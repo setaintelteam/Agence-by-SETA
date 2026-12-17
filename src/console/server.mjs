@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { validateTaskEnvelope } from "../task-envelope/validate.mjs";
 import { transitionTaskState } from "../task-envelope/lifecycle.mjs";
 import { SERVICE_CATALOG } from "./registry.mjs";
+import { InMemoryAtlasProjectRegistry, AtlasProjectError } from "../atlas/project-registry.mjs";
 
 const MAX_BODY_BYTES = 64 * 1024;
 
@@ -72,7 +73,7 @@ function stableStringify(value) {
   return JSON.stringify(value);
 }
 
-export function createConsoleServer({ now = () => new Date(), services = SERVICE_CATALOG } = {}) {
+export function createConsoleServer({ now = () => new Date(), services = SERVICE_CATALOG, atlasProjects = new InMemoryAtlasProjectRegistry() } = {}) {
   const tasks = new Map();
   const idempotency = new Map();
 
@@ -100,6 +101,58 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
           source: "static-repository-catalogue",
           live_health_probed: false
         });
+        return;
+      }
+
+      if (method === "GET" && url.pathname === "/v1/atlas/projects") {
+        const allowed = new Set(["status", "workspace", "tag", "limit"]);
+        const queryKeys = [...url.searchParams.keys()];
+        for (const key of queryKeys) {
+          if (!allowed.has(key) || queryKeys.filter(candidate => candidate === key).length > 1) {
+            sendJson(response, 400, failure("INVALID_PROJECT_QUERY", "Only status, workspace, tag and limit query parameters are supported."));
+            return;
+          }
+        }
+        try {
+          const rawLimit = url.searchParams.get("limit");
+          if (rawLimit !== null && !/^(?:[1-9]\d{0,2})$/.test(rawLimit)) {
+            sendJson(response, 400, failure("INVALID_PROJECT_QUERY", "Project limit must be an integer from 1 to 500."));
+            return;
+          }
+          const result = atlasProjects.list({
+            ...(url.searchParams.has("status") ? { status: url.searchParams.get("status") } : {}),
+            ...(url.searchParams.has("workspace") ? { workspace: url.searchParams.get("workspace") } : {}),
+            ...(url.searchParams.has("tag") ? { tag: url.searchParams.get("tag") } : {}),
+            ...(rawLimit !== null ? { limit: Number(rawLimit) } : {})
+          });
+          sendJson(response, 200, { ...result, source: "atlas-project-registry" });
+        } catch (error) {
+          if (!(error instanceof AtlasProjectError)) throw error;
+          sendJson(response, 400, failure(error.code, error.message));
+        }
+        return;
+      }
+
+      if (method === "GET" && url.pathname.startsWith("/v1/atlas/projects/")) {
+        let projectId;
+        try { projectId = decodeURIComponent(url.pathname.slice("/v1/atlas/projects/".length)); }
+        catch {
+          sendJson(response, 400, failure("INVALID_PROJECT_ID", "Project identifier encoding is invalid."));
+          return;
+        }
+        try {
+          const project = atlasProjects.get(projectId);
+          sendJson(response, 200, { project, source: "atlas-project-registry", storage: "ephemeral-memory", durable: false });
+        } catch (error) {
+          if (!(error instanceof AtlasProjectError)) throw error;
+          sendJson(response, error.code === "PROJECT_NOT_FOUND" ? 404 : 400, failure(error.code, error.message));
+        }
+        return;
+      }
+
+      if (url.pathname === "/v1/atlas/projects" || url.pathname.startsWith("/v1/atlas/projects/")) {
+        response.setHeader("allow", "GET");
+        sendJson(response, 405, failure("METHOD_NOT_ALLOWED", "ATLAS project routes are read-only."));
         return;
       }
 
@@ -253,6 +306,7 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
           health: "/health",
           services: "/v1/services",
           tasks: "/v1/tasks",
+          atlas_projects: "/v1/atlas/projects",
           production_ready: false
         });
         return;
