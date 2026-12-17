@@ -19,7 +19,6 @@ on:
       - "docs/architecture/AGENCE-WEB-PLATFORM-002.md"
       - "docs/architecture/ATLAS-READ-ONLY-PROJECT-SERVICE-001.md"
       - "docs/architecture/ATLAS-LOCAL-PROJECT-PERSISTENCE-001.md"
-      - "docs/architecture/ATLAS-LOCAL-PROJECT-PERSISTENCE-001.md"
       - "docs/operations/SPRINT-038-*.md"
       - "docs/operations/SPRINT-039-*.md"
       - "docs/README.md"
