@@ -46,7 +46,7 @@ No npm install is needed for the web prototype or its dedicated validation comma
 - First workflow run `49960692918` completed successfully on initial prototype commit `80ad6072ebc6c7ba4737cec2ae983f1699a18bc9`.
 - That run completed Node.js syntax, structural validation and Node test steps successfully.
 - Subsequent changes tightened CSP, removed external font allowances, improved per-file validation output, and added dialog focus wrapping plus corresponding assertions.
-- A rerun for the latest code/documentation commits is queued/pending; do not treat the earlier green run as validation of later changes.
+- Follow-on Actions attempts were cancelled during successive branch updates; no completed workflow result exists for the final hardening commits. The earlier green run does not validate those later changes.
 - Browser visual testing, iPad Safari/Android/desktop matrix, screen-reader testing and performance profiling have not been performed.
 - Full existing repository `npm test` and `npm run validate:all` have not been run in this sprint.
 - No production deployment, public preview, PWA, native package, live integration or release has occurred.
