@@ -3,6 +3,9 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## Delivery control
+- [Sprint 022 — Fluidic Web Experience plan](operations/SPRINT-022-PLAN.md)
+- [Sprint 022 execution log](operations/SPRINT-022-EXECUTION-LOG.md)
+- [Interactive Agence web prototype](../apps/web/README.md)
 - [Sprint 021 — Fluidic Intelligence 300X XXXXXL plan](operations/SPRINT-021-PLAN.md)
 - [Sprint 021 execution log](operations/SPRINT-021-EXECUTION-LOG.md)
 - [Fluidic Intelligence 300X architecture](architecture/AGENCE-FLUIDIC-INTELLIGENCE-300X-ARCHITECTURE-001.md)
