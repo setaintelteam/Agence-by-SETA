@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { validateTaskEnvelope } from "../task-envelope/validate.mjs";
 import { transitionTaskState } from "../task-envelope/lifecycle.mjs";
 import { SERVICE_CATALOG } from "./registry.mjs";
+import { getAtlasProjectCatalogue } from "../atlas/catalog.mjs";
 
 const MAX_BODY_BYTES = 64 * 1024;
 
@@ -119,6 +120,15 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
           source: "static-repository-catalogue",
           live_health_probed: false
         });
+        return;
+      }
+
+      if (method === "GET" && url.pathname === "/v1/atlas/projects") {
+        if ([...url.searchParams.keys()].length) {
+          sendJson(response, 400, failure("INVALID_ATLAS_QUERY", "The ATLAS catalogue endpoint does not accept query parameters."));
+          return;
+        }
+        sendJson(response, 200, getAtlasProjectCatalogue());
         return;
       }
 
