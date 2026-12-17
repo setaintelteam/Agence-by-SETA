@@ -1,0 +1,36 @@
+name: Agence web platform checks
+
+on:
+  push:
+    branches: [main, "feat/agence-platform-expansion-002"]
+    paths:
+      - "web/**"
+      - "src/web/**"
+      - "tests/web-*.test.mjs"
+      - "tests/web-dev-server.test.mjs"
+      - "docs/architecture/AGENCE-WEB-PLATFORM-002.md"
+      - "package.json"
+      - ".github/workflows/agence-web-platform.yml"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install declared development dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Run focused web tests
+        run: npm run test:web
+      - name: Run complete repository test suite
+        run: npm test

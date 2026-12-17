@@ -1,0 +1,36 @@
+/**
+ * Browser-facing API contracts for Agence.
+ * @typedef {{service:string,status:string,environment:string,storage:string,production_ready:boolean,external_dispatch:boolean}} ConsoleHealth
+ * @typedef {{items: unknown[],count:number,source?:string,live_health_probed?:boolean}} ServiceList
+ * @typedef {{items: unknown[],count:number,storage?:string}} TaskList
+ * @typedef {{code:string,message:string,details?:unknown[],correlation_id?:string}} ApiErrorBody
+ */
+export class ContractError extends Error {
+  constructor(message) { super(message); this.name = "ContractError"; }
+}
+export function isRecord(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+export function assertHealth(value) {
+  if (!isRecord(value) || typeof value.service !== "string" ||
+      typeof value.status !== "string" || typeof value.environment !== "string" ||
+      typeof value.storage !== "string" || typeof value.production_ready !== "boolean" ||
+      typeof value.external_dispatch !== "boolean") {
+    throw new ContractError("Console health response does not match the expected contract.");
+  }
+  return value;
+}
+export function assertServiceList(value) {
+  if (!isRecord(value) || !Array.isArray(value.items) ||
+      !Number.isInteger(value.count) || value.count < 0 || value.count !== value.items.length) {
+    throw new ContractError("Service catalogue response does not match the expected contract.");
+  }
+  return value;
+}
+export function assertTaskList(value) {
+  if (!isRecord(value) || !Array.isArray(value.items) ||
+      !Number.isInteger(value.count) || value.count < 0 || value.count !== value.items.length) {
+    throw new ContractError("Task list response does not match the expected contract.");
+  }
+  return value;
+}

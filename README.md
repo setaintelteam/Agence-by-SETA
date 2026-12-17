@@ -25,6 +25,11 @@ Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” T
 - [Sprint 012 execution log](docs/operations/SPRINT-012-EXECUTION-LOG.md)
 - [Sprint 013 plan — reproducible recovery, Console and Vitalistics](docs/operations/SPRINT-013-PLAN.md)
 - [Sprint 013 execution log](docs/operations/SPRINT-013-EXECUTION-LOG.md)
+- [Agence unified web application sprint 001](docs/operations/SPRINT-WEB-001-PLAN.md)
+- [Agence platform expansion sprint 002](docs/operations/SPRINT-WEB-002-PLAN.md)
+- [Agence web platform architecture 002](docs/architecture/AGENCE-WEB-PLATFORM-002.md)
+- [Agence web local integration runbook](docs/operations/WEB-PLATFORM-INTEGRATION-RUNBOOK.md)
+- [Agence web application](web/README.md)
 - [console.seta foundation](console/README.md)
 - [Agence Book-OS 001](docs/architecture/BOOK-OS-001.md)
 - [AGENCE by SETA — iSH Edition 001](docs/architecture/ISH-EDITION-001.md)
@@ -79,6 +84,11 @@ A maturity claim must link to evidence (commit, test output, integration record,
 .
 ├── README.md
 ├── console/
+├── web/
+│   ├── app.mjs
+│   ├── api-client.mjs
+│   ├── contracts.mjs
+│   └── styles.css
 ├── docs/
 │   ├── architecture/
 │   ├── governance/
