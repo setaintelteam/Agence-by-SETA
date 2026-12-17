@@ -115,6 +115,7 @@ test("child exit immediately after rename leaves a complete replacement checkpoi
 });
 
 
+// A candidate may still belong to a live writer; this inventory intentionally never mutates it.
 test("inventories only canonical regular checkpoint temp files without mutating them", () => {
   const dir = mkdtempSync(join(tmpdir(), "agence-checkpoint-inventory-"));
   const checkpointPath = join(dir, "run.json");
