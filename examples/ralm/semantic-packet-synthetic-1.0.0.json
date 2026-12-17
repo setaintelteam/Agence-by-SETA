@@ -1,0 +1,55 @@
+{
+  "packet_version": "1.0.0",
+  "packet_id": "packet:synthetic-resonance-demo",
+  "intent": {
+    "domain": "synthetic-demo",
+    "action": "compare"
+  },
+  "encoder": {
+    "encoder_id": "synthetic-encoder-v1",
+    "feature_schema_id": "demo-features-v1",
+    "dimension": 3
+  },
+  "scope": {
+    "scope_type": "simulation",
+    "scope_id": "sprint-023-demo"
+  },
+  "units": [
+    {
+      "unit_id": "unit:alpha",
+      "unit_type": "concept",
+      "features": [
+        100,
+        200,
+        300
+      ],
+      "phase_radians": 0.25,
+      "frequency_hz": 440,
+      "confidence_micros": 900000
+    },
+    {
+      "unit_id": "unit:beta",
+      "unit_type": "concept",
+      "features": [
+        110,
+        190,
+        310
+      ],
+      "phase_radians": 0.3,
+      "frequency_hz": 442,
+      "confidence_micros": 850000
+    }
+  ],
+  "relations": [
+    {
+      "from": "unit:alpha",
+      "to": "unit:beta",
+      "relation_type": "similar-to"
+    }
+  ],
+  "provenance": {
+    "source_type": "simulation",
+    "source_id": "sprint-023-fixture",
+    "transformation_id": "synthetic-manual-v1"
+  }
+}
