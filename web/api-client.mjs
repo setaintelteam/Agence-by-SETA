@@ -67,7 +67,7 @@ export class ConsoleApiClient {
   getTasks() { return this.#get("/v1/tasks", assertTaskList); }
   getAuditEvents({ limit = 50, cursor = null } = {}) {
     if (!Number.isInteger(limit) || limit < 1 || limit > 100 ||
-        !(cursor === null || (typeof cursor === "string" && /^(?:0|[1-9]\\d{0,14})$/.test(cursor)))) {
+        !(cursor === null || (typeof cursor === "string" && /^(?:0|[1-9]\d{0,14})$/.test(cursor)))) {
       throw new ApiClientError("Audit pagination options are invalid.", { code: "INVALID_AUDIT_OPTIONS" });
     }
     const query = new URLSearchParams({ limit: String(limit) });
