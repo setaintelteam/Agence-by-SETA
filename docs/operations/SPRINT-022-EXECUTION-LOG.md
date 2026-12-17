@@ -27,9 +27,10 @@
 - [x] `tests/sra-spectrum.test.mjs` — bin-centred cosine, phase, DC, Nyquist and invalid input.
 - [x] `package.json` validation scripts updated; `validate:ralm-foundation` now runs RSU graph, SAvGPU, SRA pair and spectrum tests.
 - [x] Root README and documentation index updated.
-- [ ] Execute tests and full validation on CI.
+- [ ] Execute tests and full validation on CI for the final PR head.
 - [ ] Record measured CPU time and memory on fixed workloads.
-- [ ] Complete TRINE/TRIKA bridge and typed runtime composition design.
+- [x] Typed CPU runtime composition contract drafted.
+- [x] TRINE–SAvGPU numeric bridge design drafted; implementation remains future work.
 
 ## Implementation limitations
 
@@ -39,6 +40,10 @@
 - No trained RALM-XT model, trillion stored weights, trillion-position materialization, production memory or real-world simulation integration is claimed.
 
 ## Validation evidence
+
+- Parent PR #102 exposed a second Ajv strict-mode issue: union types were rejected by strict mode. The validator now explicitly enables `allowUnionTypes` while retaining strict validation. Latest parent CI result for this patch has not yet been verified.
+- PR #106 is open as a draft against `main` to make the stacked sprint changes reviewable together. Its first workflow runs were observed for an earlier head; final-head CI must be checked again after the latest commits.
+- Opt-in benchmark harness: `scripts/benchmark-ralm-cpu.mjs`. It reports single-run wall times and memory snapshots; no measurements have yet been claimed.
 
 No new tests are claimed as passed until the Sprint 022 branch's workflow reports success. Schema/source presence has been committed, but runtime validation is pending.
 
