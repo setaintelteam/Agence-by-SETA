@@ -20,7 +20,12 @@ const demo = {
   ], count: 4, source: "synthetic-demo", live_health_probed: false },
   tasks: { items: [], count: 0, storage: "sample-only" },
   audit: { items: [], count: 0, truncated: false, source: "task-lifecycle-records", storage: "ephemeral-memory", durable: false },
-  atlasProjects: { schema_version: "1.0.0", source: "checked-in-synthetic-catalogue", live_repository_connection: false, count: 4, items: [] }
+  atlasProjects: { schema_version: "1.0.0", source: "checked-in-synthetic-catalogue", live_repository_connection: false, count: 4, items: [
+    { project_id:"agence-web-platform",name:"Agence Web Platform",description:"Unified application shell and Console workbench.",maturity:"L3 local development",status:"In progress",repository:{path:"setaintelteam/Agence-by-SETA",ref:"sprint-038/console-safe-projections-refresh"},capabilities:{repository_api:false,clone:false,build:false,deploy:false,external_execution:false} },
+    { project_id:"atlas-workspace",name:"ATLAS Workspace",description:"Project catalogue and engineering workspace foundations.",maturity:"L2 contract baseline",status:"Catalogue integration",repository:{path:"setaintelteam/Agence-by-SETA",ref:"sprint-039/atlas-project-catalogue-workspace"},capabilities:{repository_api:false,clone:false,build:false,deploy:false,external_execution:false} },
+    { project_id:"sf-001-registry",name:"SF-001 Arithmetic Registry",description:"Arithmetic records and persistence qualification contracts.",maturity:"L2 specification",status:"Persistence unverified",repository:{path:"setaintelteam/Agence-by-SETA",ref:"main"},capabilities:{repository_api:false,clone:false,build:false,deploy:false,external_execution:false} },
+    { project_id:"trine-trika-languages",name:"TRINE and TRIKA",description:"Balanced-ternary and threefold language specifications.",maturity:"L2 specification",status:"Specification",repository:{path:"setaintelteam/Agence-by-SETA",ref:"main"},capabilities:{repository_api:false,clone:false,build:false,deploy:false,external_execution:false} }
+  ] }
 };
 const views = {
   overview: ["Overview","Agence","A unified SETA workspace for intelligence, operations and engineering."],
