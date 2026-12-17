@@ -13,5 +13,5 @@ if (files.length !== 8) throw new Error(`Expected 8 Science Motion schemas; foun
 for (const file of files) {
   const schema = JSON.parse(fs.readFileSync(file, "utf8"));
   ajv.compile(schema);
-  process.stdout.write(`PASS schema compile: ${path.relative(process.cwd(), file)}\\n`);
+  process.stdout.write(`PASS schema compile: ${path.relative(process.cwd(), file)}\n`);
 }
