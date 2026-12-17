@@ -82,3 +82,11 @@ Do not mark production readiness until all release gates in the security specifi
 - The response identifies the source commit and tree, includes selected branch and tree metadata, and marks partial listings explicitly.
 - The checked-in snapshot is not a live GitHub connection. No file-content route, GitHub credential, write operation, clone, build, deployment or external execution is exposed.
 - Query parameters are rejected. The endpoint is read-only and is intended for the ATLAS repository explorer UI.
+
+
+## ATLAS repository index and text preview
+
+- `GET /v1/atlas/repository-snapshot` returns the v1.1.0 complete imported branch and recursive tree inventory for the recorded source commit. The current imported snapshot contains 127 branch records and 516 tree entries.
+- `GET /v1/atlas/file-preview?path=<exact-path>` returns a bounded text preview only for paths in the checked-in preview allowlist: `README.md`, `package.json`, `docs/README.md`, `src/atlas/catalog.mjs` and `web/api-client.mjs`.
+- Each preview is limited to 12,000 UTF-8 bytes. Unknown paths return 404; duplicate or additional query parameters return 400.
+- These are static imported records, not a live GitHub API connection or arbitrary repository file reader. No credentials, write access, clone, build, deployment or external execution are exposed.
