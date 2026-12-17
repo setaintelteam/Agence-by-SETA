@@ -12,20 +12,20 @@
 
 ## Kickoff artifacts
 - [x] Sprint 021 plan created.
-- [ ] API Error 1.0.0 schema and fixture committed.
-- [ ] API error regression tests committed.
-- [ ] Offline state machine and account-isolation matrix completed.
-- [ ] Six-platform acceptance matrix completed.
-- [ ] CI and local validation executed and recorded.
+- [x] API Error 1.0.0 schema and synthetic fixture committed.
+- [x] API error regression tests committed and wired to npm scripts.
+- [x] Offline state machine and account-isolation requirements documented; implementation tests remain pending.
+- [x] Six-platform acceptance matrix documented.
+- [ ] CI and local validation executed and recorded (not run in this session).
 
 ## Verified-hours ledger
 | Workstream | Planned | Verified actual | Status |
 |---|---:|---:|---|
-| A — API error schema/fixtures | 12 | 0 | Kickoff |
-| B — Contract tests | 12 | 0 | Pending |
-| C — Offline state machine | 14 | 0 | Pending |
-| D — Cache privacy/account isolation | 10 | 0 | Pending |
-| E — Platform acceptance matrix | 10 | 0 | Pending |
+| A — API error schema/fixtures | 12 | 0 | Source artifacts committed; validation pending |
+| B — Contract tests | 12 | 0 | Test source committed; execution pending |
+| C — Offline state machine | 14 | 0 | Requirements documented; implementation pending |
+| D — Cache privacy/account isolation | 10 | 0 | Requirements documented; tests pending |
+| E — Platform acceptance matrix | 10 | 0 | Matrix documented; platform evidence pending |
 | F — Compatibility/migration | 8 | 0 | Pending |
 | G — CI validation | 8 | 0 | Pending |
 | H — Handoff | 6 | 0 | In progress |
