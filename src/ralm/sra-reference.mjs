@@ -24,6 +24,8 @@ export function phaseAlignment(phaseA, phaseB) {
 export function weightedResonanceInteraction(amplitudeA, phaseA, amplitudeB, phaseB) {
   finiteNumber(amplitudeA, "amplitudeA");
   finiteNumber(amplitudeB, "amplitudeB");
+  finiteNumber(phaseA, "phaseA");
+  finiteNumber(phaseB, "phaseB");
   if (amplitudeA < 0 || amplitudeB < 0) {
     throw new RangeError("amplitudes must be non-negative");
   }
