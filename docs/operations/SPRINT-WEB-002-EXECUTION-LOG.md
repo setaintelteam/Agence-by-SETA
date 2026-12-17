@@ -37,6 +37,10 @@
 | Developer / Research | Documentation-oriented UI only |
 | Identity | Not configured; no login or account management |
 
+## CI investigation
+
+The first hosted full-suite attempt executed the new web tests successfully (all 11 new tests passed) but failed in an existing schema test because the workflow did not install the repository's declared development dependency `ajv`. The workflow now installs declared development dependencies before running the focused web tests and full suite. The retry result is pending; do not treat the first failed run as a product-code regression or as a passing full-suite result.
+
 ## Verification still required
 
 - [ ] Full `npm test` on this branch.
