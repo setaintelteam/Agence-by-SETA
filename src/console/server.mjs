@@ -144,7 +144,7 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
           sendJson(response, 400, failure("INVALID_HISTORY_QUERY", "Only unique limit and before_revision parameters are supported.")); return;
         }
         const rawLimit=url.searchParams.get("limit"), rawBefore=url.searchParams.get("before_revision");
-        if ((rawLimit!==null && !/^(?:[1-9]\\d{0,2})$/.test(rawLimit)) || (rawBefore!==null && !/^[1-9]\\d{0,14}$/.test(rawBefore))) {
+        if ((rawLimit!==null && !/^(?:[1-9]\d{0,2})$/.test(rawLimit)) || (rawBefore!==null && !/^[1-9]\\d{0,14}$/.test(rawBefore))) {
           sendJson(response, 400, failure("INVALID_HISTORY_QUERY", "History limit must be 1–100 and before_revision a positive integer.")); return;
         }
         try {
