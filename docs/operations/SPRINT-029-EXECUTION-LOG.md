@@ -1,61 +1,60 @@
 # Sprint 029 — Execution Log
 
 **Date opened:** 2026-12-16 (local session)  
-**Status:** Implementation and hosted verification pending  
+**Status:** Port submitted; exact-head hosted verification pending  
 **Branch:** `sprint-029/checkpoint-recovery-fault-qualification`  
 **Base:** `sprint-028/task-audit-checkpoint-integration`  
 **Base SHA:** `59a48d1aae1ce5e09be74d3910ccb34ac7ee1c62`  
-**Tracking issue:** [#70](https://github.com/setaintelteam/Agence-by-SETA/issues/70)
+**Tracking issue:** [#70](https://github.com/setaintelteam/Agence-by-SETA/issues/70)  
+**Draft PR:** [#71](https://github.com/setaintelteam/Agence-by-SETA/pull/71)
 
-## Repository inspection
+## Repository inspection and duplicate-work prevention
 
-- Default branch: `main`; current inspected head: `c3c3c939bb793f4c8b911dd777872610c37c1537`.
-- Main contains user-authored image deletion and rights-notice commits after the Sprint 028 stack; these were preserved and not modified.
-- PR #65 (Sprint 026), #66 (Sprint 027), and #67 (Sprint 028) are open draft PRs and unmerged. Sprint 028 is the direct dependency for this work.
-- PR #68 (clinical review platform) and #69 (Septillion Fluidic) are separate draft workstreams and were not changed.
-- The Sprint 028 dependency branch contains the master checklist, Sprint 028 execution log, checkpoint implementation, focused persistence tests, and lockfile.
-- Existing checkpoint tests cover partial-write and rename failures. They do not separately exercise a failure before the temporary write/create operation.
-- Existing PR validation workflow target list omitted Sprint 028.
+- Repository default branch is `main`; inspected head was `c3c3c939bb793f4c8b911dd777872610c37c1537`.
+- PRs #65, #66 and #67 are an open, unmerged dependency stack for Sprints 026–028.
+- PR #41 already contains the complete checkpoint file-operation seam and tests: exclusive temp creation, partial write, close, rename and interrupted-write simulation. It is based on main and is not integrated into Sprint 028.
+- Sprint 028's checkpoint implementation still used `writeFileSync`, so simply adding another creation-failure test would have duplicated prior work without closing the integration gap.
+- Corrected Sprint 029 scope to port PR #41's implementation into the Sprint 028 dependency branch and requalify it there.
+- Sprint 028's lockfile is present (lockfileVersion 3), and its execution log records clean `npm ci` success.
 
 ## Work performed
 
-- Opened issue #70 with bounded scope and acceptance criteria.
-- Created this Sprint 029 branch from the exact Sprint 028 head.
-- Added a checkpoint recovery fault matrix distinguishing implemented tests from unqualified behavior.
-- Added a deterministic injected pre-write failure regression test; it asserts the prior checkpoint remains unchanged and the temporary directory has no leaked file.
-- Extended the read-only PR validation workflow to include Sprint 028 as a target.
-- Updated the master checklist to identify Sprint 029 deliverables and preserve remaining recovery gates.
+- Opened/updated issue #70 with the corrected scope and dependency evidence.
+- Created branch `sprint-029/checkpoint-recovery-fault-qualification` from Sprint 028 head `59a48d1aae1ce5e09be74d3910ccb34ac7ee1c62`.
+- Ported the explicit `openSync/writeSync/closeSync/renameSync` writer from PR #41.
+- Ported the existing create, partial-write, close, rename and interrupted-write simulation tests; removed the initially drafted duplicate pre-write test.
+- Added a fault matrix that explicitly states the interrupted-write case is not an actual process kill.
+- Updated Sprint 029 plan and master checklist.
+- Added Sprint 028 as a PR validation target in the child branch. The base branch's workflow also needs this target before the PR event can run against the updated workflow; that dependency update is recorded separately.
 
-## Commands and test evidence
+## Validation
 
-No local shell or Node.js runtime is exposed through the connected GitHub repository interface in this run. Therefore no local command is claimed as executed.
+No local Node.js runtime or shell is available through the connected GitHub repository interface in this run. No local test pass is claimed.
 
-Commands intended for hosted CI:
+Expected hosted commands:
 ```bash
 npm ci --ignore-scripts --no-audit --no-fund
 node --test tests/task-engine-persistence.test.mjs
 npm run validate:all
 ```
 
-**Observed results:** pending until the PR workflow completes on the exact final commit. Do not interpret prior Sprint 028 results as Sprint 029 test evidence.
+The previous Sprint 028 run #49510402306 (211 passed, 0 failed) is baseline evidence only; it is not evidence for the Sprint 029 port. The PR #41 hosted run #189 is evidence for the older PR branch only, not this integrated branch. Sprint 029 exact-head CI is pending.
 
-## Safety and scope
+## Safety and boundaries
 
-- TEST_ONLY/local-only.
-- No external dispatch, live identity, external writes, production deployment, merge, tag, release, paid resource, or new spending.
-- No real personal or biomedical data.
+- TEST_ONLY/local-only; $0 new spending.
+- No external dispatch, production deployment, merge, tag, release or paid resource.
+- No real personal, clinical or biomedical data.
 - Peptide/longevity work remains computational, literature-grounded and non-clinical; simulations are not evidence of safety or efficacy.
-- Checkpoint digests are not signatures or proof of durable storage.
-- No fsync, power-loss, universal atomic replacement, crash recovery, cross-process locking, backup/restore or SF-001 durability claim.
+- No fsync, directory sync, power-loss, abrupt-process recovery, universal atomic replacement, concurrency, backup/restore, immutable audit or SF-001 durability claim.
 
 ## Effort accounting
 
-- Cumulative verified elapsed engineering time before this run: **unknown / not established**.
-- Actual elapsed time for this run: **not measured by the available repository connector**.
-- Hours credited to the 40-hour cap: **0 verified hours** (not a claim that no time was spent).
-- Estimated effort is not counted as elapsed effort.
-- Remaining cap cannot be calculated until a trustworthy baseline is established.
+- Cumulative verified elapsed engineering time before this run: unknown / not established.
+- Actual elapsed time for this run: not measured by the repository connector.
+- Hours credited to the 40-hour cap: 0 verified hours; this is not a claim that no time was spent.
+- Estimates are not counted as elapsed time. Remaining balance cannot be calculated until a reliable baseline exists.
 
 ## Next task
 
-After exact-SHA CI evidence is captured, design a separate file-descriptor I/O adapter for independent open/write/fsync/close fault injection, then add subprocess interruption tests. Keep cross-process locking, platform durability and SF-001 persistence as separate qualification gates.
+Run focused and aggregate hosted CI on the exact PR #71 head. If successful, proceed to actual subprocess termination tests; do not treat the current interrupted-write exception simulation as a crash test.
