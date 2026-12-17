@@ -69,7 +69,7 @@ Do not duplicate or silently redefine these systems. New integration requirement
 - [Roadmap and Acceptance Framework 001](ROADMAP-AND-ACCEPTANCE-001.md)
 - [Sprint 003 plan and execution log](SPRINT-003-PLAN-AND-EXECUTION-LOG.md)
 
-**Sprint status:** documentation draft set added on the dedicated sprint branch. Readback and link checks are pending. Node/AJV tests, renderer execution, scientific domain review and rights review have not been performed in this sprint.
+**Sprint status:** nine specification documents plus the sprint log are committed on the dedicated branch. All ten new documents and both documentation indexes were read back successfully; the newly indexed document targets are present. Full Markdown link audit, Node/AJV test execution, renderer execution, scientific domain review and rights review remain pending.
 
 ## Core operating principles
 
