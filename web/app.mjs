@@ -239,23 +239,36 @@ function renderConsole(data) {
 function renderAtlas(data) {
   const catalogue = data.atlasProjects;
   const snapshot = data.atlasRepositorySnapshot;
-  content.replaceChildren(sectionHeading("ATLAS ENGINEERING","Repository explorer","Browse a bounded, read-only repository metadata snapshot linked to the ATLAS project catalogue. This is not a live repository session."));
+  const branches = snapshot.branch_snapshot.items;
+  const entries = snapshot.tree_snapshot.items;
+  const previewItems = snapshot.preview_catalogue?.items ?? [];
+  const complete = snapshot.source === "github-read-snapshot" && !snapshot.branch_snapshot.truncated && !snapshot.tree_snapshot.truncated;
+  content.replaceChildren(sectionHeading("ATLAS ENGINEERING","Repository explorer","Complete imported branch and tree index with bounded, explicitly allowlisted text previews. The application does not maintain a live GitHub session."));
   const summary = node("div","metric-grid");
-  summary.append(card("Catalogue projects",String(catalogue.count),"Project registry"),card("Snapshot entries",String(snapshot.tree_snapshot.items_included),snapshot.tree_snapshot.truncated ? `of ${snapshot.tree_snapshot.total_entries} · partial` : "Complete imported tree"),card("Branches included",String(snapshot.branch_snapshot.items_included),snapshot.branch_snapshot.truncated ? "Partial branch listing" : "Snapshot branch list"),card("Repository writes","Disabled","No clone, commit, build or deploy"));
+  summary.append(
+    card("Catalogue projects",String(catalogue.count),"Project registry"),
+    card("Tree entries",String(snapshot.tree_snapshot.items_included),complete ? "Complete imported index" : "Demo / partial sample"),
+    card("Branches",String(snapshot.branch_snapshot.items_included),complete ? "All imported branches" : "Sample branches"),
+    card("Text previews",String(previewItems.length),"Explicitly allowlisted")
+  );
   const metadata=node("div","notice");
-  metadata.textContent=`Repository: ${snapshot.repository.full_name} · Snapshot commit: ${snapshot.snapshot.commit_sha.slice(0,12)} · Source: ${snapshot.source} · Live connection: no · Capture time: ${snapshot.snapshot.captured_at ?? "not supplied"}`;
+  metadata.textContent=`Repository: ${snapshot.repository.full_name} · Commit: ${snapshot.snapshot.commit_sha.slice(0,12)} · Source: ${snapshot.source} · Live connection: no · Capture time: ${snapshot.snapshot.captured_at ?? "not supplied"}`;
   const projectControls=node("div","workbench-controls");
   const projectSelect=node("select","workbench-select");
   projectSelect.setAttribute("aria-label","Filter by ATLAS project");
   const allProjects=node("option"); allProjects.value="all"; allProjects.textContent="All projects"; projectSelect.append(allProjects);
   for(const project of catalogue.items){const option=node("option");option.value=project.project_id;option.textContent=project.name;projectSelect.append(option);}
   const branchSelect=node("select","workbench-select");
-  branchSelect.setAttribute("aria-label","Choose a branch from this snapshot");
-  for(const branch of snapshot.branch_snapshot.items){const option=node("option");option.value=branch.name;option.textContent=branch.name+(branch.default?" · default":"");branchSelect.append(option);}
-  const search=node("input","workbench-input");search.type="search";search.placeholder="Filter repository paths";search.setAttribute("aria-label","Filter repository paths");
+  branchSelect.setAttribute("aria-label","Choose a branch from this imported snapshot");
+  for(const branch of branches){const option=node("option");option.value=branch.name;option.textContent=branch.name+(branch.default?" · default":"");branchSelect.append(option);}
+  const search=node("input","workbench-input");search.type="search";search.placeholder="Search repository paths";search.setAttribute("aria-label","Search repository paths");
   projectControls.append(projectSelect,branchSelect,search);
   const projectList=node("div","data-list");
+  const branchList=node("div","data-list");
+  const branchPager=node("div","workbench-controls");
   const pathList=node("div","data-list");
+  const pathPager=node("div","workbench-controls");
+  const previewPanel=node("section","data-panel");
   const projectHeading=sectionHeading("PROJECT LINKS","Catalogue relationships","Project references are descriptive; this snapshot does not prove branch-specific project ownership.");
   const projectRows=[];
   for(const project of catalogue.items){
@@ -264,31 +277,69 @@ function renderAtlas(data) {
     left.append(node("h3","",project.name),node("p","muted",project.description),node("p","muted",`${project.project_id} · ${project.repository.path} @ ${project.repository.ref}`));
     row.append(left,node("span","status-chip",project.maturity));projectRows.push({project,row});projectList.append(row);
   }
+  let branchPage=0,pathPage=0;
+  const branchPageSize=10,pathPageSize=20;
+  const makePager=(host,page,total,pageSize,setPage,label)=>{
+    host.replaceChildren();
+    const pages=Math.max(1,Math.ceil(total/pageSize));
+    const previous=node("button","secondary-button","Previous");previous.type="button";previous.disabled=page===0;previous.setAttribute("aria-label",`Previous ${label} page`);previous.addEventListener("click",()=>setPage(page-1));
+    const next=node("button","secondary-button","Next");next.type="button";next.disabled=page>=pages-1;next.setAttribute("aria-label",`Next ${label} page`);next.addEventListener("click",()=>setPage(page+1));
+    const counter=node("span","muted",`Page ${page+1} of ${pages} · ${total} ${label}`);
+    host.append(previous,counter,next);
+  };
+  const renderBranches=()=>{
+    branchList.replaceChildren();
+    const visible=branches.slice(branchPage*branchPageSize,(branchPage+1)*branchPageSize);
+    for(const branch of visible){
+      const row=node("article","data-row");
+      const left=node("div");left.append(node("strong","",branch.name),node("p","muted",branch.commit_sha.slice(0,12)));
+      row.append(left,node("span","status-chip",branch.default?"Default":"Branch"));branchList.append(row);
+    }
+    makePager(branchPager,branchPage,branches.length,branchPageSize,next=>{branchPage=next;renderBranches();},"branch");
+  };
+  const showPreview=async path=>{
+    previewPanel.replaceChildren(node("p","muted",`Loading preview for ${path}…`));
+    if(source!=="api"){previewPanel.replaceChildren(node("p","muted","Switch to API mode (?source=api) to load the checked-in, bounded preview catalogue."));return;}
+    try{
+      const preview=await api.getAtlasFilePreview(path);
+      previewPanel.replaceChildren();
+      const meta=node("p","muted",`${preview.path} · ${preview.content_bytes.toLocaleString()} UTF-8 bytes · blob ${preview.blob_sha.slice(0,12)} · source commit ${preview.source_commit.slice(0,12)}${preview.truncated?" · preview truncated at the configured limit":""}`);
+      const pre=node("pre","code-preview");pre.textContent=preview.content;
+      previewPanel.append(meta,pre);
+    }catch(error){previewPanel.replaceChildren(node("p","muted",`Preview unavailable: ${error.code??"request failed"}`));}
+  };
   const renderPaths=()=>{
     pathList.replaceChildren();
     const q=search.value.trim().toLowerCase();
-    const matches=snapshot.tree_snapshot.items.filter(entry=>entry.path.toLowerCase().includes(q));
-    if(!matches.length)pathList.append(node("p","empty-state","No paths match this filter."));
-    for(const entry of matches){
+    const matches=entries.filter(entry=>entry.path.toLowerCase().includes(q));
+    const pages=Math.max(1,Math.ceil(matches.length/pathPageSize));
+    pathPage=Math.min(pathPage,pages-1);
+    const available=new Set(previewItems.map(item=>item.path));
+    for(const entry of matches.slice(pathPage*pathPageSize,(pathPage+1)*pathPageSize)){
       const row=node("article","data-row");
       const left=node("div");
-      left.append(node("strong","",entry.path),node("p","muted",`${entry.type} · ${entry.mode} · ${entry.sha.slice(0,12)}`));
-      row.append(left,node("span","status-chip",entry.size===undefined?"directory":`${entry.size.toLocaleString()} bytes`));
+      left.append(node("strong","",entry.path),node("p","muted",`${entry.type} · ${entry.mode} · ${entry.sha.slice(0,12)}${entry.size===undefined?"":` · ${entry.size.toLocaleString()} bytes`}`));
+      row.append(left);
+      if(entry.type==="blob"&&available.has(entry.path)){
+        const previewButton=node("button","secondary-button","Preview");previewButton.type="button";previewButton.setAttribute("aria-label",`Preview ${entry.path}`);previewButton.addEventListener("click",()=>showPreview(entry.path));row.append(previewButton);
+      }
       pathList.append(row);
     }
-    if(snapshot.tree_snapshot.truncated)pathList.append(node("p","muted",`Showing ${snapshot.tree_snapshot.items_included} of ${snapshot.tree_snapshot.total_entries} repository tree entries. This imported snapshot is intentionally bounded.`));
+    if(!matches.length)pathList.append(node("p","empty-state","No repository paths match this search."));
+    makePager(pathPager,pathPage,matches.length,pathPageSize,next=>{pathPage=next;renderPaths();},"file-tree entry");
   };
-  search.addEventListener("input",renderPaths);
+  search.addEventListener("input",()=>{pathPage=0;renderPaths();});
   branchSelect.addEventListener("change",()=>{
-    metadata.textContent=`Repository: ${snapshot.repository.full_name} · Selected snapshot branch: ${branchSelect.value} · Commit: ${snapshot.branch_snapshot.items.find(b=>b.name===branchSelect.value)?.commit_sha.slice(0,12) ?? "unavailable"} · Branch selector changes metadata only; it does not fetch another tree.`;
+    const selected=branches.find(b=>b.name===branchSelect.value);
+    metadata.textContent=`Repository: ${snapshot.repository.full_name} · Selected branch: ${branchSelect.value} · Head: ${selected?.commit_sha.slice(0,12)??"unavailable"} · Tree view remains anchored to snapshot commit ${snapshot.snapshot.commit_sha.slice(0,12)}.`;
   });
   projectSelect.addEventListener("change",()=>{
     const selected=catalogue.items.find(p=>p.project_id===projectSelect.value);
     for(const entry of projectRows)entry.row.hidden=projectSelect.value!=="all"&&entry.project.project_id!==projectSelect.value;
     projectHeading.querySelector("p").textContent=selected?`Repository reference for ${selected.name}: ${selected.repository.path} @ ${selected.repository.ref}. Project-to-repository mapping remains descriptive metadata.`:"Project references are descriptive; this snapshot does not prove branch-specific project ownership.";
   });
-  content.append(summary,metadata,projectHeading,projectControls,projectList,sectionHeading("REPOSITORY TREE","File and directory metadata","Paths, object IDs and file sizes from the imported commit tree. File contents are not exposed by this endpoint."),pathList,node("div","notice","Read-only snapshot only. The branch selector changes the displayed branch metadata but does not retrieve a different branch tree. The connected GitHub integration was used to import this snapshot; the application itself has no live GitHub API connection, credentials, file-content reader, repository write access, clone, build, deployment or execution capability."));
-  renderPaths();
+  content.append(summary,metadata,projectHeading,projectControls,projectList,sectionHeading("BRANCH INDEX","Imported branches","Browse the complete imported branch listing. Selecting a branch changes displayed metadata only; it does not fetch another tree."),branchList,branchPager,sectionHeading("REPOSITORY TREE","File and directory index","Search and page through every imported tree entry. File content is only available for the five explicitly allowlisted previews."),pathList,pathPager,sectionHeading("TEXT PREVIEW","Bounded file inspection","Preview requests are limited to the checked-in catalogue, each capped at 12,000 UTF-8 bytes."),previewPanel,node("div","notice","Read-only imported snapshot. The connected GitHub integration was used to create this checked-in inventory; the Agence application itself has no live GitHub API connection, credentials, arbitrary file reader, repository write access, clone, build, deployment or external execution capability."));
+  renderBranches();renderPaths();
 }
 function renderWorkspace(key) {
   const [name,group,description] = views[key] ?? views.overview;

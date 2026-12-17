@@ -51,7 +51,16 @@ test("gateway proxies only the read-only Console endpoints",async()=>{
     const snapshotBody=await snapshot.json();
     assert.equal(snapshotBody.source,"github-read-snapshot");
     assert.equal(snapshotBody.live_connection,false);
-    assert.equal(snapshotBody.tree_snapshot.truncated,true);
+    assert.equal(snapshotBody.tree_snapshot.truncated,false);
+    assert.equal(snapshotBody.branch_snapshot.items.length,127);
+    assert.equal(snapshotBody.tree_snapshot.items.length,516);
+    const preview=await fetch(`http://127.0.0.1:${webPort}/v1/atlas/file-preview?path=README.md`);
+    assert.equal(preview.status,200);
+    assert.equal((await preview.json()).path,"README.md");
+    const previewUnknown=await fetch(`http://127.0.0.1:${webPort}/v1/atlas/file-preview?path=src/console/server.mjs`);
+    assert.equal(previewUnknown.status,404);
+    const previewBadQuery=await fetch(`http://127.0.0.1:${webPort}/v1/atlas/file-preview?path=README.md&ref=main`);
+    assert.equal(previewBadQuery.status,400);
     const snapshotQuery=await fetch(`http://127.0.0.1:${webPort}/v1/atlas/repository-snapshot?ref=main`);
     assert.equal(snapshotQuery.status,400);
     const atlasQuery=await fetch(`http://127.0.0.1:${webPort}/v1/atlas/projects?state=active`);

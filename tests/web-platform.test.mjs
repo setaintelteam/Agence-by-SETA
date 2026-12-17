@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { ConsoleApiClient, ApiClientError } from "../web/api-client.mjs";
 import { assertHealth, assertServiceList, assertTaskList, assertAuditEventList, assertAtlasProjectCatalogue, assertAtlasRepositorySnapshot, ContractError } from "../web/contracts.mjs";
 import { getAtlasRepositorySnapshot } from "../src/atlas/repository-snapshot.mjs";
+import { getAtlasFilePreview } from "../src/atlas/file-previews.mjs";
 
 const response = (value, status = 200) => ({
   ok: status >= 200 && status < 300, status,
@@ -21,7 +22,9 @@ test("runtime contract guards accept valid Console response shapes", () => {
   assert.equal(assertTaskList(tasks),tasks);
   assert.equal(assertAuditEventList(audit),audit);
   assert.equal(assertAtlasProjectCatalogue(atlasProjects),atlasProjects);
-  assert.equal(assertAtlasRepositorySnapshot(getAtlasRepositorySnapshot()).schema_version,"1.0.0");
+  assert.equal(assertAtlasRepositorySnapshot(getAtlasRepositorySnapshot()).schema_version,"1.1.0");
+  assert.equal(getAtlasRepositorySnapshot().branch_snapshot.items.length,127);
+  assert.equal(getAtlasRepositorySnapshot().tree_snapshot.items.length,516);
   assert.equal(getAtlasRepositorySnapshot().snapshot.tree_sha,"21f67e154b46928b75a44487c1eac7b84b6b7023");
 });
 test("runtime contract guards reject malformed and inconsistent data", () => {
@@ -37,12 +40,14 @@ test("runtime contract guards reject malformed and inconsistent data", () => {
   assert.throws(()=>assertAtlasRepositorySnapshot({...snapshot,live_connection:true}),ContractError);
   assert.throws(()=>assertAtlasRepositorySnapshot({...snapshot,tree_snapshot:{...snapshot.tree_snapshot,items:[{...snapshot.tree_snapshot.items[0],path:"../../secrets"}]}}),ContractError);
   assert.throws(()=>assertAtlasRepositorySnapshot({...snapshot,capabilities:{...snapshot.capabilities,write_repository:true}}),ContractError);
+  assert.throws(()=>assertAtlasRepositorySnapshot({...snapshot,branch_snapshot:{...snapshot.branch_snapshot,items:snapshot.branch_snapshot.items.slice(1),items_included:snapshot.branch_snapshot.items.length-1}}),ContractError);
+  assert.throws(()=>assertAtlasRepositorySnapshot({...snapshot,tree_snapshot:{...snapshot.tree_snapshot,truncated:true}}),ContractError);
 });
 test("client performs only allowlisted same-origin GET requests", async () => {
   const calls=[];
-  const client=new ConsoleApiClient({fetchImpl:async(path,options)=>{calls.push({path,options});return response(path==="/health"?health:path==="/v1/services"?services:path==="/v1/tasks"?tasks:path.startsWith("/v1/audit/events")?audit:path==="/v1/atlas/repository-snapshot"?getAtlasRepositorySnapshot():atlasProjects);}});
-  await client.getHealth(); await client.getServices(); await client.getTasks(); await client.getAuditEvents(); await client.getAtlasProjects(); await client.getAtlasRepositorySnapshot();
-  assert.deepEqual(calls.map(x=>x.path),["/health","/v1/services","/v1/tasks","/v1/audit/events?limit=50","/v1/atlas/projects","/v1/atlas/repository-snapshot"]);
+  const client=new ConsoleApiClient({fetchImpl:async(path,options)=>{calls.push({path,options});return response(path==="/health"?health:path==="/v1/services"?services:path==="/v1/tasks"?tasks:path.startsWith("/v1/audit/events")?audit:path==="/v1/atlas/repository-snapshot"?getAtlasRepositorySnapshot():path.startsWith("/v1/atlas/file-preview")?getAtlasFilePreview(new URL(path,"http://agence.local").searchParams.get("path")):atlasProjects);}});
+  await client.getHealth(); await client.getServices(); await client.getTasks(); await client.getAuditEvents(); await client.getAtlasProjects(); await client.getAtlasRepositorySnapshot(); await client.getAtlasFilePreview("package.json");
+  assert.deepEqual(calls.map(x=>x.path),["/health","/v1/services","/v1/tasks","/v1/audit/events?limit=50","/v1/atlas/projects","/v1/atlas/repository-snapshot","/v1/atlas/file-preview?path=package.json"]);
   for(const call of calls){assert.equal(call.options.method,"GET");assert.equal(call.options.credentials,"same-origin");}
 });
 test("client normalizes HTTP and invalid JSON failures", async () => {
@@ -82,4 +87,15 @@ test("ATLAS catalogue client rejects unsupported capability claims", async () =>
   const unsafe={...atlasProjects,items:[{...atlasProjects.items[0],capabilities:{...atlasProjects.items[0].capabilities,deploy:true}}]};
   const client=new ConsoleApiClient({fetchImpl:async()=>response(unsafe)});
   await assert.rejects(()=>client.getAtlasProjects(),ContractError);
+});
+
+
+test("ATLAS preview client rejects unsafe and arbitrary paths before fetching", async () => {
+  const calls=[];
+  const client=new ConsoleApiClient({fetchImpl:async(path)=>{calls.push(path);return response(getAtlasFilePreview("README.md"));}});
+  assert.throws(()=>client.getAtlasFilePreview("../secrets"),e=>e.code==="INVALID_ATLAS_PREVIEW_PATH");
+  assert.throws(()=>client.getAtlasFilePreview("/README.md"),e=>e.code==="INVALID_ATLAS_PREVIEW_PATH");
+  assert.deepEqual(calls,[]);
+  const valid=await client.getAtlasFilePreview("README.md");
+  assert.equal(valid.path,"README.md");
 });

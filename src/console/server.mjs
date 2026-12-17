@@ -4,6 +4,7 @@ import { transitionTaskState } from "../task-envelope/lifecycle.mjs";
 import { SERVICE_CATALOG } from "./registry.mjs";
 import { getAtlasProjectCatalogue } from "../atlas/catalog.mjs";
 import { getAtlasRepositorySnapshot } from "../atlas/repository-snapshot.mjs";
+import { getAtlasFilePreview } from "../atlas/file-previews.mjs";
 
 const MAX_BODY_BYTES = 64 * 1024;
 
@@ -139,6 +140,21 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
           return;
         }
         sendJson(response, 200, getAtlasRepositorySnapshot());
+        return;
+      }
+
+      if (method === "GET" && url.pathname === "/v1/atlas/file-preview") {
+        const paths = url.searchParams.getAll("path");
+        if ([...url.searchParams.keys()].length !== 1 || paths.length !== 1 || !paths[0]) {
+          sendJson(response, 400, failure("INVALID_ATLAS_PREVIEW_QUERY", "Supply exactly one path parameter and no other query parameters."));
+          return;
+        }
+        const preview = getAtlasFilePreview(paths[0]);
+        if (!preview) {
+          sendJson(response, 404, failure("ATLAS_PREVIEW_NOT_FOUND", "This path is not in the explicitly indexed text-preview catalogue."));
+          return;
+        }
+        sendJson(response, 200, preview);
         return;
       }
 
