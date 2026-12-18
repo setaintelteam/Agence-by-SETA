@@ -442,3 +442,19 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Independent security review and human release authorization complete.
 
 **Acceptance:** this sprint adds requirements and operating documentation only. It does not implement authentication, authorization middleware, write routes, tenant isolation, approval UI, or production security. Keep ATLAS read-only until every applicable implementation and review gate is evidenced.
+
+
+## Sprint 043 — ATLAS workspace security and controlled project operations
+
+- [x] Workspace security and controlled-operations requirements documented; current service explicitly remains read-only.
+- [x] Future controlled-change runbook documents stop conditions, exact-digest approval, revalidation and reconciliation.
+- [x] Security requirements traceability matrix maps 13 controls to source requirements, negative-test obligations, evidence and release consequences.
+- [ ] Select and independently configure a trusted identity issuer; validate token and key lifecycle.
+- [ ] Implement authoritative workspace membership and server-side scoped default-deny policy.
+- [ ] Implement digest-bound approval, expiry/revocation and independent approver separation.
+- [ ] Implement write transaction, revision checks, idempotency and ambiguous-outcome reconciliation.
+- [ ] Implement minimized, redacted, access-controlled and recoverable audit persistence.
+- [ ] Pass cross-workspace, confused-deputy, secret-canary, concurrency and recovery tests.
+- [ ] Complete independent security review, human release authorization and manual iPad/Safari acceptance.
+
+**Acceptance:** documentation and traceability are complete as planning artifacts only. No identity, authorization, tenant isolation, approval, durable audit, write API or production security control is claimed implemented. Keep ATLAS read-only until every applicable gate is evidenced.
