@@ -43,6 +43,7 @@ Prepare ATLAS for future multi-user project operations without prematurely conve
 3. Sprint 043 plan and execution log.
 4. Documentation index and completion checklist updates.
 5. Exact-head hosted validation evidence, if CI can be triggered and observed.
+6. Security requirements traceability matrix mapping each control to negative tests and release gates.
 
 ## Acceptance criteria
 
