@@ -1,6 +1,6 @@
 # Enterprise Four-Seat Role Matrix 001
 
-**Status:** Proposed; no members invited  
+**Status:** Proposed named allocation; no members invited  
 **Target:** Four initial seats  
 **Principle:** Least privilege; actual controls depend on the contracted Enterprise plan
 
@@ -51,3 +51,13 @@ Review membership and connector access at onboarding, role changes, offboarding,
 - Are all four users in one legal organization and under one domain?
 
 Do not invite members or connect identity systems as part of this planning document.
+
+
+## 6. Named onboarding allocation
+
+Shaina Baldwin and Shelia Baldwin are the two proposed participants occupying seats 3 and 4 in the four-seat planning model. Their responsibilities are provisional and must be agreed with each person. Their individual handbooks are:
+- [Shaina Baldwin Orientation Handbook 001](../onboarding/SHAINA-BALDWIN-ORIENTATION-HANDBOOK-001.md)
+- [Shelia Baldwin Orientation Handbook 001](../onboarding/SHELIA-BALDWIN-ORIENTATION-HANDBOOK-001.md)
+- [New Team Member Onboarding, Equipment and Rewards 001](../onboarding/NEW-TEAM-MEMBER-ONBOARDING-AND-REWARDS-001.md)
+
+This does not mean that either person has accepted a role, received a device, been invited to the workspace, or been granted an account. Confirm identity, consent, duties, and email address before invitations. Keep seats 1 and 2 assigned to the owner and approved technical lead, with the actual identities confirmed separately.
