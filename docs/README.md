@@ -3,6 +3,7 @@
 This directory contains the operating documentation for Agence by SETA.
 
 ## AAPCO — Aerospace Personal Protective Continuity Organization
+- [AAPCO Omega continuity doctrine 003](governance/AAPCO-OMEGA-CONTINUITY-DOCTRINE-003.md)
 - [AAPCO governance, membership, authority and succession](governance/AAPCO-GOVERNANCE-AND-MEMBERSHIP-002.md)
 - [AAPCO foundational organizational charter](governance/AAPCO-CHARTER-001.md)
 - [AAPCO Omega continuity principle](governance/AAPCO-OMEGA-PRINCIPLE-001.md)
