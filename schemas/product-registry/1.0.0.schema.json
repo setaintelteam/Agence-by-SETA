@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.invalid/schemas/product-registry/1.0.0.schema.json",
+  "title": "SETA Unified Product Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "registry_id", "generated_at", "products"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "registry_id": { "type": "string", "pattern": "^REG-[0-9]{4}-[0-9]{5}$" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "products": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/product" }
+    }
+  },
+  "$defs": {
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["product_id", "name", "family", "class", "description", "lifecycle_state", "owner_of_record", "product_steward", "created_date", "last_reviewed", "license_status", "brand_status"],
+      "properties": {
+        "product_id": { "type": "string", "pattern": "^SETA-(IZETA|IDETA|IDELTA|IDEV|CORE|OTHER)-(HW|FW|SW|SVC|DEV|ACC|DOC)-[0-9]{4}$" },
+        "name": { "type": "string", "minLength": 1 },
+        "family": { "enum": ["IZETA", "IDETA", "IDELTA", "IDEV", "CORE", "OTHER"] },
+        "class": { "enum": ["HW", "FW", "SW", "SVC", "DEV", "ACC", "DOC"] },
+        "description": { "type": "string", "minLength": 1 },
+        "lifecycle_state": { "enum": ["IDEA", "SPECIFIED", "DESIGNED", "PROTOTYPE", "TESTING", "VERIFIED", "PILOT", "RELEASED", "SUPPORTED", "PAUSED", "RETIRED"] },
+        "owner_of_record": { "type": "string", "minLength": 1 },
+        "product_steward": { "type": "string", "minLength": 1 },
+        "created_date": { "type": "string", "format": "date" },
+        "last_reviewed": { "type": "string", "format": "date" },
+        "license_status": { "enum": ["ASSIGNED", "PENDING_REVIEW", "UNCONFIRMED", "NOT_APPLICABLE"] },
+        "brand_status": { "enum": ["CLEARED", "PENDING_REVIEW", "UNCONFIRMED", "NOT_APPLICABLE"] },
+        "current_version": { "type": ["string", "null"] },
+        "hardware_model": { "type": ["string", "null"] },
+        "hardware_revision": { "type": ["string", "null"] },
+        "firmware_release": { "type": ["string", "null"] },
+        "repository_url": { "type": ["string", "null"], "format": "uri" },
+        "evidence_refs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
