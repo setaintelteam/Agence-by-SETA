@@ -71,6 +71,9 @@ This directory contains the operating documentation for Agence by SETA.
 - [SETA Product Brand and Intellectual Property Continuity Framework 002](governance/SETA-PRODUCT-IP-CONTINUITY-FRAMEWORK-002.md)
 - [SETA Product Intellectual Property and Continuity Register Template 002](operations/SETA-PRODUCT-IP-REGISTER-TEMPLATE-002.md)
 
+## Zeta Lifetime Ownership and Continuity Proposal
+- [SETA Zeta Beneficiary and Lifetime Continuity License Proposal 001](governance/SETA-ZETA-LIFETIME-CONTINUITY-PROPOSAL-001.md)
+
 ## iSeta, SETA OS and Store
 - [iSeta platform architecture 001](architecture/ISETA-PLATFORM-ARCHITECTURE-001.md)
 - [SETA OS device software specification 001](architecture/SETA-OS-DEVICE-SOFTWARE-SPEC-001.md)
