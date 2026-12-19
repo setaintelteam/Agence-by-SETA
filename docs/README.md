@@ -2,6 +2,13 @@
 
 This directory contains the operating documentation for Agence by SETA.
 
+## AAPCO — Aerospace Personal Protective Continuity Organization
+- [AAPCO foundational organizational charter](governance/AAPCO-CHARTER-001.md)
+- [AAPCO Omega continuity principle](governance/AAPCO-OMEGA-PRINCIPLE-001.md)
+- [AAPCO offline-first continuity architecture](architecture/AAPCO-CONTINUITY-ARCHITECTURE-001.md)
+- [AAPCO implementation plan](operations/AAPCO-IMPLEMENTATION-PLAN-001.md)
+
+
 ## SETA Continuity and Independent Intelligence
 - [SETA Continuity and Independent Intelligence Architecture 001](architecture/SETA-CONTINUITY-AND-INDEPENDENT-INTELLIGENCE-001.md)
 - [SETA Connect 001 — Lawful Connectivity and Network Continuity](architecture/SETA-CONNECT-001.md)
