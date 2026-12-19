@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "project": "SETA LIGHTSPEED",
+  "sprint": "002",
+  "status": "research_requirements_only",
+  "vehicles": ["XJ-001", "XJ-002"],
+  "research_tracks": {
+    "extreme_velocity": {
+      "literal_light_speed": {
+        "physical_vehicle_feasible": false,
+        "mode": "theoretical_visualization_only",
+        "explanation": "A vehicle with nonzero rest mass cannot reach the speed of light under established special relativity."
+      },
+      "engineering_model": {
+        "status": "specified_not_implemented",
+        "domains": [
+          "longitudinal_dynamics",
+          "aerodynamic_drag",
+          "rolling_resistance",
+          "powertrain_energy",
+          "thermal_limits",
+          "tire_road_interaction",
+          "braking_energy",
+          "yaw_and_stability",
+          "uncertainty_analysis"
+        ],
+        "public_road_extreme_speed_testing": false
+      }
+    },
+    "amphibious": {
+      "status": "research_only",
+      "domains": [
+        "mass_and_displacement",
+        "center_of_gravity",
+        "center_of_buoyancy",
+        "reserve_buoyancy",
+        "static_stability",
+        "flooding_scenarios",
+        "corrosion",
+        "emergency_egress",
+        "recovery"
+      ],
+      "physical_water_operation_authorized": false,
+      "professional_marine_engineering_review_required": true
+    },
+    "atmospheric": {
+      "monitoring": {
+        "status": "requirements_only",
+        "candidate_measurements": [
+          "oxygen_percent",
+          "carbon_dioxide",
+          "carbon_monoxide",
+          "temperature",
+          "relative_humidity"
+        ],
+        "sensor_calibration_metadata_required": true
+      },
+      "oxygen_generation": {
+        "status": "research_simulation_only",
+        "vehicle_installation_authorized": false,
+        "life_support_claim_authorized": false,
+        "hazards": [
+          "oxygen_enrichment_fire_severity",
+          "hydrogen_flammability_if_electrolysis_is_studied",
+          "electrical_energy_and_heat",
+          "contaminants_not_removed_by_oxygen_generation"
+        ]
+      }
+    }
+  },
+  "evidence_states": [
+    "concept",
+    "specified",
+    "simulated",
+    "bench_tested",
+    "physically_validated",
+    "certified_or_approved"
+  ],
+  "safety": {
+    "autonomous_vehicle_control": false,
+    "physical_actuator_control": false,
+    "extreme_speed_testing": false,
+    "amphibious_operation": false,
+    "improvised_oxygen_system": false,
+    "simulation_must_be_labeled": true
+  }
+}
