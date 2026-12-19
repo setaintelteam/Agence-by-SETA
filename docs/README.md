@@ -35,6 +35,13 @@ This directory contains the operating documentation for Agence by SETA.
 
 
 
+
+## Team onboarding — Sprint 005
+- [Team Starter Sprint Workbook 001](onboarding/TEAM-STARTER-SPRINT-WORKBOOK-001.md)
+- [Enterprise Account and Device Readiness Checklist 001](onboarding/ENTERPRISE-ACCOUNT-AND-DEVICE-READINESS-CHECKLIST-001.md)
+- [Bonus Milestone Task Card 001](onboarding/BONUS-MILESTONE-TASK-CARD-001.md)
+- [Sprint Enterprise-Agence 005 Execution Log](operations/SPRINT-ENTERPRISE-AGENCE-005-EXECUTION-LOG.md)
+
 ## Team onboarding and orientation
 - [Shaina Baldwin Orientation Handbook 001](onboarding/SHAINA-BALDWIN-ORIENTATION-HANDBOOK-001.md)
 - [Shelia Baldwin Orientation Handbook 001](onboarding/SHELIA-BALDWIN-ORIENTATION-HANDBOOK-001.md)
