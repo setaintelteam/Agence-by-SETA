@@ -46,7 +46,7 @@ export function validateIntake(record) {
 }
 
 export function findDuplicateProducts(intake, registry) {
-  const norm = value => String(value ?? "").trim().toLocaleLowerCase("en-US").replace(/\\s+/g, " ");
+  const norm = value => String(value ?? "").trim().toLocaleLowerCase("en-US").replace(/\s+/g, " ");
   const name = norm(intake?.name);
   if (!name || !Array.isArray(registry?.products)) return [];
   return registry.products.filter(p => norm(p.name) === name).map(p => p.product_id);
