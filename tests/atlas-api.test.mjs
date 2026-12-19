@@ -59,3 +59,32 @@ test("ATLAS project detail returns 404 for unknown records and write methods rem
     assert.equal(write.status,405);
   } finally { await stop(server); }
 });
+
+
+test("all ATLAS collection, detail and history routes fail closed for write methods",async()=>{
+  const projects=new InMemoryAtlasProjectRegistry();
+  projects.add(sample());
+  const {server}=createConsoleServer({atlasProjects:projects});
+  try{
+    const port=await start(server);
+    const base=`http://127.0.0.1:${port}`;
+    const paths=[
+      "/v1/atlas/projects",
+      "/v1/atlas/projects/atlas-demo-01",
+      "/v1/atlas/projects/atlas-demo-01/history"
+    ];
+    for(const path of paths){
+      for(const method of ["POST","PUT","PATCH","DELETE"]){
+        const response=await fetch(base+path,{method});
+        assert.equal(response.status,405,`${method} ${path}`);
+        assert.equal(response.headers.get("allow"),"GET",`${method} ${path} must advertise GET only`);
+        const body=await response.json();
+        assert.equal(body.error.code,"METHOD_NOT_ALLOWED",`${method} ${path}`);
+      }
+    }
+    const unchanged=await projects.get("atlas-demo-01");
+    assert.equal(unchanged.revision,1);
+    assert.equal(unchanged.status,"planned");
+    assert.equal(projects.history("atlas-demo-01").count,1);
+  }finally{await stop(server);}
+});
