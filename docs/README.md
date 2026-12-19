@@ -7,6 +7,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [SETA Connect 001 — Lawful Connectivity and Network Continuity](architecture/SETA-CONNECT-001.md)
 - [SETA Continuity XXXXL Sprint 001 Plan](operations/SETA-CONTINUITY-XXXXL-SPRINT-001-PLAN.md)
 - [SETA Continuity XXXXL Sprint 001 Execution Log](operations/SETA-CONTINUITY-XXXXL-SPRINT-001-EXECUTION-LOG.md)
+- [SETA Independence Milestone 002 Execution Log](operations/SETA-INDEPENDENCE-MILESTONE-002-EXECUTION-LOG.md)
 - [SETA Continuity 001 Acceptance Matrix](operations/SETA-CONTINUITY-ACCEPTANCE-001.md)
 - [Deterministic continuity routing policy](../src/continuity/continuity-policy.mjs)
 - [Continuity routing policy tests](../tests/continuity/continuity-policy.test.mjs)
