@@ -2,6 +2,14 @@
 
 This directory contains the operating documentation for Agence by SETA.
 
+## FRAS-001 — Fluidic Resonance Arithmetic Model
+- [FRAS-001 architecture](../specs/ralm/FRAS-001-ARCHITECTURE.md)
+- [RSU state and resonance learning](../specs/ralm/RSU-STATE-AND-RESONANCE-LEARNING-001.md)
+- [SAvGPU training architecture](../specs/ralm/SAvGPU-TRAINING-ARCHITECTURE-001.md)
+- [Septillion-scale parameter-space accounting](../specs/ralm/SEPTILLION-SCALE-PARAMETER-SPACE-001.md)
+- [Sprint 024 FRAS foundation plan](../specs/ralm/SPRINT-024-FRAS-FOUNDATION-PLAN.md)
+- [Sprint 024 FRAS execution log](operations/SPRINT-024-FRAS-EXECUTION-LOG.md)
+
 ## Delivery control
 - [Sprint 023 XXXXXL resonance intelligence and sparse arithmetic runtime plan](../specs/ralm/SPRINT-023-IMPLEMENTATION-PLAN.md)
 - [Sprint 023 execution log](operations/SPRINT-023-EXECUTION-LOG.md)
