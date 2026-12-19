@@ -49,6 +49,10 @@ This directory contains the operating documentation for Agence by SETA.
 - [Research concept-note schema 1.0.0](../schemas/research-concept-note/1.0.0.schema.json), [three proposed concept records](../examples/research-concepts/concept-notes-synthetic-1.0.0.json)
 - Validate both registers with npm run validate:partner-concepts; included in npm run validate:all. Partner and concept records are not evidence of a committed relationship, funded project, or permission to conduct regulated research.
 
+## LSE-001 propulsion research
+- [Sprint 003 — Electromagnetic Assist Simulation](../research/LSE-001/SPRINT-003-ELECTROMAGNETIC-ASSIST.md)
+- [Electromagnetic assist reference model](../src/lse-001/electromagnetic-assist.mjs) and [deterministic model tests](../tests/lse-001-electromagnetic-assist.test.mjs). Run with `node --test tests/lse-001-electromagnetic-assist.test.mjs`; simulation-only, synthetic inputs, not a vehicle retrofit design.
+
 ## Architecture
 - [Agence Client Domain and API Contract 001](architecture/AGENCE-CLIENT-DOMAIN-API-CONTRACT-001.md)
 - [Agence cross-platform client and distribution architecture 001](architecture/AGENCE-CLIENT-PLATFORM-ARCHITECTURE-001.md)
