@@ -17,6 +17,12 @@ This directory contains the operating documentation for Agence by SETA.
 - [Agence by GPT Hybrid Hosting and Revenue 001](architecture/AGENCE-BY-GPT-HYBRID-HOSTING-AND-REVENUE-001.md)
 - [Sprint Enterprise-Agence 001 plan](operations/SPRINT-ENTERPRISE-AGENCE-001-PLAN.md)
 - [Sprint Enterprise-Agence 001 execution log](operations/SPRINT-ENTERPRISE-AGENCE-001-EXECUTION-LOG.md)
+- [Agence organizational instructions 001](governance/AGENCE-ORGANIZATIONAL-INSTRUCTIONS-001.md)
+- [Agence division instructions 001](governance/AGENCE-DIVISION-INSTRUCTIONS-001.md)
+- [Enterprise four-seat role matrix 001](governance/ENTERPRISE-FOUR-SEAT-ROLE-MATRIX-001.md)
+- [Enterprise Projects and GPTs blueprint 001](architecture/ENTERPRISE-PROJECTS-AND-GPTS-BLUEPRINT-001.md)
+- [Agence by GPT customer application specification 001](architecture/AGENCE-BY-GPT-CUSTOMER-APPLICATION-SPEC-001.md)
+- [Sprint Enterprise-Agence 002 execution log](operations/SPRINT-ENTERPRISE-AGENCE-002-EXECUTION-LOG.md)
 
 ## SETA Arithmetic, Vitalistics and ARK Online
 - [SETA Universal Arithmetic Library 001](architecture/SETA-UNIVERSAL-ARITHMETIC-LIBRARY-001.md)
