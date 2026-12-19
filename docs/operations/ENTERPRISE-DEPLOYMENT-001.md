@@ -99,3 +99,10 @@ Include the iSeta product family in the enterprise portfolio and budget review:
 - Store: SETA OS software catalogue and signed distribution/update service; iOS distribution remains subject to Apple's rules.
 
 The iSeta work shares the existing organization-wide USD 1,300 initial and USD 700 monthly ceilings; it does not create a second budget. See [iSeta Enterprise Budget Impact Plan 001](ISETA-ENTERPRISE-BUDGET-IMPACT-001.md). No hardware, developer account, hosting, API, legal, or other expense is authorized by this addition. See the individual product specifications in the documentation index.
+
+
+## Proposed onboarding participants — seats 3 and 4
+
+The four-seat planning allocation now reserves seats 3 and 4 for Shaina Baldwin and Shelia Baldwin, subject to their agreement, confirmed identities, and final owner approval. Their starter roles are beginner-friendly and provisional. See the individual orientation handbooks and the [onboarding, equipment and rewards plan](../onboarding/NEW-TEAM-MEMBER-ONBOARDING-AND-REWARDS-001.md).
+
+The two seats are included within the existing four-seat target, not additional seats. Invitations and account activation remain blocked until Enterprise is provisioned and the administrator confirms the participants' email addresses. No login credentials are stored in repository documentation.
