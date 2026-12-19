@@ -2,6 +2,11 @@
 
 This directory contains the operating documentation for Agence by SETA.
 
+## FRAS-001 / Sprint 026 — SAvGPU Training Engine
+- [Sprint 026 training engine plan](../specs/ralm/SPRINT-026-SAvGPU-TRAINING-ENGINE-PLAN.md)
+- [Sprint 026 execution log](operations/SPRINT-026-EXECUTION-LOG.md)
+- [SAvGPU training engine](../src/ralm/savgpu-training-engine.mjs), [tests](../tests/savgpu-training-engine.test.mjs), and [benchmark harness](../scripts/benchmark-savgpu-training.mjs). Run npm run test:savgpu and npm run benchmark:savgpu. Benchmark is a CPU-only microbenchmark, not an acceleration claim.
+
 ## FRAS-001 / Sprint 025 — RSU Native State Engine
 - [FRAS-001 architecture](../specs/ralm/FRAS-001-ARCHITECTURE.md)
 - [RSU state and resonance learning](../specs/ralm/RSU-STATE-AND-RESONANCE-LEARNING-001.md)
