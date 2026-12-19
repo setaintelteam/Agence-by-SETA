@@ -12,6 +12,12 @@ This directory contains the operating documentation for Agence by SETA.
 - [Sprint 004 plan — Universal Arithmetic and ARK Retrieval](operations/SPRINT-004-PLAN.md)
 - [Sprint 004 execution log](operations/SPRINT-004-EXECUTION-LOG.md)
 
+## Enterprise and Agence by GPT deployment
+- [ChatGPT Enterprise Deployment 001](operations/ENTERPRISE-DEPLOYMENT-001.md)
+- [Agence by GPT Hybrid Hosting and Revenue 001](architecture/AGENCE-BY-GPT-HYBRID-HOSTING-AND-REVENUE-001.md)
+- [Sprint Enterprise-Agence 001 plan](operations/SPRINT-ENTERPRISE-AGENCE-001-PLAN.md)
+- [Sprint Enterprise-Agence 001 execution log](operations/SPRINT-ENTERPRISE-AGENCE-001-EXECUTION-LOG.md)
+
 ## SETA Arithmetic, Vitalistics and ARK Online
 - [SETA Universal Arithmetic Library 001](architecture/SETA-UNIVERSAL-ARITHMETIC-LIBRARY-001.md)
 - [SETA Arithmetic Proof Record 001](architecture/SETA-ARITHMETIC-PROOF-RECORD-001.md)
