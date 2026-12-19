@@ -10,6 +10,9 @@ This directory contains the operating documentation for Agence by SETA.
 - [SETA Continuity 001 Acceptance Matrix](operations/SETA-CONTINUITY-ACCEPTANCE-001.md)
 - [Deterministic continuity routing policy](../src/continuity/continuity-policy.mjs)
 - [Continuity routing policy tests](../tests/continuity/continuity-policy.test.mjs)
+- [GIT-001 Offline Repository Backup and Recovery Runbook](operations/GIT-001-OFFLINE-REPOSITORY-RUNBOOK.md)
+- [Offline Git bundle utility](../scripts/continuity/git-bundle.mjs)
+- [Offline Git bundle tests](../tests/continuity/git-bundle.test.mjs)
 
 ## Delivery control
 - [Documentation completion checklist](operations/DOCUMENTATION-CHECKLIST.md)
