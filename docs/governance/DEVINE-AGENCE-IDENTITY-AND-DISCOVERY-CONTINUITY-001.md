@@ -27,6 +27,37 @@ The project is to be advanced through lawful, nonviolent, evidence-led work. Thi
 
 These descriptions are planning labels only. They do not establish ownership, registration, priority, or permission to use a mark commercially.
 
+
+## 2.1 Founder statement and project-history provenance
+
+The founder describes the work as a six-year effort and uses the phrase **"collective soul"** to express a personal understanding of the initiative and its collective purpose. The founder also reports having experienced serious conflict and hardship in connection with the work. These are attributed first-person statements, not independently verified findings, legal status, or claims about the motives or conduct of other people.
+
+For future historical accuracy:
+- Preserve dated source material where available: notebooks, drafts, repository commits, messages, diagrams, prototypes, and contemporaneous records.
+- Build a chronology from source records rather than assigning unsupported dates.
+- Distinguish original work, later revisions, inspirations, third-party contributions, and independently corroborated events.
+- Do not publish accusations, private identifying information, or claims about another person's conduct without evidence, necessity, and appropriate review.
+- Preserve the founder's own wording in a private testimony record where consent and access controls are appropriate; publish only a reviewed summary when appropriate.
+
+## 2.2 Public identity and lawful release path
+
+The project may develop **Devine Agence** as its proposed public-facing initiative name while retaining **SETA** as the organizational/continuity designation and **iSETA Devices** / **iSETA Software** as proposed product-family names. This is a brand architecture proposal, not a legal workaround or clearance determination.
+
+The release path is:
+1. Keep all names in internal planning and repository records as provisional designations.
+2. Search exact, similar, phonetic, and conceptually related marks, including relevant goods and services, in the United States and each intended sales territory.
+3. Review common-law uses, company names, app listings, domains, marketplaces, and actual market use.
+4. Obtain trademark counsel's written risk assessment before public launch or substantial investment.
+5. If a name presents an unacceptable conflict, select a genuinely distinguishable alternative and repeat clearance; do not rely on capitalization, punctuation, a new logo, or a spiritual/technical descriptor to bypass another party's rights.
+6. Confirm the actual legal owner, contributor assignments, product claims, privacy terms, safety/compliance obligations, and customer support responsibilities before release.
+7. Use consistent source-identifying branding and preserve dated examples of genuine use after lawful launch.
+
+The project's description of its intelligence philosophy as **Devine Intelligence** rather than conventional artificial intelligence is a philosophical and product-positioning choice. It does not by itself determine whether a product is legally classified as AI, nor does it resolve trademark similarity. Technical descriptions should state what the system actually does, how it is built, what is implemented, and what has been tested. Marketing must not claim capabilities, origins, autonomy, or scientific validation that the evidence does not support.
+
+## 2.3 Non-confrontational continuity principle
+
+The project will protect continuity through documentation, backups, lawful access controls, clear ownership records, independent review, and peaceful dispute-resolution channels. The term "war" in founder testimony must not be interpreted as an operational instruction. No person or organization is to be targeted, threatened, harassed, surveilled, or confronted on the basis of project beliefs or disputes. If a real safety concern arises, prioritize immediate safety and appropriate local assistance rather than project activity.
+
 ## 3. Trademark and naming safeguards
 
 ### 3.1 No evasion or misleading rebranding
@@ -170,3 +201,8 @@ Use these labels consistently:
 ## 10. Limitations
 
 This is a planning and governance document, not legal advice, a trademark clearance opinion, a scientific finding, or proof of a supernatural claim. It records the founder's stated intentions and creates a method for future work. No external discovery, divine source, trademark right, product implementation, or independent verification is claimed as completed.
+
+
+## 11. Change history
+
+- **2026-12-19 — Revision 1.1.0:** Expanded the founder-attributed project-history record, documented the founder's "collective soul" self-description without presenting it as an independently established fact, added a lawful public-brand release path for Devine Agence and iSETA, clarified that terminology does not bypass trademark analysis, and added a non-confrontational continuity principle. Documentation update only; no legal clearance, product release, or scientific verification completed.
