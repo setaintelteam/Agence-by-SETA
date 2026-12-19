@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "title": "SETA LIGHTSPEED XJ Mechanical Inspection Catalog",
+  "status": "inspection_template_not_vehicle_build_sheet",
+  "vehicle_ids": [
+    "XJ-001",
+    "XJ-002"
+  ],
+  "rule": "Catalog entries are inspection prompts only. They do not assert that a component, option, drivetrain, axle, brake, or modification is installed.",
+  "systems": [
+    {
+      "id": "engine",
+      "inspection_slots": [
+        "ENG-001",
+        "ENG-002"
+      ]
+    },
+    {
+      "id": "transmission",
+      "inspection_slots": [
+        "TRN-001"
+      ]
+    },
+    {
+      "id": "transfer_case",
+      "inspection_slots": [
+        "TCASE-001"
+      ]
+    },
+    {
+      "id": "axle",
+      "inspection_slots": [
+        "AXLE-001"
+      ]
+    },
+    {
+      "id": "suspension",
+      "inspection_slots": [
+        "SUSP-001"
+      ]
+    },
+    {
+      "id": "steering",
+      "inspection_slots": [
+        "STR-001"
+      ]
+    },
+    {
+      "id": "brakes",
+      "inspection_slots": [
+        "BRK-001"
+      ]
+    },
+    {
+      "id": "wheels_tires",
+      "inspection_slots": [
+        "WHL-001"
+      ]
+    },
+    {
+      "id": "body",
+      "inspection_slots": [
+        "BODY-001"
+      ]
+    },
+    {
+      "id": "electrical",
+      "inspection_slots": [
+        "ELEC-001"
+      ]
+    },
+    {
+      "id": "safety",
+      "inspection_slots": [
+        "SAFE-001"
+      ]
+    }
+  ],
+  "evidence_requirements": [
+    "vehicle_id",
+    "component_id",
+    "status",
+    "value",
+    "unit",
+    "source",
+    "observed_at",
+    "uncertainty_when_measured"
+  ]
+}\n
