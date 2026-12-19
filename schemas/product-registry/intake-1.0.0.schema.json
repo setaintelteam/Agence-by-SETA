@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.invalid/schemas/product-registry/intake-1.0.0.schema.json",
+  "title": "SETA Product Intake Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["intake_id", "submitted_at", "submitted_by", "name", "family", "class", "description", "proposed_owner", "proposed_steward", "ownership_review", "license_review", "brand_review", "status"],
+  "properties": {
+    "intake_id": { "type": "string", "pattern": "^INT-[0-9]{4}-[0-9]{5}$" },
+    "submitted_at": { "type": "string", "format": "date-time" },
+    "submitted_by": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "family": { "enum": ["IZETA", "IDETA", "IDELTA", "IDEV", "CORE", "OTHER"] },
+    "class": { "enum": ["HW", "FW", "SW", "SVC", "DEV", "ACC", "DOC"] },
+    "description": { "type": "string", "minLength": 1 },
+    "proposed_owner": { "type": "string", "minLength": 1 },
+    "proposed_steward": { "type": "string", "minLength": 1 },
+    "ownership_review": { "enum": ["PENDING", "CONFIRMED", "DISPUTED", "NOT_APPLICABLE"] },
+    "license_review": { "enum": ["PENDING", "CLEARED", "RESTRICTED", "NOT_APPLICABLE"] },
+    "brand_review": { "enum": ["PENDING", "CLEARED", "RESTRICTED", "NOT_APPLICABLE"] },
+    "status": { "enum": ["SUBMITTED", "IN_REVIEW", "NEEDS_INFORMATION", "APPROVED", "REJECTED", "ALLOCATED"] },
+    "evidence_refs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "decision_ref": { "type": ["string", "null"] },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  }
+}
