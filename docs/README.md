@@ -82,6 +82,13 @@ This directory contains the operating documentation for Agence by SETA.
 - [SETA Unified Product Catalog and Registry Standard 004](governance/SETA-UNIFIED-PRODUCT-CATALOG-REGISTRY-004.md)
 - [SETA Unified Product Registry Schema and Entry Template 004](operations/SETA-UNIFIED-PRODUCT-REGISTRY-SCHEMA-004.md)
 
+## SETA Product Intake, Approval and Allocation — Milestone 006
+- [SETA-006 workflow and acceptance record](operations/SETA-PRODUCT-INTAKE-APPROVAL-ALLOCATION-006.md)
+- [Product intake JSON Schema 1.0.0](../schemas/product-registry/intake-1.0.0.schema.json)
+- [Initial empty product intake queue](../data/product-registry/intake-queue-1.0.0.json)
+- [Product intake, allocation and lifecycle module](../src/product-registry/intake.mjs)
+- [Product intake workflow tests](../tests/product-registry/intake.test.mjs)
+
 ## SETA Unified Product Registry — Implementation 005
 - [SETA-005 implementation and acceptance record](operations/SETA-PRODUCT-REGISTRY-IMPLEMENTATION-005.md)
 - [Product registry JSON Schema 1.0.0](../schemas/product-registry/1.0.0.schema.json)
