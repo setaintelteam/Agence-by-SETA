@@ -63,6 +63,10 @@ This directory contains the operating documentation for Agence by SETA.
 - [Shelia Baldwin Orientation Handbook 001](onboarding/SHELIA-BALDWIN-ORIENTATION-HANDBOOK-001.md)
 - [New Team Member Onboarding, Equipment and Rewards 001](onboarding/NEW-TEAM-MEMBER-ONBOARDING-AND-REWARDS-001.md)
 
+
+## Devine Agence Identity and Discovery Continuity
+- [Devine Agence Identity and Discovery Continuity Standard 001](governance/DEVINE-AGENCE-IDENTITY-AND-DISCOVERY-CONTINUITY-001.md)
+
 ## SETA Brand Family and Intellectual Property
 - [SETA Brand, Trademark and Common-Law Use Policy 001](governance/SETA-BRAND-TRADEMARK-POLICY-001.md)
 - [SETA Brand Use and Evidence Register 001](operations/SETA-BRAND-USE-AND-EVIDENCE-REGISTER-001.md)
