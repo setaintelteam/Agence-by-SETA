@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.example/schemas/lightspeed/vehicle-component-registry.v1.schema.json",
+  "title": "SETA LIGHTSPEED Vehicle Component Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["vehicle_id", "component_id", "system", "name", "status", "specification"],
+  "properties": {
+    "vehicle_id": { "enum": ["XJ-001", "XJ-002"] },
+    "component_id": { "type": "string", "minLength": 1 },
+    "system": { "enum": ["engine", "transmission", "transfer_case", "axle", "suspension", "steering", "brakes", "wheels_tires", "body", "electrical", "interior", "safety", "other"] },
+    "name": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["unknown", "reported", "observed", "document_verified", "measured", "simulated"] },
+    "specification": {
+      "type": "object",
+      "required": ["value", "unit"],
+      "properties": {
+        "value": { "type": ["number", "string", "boolean", "null"] },
+        "unit": { "type": "string" },
+        "uncertainty": { "type": ["number", "null"], "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "source": { "type": "string" },
+    "observed_at": { "type": ["string", "null"], "format": "date-time" },
+    "notes": { "type": "string" }
+  }
+}
