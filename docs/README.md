@@ -2,7 +2,40 @@
 
 This directory contains the operating documentation for Agence by SETA.
 
+## FRAS-001 / Sprint 027 — SAvGPU Verification
+- [Sprint 027 verification plan](../specs/ralm/SPRINT-027-SAvGPU-VERIFICATION-PLAN.md)
+- [Sprint 027 execution log](operations/SPRINT-027-EXECUTION-LOG.md)
+- [GitHub Actions verification workflow](../.github/workflows/fras-savgpu-validation.yml). A green workflow run is required before claiming tests passed.
+
+## FRAS-001 / Sprint 026 — SAvGPU Training Engine
+- [Sprint 026 training engine plan](../specs/ralm/SPRINT-026-SAvGPU-TRAINING-ENGINE-PLAN.md)
+- [Sprint 026 execution log](operations/SPRINT-026-EXECUTION-LOG.md)
+- [SAvGPU training engine](../src/ralm/savgpu-training-engine.mjs), [tests](../tests/savgpu-training-engine.test.mjs), and [benchmark harness](../scripts/benchmark-savgpu-training.mjs). Run npm run test:savgpu and npm run benchmark:savgpu. Benchmark is a CPU-only microbenchmark, not an acceleration claim.
+
+## FRAS-001 / Sprint 025 — RSU Native State Engine
+- [FRAS-001 architecture](../specs/ralm/FRAS-001-ARCHITECTURE.md)
+- [RSU state and resonance learning](../specs/ralm/RSU-STATE-AND-RESONANCE-LEARNING-001.md)
+- [RSU state transition contract](../specs/ralm/RSU-STATE-TRANSITION-CONTRACT-001.md)
+- [RSU state engine sprint plan](../specs/ralm/SPRINT-025-RSU-STATE-ENGINE-PLAN.md)
+- [Sprint 025 execution log](operations/SPRINT-025-EXECUTION-LOG.md)
+- [SAvGPU training architecture](../specs/ralm/SAvGPU-TRAINING-ARCHITECTURE-001.md)
+- [Septillion-scale parameter-space accounting](../specs/ralm/SEPTILLION-SCALE-PARAMETER-SPACE-001.md)
+
+## FRAS-001 — Fluidic Resonance Arithmetic Model
+- [FRAS-001 architecture](../specs/ralm/FRAS-001-ARCHITECTURE.md)
+- [RSU state and resonance learning](../specs/ralm/RSU-STATE-AND-RESONANCE-LEARNING-001.md)
+- [SAvGPU training architecture](../specs/ralm/SAvGPU-TRAINING-ARCHITECTURE-001.md)
+- [Septillion-scale parameter-space accounting](../specs/ralm/SEPTILLION-SCALE-PARAMETER-SPACE-001.md)
+- [Sprint 024 FRAS foundation plan](../specs/ralm/SPRINT-024-FRAS-FOUNDATION-PLAN.md)
+- [Sprint 024 FRAS execution log](operations/SPRINT-024-FRAS-EXECUTION-LOG.md)
+
 ## Delivery control
+- [Sprint 023 XXXXXL resonance intelligence and sparse arithmetic runtime plan](../specs/ralm/SPRINT-023-IMPLEMENTATION-PLAN.md)
+- [Sprint 023 execution log](operations/SPRINT-023-EXECUTION-LOG.md)
+- [Semantic Representation Unit Packet 001](../specs/ralm/SEMANTIC-PACKET-001.md)
+- [Sparse Virtual Parameter Bank 001](../specs/ralm/SPARSE-VIRTUAL-PARAMETER-BANK-001.md)
+- [Resonance Comparison Reference 001](../specs/ralm/RESONANCE-COMPARISON-001.md)
+- [Semantic packet schema](../schemas/ralm/semantic-packet/1.0.0.schema.json), [synthetic fixture](../examples/ralm/semantic-packet-synthetic-1.0.0.json), [runtime](../src/ralm/semantic-runtime.mjs), [validator](../scripts/validate-ralm-semantic-packet.mjs) and [tests](../tests/ralm-semantic-runtime.test.mjs). Run `npm run validate:ralm-semantic`; included in `validate:all`.
 - [Sprint 022 XXXXXL store release automation and signing readiness plan](operations/SPRINT-022-PLAN.md)
 - [Sprint 022 execution log](operations/SPRINT-022-EXECUTION-LOG.md)
 - [Store Distribution Automation 001](architecture/AGENCE-STORE-DISTRIBUTION-AUTOMATION-001.md)

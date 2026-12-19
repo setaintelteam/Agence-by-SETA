@@ -1,0 +1,40 @@
+name: RALM Semantic Runtime Validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/ralm/**"
+      - "schemas/ralm/**"
+      - "examples/ralm/**"
+      - "tests/ralm-semantic-runtime.test.mjs"
+      - "scripts/validate-ralm-semantic-packet.mjs"
+      - "specs/ralm/**"
+      - "package.json"
+      - ".github/workflows/ralm-semantic-validation.yml"
+  push:
+    branches: [main, sprint-023-ralm-semantic-runtime]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ralm-semantic-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate RALM semantic runtime (Node 20)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install locked dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Run complete repository validation
+        run: npm run validate:all

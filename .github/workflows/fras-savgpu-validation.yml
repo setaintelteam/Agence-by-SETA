@@ -1,0 +1,40 @@
+name: FRAS SAvGPU verification
+
+on:
+  push:
+    branches:
+      - sprint-023-ralm-semantic-runtime
+    paths:
+      - "src/ralm/savgpu-training-engine.mjs"
+      - "tests/savgpu-training-engine.test.mjs"
+      - "scripts/benchmark-savgpu-training.mjs"
+      - "specs/ralm/**"
+      - ".github/workflows/fras-savgpu-validation.yml"
+  pull_request:
+    paths:
+      - "src/ralm/savgpu-training-engine.mjs"
+      - "tests/savgpu-training-engine.test.mjs"
+      - "scripts/benchmark-savgpu-training.mjs"
+      - "specs/ralm/**"
+      - ".github/workflows/fras-savgpu-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run SAvGPU regression tests
+        run: npm run test:savgpu
+      - name: Run bounded CPU comparison benchmark
+        env:
+          SAMPLES: "128"
+          STEPS: "300"
+          REPEATS: "3"
+        run: npm run benchmark:savgpu

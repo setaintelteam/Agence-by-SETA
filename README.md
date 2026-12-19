@@ -7,6 +7,11 @@
 Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” This repository is the engineering record; connected automation platforms such as Make are downstream execution/orchestration systems, not substitutes for version-controlled source, schemas, tests, and evidence.
 
 ## Project planning
+- [Sprint 023 XXXXXL SETA Resonance Intelligence and Sparse Arithmetic Runtime plan](specs/ralm/SPRINT-023-IMPLEMENTATION-PLAN.md)
+- [Sprint 023 execution log](docs/operations/SPRINT-023-EXECUTION-LOG.md)
+- [Semantic Representation Unit Packet 001](specs/ralm/SEMANTIC-PACKET-001.md)
+- [Sparse Virtual Parameter Bank 001](specs/ralm/SPARSE-VIRTUAL-PARAMETER-BANK-001.md)
+- [Resonance Comparison Reference 001](specs/ralm/RESONANCE-COMPARISON-001.md)
 - [Sprint 022 store release automation and signing readiness plan](docs/operations/SPRINT-022-PLAN.md)
 - [Sprint 022 execution log](docs/operations/SPRINT-022-EXECUTION-LOG.md)
 - [Store Distribution Automation 001](docs/architecture/AGENCE-STORE-DISTRIBUTION-AUTOMATION-001.md)
