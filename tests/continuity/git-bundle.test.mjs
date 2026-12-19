@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -35,16 +35,11 @@ function fixture(t) {
 }
 
 function commitFile(repo, name, value) {
-  const fs = requireFs();
-  fs.writeFileSync(path.join(repo, name), value);
+  writeFileSync(path.join(repo, name), value);
   git(["add", name], repo);
   git(["commit", "-m", `add ${name}`], repo);
 }
 
-function requireFs() {
-  return awaitlessFs;
-}
-const awaitlessFs = await import("node:fs");
 
 test("creates and verifies a portable bundle containing all local refs", (t) => {
   const { temp, repo } = fixture(t);
@@ -115,7 +110,7 @@ test("rejects a missing or invalid bundle", (t) => {
   assert.match(missing.stderr, /does not exist/);
 
   const invalid = path.join(temp, "invalid.bundle");
-  awaitlessFs.writeFileSync(invalid, "not a git bundle");
+  writeFileSync(invalid, "not a git bundle");
   const result = runUtility(["verify", invalid]);
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /git bundle verify failed/);
