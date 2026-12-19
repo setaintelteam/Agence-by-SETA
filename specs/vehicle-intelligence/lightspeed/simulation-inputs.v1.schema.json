@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.example/schemas/lightspeed/simulation-inputs.v1.schema.json",
+  "title": "SETA LIGHTSPEED Simulation Input Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "vehicle_id", "scenario_id", "model_status", "inputs"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "vehicle_id": { "enum": ["XJ-001", "XJ-002", "SHARED-LAB"] },
+    "scenario_id": { "type": "string", "minLength": 1 },
+    "model_status": { "enum": ["concept", "specified", "simulated", "bench_tested", "physically_validated"] },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["value", "unit", "source_status"],
+        "properties": {
+          "value": { "type": ["number", "string", "boolean", "null"] },
+          "unit": { "type": "string" },
+          "source_status": { "enum": ["unknown", "reported", "observed", "document_verified", "measured", "assumed"] },
+          "source_note": { "type": "string" },
+          "uncertainty": { "type": ["number", "null"], "minimum": 0 }
+        }
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "description": "Optional derived results. Must be labeled simulated and retain model/version provenance."
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
