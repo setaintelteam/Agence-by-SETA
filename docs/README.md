@@ -2,6 +2,11 @@
 
 This directory contains the operating documentation for Agence by SETA.
 
+## FRAS-001 / Sprint 027 — SAvGPU Verification
+- [Sprint 027 verification plan](../specs/ralm/SPRINT-027-SAvGPU-VERIFICATION-PLAN.md)
+- [Sprint 027 execution log](operations/SPRINT-027-EXECUTION-LOG.md)
+- [GitHub Actions verification workflow](../.github/workflows/fras-savgpu-validation.yml). A green workflow run is required before claiming tests passed.
+
 ## FRAS-001 / Sprint 026 — SAvGPU Training Engine
 - [Sprint 026 training engine plan](../specs/ralm/SPRINT-026-SAvGPU-TRAINING-ENGINE-PLAN.md)
 - [Sprint 026 execution log](operations/SPRINT-026-EXECUTION-LOG.md)
