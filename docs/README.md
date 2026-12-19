@@ -10,6 +10,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [AAPCO offline-first continuity architecture](architecture/AAPCO-CONTINUITY-ARCHITECTURE-001.md)
 - [AAPCO implementation plan](operations/AAPCO-IMPLEMENTATION-PLAN-001.md)
 - [AAPCO personal protective continuity and preparedness handbook 004](operations/AAPCO-PERSONAL-PROTECTIVE-CONTINUITY-HANDBOOK-004.md)
+- [AAPCO community continuity operations and resource coordination 005](operations/AAPCO-COMMUNITY-CONTINUITY-OPERATIONS-AND-RESOURCE-COORDINATION-005.md)
 
 
 ## SETA Continuity and Independent Intelligence
