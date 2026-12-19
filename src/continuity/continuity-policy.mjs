@@ -25,6 +25,7 @@ export function resolveModelRoute({
   mode,
   localAdapterAvailable = false,
   remoteAdapterAvailable = false,
+  remoteAdapterAuthorized = false,
   externalNetworkAvailable = false
 } = {}) {
   requireMode(mode);
@@ -62,7 +63,7 @@ export function resolveModelRoute({
     });
   }
 
-  if (remoteAdapterAvailable && externalNetworkAvailable) {
+  if (remoteAdapterAvailable && remoteAdapterAuthorized && externalNetworkAvailable) {
     return Object.freeze({
       allowed: true,
       route: "REMOTE",
@@ -73,9 +74,11 @@ export function resolveModelRoute({
   return Object.freeze({
     allowed: false,
     route: "NONE",
-    reason: remoteAdapterAvailable
-      ? "EXTERNAL_NETWORK_UNAVAILABLE"
-      : "NO_MODEL_ADAPTER_AVAILABLE"
+    reason: !remoteAdapterAvailable
+      ? "NO_MODEL_ADAPTER_AVAILABLE"
+      : !remoteAdapterAuthorized
+        ? "REMOTE_ADAPTER_NOT_AUTHORIZED"
+        : "EXTERNAL_NETWORK_UNAVAILABLE"
   });
 }
 
