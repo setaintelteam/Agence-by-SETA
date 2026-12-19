@@ -458,3 +458,13 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Complete independent security review, human release authorization and manual iPad/Safari acceptance.
 
 **Acceptance:** documentation and traceability are complete as planning artifacts only. No identity, authorization, tenant isolation, approval, durable audit, write API or production security control is claimed implemented. Keep ATLAS read-only until every applicable gate is evidenced.
+
+
+### Sprint 043 — read-only API regression evidence (2026-12-18)
+
+- [x] Added a negative regression test covering POST, PUT, PATCH and DELETE against ATLAS collection, detail and history routes; the test asserts HTTP 405, `Allow: GET`, `METHOD_NOT_ALLOWED`, and unchanged project revision/status/history.
+- [x] Updated the Agence web-platform workflow branch filters so pushes to the Sprint 043 branch and pull requests targeting Sprint 042 can run the ATLAS/web regression matrix.
+- [ ] Observe the exact-head Node.js 20/22 workflow and record test counts/results.
+- [ ] Run local focused and full validation from a clean checkout; local runtime/tool access was not available in this block.
+
+**Acceptance boundary:** the regression test source and CI routing are committed, but the new test is not yet verified as passing. Existing route code remains unchanged and read-only. This does not implement identity, membership, scoped authorization or tenant isolation.
