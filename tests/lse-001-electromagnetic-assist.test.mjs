@@ -82,3 +82,15 @@ test("rejects non-finite and negative physical inputs", () => {
   assert.throws(() => simulateElectromagneticAssist({ ...base, busVoltageV: NaN }), /busVoltageV/);
   assert.throws(() => simulateElectromagneticAssist({ ...base, auxiliaryPowerW: -1 }), /auxiliaryPowerW/);
 });
+
+test("does not consume more battery energy than is available", () => {
+  const result = simulateElectromagneticAssist({
+    ...base,
+    stateOfCharge: 0.00001,
+    durationSeconds: 60,
+    auxiliaryPowerW: 500
+  });
+  assert.ok(result.energyConsumedWh <= base.batteryCapacityWh * 0.00001 + 1e-12);
+  assert.ok(result.nextStateOfCharge >= 0);
+  assert.equal(result.limits.auxiliaryLoadShed, true);
+});
