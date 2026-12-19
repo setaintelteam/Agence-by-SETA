@@ -72,6 +72,7 @@ test("hybrid mode uses remote only when adapter and authorized internet are avai
     mode: "HYBRID",
     localAdapterAvailable: false,
     remoteAdapterAvailable: true,
+    remoteAdapterAuthorized: true,
     externalNetworkAvailable: true
   }), {
     allowed: true,
@@ -85,11 +86,25 @@ test("hybrid mode fails closed when its external route is unavailable", () => {
     mode: "HYBRID",
     localAdapterAvailable: false,
     remoteAdapterAvailable: true,
+    remoteAdapterAuthorized: true,
     externalNetworkAvailable: false
   }), {
     allowed: false,
     route: "NONE",
     reason: "EXTERNAL_NETWORK_UNAVAILABLE"
+  });
+});
+
+test("hybrid mode rejects an unapproved remote adapter", () => {
+  assert.deepEqual(resolveModelRoute({
+    mode: "HYBRID",
+    localAdapterAvailable: false,
+    remoteAdapterAvailable: true,
+    externalNetworkAvailable: true
+  }), {
+    allowed: false,
+    route: "NONE",
+    reason: "REMOTE_ADAPTER_NOT_AUTHORIZED"
   });
 });
 
