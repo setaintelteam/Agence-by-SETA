@@ -82,6 +82,13 @@ This directory contains the operating documentation for Agence by SETA.
 - [SETA Unified Product Catalog and Registry Standard 004](governance/SETA-UNIFIED-PRODUCT-CATALOG-REGISTRY-004.md)
 - [SETA Unified Product Registry Schema and Entry Template 004](operations/SETA-UNIFIED-PRODUCT-REGISTRY-SCHEMA-004.md)
 
+## SETA Unified Product Registry — Implementation 005
+- [SETA-005 implementation and acceptance record](operations/SETA-PRODUCT-REGISTRY-IMPLEMENTATION-005.md)
+- [Product registry JSON Schema 1.0.0](../schemas/product-registry/1.0.0.schema.json)
+- [Initial machine-readable product registry](../data/product-registry/registry-1.0.0.json)
+- [Product registry validator](../src/product-registry/validate.mjs)
+- [Product registry automated tests](../tests/product-registry/validate.test.mjs)
+
 ## iSeta, SETA OS and Store
 - [iSeta platform architecture 001](architecture/ISETA-PLATFORM-ARCHITECTURE-001.md)
 - [SETA OS device software specification 001](architecture/SETA-OS-DEVICE-SOFTWARE-SPEC-001.md)
