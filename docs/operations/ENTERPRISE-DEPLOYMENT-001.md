@@ -86,3 +86,16 @@ This plan does not claim that Enterprise trains a proprietary SETA model, includ
 
 ## Change control
 Changes to budget, seat count, legal entity, contract duration, external integrations, or production deployment require owner review and a recorded decision.
+
+
+## Product portfolio extension — iSeta and SETA OS
+
+Include the iSeta product family in the enterprise portfolio and budget review:
+- iSeta for iOS/iPadOS: native companion application within Apple's platform and distribution rules.
+- SETA OS: separate operating-system software for compatible SETA-developed devices; platform and hardware remain unselected.
+- SETA Intelligence: replaceable intelligence/orchestration layer with explicit local-versus-remote data flows.
+- Swift SETA Arithmetic: native arithmetic library and test suite, including separately specified balanced-ternary types.
+- Fluidic GUI: adaptive interface system with accessibility and reduced-motion requirements.
+- Store: SETA OS software catalogue and signed distribution/update service; iOS distribution remains subject to Apple's rules.
+
+The iSeta work shares the existing organization-wide USD 1,300 initial and USD 700 monthly ceilings; it does not create a second budget. See [iSeta Enterprise Budget Impact Plan 001](ISETA-ENTERPRISE-BUDGET-IMPACT-001.md). No hardware, developer account, hosting, API, legal, or other expense is authorized by this addition. See the individual product specifications in the documentation index.
