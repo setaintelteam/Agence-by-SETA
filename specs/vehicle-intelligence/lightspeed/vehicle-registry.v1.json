@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "project": "SETA LIGHTSPEED",
+  "status": "documentation_baseline",
+  "vehicles": [
+    {
+      "vehicle_id": "XJ-001",
+      "family": "Jeep Cherokee XJ",
+      "model_year": { "value": 1995, "status": "user_confirmed" },
+      "engine": {
+        "configuration": { "value": "straight-six", "status": "user_confirmed" },
+        "displacement_l": { "value": null, "status": "unknown" }
+      },
+      "transmission": { "type": "automatic", "status": "user_confirmed" },
+      "suspension_lift_inches": { "value": 4.5, "status": "reported_unverified" },
+      "transfer_case": { "value": null, "status": "unknown" },
+      "axles_and_ratios": { "value": null, "status": "unknown" },
+      "tires": { "value": null, "status": "unknown" }
+    },
+    {
+      "vehicle_id": "XJ-002",
+      "family": "Jeep Cherokee XJ",
+      "model_year": { "value": null, "status": "unknown" },
+      "engine": {
+        "configuration": { "value": "straight-six", "status": "user_confirmed" },
+        "displacement_l": { "value": null, "status": "unknown" }
+      },
+      "transmission": { "type": "five-speed_manual", "status": "user_confirmed" },
+      "suspension_lift_inches": { "value": null, "status": "unknown" },
+      "transfer_case": { "value": null, "status": "unknown" },
+      "axles_and_ratios": { "value": null, "status": "unknown" },
+      "tires": { "value": null, "status": "unknown" }
+    }
+  ],
+  "value_statuses": [
+    "unknown",
+    "reported_unverified",
+    "observed",
+    "document_verified",
+    "measured",
+    "simulated",
+    "validated"
+  ],
+  "safety": {
+    "initial_mode": "documentation_and_simulation_only",
+    "vehicle_actuator_control_enabled": false,
+    "simulated_values_must_be_labeled": true
+  }
+}
