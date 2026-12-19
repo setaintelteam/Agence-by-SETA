@@ -67,6 +67,10 @@ This directory contains the operating documentation for Agence by SETA.
 - [SETA Brand, Trademark and Common-Law Use Policy 001](governance/SETA-BRAND-TRADEMARK-POLICY-001.md)
 - [SETA Brand Use and Evidence Register 001](operations/SETA-BRAND-USE-AND-EVIDENCE-REGISTER-001.md)
 
+## SETA Product Brand and IP Continuity
+- [SETA Product Brand and Intellectual Property Continuity Framework 002](governance/SETA-PRODUCT-IP-CONTINUITY-FRAMEWORK-002.md)
+- [SETA Product Intellectual Property and Continuity Register Template 002](operations/SETA-PRODUCT-IP-REGISTER-TEMPLATE-002.md)
+
 ## iSeta, SETA OS and Store
 - [iSeta platform architecture 001](architecture/ISETA-PLATFORM-ARCHITECTURE-001.md)
 - [SETA OS device software specification 001](architecture/SETA-OS-DEVICE-SOFTWARE-SPEC-001.md)
