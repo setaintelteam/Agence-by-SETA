@@ -24,6 +24,15 @@ This directory contains the operating documentation for Agence by SETA.
 - [Agence by GPT customer application specification 001](architecture/AGENCE-BY-GPT-CUSTOMER-APPLICATION-SPEC-001.md)
 - [Sprint Enterprise-Agence 002 execution log](operations/SPRINT-ENTERPRISE-AGENCE-002-EXECUTION-LOG.md)
 
+
+## iSeta, SETA OS and Store
+- [iSeta platform architecture 001](architecture/ISETA-PLATFORM-ARCHITECTURE-001.md)
+- [SETA OS device software specification 001](architecture/SETA-OS-DEVICE-SOFTWARE-SPEC-001.md)
+- [iSeta iOS app and Fluidic GUI specification 001](architecture/ISETA-IOS-APP-AND-FLUIDIC-GUI-SPEC-001.md)
+- [SETA Store software marketplace specification 001](architecture/SETA-STORE-SOFTWARE-MARKETPLACE-SPEC-001.md)
+- [iSeta Enterprise Budget Impact Plan 001](operations/ISETA-ENTERPRISE-BUDGET-IMPACT-001.md)
+- [Sprint Enterprise-Agence 003 execution log](operations/SPRINT-ENTERPRISE-AGENCE-003-EXECUTION-LOG.md)
+
 ## SETA Arithmetic, Vitalistics and ARK Online
 - [SETA Universal Arithmetic Library 001](architecture/SETA-UNIVERSAL-ARITHMETIC-LIBRARY-001.md)
 - [SETA Arithmetic Proof Record 001](architecture/SETA-ARITHMETIC-PROOF-RECORD-001.md)
