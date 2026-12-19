@@ -2,6 +2,12 @@
 
 This directory contains the operating documentation for Agence by SETA.
 
+## SETA Continuity and Independent Intelligence
+- [SETA Continuity and Independent Intelligence Architecture 001](architecture/SETA-CONTINUITY-AND-INDEPENDENT-INTELLIGENCE-001.md)
+- [SETA Connect 001 — Lawful Connectivity and Network Continuity](architecture/SETA-CONNECT-001.md)
+- [SETA Continuity XXXXL Sprint 001 Plan](operations/SETA-CONTINUITY-XXXXL-SPRINT-001-PLAN.md)
+- [SETA Continuity 001 Acceptance Matrix](operations/SETA-CONTINUITY-ACCEPTANCE-001.md)
+
 ## Delivery control
 - [Documentation completion checklist](operations/DOCUMENTATION-CHECKLIST.md)
 - [Sprint 001 plan](operations/SPRINT-001-PLAN.md)
@@ -123,7 +129,7 @@ This directory contains the operating documentation for Agence by SETA.
 ### A04 — Measurement and Unit Conversion
 - [English draft](../books/arithmetic/A04-measurement-unit-conversion/en.md)
 - [Exact conversion vectors](../tests/arithmetic/vectors/measurement-conversion-001.json)
-- [Executable conversion tests](../tests/arithmetic/measurement-conversion.test.mjs)
+- [Executable tests](../tests/arithmetic/measurement-conversion.test.mjs)
 
 ### ARK Markdown retrieval prototype
 - [Bounded read-only Markdown retrieval module](../src/ark-online/markdown-retrieval.mjs)
