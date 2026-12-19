@@ -67,3 +67,32 @@ No merge, deployment, release, remote exposure, live mutation, external dispatch
 ### Next task
 
 Keep the API read-only. Next highest-priority independent task is to inspect existing ATLAS read-only route and contract tests against the Sprint 043 security invariants, then add only fail-closed negative tests for currently implemented behavior. Do not add caller-supplied mock identity as a substitute for a trusted issuer. Any new runtime control requires a reviewed interface and exact-head tests.
+
+
+## Bounded engineering block — read-only ATLAS route regression
+
+**Date:** 2026-12-18
+
+### Baseline inspected
+- Rechecked open PR #115 and its exact branch/head, current Sprint 043 plan and log, master checklist, and the Sprint 042 parent PR #112.
+- Confirmed PR #115 is still draft, open and unmerged. Its parent PR #112 contains the ATLAS local backup/recovery source and tests.
+- Inspected `src/console/server.mjs`, `src/atlas/project-registry.mjs`, `tests/atlas-api.test.mjs`, `tests/atlas-history-api.test.mjs`, and the Agence web-platform workflow.
+- Existing ATLAS route tests covered POST denial on the collection route, but did not systematically assert POST/PUT/PATCH/DELETE denial across collection, detail and history routes.
+
+### Changes committed
+- Added one table-driven negative test to `tests/atlas-api.test.mjs`. It checks all four write methods against all three route classes, verifies 405 + `Allow: GET` + `METHOD_NOT_ALLOWED`, and checks the seeded project remains revision 1 with unchanged status and one history event.
+- Updated `.github/workflows/agence-web-platform.yml`: the push branch filter now includes Sprint 043; the pull-request base filter now includes Sprint 042, the actual base of PR #115. The existing path filters already include `tests/atlas-*.test.mjs` and `src/console/**`.
+
+### Evidence and limitations
+- Test commands before the change: not run; no local Node.js checkout/runner was available through this GitHub-only work block.
+- Test commands after the change: not run locally. No test pass is claimed.
+- The workflow run lookup for the workflow-filter commit returned no run at the time checked. Exact-head hosted evidence is therefore pending.
+- Runtime route implementation was not changed. This block verifies intended fail-closed behavior only after CI runs; it is not an identity or tenant-isolation implementation.
+
+### Budget
+- This block's elapsed tool-work estimate is conservatively recorded as approximately 0.15 hours; it is not a measured wall-clock timesheet entry.
+- Portfolio cumulative actual effort remains unreconciled: the available Sprint 013 kickoff ledger is not a complete program timesheet. Do not infer a remaining 40-hour balance from it.
+- No spending or paid-resource provisioning.
+
+### Next task
+Observe exact-head CI. If the new negative test passes on Node.js 20 and 22, record the run and counts; then inspect the next unchecked independent checklist item in dependency order. If workflow filters still prevent PR checks, document and correct only the trigger wiring before further implementation.
