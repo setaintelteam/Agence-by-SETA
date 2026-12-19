@@ -121,6 +121,12 @@ The sprint is complete only when:
 
 If a physical dependency is unavailable, the deliverable remains a documented/tested software contract or simulated test, not a claimed live deployment.
 
+## Milestone 002 — GIT-001 offline repository continuity
+
+- Added a local Git bundle create/verify/restore utility.
+- Added six automated tests and a repository recovery runbook.
+- Runtime test execution and workstation restore drill remain pending.
+
 ## Immediate next tasks
 
 1. Review existing Agence service boundaries and current build/test commands.
