@@ -32,7 +32,9 @@
     "validate:release-plan": "node --test tests/release-plan.test.mjs",
     "validate:platform-profiles": "node scripts/validate-platform-release-profiles.mjs && node --test tests/platform-release-profile.test.mjs",
     "validate:provenance": "node scripts/validate-artifact-provenance.mjs && node --test tests/artifact-provenance.test.mjs",
-    "validate:ralm-semantic": "node scripts/validate-ralm-semantic-packet.mjs && node --test tests/ralm-semantic-runtime.test.mjs"
+    "validate:ralm-semantic": "node scripts/validate-ralm-semantic-packet.mjs && node --test tests/ralm-semantic-runtime.test.mjs",
+    "test:savgpu": "node --test tests/savgpu-training-engine.test.mjs",
+    "benchmark:savgpu": "node scripts/benchmark-savgpu-training.mjs"
   },
   "engines": {
     "node": ">=20"
