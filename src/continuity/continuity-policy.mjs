@@ -98,7 +98,7 @@ export function selectAuthorizedUplink(uplinks = []) {
   });
 
   eligible.sort((a, b) =>
-    b.priority - a.priority || a.id.localeCompare(b.id)
+    b.priority - a.priority || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
   );
 
   if (eligible.length === 0) {
