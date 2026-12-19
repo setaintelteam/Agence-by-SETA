@@ -2,6 +2,15 @@
 
 This directory contains the operating documentation for Agence by SETA.
 
+## FRAS-001 / Sprint 025 — RSU Native State Engine
+- [FRAS-001 architecture](../specs/ralm/FRAS-001-ARCHITECTURE.md)
+- [RSU state and resonance learning](../specs/ralm/RSU-STATE-AND-RESONANCE-LEARNING-001.md)
+- [RSU state transition contract](../specs/ralm/RSU-STATE-TRANSITION-CONTRACT-001.md)
+- [RSU state engine sprint plan](../specs/ralm/SPRINT-025-RSU-STATE-ENGINE-PLAN.md)
+- [Sprint 025 execution log](operations/SPRINT-025-EXECUTION-LOG.md)
+- [SAvGPU training architecture](../specs/ralm/SAvGPU-TRAINING-ARCHITECTURE-001.md)
+- [Septillion-scale parameter-space accounting](../specs/ralm/SEPTILLION-SCALE-PARAMETER-SPACE-001.md)
+
 ## FRAS-001 — Fluidic Resonance Arithmetic Model
 - [FRAS-001 architecture](../specs/ralm/FRAS-001-ARCHITECTURE.md)
 - [RSU state and resonance learning](../specs/ralm/RSU-STATE-AND-RESONANCE-LEARNING-001.md)
