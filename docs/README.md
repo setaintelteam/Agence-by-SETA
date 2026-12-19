@@ -74,6 +74,10 @@ This directory contains the operating documentation for Agence by SETA.
 ## Zeta Lifetime Ownership and Continuity Proposal
 - [SETA Zeta Beneficiary and Lifetime Continuity License Proposal 001](governance/SETA-ZETA-LIFETIME-CONTINUITY-PROPOSAL-001.md)
 
+## SETA Hardware Manufacturing and Software Distribution
+- [SETA Hardware Manufacturing and Software Distribution Blueprint 003](governance/SETA-HARDWARE-SOFTWARE-DISTRIBUTION-BLUEPRINT-003.md)
+- [SETA Product Manufacturing and Distribution Readiness Checklist 003](operations/SETA-PRODUCT-MANUFACTURING-DISTRIBUTION-CHECKLIST-003.md)
+
 ## iSeta, SETA OS and Store
 - [iSeta platform architecture 001](architecture/ISETA-PLATFORM-ARCHITECTURE-001.md)
 - [SETA OS device software specification 001](architecture/SETA-OS-DEVICE-SOFTWARE-SPEC-001.md)
