@@ -8,6 +8,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [AAPCO foundational organizational charter](governance/AAPCO-CHARTER-001.md)
 - [AAPCO Omega continuity principle](governance/AAPCO-OMEGA-PRINCIPLE-001.md)
 - [AAPCO offline-first continuity architecture](architecture/AAPCO-CONTINUITY-ARCHITECTURE-001.md)
+- [AAPCO continuity communications and offline information network 006](architecture/AAPCO-CONTINUITY-COMMUNICATIONS-AND-OFFLINE-INFORMATION-NETWORK-006.md)
 - [AAPCO implementation plan](operations/AAPCO-IMPLEMENTATION-PLAN-001.md)
 - [AAPCO personal protective continuity and preparedness handbook 004](operations/AAPCO-PERSONAL-PROTECTIVE-CONTINUITY-HANDBOOK-004.md)
 - [AAPCO community continuity operations and resource coordination 005](operations/AAPCO-COMMUNITY-CONTINUITY-OPERATIONS-AND-RESOURCE-COORDINATION-005.md)
