@@ -468,3 +468,16 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Run local focused and full validation from a clean checkout; local runtime/tool access was not available in this block.
 
 **Acceptance boundary:** the regression test source and CI routing are committed, but the new test is not yet verified as passing. Existing route code remains unchanged and read-only. This does not implement identity, membership, scoped authorization or tenant isolation.
+
+
+### Sprint 043 — exact-head hosted regression evidence (2026-12-19)
+
+- [x] Observed GitHub Actions PR workflow run [#50419970355](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/50419970355) on exact head `e2a8ed4dc9a5145e4b5ecb7da8bddda7e85bcd17`.
+- [x] Node.js 20 job `155567529819`: completed successfully. Checkout, Node setup, dependency install, `npm run test:web`, `npm run validate:atlas-projects`, and `npm test` all completed successfully.
+- [x] Node.js 22 job `155567529517`: completed successfully. The same six stages completed successfully.
+- [x] Both jobs ran against PR #115, whose base is Sprint 042 branch `sprint-042/atlas-cross-platform-recovery-qualification`.
+- [ ] Local clean-checkout reproduction remains open; no local Node.js command was run in this work block.
+- [ ] Manual iPad/Safari keyboard, VoiceOver, touch and responsive acceptance remains open.
+- [ ] Identity issuer, membership, scoped authorization, approval, tenant isolation, durable audit and independent security review remain unimplemented.
+
+**Evidence boundary:** hosted CI establishes that the configured focused web tests, ATLAS validation command and complete Node test suite exited successfully on Node.js 20 and 22 at the exact SHA above. The workflow response did not expose individual test counts. This is regression evidence for the current read-only service, not security certification or production authorization evidence.
