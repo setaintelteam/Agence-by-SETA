@@ -425,3 +425,59 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Obtain independent domain review for each concept before approval or activation.
 
 **Acceptance:** partner and concept records are schema-valid and semantically conservative. No partner is represented as committed, no concept is represented as funded or active, and regulated research remains blocked pending applicable independent review and authorization.
+
+
+## Sprint 043 — ATLAS workspace security and controlled project operations
+
+- [x] ATLAS workspace security and controlled-operations requirements documented — `docs/architecture/ATLAS-WORKSPACE-SECURITY-AND-OPERATIONS-001.md`.
+- [x] Future controlled-change and approval runbook documented — `docs/operations/ATLAS-CONTROLLED-CHANGE-AND-APPROVAL-RUNBOOK-001.md`.
+- [x] Sprint 043 plan and execution log created and indexed.
+- [x] Current read-only, process-local project service boundary explicitly preserved.
+- [ ] Trusted identity issuer and authoritative workspace membership implemented and independently tested.
+- [ ] Server-side scoped authorization and default-deny enforcement implemented.
+- [ ] Exact-digest approval, expiry, revocation, and independent approver workflow implemented.
+- [ ] Write transaction, revision conflict, idempotency, and ambiguous-outcome reconciliation implemented and tested.
+- [ ] Audit event persistence, integrity, access, retention, and secret redaction qualified.
+- [ ] Cross-workspace isolation, confused-deputy, and concurrency tests pass.
+- [ ] Independent security review and human release authorization complete.
+
+**Acceptance:** this sprint adds requirements and operating documentation only. It does not implement authentication, authorization middleware, write routes, tenant isolation, approval UI, or production security. Keep ATLAS read-only until every applicable implementation and review gate is evidenced.
+
+
+## Sprint 043 — ATLAS workspace security and controlled project operations
+
+- [x] Workspace security and controlled-operations requirements documented; current service explicitly remains read-only.
+- [x] Future controlled-change runbook documents stop conditions, exact-digest approval, revalidation and reconciliation.
+- [x] Security requirements traceability matrix maps 13 controls to source requirements, negative-test obligations, evidence and release consequences.
+- [ ] Select and independently configure a trusted identity issuer; validate token and key lifecycle.
+- [ ] Implement authoritative workspace membership and server-side scoped default-deny policy.
+- [ ] Implement digest-bound approval, expiry/revocation and independent approver separation.
+- [ ] Implement write transaction, revision checks, idempotency and ambiguous-outcome reconciliation.
+- [ ] Implement minimized, redacted, access-controlled and recoverable audit persistence.
+- [ ] Pass cross-workspace, confused-deputy, secret-canary, concurrency and recovery tests.
+- [ ] Complete independent security review, human release authorization and manual iPad/Safari acceptance.
+
+**Acceptance:** documentation and traceability are complete as planning artifacts only. No identity, authorization, tenant isolation, approval, durable audit, write API or production security control is claimed implemented. Keep ATLAS read-only until every applicable gate is evidenced.
+
+
+### Sprint 043 — read-only API regression evidence (2026-12-18)
+
+- [x] Added a negative regression test covering POST, PUT, PATCH and DELETE against ATLAS collection, detail and history routes; the test asserts HTTP 405, `Allow: GET`, `METHOD_NOT_ALLOWED`, and unchanged project revision/status/history.
+- [x] Updated the Agence web-platform workflow branch filters so pushes to the Sprint 043 branch and pull requests targeting Sprint 042 can run the ATLAS/web regression matrix.
+- [ ] Observe the exact-head Node.js 20/22 workflow and record test counts/results.
+- [ ] Run local focused and full validation from a clean checkout; local runtime/tool access was not available in this block.
+
+**Acceptance boundary:** the regression test source and CI routing are committed, but the new test is not yet verified as passing. Existing route code remains unchanged and read-only. This does not implement identity, membership, scoped authorization or tenant isolation.
+
+
+### Sprint 043 — exact-head hosted regression evidence (2026-12-19)
+
+- [x] Observed GitHub Actions PR workflow run [#50419970355](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/50419970355) on exact head `e2a8ed4dc9a5145e4b5ecb7da8bddda7e85bcd17`.
+- [x] Node.js 20 job `155567529819`: completed successfully. Checkout, Node setup, dependency install, `npm run test:web`, `npm run validate:atlas-projects`, and `npm test` all completed successfully.
+- [x] Node.js 22 job `155567529517`: completed successfully. The same six stages completed successfully.
+- [x] Both jobs ran against PR #115, whose base is Sprint 042 branch `sprint-042/atlas-cross-platform-recovery-qualification`.
+- [ ] Local clean-checkout reproduction remains open; no local Node.js command was run in this work block.
+- [ ] Manual iPad/Safari keyboard, VoiceOver, touch and responsive acceptance remains open.
+- [ ] Identity issuer, membership, scoped authorization, approval, tenant isolation, durable audit and independent security review remain unimplemented.
+
+**Evidence boundary:** hosted CI establishes that the configured focused web tests, ATLAS validation command and complete Node test suite exited successfully on Node.js 20 and 22 at the exact SHA above. The workflow response did not expose individual test counts. This is regression evidence for the current read-only service, not security certification or production authorization evidence.
