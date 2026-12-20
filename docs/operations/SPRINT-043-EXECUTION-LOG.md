@@ -96,3 +96,46 @@ Keep the API read-only. Next highest-priority independent task is to inspect exi
 
 ### Next task
 Observe exact-head CI. If the new negative test passes on Node.js 20 and 22, record the run and counts; then inspect the next unchecked independent checklist item in dependency order. If workflow filters still prevent PR checks, document and correct only the trigger wiring before further implementation.
+
+
+## Bounded engineering block — exact-head CI reconciliation
+
+**Date:** 2026-12-19
+
+### Repository state checked
+- Open draft PR #115 remains unmerged and mergeable; base is Sprint 042 branch `sprint-042/atlas-cross-platform-recovery-qualification`, exact base SHA `01169a2a15acc9675abed04290646f009d5da282`.
+- PR #112 (Sprint 042) remains open, draft and unmerged, based on Sprint 041 branch `sprint-041/atlas-snapshot-integrity-recovery`.
+- PR #115 final head observed: `e2a8ed4dc9a5145e4b5ecb7da8bddda7e85bcd17`.
+- No Sprint 044 branch was returned by the branch search. No duplicate sprint branch was created.
+
+### Exact-head hosted evidence
+Observed PR workflow [run #50419970355](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/50419970355), event `pull_request`, on exact head `e2a8ed4dc9a5145e4b5ecb7da8bddda7e85bcd17`. Overall conclusion: **success**.
+
+| Node matrix job | Job ID | Result |
+|---|---:|---|
+| Node.js 20 | 155567529819 | success |
+| Node.js 22 | 155567529517 | success |
+
+Both jobs completed these workflow steps successfully:
+1. Checkout repository.
+2. Set up the requested Node.js version.
+3. Install declared development dependencies with `npm install --ignore-scripts --no-audit --no-fund`.
+4. `npm run test:web`.
+5. `npm run validate:atlas-projects`.
+6. `npm test`.
+
+GitHub's job response confirms successful completion of each step. It did not provide individual test counts, so none are stated.
+
+### Checklist update
+- Marked exact-head Node 20/22 hosted regression evidence complete, citing run #50419970355 and the exact commit.
+- Kept local clean-checkout reproduction and physical iPad/Safari acceptance open.
+- Kept all production identity, membership, authorization, approval, tenant isolation, durable audit and independent security review gates open.
+
+### Limitations
+- No local Node.js command was run during this work block.
+- Hosted test success is not a security audit and does not implement identity or tenant isolation.
+- No runtime source was changed in this block.
+- PR #115 and parent PR #112 remain draft/unmerged; no merge, deployment, release or new spending occurred.
+
+### Next dependency-ordered task
+Continue with Sprint 042 issue #111 / PR #112: reconcile the secure snapshot-refresh and repository-intelligence acceptance criteria against the exact Sprint 041/042 source tree. Inspect whether deterministic snapshot comparison, source commit/tree consistency, completeness checks, explicit caller-supplied refresh timestamps and bounded secret-free audit records are implemented and tested. Record any gap before changing code. Do not activate live GitHub access, add credentials or enable an external refresh workflow.
