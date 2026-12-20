@@ -139,3 +139,10 @@ GitHub's job response confirms successful completion of each step. It did not pr
 
 ### Next dependency-ordered task
 Continue with Sprint 042 issue #111 / PR #112: reconcile the secure snapshot-refresh and repository-intelligence acceptance criteria against the exact Sprint 041/042 source tree. Inspect whether deterministic snapshot comparison, source commit/tree consistency, completeness checks, explicit caller-supplied refresh timestamps and bounded secret-free audit records are implemented and tested. Record any gap before changing code. Do not activate live GitHub access, add credentials or enable an external refresh workflow.
+
+
+### Budget note for this block
+
+- Estimated tool-work effort: approximately 0.1 hour; this is an estimate, not a measured timesheet duration.
+- Explicit estimates recorded in the Sprint 043 log now total approximately 0.35 hours (prior security traceability 0.1, prior route regression 0.15, this CI reconciliation 0.1).
+- This subtotal is not a portfolio-wide cumulative actual: earlier work across the repository and prior sprints is not fully time-recorded. The total consumed against the 40-hour ceiling therefore remains unknown; do not report a remaining balance until the historical ledger is reconciled.
