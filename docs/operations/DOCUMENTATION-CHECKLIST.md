@@ -425,3 +425,18 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Obtain independent domain review for each concept before approval or activation.
 
 **Acceptance:** partner and concept records are schema-valid and semantically conservative. No partner is represented as committed, no concept is represented as funded or active, and regulated research remains blocked pending applicable independent review and authorization.
+
+
+## Sprint 042 — ATLAS secure snapshot refresh and repository intelligence
+
+- [x] Deterministic comparison of complete imported branch/tree inventories with stable added, removed, changed and unchanged classifications.
+- [x] Reject incomplete/truncated inventories, duplicate identities, cross-repository comparisons, malformed commit/tree SHA shapes and invalid default-branch inventories.
+- [x] Produce a bounded allowlisted audit summary using an explicit caller-supplied UTC timestamp.
+- [x] Add normal and adversarial regression tests and operator recovery documentation.
+- [x] Exact-head hosted CI passed on Node.js 20 and 22: [workflow #49962342847](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49962342847), SHA `a6676cd168e4926bcb44321c07af0e4a46ed1181`.
+- [ ] Record individual test counts from job logs; counts were not available in the retrieved job metadata.
+- [ ] Reproduce tests locally from a clean checkout.
+- [ ] Complete manual iPad/Safari responsive, keyboard and VoiceOver acceptance.
+- [ ] Independently verify source provenance and freshness before any future live refresh design.
+
+**Acceptance boundary:** this is local deterministic analysis of imported snapshots. It does not authenticate the source, verify Git object hashes, establish freshness, or implement a live GitHub integration. No credentials, write permissions, deployment or new paid resources were added.
