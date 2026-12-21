@@ -23,11 +23,11 @@ Add deterministic intelligence for comparing complete, imported ATLAS repository
 This sprint does not add a GitHub token, app-side live provider connection, browser secret, workflow dispatch UI, automatic refresh, repository write permission, or enabled GitHub Actions workflow. A later refresh implementation must be separately reviewed for token source, exact permissions, pagination, rate limits, source commit consistency, atomic publication, concurrency, audit retention and operator approval. The current connector-assisted authoring workflow is not an application runtime capability.
 
 ## Acceptance
-- [ ] Comparison rejects incomplete or truncated snapshots before emitting a diff.
-- [ ] Comparison is deterministic and output ordering is stable.
-- [ ] Audit timestamps are caller-supplied UTC values; no invented freshness.
-- [ ] Audit schema is bounded and excludes credentials and arbitrary source payloads.
-- [ ] Regression tests cover both normal and adversarial cases.
-- [ ] Existing test suite and CI qualify the exact final head.
+- [x] Comparison rejects incomplete or truncated snapshots before emitting a diff.
+- [x] Comparison is deterministic and output ordering is stable.
+- [x] Audit timestamps are caller-supplied UTC values; no invented freshness.
+- [x] Audit schema is bounded and excludes credentials and arbitrary source payloads.
+- [x] Regression tests cover both normal and adversarial cases.
+- [x] Existing test suite and CI qualify the exact final head — workflow #49962342847, exact SHA `a6676cd168e4926bcb44321c07af0e4a46ed1181`, Node.js 20 and 22 passed focused web and full repository tests.
 - [ ] No merge, deployment or new spend.
 - [ ] Manual iPad/Safari, keyboard and VoiceOver review remains outstanding.
