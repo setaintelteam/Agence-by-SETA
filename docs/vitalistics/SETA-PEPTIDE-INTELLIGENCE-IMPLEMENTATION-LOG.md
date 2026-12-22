@@ -53,3 +53,16 @@ Inputs over either limit return stable errors before record construction. Added 
 **Verification:** no local pre-change or post-change Node test was run in this work block. The connector environment did not expose a project checkout/runtime for executing Node commands. Existing historical CI run 10 (18 peptide-focused tests) predates this change and does not qualify it. Exact-head hosted CI must run before this increment can be marked verified.
 
 **Source commits:** parser/tests changes are on `research/human-canine-vitalistics-ark-online-001`; exact final SHA and workflow result will be added after CI reports.
+
+
+### Increment 003 — first hosted run and correction
+
+- Workflow run [#50936860265](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/50936860265), tested parser/test commit `abd25af330e4cb7cee1a59205e61a4daa31219d3`, completed **failure**.
+- Environment: Ubuntu 26.04 runner, Node.js 22.24.0, npm 10.9.9.
+- `npm install --ignore-scripts --no-audit --no-fund`: succeeded (6 packages added).
+- `npm run validate:peptide`: passed; registry envelope contained 0 records.
+- `node --test tests/peptide-intelligence/*.test.mjs`: 21 tests, 18 passed, 3 failed. All three failures were in FASTA parsing and reported `ReferenceError: Cannot access 'lines' before initialization`.
+- Corrected declaration order in parser commit `888ba183f82fc1452d91dc706ccf74145c6c1dd1`. This correction has **not yet been verified** by a subsequent workflow in the returned evidence.
+- Do not treat Increment 003 as accepted until the exact corrected code head passes the dedicated workflow.
+
+No local tests were run. The first hosted failure is retained as evidence rather than hidden.
