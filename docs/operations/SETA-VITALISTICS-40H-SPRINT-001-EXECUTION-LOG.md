@@ -322,3 +322,8 @@ No reliable elapsed-time measurement was available for this block. **No hours ar
 
 ### Safety and next gate
 This is parser resource bounding only. It does not establish a full process sandbox, biological activity, safety, efficacy, or clinical validity. Next: inspect the workflow result for corrected SHA `888ba183f82fc1452d91dc706ccf74145c6c1dd1`; fix any remaining failure before accepting this increment. No main-branch write, merge, deployment, new spending, or external biomedical activity occurred.
+
+
+### Evidence correction — FASTA limit tests
+
+The first hosted attempt failed 18/21 because the parser referenced the line array before initialization. A second attempt after the parser fix failed 20/21 because the newly added record-count fixture contained literal backslash-n characters rather than line breaks. The test fixture was corrected in commit `7e831b3b8a4e89fb3a2432cabd3148f115f202f2`. No successful run is yet recorded for that correction. No hours are added because elapsed time was not measured.
