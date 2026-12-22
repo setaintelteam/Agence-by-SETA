@@ -296,3 +296,29 @@ No merge, deployment, production activation, Make mutation, paid service, or ext
 2. If strict validation passes, capture the exact run URL and tested SHA; if it fails, inspect the validator output before changing the schema again.
 3. Run the full repository test suite in a clean checkout with pinned dependencies and capture Node/npm versions and test counts.
 4. Continue ARK synchronization fixture coverage, Book OS provenance/rights, and Make-to-GitHub migration mapping as documentation/test contracts only.
+
+
+## Agence 40-hour continuation — bounded peptide parser work block
+
+**Scope:** add explicit input bounds to the offline peptide FASTA parser on the existing PR #17 branch.
+
+### Delivered
+- Added default 1 MiB UTF-8 input-byte ceiling and 1,000-record ceiling.
+- Both limits are configurable using positive safe-integer options.
+- Added negative tests for byte overflow, record-count overflow, and invalid limit values.
+- Updated peptide implementation notes, peptide execution log, and the branch documentation checklist.
+
+### Exact evidence
+- First implementation/test SHA: `abd25af330e4cb7cee1a59205e61a4daa31219d3`.
+- Hosted workflow [#50936860265](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/50936860265) ran Node.js 22.24.0 / npm 10.9.9.
+- `npm install --ignore-scripts --no-audit --no-fund`: passed.
+- `npm run validate:peptide`: passed; registry envelope reported zero records.
+- `node --test tests/peptide-intelligence/*.test.mjs`: failed, 21 tests total, 18 passed, 3 failed. The three failures exposed a parser declaration-order defect (`ReferenceError: Cannot access 'lines' before initialization`).
+- Corrected declaration order in parser commit `888ba183f82fc1452d91dc706ccf74145c6c1dd1`.
+- A follow-up Peptide Intelligence workflow was queued for the corrected code SHA; at last inspection it had not completed. The correction is not yet qualified.
+
+### Budget integrity
+No reliable elapsed-time measurement was available for this block. **No hours are added to the 40-hour actual ledger.** The historical plan remains a 40-hour allocation, not proof that 40 hours were spent. Do not infer a remaining balance from estimates or automation run count.
+
+### Safety and next gate
+This is parser resource bounding only. It does not establish a full process sandbox, biological activity, safety, efficacy, or clinical validity. Next: inspect the workflow result for corrected SHA `888ba183f82fc1452d91dc706ccf74145c6c1dd1`; fix any remaining failure before accepting this increment. No main-branch write, merge, deployment, new spending, or external biomedical activity occurred.
