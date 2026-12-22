@@ -2,6 +2,8 @@ import { createHash } from 'node:crypto';
 
 export const CANONICAL_AMINO_ACIDS = Object.freeze('ACDEFGHIKLMNPQRSTVWY'.split(''));
 export const MAX_SEQUENCE_LENGTH = 500;
+export const MAX_FASTA_INPUT_BYTES = 1_048_576;
+export const MAX_FASTA_RECORDS = 1_000;
 
 const RESIDUE_MONOISOTOPIC_MASS = Object.freeze({
   A: 71.037114, C: 103.009185, D: 115.026943, E: 129.042593,
@@ -48,6 +50,23 @@ export function validateSequence(input, options = {}) {
 export function parseFasta(text, options = {}) {
   if (typeof text !== 'string' || text.trim() === '') {
     return { valid: false, records: [], errors: [{ code: 'FASTA_EMPTY', message: 'FASTA input must be a non-empty string.' }] };
+  }
+  const maxInputBytes = options.maxInputBytes ?? MAX_FASTA_INPUT_BYTES;
+  const maxRecords = options.maxRecords ?? MAX_FASTA_RECORDS;
+  if (!Number.isSafeInteger(maxInputBytes) || maxInputBytes < 1) {
+    return { valid: false, records: [], errors: [{ code: 'INVALID_MAX_INPUT_BYTES', message: 'maxInputBytes must be a positive safe integer.' }] };
+  }
+  if (!Number.isSafeInteger(maxRecords) || maxRecords < 1) {
+    return { valid: false, records: [], errors: [{ code: 'INVALID_MAX_RECORDS', message: 'maxRecords must be a positive safe integer.' }] };
+  }
+  const inputBytes = Buffer.byteLength(text, 'utf8');
+  if (inputBytes > maxInputBytes) {
+    return { valid: false, records: [], errors: [{ code: 'FASTA_INPUT_TOO_LARGE', message: 'FASTA input exceeds the configured byte limit.', inputBytes, maxInputBytes }] };
+  }
+  const lines = text.split(/\\r?\\n/);
+  const headerCount = lines.reduce((count, line) => count + (line.trim().startsWith('>') ? 1 : 0), 0);
+  if (headerCount > maxRecords) {
+    return { valid: false, records: [], errors: [{ code: 'FASTA_TOO_MANY_RECORDS', message: 'FASTA input exceeds the configured record limit.', recordCount: headerCount, maxRecords }] };
   }
   const records = [];
   const errors = [];
