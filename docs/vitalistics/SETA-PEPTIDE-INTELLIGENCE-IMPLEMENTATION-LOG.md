@@ -37,3 +37,19 @@ The first hosted provenance run installed dependencies and reached Ajv compilati
 ### Continuous integration
 
 The dedicated Peptide Intelligence workflow installs declared dependencies and runs the peptide registry validator plus the focused peptide test directory. Hosted run 9 passed the registry validator but the broader repository `npm test` command reported 23 failures in unrelated authorization, developer-agent, and task-envelope suites (181 tests passed). The workflow was narrowed to the peptide-specific suite so this workstream has a meaningful, scoped gate. Hosted run 10 passed the registry validator and focused peptide tests: 18 passed, 0 failed. This is a green CI result for the peptide-specific workflow only, not for the full repository test suite.
+
+
+## Increment 003 — bounded FASTA input and record count
+
+**Change:** added configurable positive-safe-integer limits to the offline FASTA parser:
+- UTF-8 input bytes: default 1,048,576.
+- Declared FASTA records: default 1,000.
+- Per-record sequence limit remains 500 residues by default.
+
+Inputs over either limit return stable errors before record construction. Added regression cases for byte overflow, record-count overflow, and invalid limits. The parser remains dependency-free and offline.
+
+**Safety boundary:** these checks bound input size and record count; they do not provide a complete CPU/memory sandbox, biological interpretation, or scientific validation. No real biological reference data was added.
+
+**Verification:** no local pre-change or post-change Node test was run in this work block. The connector environment did not expose a project checkout/runtime for executing Node commands. Existing historical CI run 10 (18 peptide-focused tests) predates this change and does not qualify it. Exact-head hosted CI must run before this increment can be marked verified.
+
+**Source commits:** parser/tests changes are on `research/human-canine-vitalistics-ark-online-001`; exact final SHA and workflow result will be added after CI reports.
