@@ -10,7 +10,7 @@
 - Whitespace/case normalization with deterministic error codes.
 - Configurable maximum sequence length (default 500 residues).
 - Optional acceptance of B/Z/X ambiguity symbols at validation time; descriptor calculations reject ambiguity until a documented ambiguity model exists.
-- Multi-record FASTA parser with duplicate-ID detection.
+- Multi-record FASTA parser with duplicate-ID detection, a 1 MiB UTF-8 input ceiling, and a 1,000-record ceiling by default. Both limits are configurable with positive safe-integer options.
 - Composition counts.
 - Approximate monoisotopic mass for an unmodified linear peptide (sum of residue masses plus water).
 - Kyte-Doolittle GRAVY and aromatic-residue fraction.
@@ -37,3 +37,10 @@ Run npm test from the repository root. Tests use Node.js built-in node:test; no 
 ## Safety and interpretation
 
 Outputs are computed descriptors, not experimental evidence. They do not establish biological function, target selectivity, safety, efficacy, or clinical relevance. Synthetic fixtures must remain labeled as synthetic. Any future biological interpretation requires source-backed evidence and independent domain review.
+
+
+## Bounded input contract
+
+The FASTA parser rejects inputs above `maxInputBytes` (default 1,048,576 UTF-8 bytes) and inputs declaring more than `maxRecords` (default 1,000) before constructing sequence records. Both limits can be lowered or raised explicitly with positive safe-integer options. These limits bound parser input and record-count growth; they are not a complete process memory or CPU sandbox. Individual sequence length remains bounded by the existing per-record limit (default 500 residues).
+
+The limits are resource-control defaults, not a statement that all biological datasets fit within them. Callers handling larger research datasets must use a reviewed streaming design rather than simply raising limits without analysis.
