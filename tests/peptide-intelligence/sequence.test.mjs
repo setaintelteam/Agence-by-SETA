@@ -57,3 +57,23 @@ test('reports FASTA data before a header and duplicate IDs', () => {
   const duplicates = parseFasta('>same\nACD\n>same\nEFG');
   assert.equal(duplicates.errors[0].code, 'FASTA_DUPLICATE_ID');
 });
+
+
+test('bounds FASTA input by UTF-8 byte length', () => {
+  const result = parseFasta('>one\\nACDE', { maxInputBytes: 5 });
+  assert.equal(result.valid, false);
+  assert.equal(result.errors[0].code, 'FASTA_INPUT_TOO_LARGE');
+  assert.equal(result.records.length, 0);
+});
+
+test('bounds FASTA record count before constructing records', () => {
+  const result = parseFasta('>one\\nACD\\n>two\\nEFG', { maxRecords: 1 });
+  assert.equal(result.valid, false);
+  assert.equal(result.errors[0].code, 'FASTA_TOO_MANY_RECORDS');
+  assert.equal(result.records.length, 0);
+});
+
+test('rejects invalid FASTA resource limits', () => {
+  assert.equal(parseFasta('>one\\nACD', { maxInputBytes: 0 }).errors[0].code, 'INVALID_MAX_INPUT_BYTES');
+  assert.equal(parseFasta('>one\\nACD', { maxRecords: 0 }).errors[0].code, 'INVALID_MAX_RECORDS');
+});
