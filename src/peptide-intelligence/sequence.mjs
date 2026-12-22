@@ -63,6 +63,7 @@ export function parseFasta(text, options = {}) {
   if (inputBytes > maxInputBytes) {
     return { valid: false, records: [], errors: [{ code: 'FASTA_INPUT_TOO_LARGE', message: 'FASTA input exceeds the configured byte limit.', inputBytes, maxInputBytes }] };
   }
+  const lines = text.split(/\r?\n/);
   const headerCount = lines.reduce((count, line) => count + (line.trim().startsWith('>') ? 1 : 0), 0);
   if (headerCount > maxRecords) {
     return { valid: false, records: [], errors: [{ code: 'FASTA_TOO_MANY_RECORDS', message: 'FASTA input exceeds the configured record limit.', recordCount: headerCount, maxRecords }] };
@@ -82,7 +83,6 @@ export function parseFasta(text, options = {}) {
     if (!checked.valid) errors.push({ ...checked.errors[0], recordId: id, lineNumber });
     else records.push({ id, description: header.trim(), sequence: checked.sequence, length: checked.length });
   };
-  const lines = text.split(/\r?\n/);
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index].trim();
     if (!line) continue;
