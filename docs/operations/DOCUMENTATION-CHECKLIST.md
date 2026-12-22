@@ -279,3 +279,15 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Populate source/rights registers for A01–A04 with verified edition-specific sources and rights decisions.
 - [ ] Implement review records and enforce independent approval/status transitions.
 - [ ] Obtain qualified mathematical, metrology, language, accessibility and domain reviews.
+
+
+## Peptide Intelligence — bounded FASTA parser increment
+
+- [x] Add explicit UTF-8 input-byte and record-count limits to the offline FASTA parser; defaults are 1 MiB and 1,000 records.
+- [x] Add negative regression tests for oversized input, excessive record count, and invalid limit configuration.
+- [ ] Obtain exact-head Peptide Intelligence CI evidence for this increment.
+- [ ] Add property-based and independent-reference tests.
+- [ ] Obtain qualified peptide-chemistry review of mass and pKa assumptions.
+- [ ] Add any real reference records only after source, accession, license, sequence identity, and retrieval provenance review.
+
+**Evidence boundary:** this increment only bounds parser input. It does not make descriptor outputs biological evidence or establish safety, efficacy, or clinical relevance.
