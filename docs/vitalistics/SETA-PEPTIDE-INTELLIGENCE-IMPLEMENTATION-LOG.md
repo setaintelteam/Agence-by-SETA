@@ -66,3 +66,12 @@ Inputs over either limit return stable errors before record construction. Added 
 - Do not treat Increment 003 as accepted until the exact corrected code head passes the dedicated workflow.
 
 No local tests were run. The first hosted failure is retained as evidence rather than hidden.
+
+
+### Increment 003 — second hosted run and regression correction
+
+- Follow-up workflow [#50936958956](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/50936958956), tested parser commit `888ba183f82fc1452d91dc706ccf74145c6c1dd1`, also completed **failure**.
+- Dependency installation and `npm run validate:peptide` passed.
+- `node --test tests/peptide-intelligence/*.test.mjs`: 21 tests, 20 passed, 1 failed. The record-count test used escaped literal backslash-n characters instead of actual FASTA line breaks, so the parser correctly saw one empty record and returned `SEQUENCE_EMPTY`.
+- Corrected the test fixture to contain actual newline escapes in test source, commit `7e831b3b8a4e89fb3a2432cabd3148f115f202f2`.
+- A workflow result for the latest test correction has not been returned yet. This increment remains unverified until that exact head passes.
