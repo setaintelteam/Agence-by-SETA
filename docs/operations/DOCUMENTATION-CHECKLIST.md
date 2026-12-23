@@ -309,3 +309,14 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Only after clean-install success, update applicable CI workflows from `npm install` to `npm ci` and qualify the exact resulting commit.
 
 **Blocker evidence:** Node.js v22.16.0 and npm 10.9.2 are available in the execution container, but outbound DNS/network access is unavailable. `git clone --depth 1 --branch research/human-canine-vitalistics-ark-online-001 https://github.com/setaintelteam/Agence-by-SETA.git /tmp/agence-seta` failed with `Could not resolve host: github.com`. A separate isolated attempt to generate a lockfile using `npm install --package-lock-only --ignore-scripts --no-audit --no-fund --offline` failed with `ENOTCACHED` because the Ajv registry metadata is not cached. No lockfile was created or committed. No `npm ci` or repository tests were run. CI install commands remain unchanged. Resume only when npm registry access is available; do not synthesize lockfile metadata.
+
+
+## Sprint 013 dependency reconciliation — 2026-12-23
+
+The Sprint 013 P0 work has existing implementations on sibling, still-open draft PRs. Do not duplicate these changes:
+
+- **Checkpoint fault injection:** PR #41, branch `sprint-015/checkpoint-fault-injection`, head `2234c8efee915473297dbee5a27d549d84a5970d`. It contains injected temp-create, partial-write, close, rename, and interrupted-replacement tests. Exact-head Book-OS Validation run [#49439843911](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49439843911) succeeded, including `npm run validate:all`. PR #41 remains open/draft and is not integrated into main.
+- **Genuine npm lockfile and clean install:** PR #62 contains a genuine npm lockfile (lockfileVersion 3) on `sprint-024/agence-beta-release`. PR #63's later candidate generated/checked the lockfile, ran `npm ci --ignore-scripts --no-audit --no-fund` and `npm run validate:all` successfully on exact code candidate `6fcc1b5a4f0d52ee3d025d1e8266d92e3af3aca9` in [run #49502098892](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49502098892). Its workflow steps all succeeded. PR #63 remains open/draft; current branch head is later than the tested code candidate, with subsequent documentation changes recorded in its own log.
+- **Integration boundary:** current `main` head `0ffd43d5c92f70439b343e4c41dafb47969ada1b` still has no root `package-lock.json`. The above green evidence is on separate draft PR branches, not main or the Vitalistics/ARK branch. It does not authorize merging, and does not prove the combined tree. Keep mainline integration/clean-install acceptance open until maintainers reconcile and qualify one exact combined candidate.
+
+This supersedes the earlier assumption that no genuine lockfile exists anywhere in the repository: a lockfile exists on PR #62/#63 branches, but not on current main or this research branch. Do not regenerate or hand-author it; reconcile the existing candidate instead.
