@@ -283,10 +283,18 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 
 ## Peptide Intelligence — bounded FASTA parser increment
 
-- [x] Add explicit UTF-8 input-byte and record-count limits to the offline FASTA parser; defaults are 1 MiB and 1,000 records.
-- [x] Add negative regression tests for oversized input, excessive record count, and invalid limit configuration.
-- [ ] Obtain exact-head Peptide Intelligence CI evidence for this increment. First run #50936860265 failed (18/21 passed) due to a parser declaration-order defect. Second run #50936958956 failed (20/21 passed) because the new record-count test fixture contained literal backslash-n characters. Parser fix: `888ba183f82fc1452d91dc706ccf74145c6c1dd1`; test-fixture fix: `7e831b3b8a4e89fb3a2432cabd3148f115f202f2`. Exact-head rerun pending.
+- [x] Exact-head hosted verification completed for corrected parser/test commit `7e831b3b8a4e89fb3a2432cabd3148f115f202f2`: workflow [#50937093633](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/50937093633) completed successfully on 2026-12-22. Node.js 22 job #157243632020 passed dependency installation, `npm run validate:peptide`, and `node --test tests/peptide-intelligence/*.test.mjs`.
+- [ ] Reconcile current PR head `5090bc7f5561c73cb8be10b86d3d95bc4dd23f2d` with the verified code SHA; the current head is documentation-only and has no workflow run. The successful workflow qualifies the corrected code/test commit, not every later documentation commit.
 - [ ] Add property-based and independent-reference tests.
+- [ ] Obtain qualified peptide-chemistry review of mass and pKa assumptions.
+- [ ] Add any real reference records only after source, accession, license, sequence identity, and retrieval provenance review.
+
+**Evidence boundary:** this increment only bounds parser input. It does not make descriptor outputs biological evidence or establish safety, efficacy, or clinical relevance.
+
+<!-- prior detailed increment history retained below -->
+
+- [x] Add explicit UTF-8 input-byte and record-count limits to the offline FASTA parser; defaults are 1 MiB and 1,000 records.
+- [x] Add negative regression tests for oversized input, excessive record count, and invalid limit configuration.- [ ] Add property-based and independent-reference tests.
 - [ ] Obtain qualified peptide-chemistry review of mass and pKa assumptions.
 - [ ] Add any real reference records only after source, accession, license, sequence identity, and retrieval provenance review.
 
