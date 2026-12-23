@@ -327,3 +327,36 @@ This is parser resource bounding only. It does not establish a full process sand
 ### Evidence correction — FASTA limit tests
 
 The first hosted attempt failed 18/21 because the parser referenced the line array before initialization. A second attempt after the parser fix failed 20/21 because the newly added record-count fixture contained literal backslash-n characters rather than line breaks. The test fixture was corrected in commit `7e831b3b8a4e89fb3a2432cabd3148f115f202f2`. No successful run is yet recorded for that correction. No hours are added because elapsed time was not measured.
+
+
+## Exact-head verification closure — FASTA resource-limit regression increment
+
+**Inspection timestamp:** 2026-12-22 (UTC; GitHub Actions run metadata).
+
+### Repository state
+- PR #17 remains open, draft, and unmerged; base `main`.
+- Authorized branch: `research/human-canine-vitalistics-ark-online-001`.
+- Branch head at inspection: `5090bc7f5561c73cb8be10b86d3d95bc4dd23f2d`.
+- The branch head is later than the corrected parser/test commit and contains documentation changes. No workflow run was returned for the documentation-only branch head.
+
+### Exact code/test evidence
+- Corrected code/test commit: `7e831b3b8a4e89fb3a2432cabd3148f115f202f2`.
+- Peptide Intelligence workflow [#50937093633](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/50937093633): completed successfully on 2026-12-22.
+- Job #157243632020, **Sequence foundation / Node.js 22**: success.
+- Observed successful steps: checkout, Node setup, dependency installation, `npm run validate:peptide`, and `node --test tests/peptide-intelligence/*.test.mjs`.
+- The prior failures remain part of the record: run #50936860265 (18/21 tests) exposed parser declaration order; run #50936958956 (20/21 tests) exposed the newline fixture defect. The successful run tests the corrected commit after both fixes.
+- No test count beyond the prior failure counts is asserted because the job metadata inspected here exposed step conclusions, not test stdout.
+
+### Scope and limitations
+- This qualifies the parser resource-limit code and its focused regression suite on the exact corrected code/test SHA using Node.js 22.
+- It does not qualify the full repository suite, Node.js 20, cross-platform behavior, a clean local checkout, or the later documentation-only branch head.
+- No local test commands were run in this connector environment.
+- Parser bounds are not a complete CPU/memory sandbox. Computed descriptors remain non-experimental and do not establish biological function, safety, efficacy, or clinical relevance.
+
+### Budget record
+No reliable elapsed-time measurement was captured. No hours are added to the 40-hour actual ledger. The cumulative historical program total remains unreconciled; remaining budget cannot be certified from available evidence.
+
+### Next bounded task
+1. Keep the FASTA parser increment qualified at code/test SHA `7e831b3b8a4e89fb3a2432cabd3148f115f202f2`.
+2. Reconcile the later docs-only branch head without implying it was tested.
+3. Highest-priority independent next work: address reproducibility gap for this research branch (root lockfile / clean install) only after confirming the existing Sprint 013 lockfile task and runtime constraints; do not fabricate a lockfile or change CI to `npm ci` without a real generated lockfile and clean-install evidence.
