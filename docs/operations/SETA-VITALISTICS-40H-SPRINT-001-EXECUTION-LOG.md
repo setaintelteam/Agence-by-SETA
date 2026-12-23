@@ -405,3 +405,37 @@ No reliable elapsed-time measurement was captured; no hours are added to the 40-
 
 ### Next task
 Resume issue #36 S13-A by generating a real lockfile in a network-enabled Node.js >=20/npm environment, inspect its integrity and dependency graph, then run clean `npm ci`. Only after that succeeds should CI be migrated. If network access remains unavailable, move to another independent, safe documentation or test-contract task without claiming reproducibility.
+
+
+## Sprint 013 dependency reconciliation — bounded work block 008 (2026-12-23)
+
+### Baseline inspection
+- Re-inspected repository metadata, current main, open issues/PRs, branches, recent commits, and the Sprint 013 tracking issue before making changes.
+- Current main head: `0ffd43d5c92f70439b343e4c41dafb47969ada1b`; current main still has no root `package-lock.json` (GitHub contents lookup returned 404).
+- PR #17 remains open/draft/unmerged on `research/human-canine-vitalistics-ark-online-001`; this work block did not alter source code.
+- Existing issue #36 remains the Sprint 013 S13-A tracker.
+
+### Existing work found — no duplication
+1. **Fault injection:** PR #41 (`sprint-015/checkpoint-fault-injection`) current head `2234c8efee915473297dbee5a27d549d84a5970d` includes an injectable file-operation boundary and tests for temp creation, partial write, close, rename, and interrupted replacement. Exact-head run [#49439843911](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49439843911) completed successfully; the Book-OS job's aggregate validation step succeeded. PR #41 is still open/draft and based on main; it is not integrated.
+2. **Lockfile/clean install:** PR #62's branch `sprint-024/agence-beta-release` contains a genuine npm lockfile v3 with pinned Ajv 8.17.1 and ajv-formats 3.0.1 plus integrity metadata. PR #63's later exact code candidate `6fcc1b5a4f0d52ee3d025d1e8266d92e3af3aca9` passed workflow [#49502098892](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49502098892). Observed successful steps include Node.js 22 setup, lockfile generation/currentness check, `npm ci --ignore-scripts --no-audit --no-fund`, and `npm run validate:all`. PR #63 remains open/draft; its current head is `e1f609ff217ef642e3bfd71d3145a8b47fd524ef`, later than the logged tested code candidate. Its own execution log describes later documentation changes.
+3. **Mainline distinction:** current main does not contain the lockfile, and neither PR #41 nor #63 is merged. Green sibling-branch checks do not qualify a combined mainline tree. No merge or integration was attempted.
+
+### Correction to prior blocker wording
+The previous work block correctly reported that the research branch/main lacked a lockfile and the local environment could not generate one offline. It was too broad to imply that no lockfile candidate existed anywhere in the repository. A genuine candidate exists on PR #62/#63; the proper next action is controlled branch reconciliation and exact combined-tree verification, not regenerating or hand-authoring metadata.
+
+### Exact commands / observations
+- GitHub repository contents lookup: `package-lock.json?ref=main` returned 404 (file absent on main).
+- GitHub repository contents lookup: `package-lock.json?ref=sprint-024/agence-beta-release` returned a 3,044-character npm lockfile v3 with integrity fields and the expected direct dependencies.
+- Workflow run #49439843911: success, exact PR #41 head; Book-OS aggregate validation step succeeded.
+- Workflow run #49502098892: success, exact PR #63 candidate `6fcc1b5...`; clean install and aggregate validation steps succeeded.
+- No local npm command or test suite was run in this connector session. Hosted results above are historical observed evidence, not tests run in this block.
+
+### Acceptance / next action
+- [x] Identify existing checkpoint fault-injection implementation and exact-head hosted evidence.
+- [x] Identify genuine lockfile candidate and clean-install evidence on sibling PR branches.
+- [ ] Reconcile PR #41 and PR #63 dependencies/overlapping files into one authorized integration candidate without merging either source PR.
+- [ ] Run `npm ci --ignore-scripts --no-audit --no-fund` and `npm run validate:all` on the exact combined candidate.
+- [ ] Update issue #36 and master checklist with exact combined SHA and workflow evidence after qualification.
+
+### Budget and safety
+No independently measured elapsed time was captured; no hours added. Cumulative historical hours remain unreconciled. No source implementation, merge, deployment, spending, paid provisioning, destructive action, or PR #15/#16 change occurred.
