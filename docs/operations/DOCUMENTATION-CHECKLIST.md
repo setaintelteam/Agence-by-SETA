@@ -299,3 +299,13 @@ Update this checklist in the same pull request as the deliverable it tracks. For
 - [ ] Add any real reference records only after source, accession, license, sequence identity, and retrieval provenance review.
 
 **Evidence boundary:** this increment only bounds parser input. It does not make descriptor outputs biological evidence or establish safety, efficacy, or clinical relevance.
+
+
+## Reproducible install qualification — 2026-12-22
+
+- [ ] Generate a genuine root `package-lock.json` from the checked-in `package.json` using npm in a network-enabled Node.js >=20 environment.
+- [ ] Inspect the generated lockfile's lockfileVersion, exact Ajv/ajv-formats dependency graph, integrity fields, and absence of unexpected packages.
+- [ ] Run `npm ci --ignore-scripts --no-audit --no-fund` from a clean checkout.
+- [ ] Only after clean-install success, update applicable CI workflows from `npm install` to `npm ci` and qualify the exact resulting commit.
+
+**Blocker evidence:** Node.js v22.16.0 and npm 10.9.2 are available in the execution container, but outbound DNS/network access is unavailable. `git clone --depth 1 --branch research/human-canine-vitalistics-ark-online-001 https://github.com/setaintelteam/Agence-by-SETA.git /tmp/agence-seta` failed with `Could not resolve host: github.com`. A separate isolated attempt to generate a lockfile using `npm install --package-lock-only --ignore-scripts --no-audit --no-fund --offline` failed with `ENOTCACHED` because the Ajv registry metadata is not cached. No lockfile was created or committed. No `npm ci` or repository tests were run. CI install commands remain unchanged. Resume only when npm registry access is available; do not synthesize lockfile metadata.
