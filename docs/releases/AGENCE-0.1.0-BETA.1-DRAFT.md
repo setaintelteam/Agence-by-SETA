@@ -3,7 +3,8 @@
 **Status:** Draft only — not released  
 **Target date:** 2026-12-15  
 **Candidate scope:** Local developer beta for `console.seta`  
-**Tracking:** [Sprint 024 / Issue #61](https://github.com/setaintelteam/Agence-by-SETA/issues/61)
+**Tracking:** [Sprint 024 / Issue #61](https://github.com/setaintelteam/Agence-by-SETA/issues/61) · [Sprint 025 / Issue #63](https://github.com/setaintelteam/Agence-by-SETA/issues/63)
+**Verified code candidate:** `6fcc1b5a4f0d52ee3d025d1e8266d92e3af3aca9`
 
 ## What this beta is
 
@@ -33,7 +34,7 @@ A local-only developer preview of the Agence task-intake and service-catalogue f
 
 ## Quick start
 
-Requires Node.js 20 or later and repository dependencies installed.
+Requires Node.js 20 or later and repository dependencies installed from the committed lockfile.
 
 ```sh
 npm ci
@@ -43,6 +44,19 @@ npm run console:dev
 ```
 
 The API listens at `http://127.0.0.1:8787` by default. Keep it on the local machine; do not expose the port publicly.
+
+## Packaging and distribution gate
+
+- A genuine npm lockfile has been generated in GitHub Actions with Node.js 22; clean `npm ci` and aggregate validation passed in run [49501218452](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49501218452) on the Sprint 024 baseline. Sprint 025 must still qualify its exact candidate SHA.
+- The GitHub repository metadata currently reports no license, and no root `LICENSE` file is present. Do not publish a redistributable package or grant third-party reuse rights until the repository owner selects and records a license/IP policy.
+- [Rollback and recovery notes](AGENCE-BETA-ROLLBACK-AND-RECOVERY.md) describe stopping the local process, ephemeral-data loss, and source rollback. This is not production disaster recovery.
+
+## Verification evidence
+
+- Exact-candidate GitHub Actions run [#49502098892](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49502098892) completed successfully on `6fcc1b5a4f0d52ee3d025d1e8266d92e3af3aca9`.
+- Node.js 22 clean-install workflow completed lockfile verification, `npm ci --ignore-scripts --no-audit --no-fund`, and `npm run validate:all`.
+- Console smoke test passed for loopback, health, catalogue, TEST_ONLY intake, replay, lookup, and live-mode denial.
+- Full Node test suite: 186 passed, 0 failed.
 
 ## Release evidence — pending
 

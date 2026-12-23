@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - sprint-024/agence-beta-release
+      - sprint-025/agence-beta-hardening
     paths:
       - "package.json"
       - "scripts/**"
@@ -22,10 +23,9 @@ jobs:
     name: Generate lockfile and qualify clean install
     runs-on: ubuntu-latest
     steps:
-      - name: Check out sprint branch
+      - name: Check out current sprint branch
         uses: actions/checkout@v4
         with:
-          ref: sprint-024/agence-beta-release
           persist-credentials: true
       - name: Set up Node.js 22
         uses: actions/setup-node@v4
@@ -46,5 +46,5 @@ jobs:
             echo "Lockfile is already current."
           else
             git commit -m "build: add verified npm lockfile"
-            git push origin HEAD:sprint-024/agence-beta-release
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
