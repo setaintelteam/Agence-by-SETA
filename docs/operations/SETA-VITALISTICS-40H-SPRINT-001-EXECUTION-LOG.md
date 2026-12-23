@@ -360,3 +360,48 @@ No reliable elapsed-time measurement was captured. No hours are added to the 40-
 1. Keep the FASTA parser increment qualified at code/test SHA `7e831b3b8a4e89fb3a2432cabd3148f115f202f2`.
 2. Reconcile the later docs-only branch head without implying it was tested.
 3. Highest-priority independent next work: address reproducibility gap for this research branch (root lockfile / clean install) only after confirming the existing Sprint 013 lockfile task and runtime constraints; do not fabricate a lockfile or change CI to `npm ci` without a real generated lockfile and clean-install evidence.
+
+
+## Sprint 013 reproducible dependency install — bounded work block 007 (2026-12-22)
+
+### Baseline
+- Re-inspected repository state, open PRs, branch, recent commits, and the existing Sprint 013 issue before acting.
+- PR #17 remains open, draft, and unmerged; branch `research/human-canine-vitalistics-ark-online-001`.
+- Branch head before this documentation update: `382494b0c5a89da36a5cf8b5949f8bd413258da4`.
+- The checked-in branch has `package.json` but no root `package-lock.json`.
+- Existing tracking issue: #36, Sprint 013 S13-A. No duplicate issue or branch was created.
+
+### Work performed
+- Confirmed local toolchain: `node --version` returned `v22.16.0`; `npm --version` returned `10.9.2`.
+- Attempted a shallow clone of the authorized branch to obtain a clean checkout. The command failed before checkout because DNS resolution for `github.com` was unavailable.
+- Used the checked-in package manifest in an isolated temporary directory to attempt genuine npm lockfile generation offline. The command failed with `ENOTCACHED` because npm registry metadata for Ajv was not present in the local cache.
+- No lockfile was created. No CI workflow was changed. No dependency versions were guessed or synthesized.
+
+### Exact commands and observed results
+```bash
+git clone --depth 1 --branch research/human-canine-vitalistics-ark-online-001 https://github.com/setaintelteam/Agence-by-SETA.git /tmp/agence-seta
+# failed: Could not resolve host: github.com
+
+node --version
+# v22.16.0
+npm --version
+# 10.9.2
+
+npm install --package-lock-only --ignore-scripts --no-audit --no-fund --offline
+# failed: ENOTCACHED; no cached response for https://registry.npmjs.org/ajv
+```
+
+### Acceptance status
+- [ ] Genuine npm-generated lockfile committed.
+- [ ] Clean `npm ci` succeeds.
+- [ ] CI install commands migrated after clean-install proof.
+- [ ] Exact-head CI passes on Node.js 20 and 22.
+- [ ] Repository test suite passes from clean checkout.
+
+No `npm ci`, repository tests, or CI rerun were performed in this block. The task is blocked by unavailable network/registry access, not by a source-code test failure. Keep the install workflows unchanged and resume when registry access is available.
+
+### Budget and safety
+No reliable elapsed-time measurement was captured; no hours are added to the 40-hour actual ledger. The cumulative historical total remains unreconciled. No merge, deployment, production action, spending, paid resource provisioning, destructive operation, or PR #15/#16 modification occurred.
+
+### Next task
+Resume issue #36 S13-A by generating a real lockfile in a network-enabled Node.js >=20/npm environment, inspect its integrity and dependency graph, then run clean `npm ci`. Only after that succeeds should CI be migrated. If network access remains unavailable, move to another independent, safe documentation or test-contract task without claiming reproducibility.
