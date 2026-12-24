@@ -439,3 +439,28 @@ The previous work block correctly reported that the research branch/main lacked 
 
 ### Budget and safety
 No independently measured elapsed time was captured; no hours added. Cumulative historical hours remain unreconciled. No source implementation, merge, deployment, spending, paid provisioning, destructive action, or PR #15/#16 change occurred.
+
+
+## Sprint 013 dependency reconciliation — bounded work block 009 (2026-12-23)
+
+### Fresh repository baseline
+- Re-read repository metadata, all open pull requests, recent main commits, branch refs, the Sprint 013 tracking issue, and the two source PRs before selecting work.
+- Current main remains `0ffd43d5c92f70439b343e4c41dafb47969ada1b`; latest main commit message is “Record Sprint 024 provenance validator completion.”
+- PR #41 remains open/draft at `2234c8efee915473297dbee5a27d549d84a5970d`. GitHub currently reports `mergeable=false`, `mergeable_state=dirty`; its recorded base SHA is `5f94543d02faba89a9c6f49fee6e0ca765fe7f31`, not current main. Its changed paths include `README.md`, checkpoint persistence implementation/tests, checklist and Sprint 015 log.
+- PR #63 remains open/draft at `e1f609ff217ef642e3bfd71d3145a8b47fd524ef`, based on PR #62 branch commit `ecb569fbf572c8bc2eca937706ff3ad0f6e7d0e4`, not main. GitHub reports mergeable true against that base, but this does not establish mainline mergeability. Its changed paths include `README.md`, docs index, beta workflow, release notes, Sprint 025 records, `package-lock.json`, and Console tests.
+- The two PRs overlap at `README.md`; PR #41 also has an out-of-date main base and a dirty mergeability result. No combined candidate can be asserted from independent green workflow runs.
+
+### Decision and bounded outcome
+- No cherry-pick, merge, rebase, branch creation, source edit, or workflow dispatch was performed. The safe next step requires maintainer-directed resolution of PR #41's dirty state and a reviewed integration base; the existing PR #63 base chain must also be preserved or deliberately re-targeted by an authorized maintainer.
+- The previously recorded exact-head hosted checks remain historical evidence only: PR #41 run #49439843911 and PR #63 candidate run #49502098892. No test was run in this connector-only block, and no combined-tree test result exists.
+- No root lockfile is present on current main; PR #63's lockfile is not yet part of main. Do not change main's CI install command before integration and clean-install qualification on the resulting exact commit.
+
+### Acceptance and next action
+- [x] Refresh main, open PR, branch, recent-commit and issue state.
+- [x] Inspect PR #41 and #63 current heads, bases, changed paths and GitHub mergeability.
+- [x] Identify README overlap and distinguish source-branch CI from combined-tree evidence.
+- [ ] Obtain an authorized, conflict-resolved integration candidate without merging either source PR; then run clean `npm ci --ignore-scripts --no-audit --no-fund` and `npm run validate:all` on its exact SHA.
+- [ ] Update issue #36 and master checklist after combined-tree qualification.
+
+### Budget and safety
+No reliable elapsed-time measurement was captured; no hours added. Cumulative historical hours remain unreconciled. No source code, main branch, PR #15/#16, production environment, spending, paid resource, or external service was changed.
