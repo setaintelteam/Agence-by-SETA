@@ -320,3 +320,12 @@ The Sprint 013 P0 work has existing implementations on sibling, still-open draft
 - **Integration boundary:** current `main` head `0ffd43d5c92f70439b343e4c41dafb47969ada1b` still has no root `package-lock.json`. The above green evidence is on separate draft PR branches, not main or the Vitalistics/ARK branch. It does not authorize merging, and does not prove the combined tree. Keep mainline integration/clean-install acceptance open until maintainers reconcile and qualify one exact combined candidate.
 
 This supersedes the earlier assumption that no genuine lockfile exists anywhere in the repository: a lockfile exists on PR #62/#63 branches, but not on current main or this research branch. Do not regenerate or hand-author it; reconcile the existing candidate instead.
+
+
+### Sprint 013 dependency reconciliation — work block 009 (2026-12-23)
+- [x] Re-inspect current main, open PRs, recent commits and issue #36 before further work.
+- [x] Compare PR #41 checkpoint fault-injection and PR #63 lockfile/clean-install candidates: both remain open/draft; PR #41 is reported dirty against an older base, PR #63 is based on PR #62, and both touch `README.md`.
+- [x] Preserve exact distinction between historical green workflow runs and a not-yet-qualified combined tree.
+- [ ] Resolve branch/base and README overlap through an authorized integration candidate; run clean install and aggregate validation on its exact SHA.
+
+**Evidence boundary:** no mergeability or integration claim is made from isolated PR checks. No tests ran during this documentation/reconciliation block.
