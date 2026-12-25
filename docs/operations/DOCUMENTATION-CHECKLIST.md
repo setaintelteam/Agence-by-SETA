@@ -329,3 +329,14 @@ This supersedes the earlier assumption that no genuine lockfile exists anywhere 
 - [ ] Resolve branch/base and README overlap through an authorized integration candidate; run clean install and aggregate validation on its exact SHA.
 
 **Evidence boundary:** no mergeability or integration claim is made from isolated PR checks. No tests ran during this documentation/reconciliation block.
+
+
+### Sprint 013 CI evidence refresh — work block 010 (2026-12-24)
+- [x] Re-inspect current main, open issues/PRs, branch heads, and recent commits; main remains `0ffd43d5c92f70439b343e4c41dafb47969ada1b`.
+- [x] Inspect PR #63 current-head Task Envelope Tests run [#49502614786](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49502614786): failed on exact head `e1f609ff217ef642e3bfd71d3145a8b47fd524ef`; 184/186 tests passed, with tests 92 and 93 failing because local-console assertions expected `Local operator console` and `TEST_ONLY` in responses that contained the hosted read-only console HTML/client instead.
+- [x] Correct prior evidence boundary: earlier successful run #49502098892 qualifies only the earlier code SHA `6fcc1b5a4f0d52ee3d025d1e8266d92e3af3aca9`; it does not qualify current PR #63 head.
+- [ ] Resolve PR #63 served-console/test contract mismatch and rerun exact-head checks.
+- [ ] Resolve PR #41 dirty/out-of-date base through authorized maintainer-directed integration; retain explicit no-fsync/power-loss limitation.
+- [ ] Establish one authorized combined candidate and run clean `npm ci --ignore-scripts --no-audit --no-fund` and `npm run validate:all` on its exact SHA.
+
+**Evidence boundary:** PR #41 and PR #63 remain separate, open draft branches; no combined-tree result exists. No local tests ran in this documentation block. See the execution log for run/job details.
