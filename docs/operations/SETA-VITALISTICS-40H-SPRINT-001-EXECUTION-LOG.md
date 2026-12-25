@@ -464,3 +464,34 @@ No independently measured elapsed time was captured; no hours added. Cumulative 
 
 ### Budget and safety
 No reliable elapsed-time measurement was captured; no hours added. Cumulative historical hours remain unreconciled. No source code, main branch, PR #15/#16, production environment, spending, paid resource, or external service was changed.
+
+
+## Sprint 013 dependency and CI evidence refresh — work block 010 (2026-12-24)
+
+### Fresh repository inspection
+- Rechecked repository metadata, current main, open pull requests/issues, recent main commits, the Sprint 013 tracking issue, and source PRs before selecting this block.
+- Current main remains `0ffd43d5c92f70439b343e4c41dafb47969ada1b`; latest main commit is dated 2026-12-17. No new main commit was observed in this run.
+- Issue #36 remains open. The research branch remains `research/human-canine-vitalistics-ark-online-001`; its current head before this documentation update was `3e49d03f9048606aaaa5f19dc4966d3fa568ccb3`.
+
+### New exact-head CI finding
+- PR #63 remains open/draft at `e1f609ff217ef642e3bfd71d3145a8b47fd524ef`, based on PR #62's `sprint-024/agence-beta-release` branch. Its current-head Task Envelope Tests run [#49502614786](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49502614786) completed with **failure**.
+- Job `node-tests` failed in `tests/console/server.test.mjs` tests 92 and 93: `serves the local operator console with restrictive browser security headers` expected the response HTML to match `/Local operator console/`, and `serves the console client script from the same origin` expected `/TEST_ONLY/`. The actual served HTML/client are the hosted read-only console version. The job summary reports 186 tests, 184 passed and 2 failed.
+- This is a test/implementation contract mismatch on PR #63's exact current head; do not call the current PR #63 head green. Earlier successful run #49502098892 applies only to the earlier code candidate `6fcc1b5a4f0d52ee3d025d1e8266d92e3af3aca9` and does not override the later failure.
+- PR #41 remains open/draft at `2234c8efee915473297dbee5a27d549d84a5970d`; current GitHub metadata reports `mergeable=false`. Its hosted run #49439843911 is successful on that exact head, but the branch remains unintegrated and the tests do not establish fsync or power-loss durability.
+- PR #62 also remains open/draft and GitHub reports it not mergeable against main. No combined integration candidate exists in this block.
+
+### Work performed and verification
+- Updated the master checklist and 40-hour execution log with the exact PR #63 failing run, two failing test names, 184/186 summary, and corrected evidence boundary.
+- Added the new findings to issue #36.
+- No repository checkout or local test execution was available in this connector-only block. No source implementation was changed. No test command was run locally.
+- No merge, rebase, cherry-pick, branch creation, workflow dispatch, production deployment, or spending occurred.
+
+### Acceptance and next task
+- [x] Re-inspect repository state, open issues/PRs, branch heads and recent main commits.
+- [x] Inspect PR #63 current-head workflow and job log; distinguish current failure from earlier green candidate.
+- [ ] Correct the PR #63 Console test/served-asset contract mismatch on its own authorized branch, then rerun the Task Envelope Tests and full aggregate/clean-install workflows on the exact corrected SHA.
+- [ ] Separately resolve PR #41's dirty/out-of-date base with maintainer-directed integration; preserve the no-fsync durability boundary.
+- [ ] Only after both source lines are reconciled, create/identify one authorized combined candidate and run clean `npm ci --ignore-scripts --no-audit --no-fund` plus `npm run validate:all` on its exact SHA.
+
+### Budget and safety
+No reliable elapsed engineering time was captured; no hours are added. Historical cumulative hours remain unreconciled against the 40-hour cap. No main-branch, source-code, production, paid-resource, or destructive changes were made.
