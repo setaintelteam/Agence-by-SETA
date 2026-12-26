@@ -495,3 +495,27 @@ No reliable elapsed-time measurement was captured; no hours added. Cumulative hi
 
 ### Budget and safety
 No reliable elapsed engineering time was captured; no hours are added. Historical cumulative hours remain unreconciled against the 40-hour cap. No main-branch, source-code, production, paid-resource, or destructive changes were made.
+
+
+## Work block 011 — CI failure diagnosis refinement (2026-12-25)
+
+### Fresh repository state
+- Public repository API: latest push timestamp 2026-12-25T00:23:53Z; default branch `main`; main SHA unchanged at `0ffd43d5c92f70439b343e4c41dafb47969ada1b`.
+- Open draft PR #17 research branch is at `49c5083816b1239d76e7d8a0ee4a4a489cc043d6`; issue #36 received the prior CI evidence refresh.
+- PR #63 remains open/draft, current head `e1f609ff217ef642e3bfd71d3145a8b47fd524ef`, based on PR #62's branch. PR #41 remains open/draft and GitHub reports `mergeable=false` / `dirty`.
+
+### New bounded investigation
+Reviewed PR #63's current branch source directly:
+- `console/index.html` contains `<h1>Local operator console</h1>` and `NOT_DISPATCHED`.
+- `console/app.js` includes a `TEST_ONLY` authorization decision and same-origin `/v1/tasks` requests.
+- `src/console/server.mjs` reads `../../console/index.html` and `../../console/app.js` relative to the server module and returns them at `/console` and `/console/app.js`.
+- Workflow run [#49502614786](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49502614786) is confirmed on exact SHA `e1f609ff217ef642e3bfd71d3145a8b47fd524ef`. Its `node-tests` job failed at the task-envelope/lifecycle test step; package preflight and the SF-MASTER, task-envelope schema, and operation-registry schema steps succeeded.
+
+### Correction to prior diagnosis
+The previous issue update described the failure as if the served assets did not contain the expected strings. The current PR #63 source snapshot does contain those strings, so that explanation is not established. The Actions log endpoint did not provide readable step output through this connector. The actual failing assertion(s) remain unknown; do not change source or tests based on the unsupported earlier explanation.
+
+### Next action
+Retrieve raw failing test output in a runner-capable environment or GitHub Actions UI, identify the precise assertion and runtime behavior, then make the smallest fix and rerun the workflow on the new exact SHA. Continue to defer PR #41 integration and the combined clean-install/aggregate gate until its dirty base and PR #62/#63 dependency chain are resolved.
+
+### Test and effort record
+No local test command was run in this block. No new hosted workflow was dispatched. Existing run #49502614786 remains failed. No elapsed engineering time was independently measured; no hours are added to the 40-hour ledger.
