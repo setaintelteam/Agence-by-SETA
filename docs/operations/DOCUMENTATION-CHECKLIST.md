@@ -340,3 +340,13 @@ This supersedes the earlier assumption that no genuine lockfile exists anywhere 
 - [ ] Establish one authorized combined candidate and run clean `npm ci --ignore-scripts --no-audit --no-fund` and `npm run validate:all` on its exact SHA.
 
 **Evidence boundary:** PR #41 and PR #63 remain separate, open draft branches; no combined-tree result exists. No local tests ran in this documentation block. See the execution log for run/job details.
+
+
+### Sprint 013 CI diagnosis refinement — work block 011 (2026-12-25)
+- [x] Re-inspect repository push state, branch heads, open PRs/issues, and recent Actions runs. Repository API reports latest push at 2026-12-25T00:23:53Z; main remains at `0ffd43d5c92f70439b343e4c41dafb47969ada1b`; PR #17 research branch is at `49c5083816b1239d76e7d8a0ee4a4a489cc043d6`.
+- [x] Re-read PR #63 current-head source on `sprint-025/agence-beta-hardening`: `console/index.html` contains the exact visible string `Local operator console`; `console/app.js` contains the `TEST_ONLY` authorization marker and `/v1/tasks`; `src/console/server.mjs` serves those repository-relative assets at `/console` and `/console/app.js`.
+- [x] Reconfirm workflow #49502614786 is for exact head `e1f609ff217ef642e3bfd71d3145a8b47fd524ef`; its task-envelope/lifecycle step failed, while preflight and schema/registry validation steps succeeded.
+- [ ] Obtain the actual failing assertion output from the hosted job log before assigning a root cause or changing source/tests. The previously recorded explanation that the served assets lacked the expected markers is not supported by the current branch source snapshot; treat it as unverified pending raw test output.
+- [ ] Correct the actual failing Console/task-envelope contract only after identifying the failing assertion; rerun the exact-head workflow.
+
+**Evidence boundary:** source inspection is not test execution. No tests were run in this documentation/reconciliation block. The hosted run remains failed; no pass is inferred. PR #41 remains dirty/out-of-date and no combined candidate exists.
