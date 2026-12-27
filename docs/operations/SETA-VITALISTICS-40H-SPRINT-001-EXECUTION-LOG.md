@@ -519,3 +519,32 @@ Retrieve raw failing test output in a runner-capable environment or GitHub Actio
 
 ### Test and effort record
 No local test command was run in this block. No new hosted workflow was dispatched. Existing run #49502614786 remains failed. No elapsed engineering time was independently measured; no hours are added to the 40-hour ledger.
+
+
+## Work block 012 — checkpoint dependency-chain reconciliation (2026-12-26)
+
+### Fresh repository state
+- Repository API reports latest push at 2026-12-26T00:07:54Z. Default branch is `main`, still at `0ffd43d5c92f70439b343e4c41dafb47969ada1b`; recent main commits remain dated 2026-12-17.
+- PR #17 research branch head before this documentation update: `f435ef08e5930cb345cc5720af917aa37dd72627`.
+- Open issues include #36 and later checkpoint work through Sprint 033. The open-PR inventory includes PR #80, Sprint 033, based on `sprint-032/checkpoint-ownership-protocol`; GitHub reports its current state clean/mergeable, but it remains draft and unmerged.
+
+### New dependency evidence
+The prior work plan treated PR #41 as a separate checkpoint implementation that still needed to be reconciled. Fresh issue and PR inspection shows later work has already ported and extended that functionality through a sequential stack:
+- Sprint 029 issue #70 says it ports PR #41's create/partial-write/close/rename fault seam into Sprint 028, avoiding duplicate tests. Its exact code SHA `afc494f9fc3a77f8e2685134548bd31d5ac02739` passed hosted aggregate run [#49949351776](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49949351776).
+- Sprint 030 issue #72 adds actual child-process termination at controlled pre-rename and post-rename boundaries; exact SHA `8ecf2eda35a5f34229d1140a57e210b1a383a08a` passed [#49949772963](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49949772963).
+- Sprint 031 issue #74 adds read-only temporary-file inventory, with no deletion/cleanup; exact SHA `a4d88e4c9d9e04e2bbcd99b37d6c397b7245ca55` passed [#49950406006](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49950406006).
+- Sprint 032 issue #76 adds a fail-closed ownership reference model; exact SHA `0994aa5b7399c988ae6471b89323631d544391c4` passed aggregate [#49951119028](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49951119028), node tests #49951119158 and registry/authorization #49951119081.
+- Sprint 033 PR #80 / issue #78 adds a TEST_ONLY local lock adapter using exclusive non-recursive mkdir, private owner token, token-checked release, and child-process contention/crash tests. Exact implementation SHA `47835020ae81dbc9127abb1fc5d2da3a97deae70` passed aggregate [#49951690127](https://github.com/setaintelteam/Agence-by-SETA/actions/runs/49951690127), registry/authorization #49951689812 and node-tests #49951689901. Current PR head is `97c748fe515d8abdb0270983a573217934eb9373`; PR #80 remains draft/unmerged.
+
+### Reconciliation decision
+- Treat the Sprint 029–033 stack as the current checkpoint-recovery continuation. Sprint 029 explicitly ports PR #41's fault-injection seam; therefore do not duplicate or separately cherry-pick PR #41 without a fresh diff showing an uncovered requirement.
+- PR #80's adapter is not a production writer integration and does not provide automatic stale-lock takeover, cleanup, distributed/NFS/SMB locking, fsync/power-loss durability or an SF-001 guarantee. Those limitations remain explicit.
+- Keep the npm lockfile/Console issue separate: PR #62/#63 are still draft and the PR #63 current head previously failed Task Envelope Tests. The checkpoint stack's green runs do not establish a green beta integration or a combined clean-install candidate.
+
+### Work and verification
+- Updated the master checklist and this execution log with the dependency chain, exact SHAs/workflow IDs, revised no-duplication decision and remaining human-review gate.
+- No local checkout, Node/npm command or test ran in this connector-only block. No source code changed; no workflow was dispatched. No merge/rebase/cherry-pick/branch creation/deployment/spending occurred.
+- No independently measured elapsed engineering time is available; no hours are added. Cumulative historical effort remains unreconciled against the 40-hour cap.
+
+### Next task
+Human-review the Sprint 029–033 dependency chain and decide whether/when to integrate the test-only checkpoint lock adapter. Separately resolve PR #63's actual failing Console/task-envelope assertion and the PR #62/#63 lockfile chain. Only after explicit integration selection should one combined candidate be built and qualified with clean `npm ci --ignore-scripts --no-audit --no-fund` and `npm run validate:all` on its exact SHA.
