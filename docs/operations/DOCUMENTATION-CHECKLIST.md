@@ -350,3 +350,15 @@ This supersedes the earlier assumption that no genuine lockfile exists anywhere 
 - [ ] Correct the actual failing Console/task-envelope contract only after identifying the failing assertion; rerun the exact-head workflow.
 
 **Evidence boundary:** source inspection is not test execution. No tests were run in this documentation/reconciliation block. The hosted run remains failed; no pass is inferred. PR #41 remains dirty/out-of-date and no combined candidate exists.
+
+
+### Sprint 013 dependency reconciliation — work block 012 (2026-12-26)
+- [x] Re-inspect repository metadata, main, open issues/PRs, branch heads, recent commits and recent hosted workflow runs before selecting work.
+- [x] Discover that checkpoint recovery work has advanced beyond the older Sprint 015 PR #41 through a separate sequential dependency chain: Sprint 029 PR #71 (fault qualification), Sprint 030 PR #73 (actual child-process crash boundaries), Sprint 031 PR #75 (read-only temporary-file inventory), Sprint 032 PR #77 (fail-closed ownership reference protocol), and Sprint 033 PR #80 (local lock adapter/process contention).
+- [x] Confirm PR #80 remains open/draft, based on Sprint 032, and GitHub reports mergeable/clean. Its current head is `97c748fe515d8abdb0270983a573217934eb9373`; the exact implementation SHA `47835020ae81dbc9127abb1fc5d2da3a97deae70` passed hosted aggregate, registry/authorization and node-tests runs #49951690127, #49951689812 and #49951689901 respectively.
+- [x] Confirm preceding dependency evidence: Sprint 029 exact code SHA `afc494f9fc3a77f8e2685134548bd31d5ac02739` passed run #49949351776; Sprint 030 SHA `8ecf2eda35a5f34229d1140a57e210b1a383a08a` passed #49949772963; Sprint 031 SHA `a4d88e4c9d9e04e2bbcd99b37d6c397b7245ca55` passed #49950406006; Sprint 032 SHA `0994aa5b7399c988ae6471b89323631d544391c4` passed #49951119028 (plus node-tests #49951119158 and registry/authorization #49951119081).
+- [x] Correct dependency plan: Sprint 029 explicitly ports the already-authored Sprint 015 fault-injection seam/tests into the newer Sprint 028 task/audit/checkpoint stack. Do not duplicate or independently cherry-pick PR #41 unless a future reviewed diff demonstrates missing functionality in the later chain.
+- [ ] Human-review the Sprint 029–033 checkpoint chain and determine whether its latest test-only local lock adapter should be integrated into the beta candidate; PR #80 is still draft/unmerged and explicitly excludes production writer integration, stale-lock recovery, distributed locking, fsync and SF-001 durability.
+- [ ] Separately reconcile the genuine npm lockfile candidate on PR #62/#63 and the later Console test failure; do not infer that checkpoint chain green runs qualify npm clean-install or beta integration.
+
+**Evidence boundary:** hosted successes apply only to the exact SHAs above and tested runner behavior. PRs remain open/draft. No local test commands ran in this block. Main remains unchanged at `0ffd43d5c92f70439b343e4c41dafb47969ada1b`; no combined candidate or merge is claimed.
