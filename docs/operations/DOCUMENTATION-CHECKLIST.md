@@ -362,3 +362,17 @@ This supersedes the earlier assumption that no genuine lockfile exists anywhere 
 - [ ] Separately reconcile the genuine npm lockfile candidate on PR #62/#63 and the later Console test failure; do not infer that checkpoint chain green runs qualify npm clean-install or beta integration.
 
 **Evidence boundary:** hosted successes apply only to the exact SHAs above and tested runner behavior. PRs remain open/draft. No local test commands ran in this block. Main remains unchanged at `0ffd43d5c92f70439b343e4c41dafb47969ada1b`; no combined candidate or merge is claimed.
+
+
+### Sprint 013 dependency reconciliation — work block 013 (2026-12-27)
+- [x] Re-inspect repository, default branch, recent main commits, open issues/PRs, branch heads and PR #17 current state before selecting work.
+- [x] Confirm main remains `0ffd43d5c92f70439b343e4c41dafb47969ada1b`; latest main commit remains dated 2026-12-17. Repository latest push is 2026-12-27T00:18:33Z, associated with PR #17 research branch head `11a5a9bdf657eab66e6740b7f7f531579aaa1dd7`.
+- [x] Inspect PR #17's current diff: it adds ARK Online, Cancer Evidence Graph and Peptide Intelligence focused workflows, extends the task-envelope workflow path filters for Continuity/ARK/Vitalistics, and adds the Agence Orchestration Arithmetic Book specification. These are branch contents, not evidence of integrated or deployed capability.
+- [x] Query commit checks/status for exact PR #17 head `11a5a9bdf657eab66e6740b7f7f531579aaa1dd7`: check-runs endpoint returned 0 check runs; commit status returned `pending` with 0 statuses. No new green CI result is established for this head.
+- [x] Confirm latest recorded Peptide Intelligence workflow run #50937093633 succeeded on earlier exact code SHA `7e831b3b8a4e89fb3a2432cabd3148f115f202f2` (2026-12-22), not current PR #17 head. Do not transfer that result to later workflow or documentation changes.
+- [ ] Obtain CI/check completion for the current PR #17 head, including ARK Online, peptide, cancer-evidence graph and task-envelope path-filter coverage. Review each workflow's dependency install behavior and exact trigger coverage before treating it as qualified.
+- [ ] Continue the older Sprint 013 beta gate separately: retrieve actual failing PR #63 task-envelope assertion; resolve PR #62/#63 lockfile chain; qualify one combined exact SHA. Sprint 029–033 checkpoint stack remains a separate draft chain pending human integration review.
+
+**Evidence boundary:** PR #17 remains draft/unmerged; no CI pass exists on its current head in the queried check/status endpoints. The latest successful peptide run is historical evidence for its exact earlier SHA only. No local test command ran, no workflow was dispatched, and no source implementation was changed in this block. No merge, deployment, spending or paid provisioning occurred.
+
+**Effort ledger:** no independently measured elapsed engineering time was captured; no hours are added. Historical cumulative effort remains unreconciled against the 40-hour cap.
