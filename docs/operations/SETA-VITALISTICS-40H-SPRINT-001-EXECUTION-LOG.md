@@ -548,3 +548,23 @@ The prior work plan treated PR #41 as a separate checkpoint implementation that 
 
 ### Next task
 Human-review the Sprint 029–033 dependency chain and decide whether/when to integrate the test-only checkpoint lock adapter. Separately resolve PR #63's actual failing Console/task-envelope assertion and the PR #62/#63 lockfile chain. Only after explicit integration selection should one combined candidate be built and qualified with clean `npm ci --ignore-scripts --no-audit --no-fund` and `npm run validate:all` on its exact SHA.
+
+
+## Work block 013 — current research-branch CI evidence boundary (2026-12-27)
+
+### Fresh state and scope
+- Repository API reports latest push at 2026-12-27T00:18:33Z. Default branch `main` remains `0ffd43d5c92f70439b343e4c41dafb47969ada1b`; its latest commit is dated 2026-12-17. Open PR #17 remains draft and unmerged at `11a5a9bdf657eab66e6740b7f7f531579aaa1dd7`.
+- Current PR inventory includes later work through PR #118 (LSE-001 electromagnetic-assist simulation), PR #117 (SETA resonance intelligence/sparse arithmetic runtime), PR #115/#113 (ATLAS), PR #109/#105/#104/#103 (Console/ATLAS), and PR #80 (checkpoint lock adapter). All inspected PRs remain open/draft; no integration is inferred from their existence.
+- PR #17 current diff adds focused ARK Online, Cancer Evidence Graph and Peptide Intelligence workflows, extends task-envelope workflow path filters to Continuity/ARK/Vitalistics, and adds the Agence Orchestration Arithmetic Book spec. These are research-branch changes only.
+
+### CI evidence
+- Queried `GET /repos/setaintelteam/Agence-by-SETA/commits/11a5a9bdf657eab66e6740b7f7f531579aaa1dd7/check-runs`: `total_count=0`, `check_runs=[]`.
+- Queried the commit status endpoint for the same SHA: `state=pending`, `total_count=0`, no statuses.
+- Latest recorded Peptide Intelligence workflow run #50937093633 succeeded on earlier exact code SHA `7e831b3b8a4e89fb3a2432cabd3148f115f202f2` on 2026-12-22. It does not qualify current PR #17 head.
+- No local checkout/runtime was available; no test command was run and no workflow was dispatched.
+
+### Next task
+Obtain hosted CI completion for current PR #17 head and review ARK/peptide/cancer graph workflow path filters and install steps. Keep PR #63 Console failure/lockfile reconciliation and Sprint 029–033 checkpoint integration as separate dependency chains. Do not claim any current-head green result until the exact SHA has completed checks.
+
+### Safety and effort
+No source code changed, no merge/rebase/cherry-pick/deployment/spending occurred. Biomedical/cancer/peptide artifacts remain computational and provenance-oriented only; they do not establish safety, efficacy or clinical evidence. No independently measured elapsed engineering time is available; no hours added and cumulative historical effort remains unreconciled against 40 hours.
