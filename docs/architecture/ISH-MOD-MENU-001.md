@@ -111,10 +111,15 @@ The repository currently has no confirmed ISH frontend framework. These are fram
 
 - Confirm the intended expansion or meaning of “ISH.”
 - Confirm the exact “RPGeSportEthicals” framework and source rules.
-- Select the first target game/platform and its permitted extension/API surface.
-- Confirm whether the first UI target is Agence Console, a standalone web component, or a game-server dashboard.
-- Select the UI framework only after inspecting the existing Console stack and agreeing the integration boundary.
+- **First product surface selected:** Agence Console.
+- Select the first target game/platform and its documented, permitted extension/API surface; this remains open.
+- Select the UI framework only after inspecting the existing Console stack and agreeing the integration boundary; this remains open.
 
 ## 10. Current status
 
 This record establishes a proposed product and control contract only. No game integration, moderation authority, live menu, anti-cheat compatibility, tournament approval, or production deployment is claimed.
+
+
+## Owner decision — 2026-12-29
+
+ISH expansion confirmed as **Intelligent Systems Hub**. The first product surface is **Agence Console**. The initial delivery remains contract-first: repository documentation, JSON artifacts, synthetic fixtures, and test contracts. Runtime source and UI work require a separately approved implementation step. The existing Console API remains unchanged by ISH.
