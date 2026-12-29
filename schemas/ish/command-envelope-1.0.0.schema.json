@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.invalid/schemas/ish/command-envelope-1.0.0.schema.json",
+  "title": "ISH MCP Command Envelope 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "command_id", "idempotency_key", "tool", "arguments", "issued_at", "expires_at", "request_context"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "command_id": {"type": "string", "minLength": 8, "maxLength": 128, "pattern": "^[A-Za-z0-9._:-]+$"},
+    "idempotency_key": {"type": "string", "minLength": 8, "maxLength": 128, "pattern": "^[A-Za-z0-9._:-]+$"},
+    "tool": {"type": "string", "enum": ["ish.help", "ish.status", "ish.modules.list", "ish.artifact.validate", "ish.audit.query", "resonance.status", "resonance.observations.list"]},
+    "arguments": {"type": "object", "maxProperties": 32},
+    "issued_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "request_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["matrix_user_id", "room_id", "resource", "scope"],
+      "properties": {
+        "matrix_user_id": {"type": "string", "minLength": 3, "maxLength": 255},
+        "room_id": {"type": "string", "minLength": 3, "maxLength": 255},
+        "resource": {"type": "string", "minLength": 1, "maxLength": 512},
+        "scope": {"type": "string", "minLength": 1, "maxLength": 128}
+      }
+    }
+  },
+  "$comment": "The request_context identity fields are descriptive context only. The server MUST derive the authenticated principal from trusted homeserver/bridge authentication and MUST NOT authorize based on these body fields alone. Tool enablement and scope are enforced by the registry and server policy."
+}
