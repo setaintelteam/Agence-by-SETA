@@ -376,3 +376,17 @@ This supersedes the earlier assumption that no genuine lockfile exists anywhere 
 **Evidence boundary:** PR #17 remains draft/unmerged; no CI pass exists on its current head in the queried check/status endpoints. The latest successful peptide run is historical evidence for its exact earlier SHA only. No local test command ran, no workflow was dispatched, and no source implementation was changed in this block. No merge, deployment, spending or paid provisioning occurred.
 
 **Effort ledger:** no independently measured elapsed engineering time was captured; no hours are added. Historical cumulative effort remains unreconciled against the 40-hour cap.
+
+
+### Sprint 013 exact-head evidence refresh — work block 014 (2026-12-28)
+- [x] Re-inspect repository metadata, main, PR #17, current research branch, recent main commits, open issue inventory and Sprint 013 tracking issue before selecting work.
+- [x] Confirm repository default branch remains `main` at `0ffd43d5c92f70439b343e4c41dafb47969ada1b`; latest main commit remains dated 2026-12-17. Repository API reports latest push at 2026-12-28T00:50:53Z.
+- [x] Confirm PR #17 remains open/draft/unmerged, base `main`, current head branch `research/human-canine-vitalistics-ark-online-001`, exact head `1114e2ca501d77277b38cec47fffb9717efca222`; PR reports 364 commits and 188 changed files.
+- [x] Refresh exact-head CI evidence for `1114e2ca501d77277b38cec47fffb9717efca222`: GitHub check-runs endpoint returned `total_count=0`; commit status returned `state=pending`, `total_count=0`; Actions workflow-runs query filtered to this exact SHA returned an empty list. No current-head CI result is established.
+- [x] Confirm Sprint 013 issue #36 remains open. Its previous evidence comment #8134795028 remains the latest existing work-block record at inspection.
+- [ ] Obtain an authorized CI run or other exact-head hosted check evidence for PR #17; do not transfer prior peptide success #50937093633 from SHA `7e831b3b8a4e89fb3a2432cabd3148f115f202f2` to this head.
+- [ ] Review the ARK Online, Cancer Evidence Graph, Peptide Intelligence and task-envelope workflow triggers/install procedures on the exact head. Keep PR #63 Console/lockfile reconciliation and Sprint 029–033 checkpoint integration separate.
+
+**Evidence boundary:** PR #17 remains draft/unmerged. No test command ran and no workflow was dispatched in this block. Main and source implementation were not changed. No merge, deployment, spending or paid provisioning occurred.
+
+**Effort ledger:** no independently measured elapsed engineering time was captured; no hours are added. Historical cumulative effort remains unreconciled against the 40-hour cap.
