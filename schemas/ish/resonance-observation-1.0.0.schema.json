@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.invalid/schemas/ish/resonance-observation-1.0.0.schema.json",
+  "title": "ALLjust ONE Resonance Observation 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "fixture", "observation_id", "sensor_id", "observed_at", "band_label", "measurement_type", "measurement_value", "measurement_unit", "quality_flag", "provenance", "retention_class"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "fixture": {"type": "boolean"},
+    "observation_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "sensor_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "band_label": {"type": "string", "minLength": 1, "maxLength": 64},
+    "measurement_type": {"enum": ["signal_strength", "noise_floor", "channel_occupancy_estimate"]},
+    "measurement_value": {"type": "number"},
+    "measurement_unit": {"enum": ["dBm", "percent", "unitless"]},
+    "quality_flag": {"enum": ["valid", "estimated", "incomplete", "invalid"]},
+    "location_cell": {"type": ["string", "null"], "maxLength": 128},
+    "calibration_ref": {"type": "string", "maxLength": 128},
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "authorization_ref"],
+      "properties": {
+        "source": {"type": "string", "maxLength": 128},
+        "authorization_ref": {"type": "string", "maxLength": 128}
+      }
+    },
+    "retention_class": {"enum": ["short-lived", "aggregate", "user-exported"]}
+  },
+  "$comment": "This schema excludes communications content, packet payloads, subscriber/device identifiers, and precise coordinates. Schema validation does not establish legal authority to collect data."
+}
