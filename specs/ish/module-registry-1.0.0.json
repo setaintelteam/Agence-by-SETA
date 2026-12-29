@@ -1,0 +1,37 @@
+{
+  "registry_id": "ISH-MODULE-REGISTRY-001",
+  "product": "Intelligent Systems Hub",
+  "version": "1.0.0",
+  "target": "console",
+  "maturity": "L2",
+  "environment": "local-test",
+  "production_ready": false,
+  "modules": [
+    {"module_id":"overview","label":"Overview","capability":"read-only","initial_state":"enabled"},
+    {"module_id":"profiles","label":"Profiles","capability":"configuration-artifacts","initial_state":"disabled"},
+    {"module_id":"moderation","label":"Moderation Desk","capability":"case-management","initial_state":"disabled"},
+    {"module_id":"tournaments","label":"Tournament Desk","capability":"ruleset-management","initial_state":"disabled"},
+    {"module_id":"accessibility","label":"Accessibility","capability":"preference-review","initial_state":"disabled"},
+    {"module_id":"integrity","label":"Integrity Center","capability":"policy-inspection","initial_state":"enabled"},
+    {"module_id":"artifacts","label":"Artifact Vault","capability":"artifact-validation","initial_state":"enabled"},
+    {"module_id":"audit","label":"Audit Timeline","capability":"audit-review","initial_state":"disabled"}
+  ],
+  "global_controls": {
+    "default_authorization_decision": "DENY",
+    "write_actions_enabled": false,
+    "external_game_integrations": false,
+    "production_authorization_available": false
+  },
+  "prohibited_capabilities": [
+    "aimbot",
+    "wallhack",
+    "esp",
+    "recoil-automation",
+    "anti-cheat-bypass",
+    "stealth-injection",
+    "memory-tampering",
+    "credential-theft",
+    "account-session-hijacking",
+    "unauthorized-gameplay-automation"
+  ]
+}
