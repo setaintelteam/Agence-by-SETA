@@ -7,40 +7,29 @@
 
 Define a narrow interface between Matrix events, the ALLjust ONE bridge, and ISH MCP. This contract is designed to prevent room content from becoming executable authority.
 
-## 2. Supported command shape
+## 2. Canonical command envelope
 
-A user-facing command is plain text interpreted only as a request to a fixed allowlist. The bridge parses it into a structured request. It never forwards arbitrary user-supplied method names, URLs, shell commands, file paths, or code for execution.
-
-Proposed internal envelope:
+The canonical request shape follows `specs/ish/mcp-command-registry-1.0.0.json` and is validated by `schemas/ish/command-envelope-1.0.0.schema.json`.
 
 ```json
 {
   "schema_version": "1.0.0",
-  "request_id": "opaque-unique-id",
-  "principal": {
-    "matrix_user_id": "@synthetic.user:alljust.one",
-    "device_id": "SYNTHETIC_DEVICE",
-    "identity_source": "verified_homeserver_event"
-  },
-  "source": {
-    "room_id": "!synthetic-room:alljust.one",
-    "event_id": "$synthetic-event"
-  },
-  "command": {
-    "tool": "ish.help",
-    "arguments": {}
-  },
-  "authorization": {
-    "scope": ["ish:help"],
-    "grant_id": "synthetic-grant",
-    "expires_at": "2026-01-01T00:05:00Z"
-  },
-  "idempotency_key": "synthetic-idempotency-key",
-  "fixture": true
+  "command_id": "cmd-synthetic-0001",
+  "idempotency_key": "idem-synthetic-0001",
+  "tool": "ish.status",
+  "arguments": {},
+  "issued_at": "2026-12-29T12:00:00-05:00",
+  "expires_at": "2026-12-29T12:01:00-05:00",
+  "request_context": {
+    "matrix_user_id": "@synthetic.operator:alljustone.invalid",
+    "room_id": "!synthetic-room:alljustone.invalid",
+    "resource": "ish://system/status",
+    "scope": "ish:status:read"
+  }
 }
 ```
 
-This is a synthetic example. The principal, device, room, grant, and event are not real identities or credentials.
+The Matrix user and room fields are request context, not proof of identity. The server derives the authenticated principal from trusted homeserver/bridge authentication and checks the grant independently. The sample identity and room are synthetic placeholders.
 
 ## 3. Required validation sequence
 
