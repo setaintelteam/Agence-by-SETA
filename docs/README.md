@@ -224,6 +224,9 @@ This directory contains the operating documentation for Agence by SETA.
 ## ALLjust ONE — Matrix, ISH MCP and Resonance
 - [ALLjust ONE Reference Service Topology 001](architecture/ALLJUST-ONE-REFERENCE-TOPOLOGY-001.md) — local-first service boundaries and network profiles.
 - [ALLjust ONE API and Event Contract 001](architecture/ALLJUST-ONE-API-AND-EVENT-CONTRACT-001.md) — Matrix bridge command grammar, request/result envelopes, and event validation.
+- [ISH MCP command envelope schema 1.0.0](../schemas/ish/command-envelope-1.0.0.schema.json) — strict request envelope structure.
+- [ISH MCP command result schema 1.0.0](../schemas/ish/command-result-1.0.0.schema.json) — bounded result and provenance structure.
+- [Resonance observation schema 1.0.0](../schemas/ish/resonance-observation-1.0.0.schema.json) — privacy-minimized passive metadata record.
 - [ALLjust ONE Local Operations Runbook 001](operations/ALLJUST-ONE-LOCAL-OPERATIONS-RUNBOOK-001.md) — future local demonstrator startup, emergency stop, and recovery procedures.
 - [ALLjust ONE Release and Acceptance Matrix 001](operations/ALLJUST-ONE-RELEASE-AND-ACCEPTANCE-001.md) — phase gates and evidence-based completion criteria.
 - [ALLjust ONE Identity and Authorization Contract 001](architecture/ALLJUST-ONE-IDENTITY-AND-AUTHORIZATION-001.md) — Element login, Matrix device identity, bridge trust, MCP authorization, and human confirmation tiers.
