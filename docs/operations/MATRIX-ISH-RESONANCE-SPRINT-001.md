@@ -21,9 +21,18 @@ Define ALLjust ONE as a human-controlled Matrix communications home, use Element
 | MRS-09 | Resonance data contract | Passive metadata schema, enrollment, privacy, and retention | Drafted |
 | MRS-05 | Resonance boundary | Receive-only metadata concept; no RF transmission | Drafted |
 | MRS-06 | Runtime selection | Choose homeserver and MCP implementation after review | Pending |
+| MRS-10 | Reference topology | Local/private network profiles and component responsibilities | Drafted |
+| MRS-11 | API/event contract | Command grammar, envelopes, validation, and idempotency | Drafted |
+| MRS-12 | Operations runbook | Local startup, shutdown, incident response, backup/restore | Drafted |
+| MRS-13 | Release gates | Evidence-based acceptance and phase completion matrix | Drafted |
 | MRS-07 | Prototype | Local-only Matrix + Element + read-only MCP proof | Not authorized in this sprint |
 
 ## Artifacts
+
+- `docs/architecture/ALLJUST-ONE-REFERENCE-TOPOLOGY-001.md`
+- `docs/architecture/ALLJUST-ONE-API-AND-EVENT-CONTRACT-001.md`
+- `docs/operations/ALLJUST-ONE-LOCAL-OPERATIONS-RUNBOOK-001.md`
+- `docs/operations/ALLJUST-ONE-RELEASE-AND-ACCEPTANCE-001.md`
 
 - `docs/architecture/ALLJUST-ONE-IDENTITY-AND-AUTHORIZATION-001.md`
 - `docs/security/ALLJUST-ONE-THREAT-MODEL-001.md`
@@ -53,6 +62,8 @@ Define ALLjust ONE as a human-controlled Matrix communications home, use Element
 5. No completion or test-pass claim until evidence is produced at the exact branch head.
 
 ## Execution record — 2026-12-29 (continued)
+
+The reference topology, API/event contract, local operations runbook, and release/acceptance matrix were added. The documents define a local-only synthetic demonstrator as the next implementation target. Runtime selection and implementation remain pending; no deployment or tests are claimed.
 
 The identity/authorization contract, threat model with 20 negative-test cases, and passive resonance metadata contract were added to the existing branch. The documentation index was updated. These remain design artifacts; no test suite or runtime service was executed.
 
