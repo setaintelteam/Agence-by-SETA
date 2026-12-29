@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.invalid/schemas/ish/mod-menu-artifact-model-1.0.0.json",
+  "title": "ISH Mod Menu Artifact Model",
+  "description": "Proposed artifact envelope for authorized RPG/eSports configuration and moderation workflows. The .invalid identifier is intentionally non-resolving and is not a published schema URL.",
+  "version": "1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["artifact_id", "artifact_type", "schema_version", "scope", "lifecycle", "provenance", "content"],
+  "properties": {
+    "artifact_id": {
+      "type": "string",
+      "pattern": "^ISH-[A-Z0-9-]{6,64}$"
+    },
+    "artifact_type": {
+      "enum": [
+        "ish.profile",
+        "ish.policy",
+        "ish.permission-grant",
+        "ish.moderation-case",
+        "ish.tournament-ruleset",
+        "ish.release-manifest",
+        "ish.audit-event",
+        "ish.validation-report"
+      ]
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["environment", "resource_id"],
+      "properties": {
+        "environment": {"enum": ["local", "test", "staging", "production"]},
+        "resource_id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "game_id": {"type": "string", "maxLength": 160},
+        "tournament_id": {"type": "string", "maxLength": 160}
+      }
+    },
+    "lifecycle": {
+      "enum": ["draft", "validated", "approved", "active", "suspended", "retired"]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["created_at", "created_by", "policy_version"],
+      "properties": {
+        "created_at": {"type": "string", "format": "date-time"},
+        "created_by": {"type": "string", "minLength": 1, "maxLength": 160},
+        "policy_version": {"type": "string", "minLength": 1, "maxLength": 40},
+        "content_digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "source_ref": {"type": "string", "maxLength": 500}
+      }
+    },
+    "content": {
+      "type": "object"
+    }
+  }
+}
