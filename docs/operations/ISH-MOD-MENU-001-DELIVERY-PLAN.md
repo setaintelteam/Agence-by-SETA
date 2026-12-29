@@ -118,3 +118,45 @@ No awards, endorsements, official game partnerships, tournament approvals, or se
 ## Not included
 
 No new repository is needed: ISH belongs inside the existing Agence-by-SETA monorepo as a separately namespaced product area. No package publication, production game connection, paid service, deployment, or live moderation is authorized by this plan.
+
+
+## 2026-12-29 execution record — Console target selected
+
+**Owner direction:** ISH = Intelligent Systems Hub; initial target = Agence Console.
+
+### Contract artifacts established
+- `specs/ish/mod-menu-artifact-model-1.0.0.json`
+- `specs/ish/module-registry-1.0.0.json`
+- `specs/ish/authorization-policy-1.0.0.json`
+- `examples/ish/profile-draft-example.json`
+- `tests/ish/ish.test.mjs`
+
+### Current delivery boundary
+- Documentation and machine-readable contracts only.
+- Existing Console runtime and server routes remain unchanged.
+- No ISH runtime modules or UI components are claimed.
+- No authentication, durable storage, game API, live moderation, or external actions.
+- Automated tests have been authored but not executed in this work session; L4 is not claimed.
+- No main-branch write, merge, deployment, paid infrastructure, or new pull request.
+
+### Next authorized sequence
+1. Review the artifact envelope, module registry, and authorization policy.
+2. Execute `npm test` in the existing repository CI context and record exact-head evidence.
+3. Resolve UI framework and Console integration approach from existing project conventions.
+4. Obtain explicit approval for runtime source implementation before adding routes or UI.
+5. Keep all future writes on the existing research branch and existing draft PR #17; do not create a duplicate PR.
+
+### Acceptance status
+| Requirement | Status |
+|---|---|
+| Console selected as first target | Complete — owner-directed |
+| ISH expansion set to Intelligent Systems Hub | Complete — owner-directed |
+| Artifact envelope defined | Specified |
+| Module allowlist defined | Specified |
+| Default-deny policy defined | Specified |
+| Synthetic artifact fixture | Added |
+| Contract tests | Added; execution pending |
+| Console runtime integration | Not started |
+| UI implementation | Not started |
+| Authentication and trusted enforcement | Not started |
+| Production release | Not authorized |
