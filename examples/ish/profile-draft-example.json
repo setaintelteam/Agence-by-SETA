@@ -1,0 +1,19 @@
+{
+  "artifact_id": "ISH-PROFILE-0001",
+  "artifact_type": "ish.profile",
+  "schema_version": "1.0.0",
+  "scope": {
+    "environment": "test",
+    "resource_id": "server-test-01"
+  },
+  "lifecycle": "draft",
+  "provenance": {
+    "created_at": "2026-12-29T12:00:00.000Z",
+    "created_by": "TEST-OPERATOR",
+    "policy_version": "1.0.0"
+  },
+  "content": {
+    "display_name": "Synthetic test profile",
+    "settings": {}
+  }
+}
