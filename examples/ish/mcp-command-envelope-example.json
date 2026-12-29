@@ -11,7 +11,5 @@
     "room_id": "!synthetic-room:alljustone.invalid",
     "resource": "ish://system/status",
     "scope": "ish:status:read"
-  },
-  "fixture_only": true,
-  "expected_decision": "deny-unless-authenticated-bridge-and-grant-are-established"
+  }
 }
