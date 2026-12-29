@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": "1.0.0",
+  "service": "ISH MCP",
+  "product_identity": "ALLjust ONE",
+  "status": "proposed",
+  "default_policy": "deny",
+  "command_groups": [
+    {
+      "id": "system",
+      "tools": [
+        {
+          "name": "ish.help",
+          "mode": "read",
+          "enabled": true
+        },
+        {
+          "name": "ish.status",
+          "mode": "read",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "modules",
+      "tools": [
+        {
+          "name": "ish.modules.list",
+          "mode": "read",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "artifacts",
+      "tools": [
+        {
+          "name": "ish.artifact.validate",
+          "mode": "validate-only",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "audit",
+      "tools": [
+        {
+          "name": "ish.audit.query",
+          "mode": "read",
+          "enabled": false,
+          "requires_scope": "audit:read"
+        }
+      ]
+    },
+    {
+      "id": "resonance",
+      "tools": [
+        {
+          "name": "resonance.status",
+          "mode": "read",
+          "enabled": true
+        },
+        {
+          "name": "resonance.observations.list",
+          "mode": "read",
+          "enabled": false,
+          "requires_scope": "resonance:observations:read"
+        }
+      ]
+    }
+  ],
+  "command_envelope_required": [
+    "schema_version",
+    "command_id",
+    "idempotency_key",
+    "tool",
+    "arguments",
+    "issued_at",
+    "expires_at",
+    "request_context"
+  ],
+  "request_context_required": [
+    "matrix_user_id",
+    "room_id",
+    "resource",
+    "scope"
+  ],
+  "identity_rule": "Principal must be derived from a trusted authenticated Matrix session or verified bridge identity; never trust body-supplied identity alone.",
+  "prohibited_capabilities": [
+    "radio.transmit",
+    "radio.jam",
+    "radio.spoof",
+    "private_message.intercept",
+    "arbitrary.shell",
+    "permission.grant",
+    "account.admin",
+    "third_party_device.control"
+  ],
+  "notes": [
+    "Registry is a contract, not a running MCP server.",
+    "No Matrix homeserver, Element deployment, or radio hardware adapter is implemented by this artifact.",
+    "Disabled tools remain unavailable until separately approved."
+  ]
+}
