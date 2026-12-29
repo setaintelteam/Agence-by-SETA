@@ -214,3 +214,9 @@ This directory contains the operating documentation for Agence by SETA.
 ### Book review, provenance and rights governance
 - [Book edition review and publication governance](governance/BOOK-EDITION-REVIEW-AND-PUBLICATION-001.md)
 - [Source and rights register template](../books/templates/source-and-rights-register-template.md)
+
+
+## ISH — Ethical RPG/eSports Mod Menu
+- [ISH Mod Menu 001 — Ethical Control Surface](architecture/ISH-MOD-MENU-001.md) — proposed authorized configuration and moderation interface; no cheats, bypasses, or unauthorized gameplay manipulation.
+- [ISH Mod Menu 001 — Component and Artifact Delivery Plan](operations/ISH-MOD-MENU-001-DELIVERY-PLAN.md) — component composition, artifact lifecycle, delivery gates, and prestige-quality standards.
+- [ISH Mod Menu Artifact Model 1.0.0](../specs/ish/mod-menu-artifact-model-1.0.0.json) — initial machine-readable artifact envelope.
