@@ -1,0 +1,29 @@
+{
+  "policy_id": "ISH-AUTH-POLICY-001",
+  "version": "1.0.0",
+  "status": "proposed",
+  "default_decision": "DENY",
+  "permission_tuple": ["principal", "role", "resource", "action", "scope", "expiry"],
+  "grant_requirements": [
+    "authenticated principal",
+    "explicit role",
+    "exact resource and scope match",
+    "explicit action allowlist",
+    "active grant lifecycle",
+    "unexpired grant",
+    "server-side policy enforcement"
+  ],
+  "high_impact_action_requirements": [
+    "explicit operator confirmation",
+    "idempotency protection",
+    "append-only audit event",
+    "post-action verification"
+  ],
+  "client_authority": "presentation-only",
+  "unknown_action_decision": "DENY",
+  "missing_identity_decision": "DENY",
+  "expired_grant_decision": "DENY",
+  "scope_mismatch_decision": "DENY",
+  "production_authorization_available": false,
+  "implementation_status": "specification-only"
+}
