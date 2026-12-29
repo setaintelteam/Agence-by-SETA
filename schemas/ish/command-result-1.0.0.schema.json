@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seta.invalid/schemas/ish/command-result-1.0.0.schema.json",
+  "title": "ISH MCP Command Result 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "command_id", "status", "tool", "result", "provenance"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "command_id": {"type": "string", "minLength": 8, "maxLength": 128},
+    "status": {"enum": ["success", "denied", "invalid_request", "temporarily_unavailable", "error"]},
+    "tool": {"type": "string", "minLength": 1, "maxLength": 128},
+    "result": {"type": "object", "maxProperties": 64},
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["service", "policy_version"],
+      "properties": {
+        "service": {"const": "ish-mcp"},
+        "policy_version": {"type": "string", "minLength": 1, "maxLength": 32},
+        "correlation_id": {"type": "string", "maxLength": 128}
+      }
+    }
+  }
+}
