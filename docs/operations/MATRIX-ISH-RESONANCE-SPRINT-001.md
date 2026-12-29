@@ -16,12 +16,18 @@ Define ALLjust ONE as a human-controlled Matrix communications home, use Element
 | MRS-01 | Matrix / Element architecture | Homeserver, client, identity, federation, and bridge boundaries | Drafted |
 | MRS-02 | ISH MCP command surface | Versioned default-deny command registry | Drafted |
 | MRS-03 | Command envelope | Synthetic request fixture and identity trust rule | Drafted |
-| MRS-04 | Security model | Threat model and authorization negative-test plan | Pending |
+| MRS-04 | Security model | Threat model and authorization negative-test plan | Drafted |
+| MRS-08 | Identity and login | Matrix account/device lifecycle and Matrix-to-MCP authorization boundary | Drafted |
+| MRS-09 | Resonance data contract | Passive metadata schema, enrollment, privacy, and retention | Drafted |
 | MRS-05 | Resonance boundary | Receive-only metadata concept; no RF transmission | Drafted |
 | MRS-06 | Runtime selection | Choose homeserver and MCP implementation after review | Pending |
 | MRS-07 | Prototype | Local-only Matrix + Element + read-only MCP proof | Not authorized in this sprint |
 
 ## Artifacts
+
+- `docs/architecture/ALLJUST-ONE-IDENTITY-AND-AUTHORIZATION-001.md`
+- `docs/security/ALLJUST-ONE-THREAT-MODEL-001.md`
+- `docs/architecture/ALLJUST-ONE-RESONANCE-METADATA-CONTRACT-001.md`
 
 - `docs/architecture/MATRIX-ISH-RESONANCE-SERVER-001.md`
 - `specs/ish/mcp-command-registry-1.0.0.json`
@@ -45,6 +51,10 @@ Define ALLjust ONE as a human-controlled Matrix communications home, use Element
 3. Negative tests specified for unknown tool, unauthenticated principal, expired grant, wrong room, wrong resource, replayed command, and prohibited radio action.
 4. Runtime implementation is a separately approved sprint with a named homeserver, MCP SDK/runtime, deployment owner, and operational budget.
 5. No completion or test-pass claim until evidence is produced at the exact branch head.
+
+## Execution record — 2026-12-29 (continued)
+
+The identity/authorization contract, threat model with 20 negative-test cases, and passive resonance metadata contract were added to the existing branch. The documentation index was updated. These remain design artifacts; no test suite or runtime service was executed.
 
 ## Execution record — 2026-12-29
 
