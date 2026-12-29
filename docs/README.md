@@ -220,3 +220,9 @@ This directory contains the operating documentation for Agence by SETA.
 - [ISH Mod Menu 001 — Ethical Control Surface](architecture/ISH-MOD-MENU-001.md) — proposed authorized configuration and moderation interface; no cheats, bypasses, or unauthorized gameplay manipulation.
 - [ISH Mod Menu 001 — Component and Artifact Delivery Plan](operations/ISH-MOD-MENU-001-DELIVERY-PLAN.md) — component composition, artifact lifecycle, delivery gates, and prestige-quality standards.
 - [ISH Mod Menu Artifact Model 1.0.0](../specs/ish/mod-menu-artifact-model-1.0.0.json) — initial machine-readable artifact envelope.
+
+## ALLjust ONE — Matrix, ISH MCP and Resonance
+- [MATRIX–ISH–RESONANCE SERVER 001](architecture/MATRIX-ISH-RESONANCE-SERVER-001.md) — Element/Matrix homeserver, ISH MCP command gateway, and lawful resonance metadata boundary.
+- [MATRIX–ISH–RESONANCE SPRINT 001](operations/MATRIX-ISH-RESONANCE-SPRINT-001.md) — architecture-only sprint plan, acceptance gates, and implementation boundary.
+- [ISH MCP command registry 1.0.0](../specs/ish/mcp-command-registry-1.0.0.json) — versioned default-deny tool catalogue.
+- [Synthetic MCP command envelope](../examples/ish/mcp-command-envelope-example.json) — non-production example request; no real identity or credentials.
