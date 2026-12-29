@@ -2,9 +2,6 @@ import { createServer } from "node:http";
 import { validateTaskEnvelope } from "../task-envelope/validate.mjs";
 import { transitionTaskState } from "../task-envelope/lifecycle.mjs";
 import { SERVICE_CATALOG } from "./registry.mjs";
-import { getIshRegistry } from "../ish/module-registry.mjs";
-import { validateIshArtifact } from "../ish/artifact-validator.mjs";
-import { getIshPolicySummary } from "../ish/policy.mjs";
 
 const MAX_BODY_BYTES = 64 * 1024;
 
@@ -92,36 +89,6 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
           storage: "ephemeral-memory",
           production_ready: false,
           external_dispatch: false
-        });
-        return;
-      }
-
-      if (method === "GET" && url.pathname === "/v1/ish/modules") {
-        sendJson(response, 200, getIshRegistry());
-        return;
-      }
-
-      if (method === "GET" && url.pathname === "/v1/ish/policy") {
-        sendJson(response, 200, getIshPolicySummary());
-        return;
-      }
-
-      if (method === "POST" && url.pathname === "/v1/ish/artifacts/validate") {
-        const contentType = request.headers["content-type"] ?? "";
-        if (!contentType.toLowerCase().startsWith("application/json")) {
-          sendJson(response, 415, failure("UNSUPPORTED_MEDIA_TYPE", "Use application/json."));
-          return;
-        }
-        const artifact = await readJson(request, MAX_BODY_BYTES);
-        const validation = validateIshArtifact(artifact);
-        sendJson(response, validation.valid ? 200 : 400, {
-          valid: validation.valid,
-          errors: validation.errors,
-          artifact_id: typeof artifact?.artifact_id === "string" ? artifact.artifact_id : null,
-          lifecycle: validation.valid ? artifact.lifecycle : null,
-          stored: false,
-          activated: false,
-          external_effects: false
         });
         return;
       }
@@ -230,9 +197,6 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
           health: "/health",
           services: "/v1/services",
           tasks: "/v1/tasks",
-          ish_modules: "/v1/ish/modules",
-          ish_policy: "/v1/ish/policy",
-          ish_artifact_validation: "/v1/ish/artifacts/validate",
           production_ready: false
         });
         return;
