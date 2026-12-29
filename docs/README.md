@@ -222,6 +222,8 @@ This directory contains the operating documentation for Agence by SETA.
 - [ISH Mod Menu Artifact Model 1.0.0](../specs/ish/mod-menu-artifact-model-1.0.0.json) — initial machine-readable artifact envelope.
 
 ## ALLjust ONE — Matrix, ISH MCP and Resonance
+- [ALLjust ONE User Quickstart 001](onboarding/ALLJUST-ONE-USER-QUICKSTART-001.md) — future-user Element login and command guide; no live service is claimed.
+- [ALLjust ONE Operator Readiness Checklist 001](onboarding/ALLJUST-ONE-OPERATOR-READINESS-CHECKLIST-001.md) — governance, infrastructure, identity, privacy, testing, and go/no-go gates.
 - [ALLjust ONE Reference Service Topology 001](architecture/ALLJUST-ONE-REFERENCE-TOPOLOGY-001.md) — local-first service boundaries and network profiles.
 - [ALLjust ONE API and Event Contract 001](architecture/ALLJUST-ONE-API-AND-EVENT-CONTRACT-001.md) — Matrix bridge command grammar, request/result envelopes, and event validation.
 - [ISH MCP command envelope schema 1.0.0](../schemas/ish/command-envelope-1.0.0.schema.json) — strict request envelope structure.
