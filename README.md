@@ -9,6 +9,7 @@ Agence by SETA is a SETA-led project. It is distinct from “Agence by GPT.” T
 ## Project planning
 
 - [Documentation index](docs/README.md)
+- [SETA Genetics SG-001 founding decision and enterprise documentation package](docs/business/SETA-GENETICS-SG-001-FOUNDING-PACKAGE.md)
 - [Documentation completion checklist](docs/operations/DOCUMENTATION-CHECKLIST.md)
 - [Sprint 001 plan](docs/operations/SPRINT-001-PLAN.md)
 - [Sprint 001 execution log](docs/operations/SPRINT-001-EXECUTION-LOG.md)
