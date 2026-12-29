@@ -69,3 +69,24 @@ The service catalogue is a declaration, not a runtime discovery system. Each ser
 7. Complete threat model, security review, integration tests, rollback tests, and explicit release approval.
 
 Do not mark production readiness until all release gates in the security specification have evidence.
+
+
+## ISH — Intelligent Systems Hub (local/test foundation)
+
+ISH is integrated as a bounded module registry and artifact-validation surface. It does not add a browser UI, authentication provider, persistent artifact store, game integration, or write-capable administrative actions.
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | /v1/ish/modules | Read-only allowlisted module catalogue and disabled-capability disclosure |
+| GET | /v1/ish/policy | Default-deny policy summary |
+| POST | /v1/ish/artifacts/validate | Validate one bounded artifact envelope; does not store or activate it |
+
+The artifact validator rejects unknown top-level, scope, and provenance properties; unsupported artifact types; malformed identifiers and versions; invalid lifecycle values; and malformed optional SHA-256 digests. Artifact content remains an object payload and is not interpreted as executable configuration.
+
+The permission evaluator in `src/ish/policy.mjs` is a pure reference function. It is not an authentication system and is not wired as production authorization. It allows only an exact principal, resource, action, active grant, and future expiry match; otherwise it denies.
+
+The initial enabled module catalogue is limited to overview, integrity policy inspection, and artifact validation. Profiles, moderation, tournaments, accessibility, and audit presentation remain disabled until their own contracts and implementation gates pass.
+
+Run `npm test` to include ISH unit and HTTP contract tests. Tests have not been claimed as passing until executed in a reproducible environment and verified on the exact commit.
+
+**ISH maturity:** L3 source exists; L4 is pending test execution. Production readiness: false. External effects: none.
