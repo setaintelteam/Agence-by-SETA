@@ -2,6 +2,9 @@
 
 This directory contains the operating documentation for Agence by SETA.
 
+## SETA Genetics — research and IP
+- [SETA Genetics SG-001 founding decision and enterprise documentation package](business/SETA-GENETICS-SG-001-FOUNDING-PACKAGE.md) — proposed LLC charter, jurisdiction comparison, IP policies, draft agreement outlines, provenance and verification standards, compliance register, action register, licensing strategy, and SG-002 roadmap. Draft only; no entity formation, contract execution, permit, or commercial authorization is claimed.
+
 ## AAPCO — Aerospace Personal Protective Continuity Organization
 - [AAPCO Omega continuity doctrine 003](governance/AAPCO-OMEGA-CONTINUITY-DOCTRINE-003.md)
 - [AAPCO governance, membership, authority and succession](governance/AAPCO-GOVERNANCE-AND-MEMBERSHIP-002.md)
