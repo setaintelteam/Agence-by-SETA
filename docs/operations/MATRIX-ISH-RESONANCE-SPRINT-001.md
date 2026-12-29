@@ -29,6 +29,12 @@ Define ALLjust ONE as a human-controlled Matrix communications home, use Element
 
 ## Artifacts
 
+- `docs/onboarding/ALLJUST-ONE-USER-QUICKSTART-001.md`
+- `docs/onboarding/ALLJUST-ONE-OPERATOR-READINESS-CHECKLIST-001.md`
+- `schemas/ish/command-envelope-1.0.0.schema.json`
+- `schemas/ish/command-result-1.0.0.schema.json`
+- `schemas/ish/resonance-observation-1.0.0.schema.json`
+
 - `docs/architecture/ALLJUST-ONE-REFERENCE-TOPOLOGY-001.md`
 - `docs/architecture/ALLJUST-ONE-API-AND-EVENT-CONTRACT-001.md`
 - `docs/operations/ALLJUST-ONE-LOCAL-OPERATIONS-RUNBOOK-001.md`
@@ -62,6 +68,8 @@ Define ALLjust ONE as a human-controlled Matrix communications home, use Element
 5. No completion or test-pass claim until evidence is produced at the exact branch head.
 
 ## Execution record — 2026-12-29 (continued)
+
+The command request/result and resonance observation JSON Schemas were added. The synthetic command envelope was aligned to the canonical registry shape. JSON syntax parsing succeeded for the registry, example, and all three schemas. User quickstart and operator readiness checklist were added. GitHub Actions returned no push workflow runs for the checked commit; no runtime tests were run.
 
 The reference topology, API/event contract, local operations runbook, and release/acceptance matrix were added. The documents define a local-only synthetic demonstrator as the next implementation target. Runtime selection and implementation remain pending; no deployment or tests are claimed.
 
