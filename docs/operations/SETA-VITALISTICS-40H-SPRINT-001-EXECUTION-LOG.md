@@ -568,3 +568,27 @@ Obtain hosted CI completion for current PR #17 head and review ARK/peptide/cance
 
 ### Safety and effort
 No source code changed, no merge/rebase/cherry-pick/deployment/spending occurred. Biomedical/cancer/peptide artifacts remain computational and provenance-oriented only; they do not establish safety, efficacy or clinical evidence. No independently measured elapsed engineering time is available; no hours added and cumulative historical effort remains unreconciled against 40 hours.
+
+
+## Work block 014 — exact-head CI evidence refresh (2026-12-28)
+
+### Repository state
+- Repository API reports latest push at 2026-12-28T00:50:53Z. Default branch `main` remains `0ffd43d5c92f70439b343e4c41dafb47969ada1b`; latest main commit is still dated 2026-12-17.
+- PR #17 remains open/draft/unmerged, targeting `main`, with 364 commits and 188 changed files. Its current branch head is `1114e2ca501d77277b38cec47fffb9717efca222`.
+- Sprint 013 tracking issue #36 remains open.
+
+### Exact-head CI evidence
+- Queried the GitHub check-runs endpoint for `1114e2ca501d77277b38cec47fffb9717efca222`: `total_count=0`, no check runs.
+- Queried the commit status endpoint for the same SHA: `state=pending`, `total_count=0`, no statuses.
+- Queried Actions workflow runs filtered by the exact SHA: empty list.
+- Therefore no hosted CI result is established for the current PR #17 head. The prior Peptide Intelligence success #50937093633 applies only to earlier exact SHA `7e831b3b8a4e89fb3a2432cabd3148f115f202f2`.
+
+### Work and verification
+- Refreshed the master checklist and execution log with the exact-head check/status/workflow query results and preserved the distinction between prior green evidence and current unqualified head.
+- No local test command ran. No workflow was dispatched. No source code changed; no merge, rebase, cherry-pick, deployment or spending occurred.
+
+### Next task
+Obtain authorized CI evidence for exact PR #17 head `1114e2ca501d77277b38cec47fffb9717efca222`; review ARK Online, Cancer Evidence Graph, Peptide Intelligence and task-envelope workflow path/install contracts. Continue PR #63's Console/lockfile failure and Sprint 029–033 checkpoint review as separate dependency chains.
+
+### Safety and effort
+Biomedical/cancer/peptide work remains computational and provenance-oriented only; it is not evidence of clinical safety or efficacy. No independently measured elapsed engineering time is available; no hours added and cumulative historical effort remains unreconciled against the 40-hour cap.
