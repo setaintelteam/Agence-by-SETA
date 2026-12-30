@@ -390,3 +390,17 @@ This supersedes the earlier assumption that no genuine lockfile exists anywhere 
 **Evidence boundary:** PR #17 remains draft/unmerged. No test command ran and no workflow was dispatched in this block. Main and source implementation were not changed. No merge, deployment, spending or paid provisioning occurred.
 
 **Effort ledger:** no independently measured elapsed engineering time was captured; no hours are added. Historical cumulative effort remains unreconciled against the 40-hour cap.
+
+
+### ISH / ALLJUST documentation intake and current-head refresh — work block 015 (2026-12-29)
+- [x] Re-inspect repository metadata, default branch, branch inventory, recent commits, open issues/PRs, PR #17 and issue #36 before selecting work. Repository API reports latest push at 2026-12-29T21:38:23Z; default branch remains `main` at `0ffd43d5c92f70439b343e4c41dafb47969ada1b`.
+- [x] Confirm PR #17 remains open/draft/unmerged, base `main`, current research head `96ea4369e48831092645c2719226663894d24146`; it reports 422 commits and 216 changed files. Its latest commit modifies only `docs/operations/MATRIX-ISH-RESONANCE-SPRINT-001.md` (8 additions).
+- [x] Compare previous recorded research head `17632dde2c0df4507893d467f2c63f9df3579196` with current head: 56 commits ahead, 0 behind. The comparison includes new ALLJUST/ISH architecture, identity/authorization, API/event, resonance metadata, mod-menu, threat-model, operator quickstart/runbook/release docs, command/profile examples, JSON schemas, registries/policies and tests. This is substantial new branch content and must not be treated as integrated or release-qualified.
+- [x] Confirm exact current-head GitHub check-runs endpoint returns `total_count=0`; commit status is `pending` with `total_count=0`. Actions branch query returned 88 historical workflow records, but none was for current SHA `96ea4369e48831092645c2719226663894d24146`. Latest successful peptide run #50937093633 remains tied to older SHA `7e831b3b8a4e89fb3a2432cabd3148f115f202f2` and does not qualify the current head.
+- [ ] Review new ISH/ALLJUST schema and policy files against their examples, implementation and focused tests; run schema validation and `node --test tests/ish/*.test.mjs` on an exact checked-out candidate when runtime/checkout access is available.
+- [ ] Determine why the research branch's current SHA has no check runs/statuses despite the branch's workflow history; verify workflow enablement, trigger/path coverage and PR event behavior before dispatching or changing workflow configuration.
+- [ ] Keep prior independent gates open: Sprint 029–033 checkpoint chain human integration review; PR #63 Console/task-envelope failure diagnosis; PR #62/#63 lockfile/clean-install reconciliation. No combined candidate exists.
+
+**Evidence boundary:** comparison establishes branch contents and ancestry only, not correctness. No local test command ran and no workflow was dispatched in this block. No current-head CI pass is claimed. PR #17 remains draft/unmerged; main is unchanged. No merge, deployment, spending or paid provisioning occurred.
+
+**Effort ledger:** elapsed engineering time was not independently measured; no hours are added. Historical cumulative effort remains unreconciled against the 40-hour cap.
