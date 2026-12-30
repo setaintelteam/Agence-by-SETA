@@ -239,3 +239,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [MATRIX–ISH–RESONANCE SPRINT 001](operations/MATRIX-ISH-RESONANCE-SPRINT-001.md) — architecture-only sprint plan, acceptance gates, and implementation boundary.
 - [ISH MCP command registry 1.0.0](../specs/ish/mcp-command-registry-1.0.0.json) — versioned default-deny tool catalogue.
 - [Synthetic MCP command envelope](../examples/ish/mcp-command-envelope-example.json) — non-production example request; no real identity or credentials.
+
+
+## ISH — Intelligent Systems Hub
+- [ISH Intelligent Systems Hub 001 — Documentation Completion Record](operations/ISH-INTELLIGENT-SYSTEMS-HUB-001-COMPLETION-RECORD.md) — consolidated inventory, maturity classification, security boundaries, exact-head validation status, and remaining gates. Documentation baseline only; runtime is not implemented.
