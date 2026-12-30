@@ -1,0 +1,126 @@
+{
+  "puzzle_pack_id": "VERA-SETA-1-FOUNDATION-PACK-001",
+  "package_id": "vera-seta-1",
+  "version": "1.0.0",
+  "status": "CONTENT_SPECIFICATION",
+  "difficulty_levels": [
+    "NANO",
+    "MICRO",
+    "FLUIDIC"
+  ],
+  "instructions": "Solve each challenge before revealing its answer key. All arithmetic uses exact integer values. Visual scale names describe puzzle detail and complexity, not actual nanoscale physical measurement.",
+  "puzzles": [
+    {
+      "id": "VSL-N001",
+      "level": "NANO",
+      "type": "symbol-sequence",
+      "prompt": "Complete the sequence: −, 0, +, −, 0, ?",
+      "choices": [
+        "+",
+        "0",
+        "−"
+      ],
+      "answer": "+",
+      "explanation": "The three-symbol cycle repeats: −, 0, +."
+    },
+    {
+      "id": "VSL-N002",
+      "level": "NANO",
+      "type": "balanced-ternary-decode",
+      "prompt": "Decode +0− using place weights 9, 3, 1.",
+      "answer_value": 8,
+      "answer": "8",
+      "explanation": "(+1×9)+(0×3)+(−1×1)=8."
+    },
+    {
+      "id": "VSL-N003",
+      "level": "NANO",
+      "type": "balanced-ternary-encode",
+      "prompt": "Encode the integer −5 using three trits and place weights 9, 3, 1.",
+      "answer": "-++",
+      "explanation": "(−1×9)+(+1×3)+(+1×1)=−5."
+    },
+    {
+      "id": "VSL-M001",
+      "level": "MICRO",
+      "type": "arithmetic-ledger",
+      "prompt": "Decode +0+ and 0+− using place weights 9, 3, 1. Add the values and encode the result in three trits.",
+      "rows": [
+        "+0+",
+        "0+-"
+      ],
+      "row_values": [
+        10,
+        2
+      ],
+      "answer_value": 12,
+      "answer": "++0",
+      "explanation": "+0+=10; 0+−=2; 10+2=12; ++0=9+3=12."
+    },
+    {
+      "id": "VSL-M002",
+      "level": "MICRO",
+      "type": "pattern-grid",
+      "prompt": "A 2×2 grid follows a rule: each row's right cell is the left cell advanced one step in the cycle −, 0, +, −. Fill the missing cell: Row 1: − | 0; Row 2: + | ?",
+      "answer": "-",
+      "explanation": "Advancing + one step wraps to −."
+    },
+    {
+      "id": "VSL-M003",
+      "level": "MICRO",
+      "type": "symmetry",
+      "prompt": "Which three-trit string is the sign-reversal mirror of +0−?",
+      "choices": [
+        "−0+",
+        "+0+",
+        "−−+"
+      ],
+      "answer": "-0+",
+      "explanation": "Negating each trit changes + to −, 0 stays 0, and − becomes +."
+    },
+    {
+      "id": "VSL-F001",
+      "level": "FLUIDIC",
+      "type": "multi-stage-arithmetic",
+      "prompt": "Decode −+0 and +−+ using weights 9, 3, 1. Add the values and encode the result in three trits.",
+      "rows": [
+        "-+0",
+        "+-+"
+      ],
+      "row_values": [
+        -6,
+        7
+      ],
+      "answer_value": 1,
+      "answer": "00+",
+      "explanation": "−+0=−9+3=−6; +−+=9−3+1=7; total=1; 00+=1."
+    },
+    {
+      "id": "VSL-F002",
+      "level": "FLUIDIC",
+      "type": "boundary-reasoning",
+      "prompt": "What is the greatest positive integer representable with three balanced-ternary trits?",
+      "answer_value": 13,
+      "answer": "+++",
+      "explanation": "The maximum is 9+3+1=13, represented by +++."
+    }
+  ],
+  "correction_notes": [
+    "VSL-M002 answer is the cycle wrap value − (ASCII serialization: -). The answer field is canonical ASCII.",
+    "VSL-M003 answer is canonical ASCII -0+."
+  ],
+  "scoring": {
+    "per_puzzle": 1,
+    "maximum": 8,
+    "no_speed_bonus": true,
+    "retry_allowed": true,
+    "scoring_note": "Score measures puzzle completion only; it is not a medical, intelligence, or capability assessment."
+  },
+  "privacy": {
+    "network_required": false,
+    "biometric_data": false,
+    "health_data": false,
+    "account_data": false,
+    "progress_local_only": true
+  }
+}
