@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { validateTaskEnvelope } from "../task-envelope/validate.mjs";
 import { transitionTaskState } from "../task-envelope/lifecycle.mjs";
 import { SERVICE_CATALOG } from "./registry.mjs";
+import { respondToAgenceMessage } from "../agence-bot/respond.mjs";
 
 const MAX_BODY_BYTES = 64 * 1024;
 
@@ -90,6 +91,28 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
           production_ready: false,
           external_dispatch: false
         });
+        return;
+      }
+
+      if (method === "POST" && url.pathname === "/v1/chat") {
+        const contentType = request.headers["content-type"] ?? "";
+        if (!contentType.toLowerCase().startsWith("application/json")) {
+          sendJson(response, 415, failure("UNSUPPORTED_MEDIA_TYPE", "Use application/json."));
+          return;
+        }
+
+        const payload = await readJson(request, MAX_BODY_BYTES);
+        if (typeof payload?.message !== "string" || !payload.message.trim()) {
+          sendJson(response, 400, failure("INVALID_MESSAGE", "Provide a non-empty message string."));
+          return;
+        }
+        if (payload.message.length > 4000) {
+          sendJson(response, 413, failure("MESSAGE_TOO_LONG", "Messages are limited to 4000 characters."));
+          return;
+        }
+
+        const result = respondToAgenceMessage(payload.message, { now });
+        sendJson(response, 200, result);
         return;
       }
 
@@ -197,6 +220,7 @@ export function createConsoleServer({ now = () => new Date(), services = SERVICE
           health: "/health",
           services: "/v1/services",
           tasks: "/v1/tasks",
+          chat: "/v1/chat",
           production_ready: false
         });
         return;
