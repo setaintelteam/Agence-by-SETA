@@ -65,14 +65,16 @@
     "progress records remain local and contain no unnecessary personal data",
     "puzzle explanations show the arithmetic used to derive each answer",
     "all 27 three-trit encode/decode golden vectors pass in an exact-head automated test run",
-    "foundation puzzle pack contains eight deterministic puzzles across NANO, MICRO, and FLUIDIC levels with documented answer keys"
+    "foundation puzzle pack contains eight deterministic puzzles across NANO, MICRO, and FLUIDIC levels with documented answer keys",
+    "deterministic selection, answer validation, progression, explanation, error handling, and local progress boundaries conform to the puzzle engine architecture contract"
   ],
   "evidence_refs": [
     "docs/governance/SETA-UNIFIED-PRODUCT-CATALOG-REGISTRY-004.md",
     "schemas/product-registry/1.0.0.schema.json",
     "examples/ish/vera-seta-balanced-ternary-vectors-1.0.0.json",
     "docs/operations/VERA-SETA-1-ARITHMETIC-ACCEPTANCE-001.md",
-    "examples/ish/vera-seta-foundation-puzzle-pack-1.0.0.json"
+    "examples/ish/vera-seta-foundation-puzzle-pack-1.0.0.json",
+    "docs/architecture/VERA-SETA-1-PUZZLE-ENGINE-001.md"
   ],
   "limitations": [
     "This record is a package specification, not an installed or executable iSH package.",
