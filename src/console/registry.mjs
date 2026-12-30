@@ -1,5 +1,14 @@
 export const SERVICE_CATALOG = Object.freeze([
   {
+    service_id: "agence-bot",
+    name: "Agence Bot",
+    maturity: "L3",
+    implementation_state: "local-deterministic-chat-endpoint",
+    availability: "local-only",
+    evidence: "Rule-based responder and POST /v1/chat endpoint are present in the repository.",
+    limitations: "No generative model, durable conversation storage, authentication, external tools, or deployment is established."
+  },
+  {
     service_id: "agence-core",
     name: "Agence Core",
     maturity: "L3",
