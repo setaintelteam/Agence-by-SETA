@@ -1,0 +1,76 @@
+{
+  "package_id": "vera-seta-1",
+  "package_name": "VERA SETA 1 — Swift Arithmetic Fluidic Ledger",
+  "package_version": "1.0.0",
+  "package_type": "cognitive-puzzle",
+  "product_id": "SETA-IDEV-SW-0001",
+  "status": "SPECIFIED",
+  "target_environment": "iSH on iPadOS; local-first",
+  "runtime_status": "NOT_IMPLEMENTED",
+  "summary": "A local-first puzzle module for balanced-ternary arithmetic, nano/micro pattern recognition, deterministic answer checking, and a user-controlled progress ledger.",
+  "capabilities": [
+    "balanced-ternary arithmetic puzzles using −, 0, + with configurable place weights",
+    "nano-detail symbol and sequence recognition",
+    "micro-scale grid, symmetry, and relationship puzzles",
+    "fluidic multi-stage challenges with explicit rules and bounded difficulty",
+    "deterministic answer validation with worked explanations",
+    "local progress ledger storing puzzle ID, attempt count, completion state, and optional notes"
+  ],
+  "puzzle_format": {
+    "symbols": {
+      "0": 0,
+      "−": -1,
+      "+": 1
+    },
+    "example_place_weights": [
+      9,
+      3,
+      1
+    ],
+    "row_operation": "Decode each row as the sum of symbol values multiplied by the corresponding place weights; add row totals; encode the result in balanced ternary.",
+    "example": {
+      "rows": [
+        "+0+",
+        "0+-"
+      ],
+      "weights": [
+        9,
+        3,
+        1
+      ],
+      "row_values": [
+        10,
+        2
+      ],
+      "sum": 12,
+      "answer": "++0"
+    }
+  },
+  "safety_and_privacy": {
+    "default_network_access": false,
+    "default_permissions": [],
+    "no_arbitrary_code_execution": true,
+    "no_background_service": true,
+    "no_collection_of_health_or_biometric_data": true,
+    "progress_storage": "local user-selected workspace only",
+    "pineal_or_superhuman_claims": false,
+    "note": "Puzzle activity may exercise reasoning and attention; it does not establish pineal-gland activation or superhuman capabilities."
+  },
+  "acceptance_checks": [
+    "valid puzzle manifests parse and invalid manifests fail closed",
+    "balanced-ternary decoding and encoding are deterministic",
+    "the example puzzle returns ++0",
+    "malformed symbols, mismatched row widths, and excessive puzzle sizes are rejected",
+    "progress records remain local and contain no unnecessary personal data",
+    "puzzle explanations show the arithmetic used to derive each answer"
+  ],
+  "evidence_refs": [
+    "docs/governance/SETA-UNIFIED-PRODUCT-CATALOG-REGISTRY-004.md",
+    "schemas/product-registry/1.0.0.schema.json"
+  ],
+  "limitations": [
+    "This record is a package specification, not an installed or executable iSH package.",
+    "iSH runtime compatibility and device performance have not been verified.",
+    "No UI, renderer, persistence implementation, or automated tests are claimed."
+  ]
+}
