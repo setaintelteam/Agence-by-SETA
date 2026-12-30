@@ -404,3 +404,18 @@ This supersedes the earlier assumption that no genuine lockfile exists anywhere 
 **Evidence boundary:** comparison establishes branch contents and ancestry only, not correctness. No local test command ran and no workflow was dispatched in this block. No current-head CI pass is claimed. PR #17 remains draft/unmerged; main is unchanged. No merge, deployment, spending or paid provisioning occurred.
 
 **Effort ledger:** elapsed engineering time was not independently measured; no hours are added. Historical cumulative effort remains unreconciled against the 40-hour cap.
+
+
+## ISH — Intelligent Systems Hub documentation closeout (2026-12-30)
+- [x] Confirm ISH means Intelligent Systems Hub and Console is the first target.
+- [x] Inventory existing ISH module registry, default-deny policy, artifact schema, synthetic fixture, focused tests, Matrix/MCP contracts, identity model, threat model, resonance metadata contract, operations runbook, and release gates.
+- [x] Add a consolidated ISH documentation completion record and index it.
+- [ ] Normalize remaining legacy “ISH Mod Menu” naming in the product/architecture documents without changing the authorized ethical configuration and moderation scope.
+- [ ] Validate ISH schemas and fixtures on an exact checked-out branch commit.
+- [ ] Execute focused ISH tests and record exact-head output; do not transfer historical CI results to a newer SHA.
+- [ ] Inspect existing Console UI conventions and document the bounded integration contract.
+- [ ] Obtain separate approval before runtime/UI source implementation.
+- [ ] Complete manual iPad/Safari keyboard, responsive and accessibility review before UI acceptance.
+- [ ] Keep runtime, private pilot and production release gates open until their independent evidence and approvals exist.
+
+**Evidence boundary:** documentation closeout is not runtime completion. No test pass, deployment, merge, spending or production readiness is claimed. All changes remain on the existing research branch and draft PR #17.
