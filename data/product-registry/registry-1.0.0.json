@@ -2,5 +2,33 @@
   "schema_version": "1.0.0",
   "registry_id": "REG-2026-00001",
   "generated_at": "2026-12-19T00:00:00Z",
-  "products": []
+  "products": [
+    {
+      "product_id": "SETA-IDEV-SW-0001",
+      "name": "VERA SETA 1 — Swift Arithmetic Fluidic Ledger",
+      "family": "IDEV",
+      "class": "SW",
+      "description": "Specified local-first iSH cognitive-puzzle package for balanced-ternary arithmetic, nano/micro pattern challenges, deterministic answer validation, and a user-controlled progress ledger.",
+      "lifecycle_state": "SPECIFIED",
+      "owner_of_record": "UNCONFIRMED",
+      "product_steward": "SETA project owner (legal entity and steward assignment pending confirmation)",
+      "created_date": "2026-12-30",
+      "last_reviewed": "2026-12-30",
+      "license_status": "PENDING_REVIEW",
+      "brand_status": "PENDING_REVIEW",
+      "current_version": "1.0.0",
+      "hardware_model": null,
+      "hardware_revision": null,
+      "firmware_release": null,
+      "repository_url": "https://github.com/setaintelteam/Agence-by-SETA",
+      "evidence_refs": [
+        "specs/ish/vera-seta-ledger-package-1.0.0.json",
+        "docs/governance/SETA-UNIFIED-PRODUCT-CATALOG-REGISTRY-004.md"
+      ],
+      "notes": [
+        "Package specification only; runtime implementation and iSH installation are not established.",
+        "iSH device compatibility and automated test results are not yet verified."
+      ]
+    }
+  ]
 }
