@@ -14,7 +14,8 @@
     "micro-scale grid, symmetry, and relationship puzzles",
     "fluidic multi-stage challenges with explicit rules and bounded difficulty",
     "deterministic answer validation with worked explanations",
-    "local progress ledger storing puzzle ID, attempt count, completion state, and optional notes"
+    "local progress ledger storing puzzle ID, attempt count, completion state, and optional notes",
+    "eight-puzzle foundation content pack with deterministic answer explanations and retry-friendly scoring"
   ],
   "puzzle_format": {
     "symbols": {
@@ -63,13 +64,15 @@
     "malformed symbols, mismatched row widths, and excessive puzzle sizes are rejected",
     "progress records remain local and contain no unnecessary personal data",
     "puzzle explanations show the arithmetic used to derive each answer",
-    "all 27 three-trit encode/decode golden vectors pass in an exact-head automated test run"
+    "all 27 three-trit encode/decode golden vectors pass in an exact-head automated test run",
+    "foundation puzzle pack contains eight deterministic puzzles across NANO, MICRO, and FLUIDIC levels with documented answer keys"
   ],
   "evidence_refs": [
     "docs/governance/SETA-UNIFIED-PRODUCT-CATALOG-REGISTRY-004.md",
     "schemas/product-registry/1.0.0.schema.json",
     "examples/ish/vera-seta-balanced-ternary-vectors-1.0.0.json",
-    "docs/operations/VERA-SETA-1-ARITHMETIC-ACCEPTANCE-001.md"
+    "docs/operations/VERA-SETA-1-ARITHMETIC-ACCEPTANCE-001.md",
+    "examples/ish/vera-seta-foundation-puzzle-pack-1.0.0.json"
   ],
   "limitations": [
     "This record is a package specification, not an installed or executable iSH package.",
