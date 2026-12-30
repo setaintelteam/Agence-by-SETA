@@ -592,3 +592,31 @@ Obtain authorized CI evidence for exact PR #17 head `1114e2ca501d77277b38cec47ff
 
 ### Safety and effort
 Biomedical/cancer/peptide work remains computational and provenance-oriented only; it is not evidence of clinical safety or efficacy. No independently measured elapsed engineering time is available; no hours added and cumulative historical effort remains unreconciled against the 40-hour cap.
+
+
+## Work block 015 — ISH / ALLJUST branch intake and current-head CI refresh (2026-12-29)
+
+### Fresh repository state
+- Repository API reports latest push at 2026-12-29T21:38:23Z. Default branch remains `main` at `0ffd43d5c92f70439b343e4c41dafb47969ada1b`; the latest main commit remains unchanged in the queried branch inventory.
+- PR #17 remains open/draft/unmerged, targeting `main`, with 422 commits and 216 changed files. Research head at inspection: `96ea4369e48831092645c2719226663894d24146`.
+- The latest commit is `docs(ish): record schemas and onboarding readiness work`, changing only `docs/operations/MATRIX-ISH-RESONANCE-SPRINT-001.md` (8 additions). Compared with previous recorded head `17632dde2c0df4507893d467f2c63f9df3579196`, current branch is 56 commits ahead and 0 behind.
+
+### Newly visible branch scope
+The 56-commit comparison includes ALLJUST/ISH API/event and identity/authorization contracts; reference topology and resonance metadata; ISH mod-menu and MATRIX resonance server architecture; threat model; operator quickstart, readiness checklist, local operations runbook and release/acceptance docs; command-envelope/result/resonance-observation schemas; authorization policy and MCP/module/artifact registries; examples; and focused ISH tests. These are unmerged branch artifacts. Their presence is not evidence of deployment, production authorization, or validated behavior.
+
+### Exact-head CI evidence
+- Queried check-runs for `96ea4369e48831092645c2719226663894d24146`: `total_count=0`.
+- Queried commit status for the same SHA: `state=pending`, `total_count=0`.
+- Actions runs filtered to the research branch returned 88 historical records; none of the returned records used the current SHA. The latest listed Peptide Intelligence success #50937093633 is for earlier SHA `7e831b3b8a4e89fb3a2432cabd3148f115f202f2`, not current head.
+- The PR #17 diff/compare and workflow metadata do not establish why no current-head check is attached. Do not assume Actions is disabled or infer a root cause without inspecting workflow enablement and events.
+
+### Work and verification
+- Updated master documentation checklist with current head, 56-commit delta, newly added ISH/ALLJUST scope, exact-head CI status and next verification tasks.
+- No local checkout/runtime command or test ran; no workflow was dispatched. No source code changed. No merge, rebase, cherry-pick, deployment, spending or paid provisioning occurred.
+- The public web search did not return an authoritative current page for this repository; repository state above comes from the connected GitHub repository API.
+
+### Next task
+Review the ISH/ALLJUST schemas, policies, examples, implementation and focused tests as a coherent validation unit. Establish a supported runtime/checkout path and run the relevant schema validator plus `node --test tests/ish/*.test.mjs` on an exact SHA. Separately diagnose absent current-head CI checks and workflow triggers. Keep checkpoint, Console failure and lockfile integration gates separate.
+
+### Safety and effort
+ISH command envelopes and authorization policy remain specifications/test artifacts until reviewed and validated. Peptide/cancer/vitalistics work remains computational and provenance-oriented only; no clinical safety or efficacy inference. No independently measured elapsed engineering time is available; no hours added and historical cumulative effort remains unreconciled against the 40-hour cap.
