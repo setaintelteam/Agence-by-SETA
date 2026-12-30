@@ -78,3 +78,20 @@ The identity/authorization contract, threat model with 20 negative-test cases, a
 ## Execution record — 2026-12-29
 
 The architecture and initial command registry were added to the existing research branch. The synthetic command envelope and repository index are being added. This is documentation/specification progress only; no server has been installed, configured, or deployed.
+
+
+## ISH documentation completion boost — 2026-12-30
+
+- [x] Reconfirm ISH means **Intelligent Systems Hub** and the first target is the existing Agence Console.
+- [x] Inspect the existing research-branch product definition, delivery plan, module registry, default-deny authorization policy, artifact schema, synthetic profile fixture and focused test file.
+- [x] Inspect the ALLjust ONE / Matrix / ISH topology, API/event contract, identity/authorization contract, threat model, passive resonance metadata contract, local operations runbook and release matrix.
+- [x] Add `docs/operations/ISH-INTELLIGENT-SYSTEMS-HUB-001-COMPLETION-RECORD.md` to consolidate artifact inventory, maturity, safety boundaries, exact-head validation status and remaining work.
+- [x] Update the documentation index and master completion checklist.
+- [ ] Normalize legacy “ISH Mod Menu” naming to “Intelligent Systems Hub” in the remaining product documents while preserving the authorized configuration/moderation scope.
+- [ ] Execute schema validation and `tests/ish/ish.test.mjs` on the exact branch head; record command, environment, exit code and commit SHA.
+- [ ] Resolve Console UI integration approach from existing repository conventions; runtime/UI implementation requires separate owner approval.
+- [ ] Complete manual iPad/Safari keyboard, responsive and accessibility review before UI acceptance.
+
+**Evidence boundary:** this work block consolidates existing documentation and adds a completion record. The current branch has not been tested in this work block. Existing authored tests are not test-pass evidence. ISH runtime, Console UI integration, Matrix/Element services, MCP gateway, authentication, durable audit, sensor adapter and deployment remain unimplemented or unauthorized. No new spend, Make operations, main-branch write, merge, deployment, package publication, new PR, or modification to PR #15/#16 occurred.
+
+**PR posture:** existing draft PR #17 only; remain draft and unmerged.
