@@ -243,3 +243,8 @@ This directory contains the operating documentation for Agence by SETA.
 
 ## ISH — Intelligent Systems Hub
 - [ISH Intelligent Systems Hub 001 — Documentation Completion Record](operations/ISH-INTELLIGENT-SYSTEMS-HUB-001-COMPLETION-RECORD.md) — consolidated inventory, maturity classification, security boundaries, exact-head validation status, and remaining gates. Documentation baseline only; runtime is not implemented.
+
+## SETA FVC-001 — Hybrid Vitalistics Computer
+- [FVC-001 Hybrid Vitalistics Hardware Architecture 001](architecture/SETA-FVC-001-HYBRID-VITALISTICS-ARCHITECTURE-001.md) — heterogeneous host/FPGA direction, functional blocks, memory, interconnect, thermal separation, prototype stages and evidence gates.
+- [FVC-001 Sprint 002 Plan](operations/SETA-FVC-001-SPRINT-002-PLAN.md) — docs-first architecture and verification sprint scope, work packages and exit criteria.
+- [FVC-001 Sprint 002 Execution Log](operations/SETA-FVC-001-SPRINT-002-EXECUTION-LOG.md) — work completed, validation status and remaining implementation gaps.
