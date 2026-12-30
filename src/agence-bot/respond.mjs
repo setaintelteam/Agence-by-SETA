@@ -5,7 +5,7 @@ export function respondToAgenceMessage(message, { now = () => new Date() } = {})
     throw new TypeError("message must be a string");
   }
 
-  const normalized = message.trim().replace(/\\s+/g, " ");
+  const normalized = message.trim().replace(/\s+/g, " ");
   if (!normalized) {
     throw new RangeError("message must not be empty");
   }
@@ -20,13 +20,13 @@ export function respondToAgenceMessage(message, { now = () => new Date() } = {})
   if (/^(hi|hello|hey|good morning|good afternoon|good evening)[!. ]*$/i.test(normalized)) {
     intent = "greeting";
     reply = "Hello. I’m Agence Bot, the first local prototype for Agence by SETA. I can explain this prototype and report its current boundaries. Type “help” to see the available commands.";
-  } else if (/\\b(help|commands|what can you do)\\b/i.test(lower)) {
+  } else if (/\b(help|commands|what can you do)\b/i.test(lower)) {
     intent = "help";
     reply = "I can respond to four starter intents: greetings, “help”, “status”, and “what is Agence?”. I do not yet have a connected language model, project-file retrieval, personal memory, or external tools.";
-  } else if (/\\b(status|is it working|what is working|progress)\\b/i.test(lower)) {
+  } else if (/\b(status|is it working|what is working|progress)\b/i.test(lower)) {
     intent = "status";
     reply = "Agence Bot is a local deterministic prototype. Its message endpoint and rule-based responses are implemented in the repository. Model inference, durable conversation storage, authentication, external tools, and deployment are not connected or verified.";
-  } else if (/\\bwhat is agence\\b|\\bagence by seta\\b/i.test(lower)) {
+  } else if (/\bwhat is agence\b|\bagence by seta\b/i.test(lower)) {
     intent = "about";
     reply = "Agence by SETA is the source-controlled engineering project for task intake, planning, tools, services, and evidence-led execution. This bot is only its initial local conversation interface; it does not yet operate the wider Agence system.";
   } else {
