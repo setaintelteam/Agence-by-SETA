@@ -184,6 +184,7 @@ This directory contains the operating documentation for Agence by SETA.
 - [Peptide sequence engine tests](../tests/peptide-intelligence/sequence.test.mjs)
 
 ## Architecture
+- [Agence Bot MVP 001](architecture/AGENCE-BOT-MVP-001.md) — local deterministic chat endpoint, API example, boundaries, and verification gates.
 - [Architecture decision register](architecture/DECISION-REGISTER-001.md)
 - [Provider adapter contract](architecture/PROVIDER-ADAPTER-CONTRACT-001.md)
 - [SETA Universal Library Missing Work Register 001](architecture/SETA-UNIVERSAL-LIBRARY-MISSING-WORK-REGISTER-001.md)
