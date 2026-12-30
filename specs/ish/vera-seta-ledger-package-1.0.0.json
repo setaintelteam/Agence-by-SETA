@@ -62,11 +62,14 @@
     "the example puzzle returns ++0",
     "malformed symbols, mismatched row widths, and excessive puzzle sizes are rejected",
     "progress records remain local and contain no unnecessary personal data",
-    "puzzle explanations show the arithmetic used to derive each answer"
+    "puzzle explanations show the arithmetic used to derive each answer",
+    "all 27 three-trit encode/decode golden vectors pass in an exact-head automated test run"
   ],
   "evidence_refs": [
     "docs/governance/SETA-UNIFIED-PRODUCT-CATALOG-REGISTRY-004.md",
-    "schemas/product-registry/1.0.0.schema.json"
+    "schemas/product-registry/1.0.0.schema.json",
+    "examples/ish/vera-seta-balanced-ternary-vectors-1.0.0.json",
+    "docs/operations/VERA-SETA-1-ARITHMETIC-ACCEPTANCE-001.md"
   ],
   "limitations": [
     "This record is a package specification, not an installed or executable iSH package.",
