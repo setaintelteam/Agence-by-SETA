@@ -638,3 +638,20 @@ ISH command envelopes and authorization policy remain specifications/test artifa
 **Commands/evidence:** no shell or Node command ran. The static arithmetic audit was performed directly against fetched JSON data in the tool environment. The following commands remain unexecuted: `node --test tests/ish/*.test.mjs`, `npm test`, and `npm run validate:all`. No runtime implementation or source test file was changed in this block.
 
 **Safety and effort:** VERA SETA scores are puzzle-completion counts only, not measures of intelligence, health, pineal activity or superhuman capability. Biomedical/peptide simulation boundaries remain unchanged. No merge, deployment, paid provisioning or spending occurred. No independently measured elapsed engineering time was captured; no hours are added and cumulative historical effort remains unreconciled against the 40-hour cap.
+
+
+## Work block 017 — current-head reconciliation and VERA implementation readiness (2026-12-31)
+
+Repository snapshot: latest push 2026-12-31T00:47:01Z; main 0ffd43d5c92f70439b343e4c41dafb47969ada1b; PR #17 research head d84d030038d71c41e77768bf4b7134cc4eb52e99 (open/draft/unmerged; 454 commits; 234 changed files). Issue #36 remains open. Later LSE-001, resonance-runtime and ATLAS PRs are separate draft branches, not integrated.
+
+Inspected VERA arithmetic acceptance contract, puzzle-engine architecture, 27-vector fixture, eight-puzzle pack, existing tests/ish/ish.test.mjs and package.json at the exact research head. The contract explicitly says the runtime is not implemented. No VERA arithmetic module or VERA-specific test file appears in the tree. Existing ISH tests cover artifact schema, module registry and default-deny authorization only.
+
+The correct first implementation boundary is a pure module: strict ASCII trit parsing, fixed-width three-trit decode/encode for −13 through +13, deterministic row-sum/explanation, then negative input/range tests and puzzle-pack validation. Unicode minus normalization must be explicit; look-alikes rejected. No network, filesystem, shell or dynamic evaluation belongs in the initial arithmetic core.
+
+Recent Actions history contains Peptide Intelligence success #50937093633 for older SHA 7e831b3b8a4e89fb3a2432cabd3148f115f202f2 and unrelated successful ATLAS/RALM/LSE runs on their own SHAs. None qualifies current PR #17 head. Current-head check-runs/status was not separately re-queried in this block; exact-head CI remains unqualified.
+
+Work completed: corrected the stale block-016 head reference in the checklist; updated checklist and execution log with current repository snapshot, VERA implementation boundary, CI evidence limits and next tasks. No source, test, package or workflow file changed. No local checkout or executable Node runtime was available through the GitHub operations used here. No test command ran, before or after changes; no pass is claimed. No workflow dispatch, merge, rebase, cherry-pick, main write, deployment, spending or paid provisioning occurred.
+
+Next task: implement the pure VERA arithmetic core and fixture-driven tests on an authorized exact branch, then run focused tests before/after the change and add VERA workflow path coverage only after executable evidence exists. Keep Console, lockfile, checkpoint and other PR integration gates separate.
+
+Elapsed engineering time was not independently measured; no hours are added. Historical cumulative effort remains unreconciled against the 40-hour cap. Biomedical/peptide/cancer work remains computational and provenance-oriented only; no simulation is evidence of clinical safety or efficacy.
