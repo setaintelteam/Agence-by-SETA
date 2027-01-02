@@ -655,3 +655,24 @@ Work completed: corrected the stale block-016 head reference in the checklist; u
 Next task: implement the pure VERA arithmetic core and fixture-driven tests on an authorized exact branch, then run focused tests before/after the change and add VERA workflow path coverage only after executable evidence exists. Keep Console, lockfile, checkpoint and other PR integration gates separate.
 
 Elapsed engineering time was not independently measured; no hours are added. Historical cumulative effort remains unreconciled against the 40-hour cap. Biomedical/peptide/cancer work remains computational and provenance-oriented only; no simulation is evidence of clinical safety or efficacy.
+
+
+## Work block 018 — VERA SETA pure arithmetic core (2027-01-01)
+
+Repository review: main remains `0ffd43d5c92f70439b343e4c41dafb47969ada1b`; PR #17 remains open/draft/unmerged. The research branch was at `3ff4d39791fd946deaaf860786a55a3542ac03ba` before this block. Issue #36 remains open.
+
+Implemented on the existing research branch:
+- `src/ish/vera-seta-arithmetic.mjs`: strict three-trit parsing, integer decode, fixed-width encode in −13…+13, and deterministic row addition.
+- `tests/ish/vera-seta-arithmetic.test.mjs`: fixture-driven coverage for 27 vectors, three arithmetic puzzle vectors, puzzle ID/level integrity, malformed input, explicit Unicode-minus normalization and range errors.
+- Commits: source `485e76e47fe8aa3cf45e779ecf26cf34147276f8`; tests `04f5ed9e515bfb4b6fe9c63a6f8aa19b2ed1ef28`; negative-remainder correction `4a747808b62299c38862581e6566386e5a86636f`.
+
+A local smoke check caught a negative-remainder bug in the first encoding implementation. The modulo expression was corrected and the local checks were repeated. Observed passing commands:
+- `node --check /tmp/vera-check/src/ish/vera-seta-arithmetic.mjs`
+- `node --input-type=module -e "import {encodeBalancedTernary,decodeBalancedTernary} from '/tmp/vera-check/src/ish/vera-seta-arithmetic.mjs'; for(let n=-13;n<=13;n++){if(decodeBalancedTernary(encodeBalancedTernary(n))!==n) process.exit(1)} console.log('PASS: syntax and all 27 integer round-trips')"`
+- A separate inline Node smoke run also passed the 27-value round-trip, negative boundary examples, arithmetic fixture, opt-in Unicode-minus normalization and out-of-range rejection.
+
+Limitations: the local working copy was manually assembled; the full committed test file was not executed. Attempted clean clone command `git clone --depth 1 --branch research/human-canine-vitalistics-ark-online-001 https://github.com/setaintelteam/Agence-by-SETA.git /tmp/agence-seta` failed with `Could not resolve host: github.com`. No pre-change baseline, repository test command, `npm test`, `npm run validate:all`, or hosted CI pass is claimed. Current exact code head has zero check-runs, zero commit statuses and no push-triggered workflow run in the queried endpoints.
+
+Next: obtain a clean checkout, run `node --test tests/ish/vera-seta-arithmetic.test.mjs` and `node --test tests/ish/*.test.mjs`, correct any failures, then consider VERA workflow path coverage. Keep manifest validation, UI, persistence and manual iPad/Safari acceptance separate.
+
+No merge, main write, workflow dispatch, deployment, spending or paid provisioning. Elapsed engineering time was not independently measured; no hours added and historical cumulative effort remains unreconciled against the 40-hour cap. Biomedical/peptide work remains computational and non-clinical; puzzle scoring is not a health or intelligence measure.
