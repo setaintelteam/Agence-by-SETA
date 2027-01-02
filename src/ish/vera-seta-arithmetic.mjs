@@ -36,7 +36,7 @@ export function encodeBalancedTernary(value) {
   let remaining = value;
   const trits = [];
   for (let place = 0; place < WIDTH; place += 1) {
-    const trit = ((remaining + 1) % 3) - 1;
+    const trit = (((remaining + 1) % 3) + 3) % 3 - 1;
     trits.push(trit);
     remaining = (remaining - trit) / 3;
   }
